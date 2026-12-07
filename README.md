@@ -1,0 +1,66 @@
+# Khanapur Village Website (खानापूर, ता. वाई, जि. सातारा)
+
+A bilingual (Marathi / English), mobile-first village website. Plain HTML/CSS/JS, so there is no build step and it runs on any free static host.
+
+## Run locally
+Double-click `index.html`. For the full experience (offline mode, "Install App"), serve it instead:
+```
+npx serve .        # or:  python -m http.server 8000
+```
+
+## Things to do first
+| What | Where |
+|---|---|
+| Shivaji Maharaj photo | save as `images/shivaji-maharaj.jpg` (portrait, about 3:4) |
+| Village god photo | save as `images/village-god.jpg` |
+| Village deity name, PIN, admin WhatsApp number, map coordinates | `js/config.js` |
+| Village history, population, Panchayat names | `js/data.js` (`HISTORY_INTRO`, `HISTORY`, `STATS`, `PANCHAYAT`) |
+| Gallery photos | `images/gallery/1.jpg … 6.jpg` (listed in `GALLERY`) |
+| Real ads, market rates | `js/data.js` (`ADS`, `MANDI`) |
+
+## Daily updates
+All content is in **`js/data.js`**. To post news, copy an existing block in `UPDATES` / `JOBS` / `AGRI` / `EDU` / `EVENTS`, put it at the top, and fill in both `mr` and `en`. Job cards show a countdown to `lastDate` automatically. Items from the last 2 days get a "NEW" badge. After editing, raise `CACHE` in `sw.js` (`village-v2`, …) so phones pick up the change.
+
+## Features
+- Hero banner: Chhatrapati Shivaji Maharaj on the left, the Gram Daivat on the right, village name in the centre
+- One-tap Marathi ⇄ English switch (the choice is remembered)
+- Scrolling news ticker, daily updates with category filters
+- WhatsApp share, native share and 🔊 read-aloud on every news/job card
+- Jobs with live deadline countdowns
+- Agriculture news, market-rate table, links to government schemes
+- Live 5-day weather (Open-Meteo, no API key needed) with an automatic farming tip
+- Education news, scholarship info, links to study material
+- History timeline, events with an "add to calendar" button, a question-of-the-day poll
+- Photo gallery with lightbox; ads with Call/WhatsApp buttons
+- "Post an ad", "send news" and "complaint" forms that open WhatsApp to the admin, so no server is needed
+- Village chat
+- Emergency numbers (tap to call), Gram Panchayat contacts, map
+- Site search (press `/`), dark mode, font-size controls, mobile bottom nav
+- Installable as a phone app (PWA) that works offline
+
+## Live chat for everyone (optional)
+Out of the box, chat messages and poll votes are saved **only on the device that sent them**. To make them shared and live:
+1. Create a free project at https://console.firebase.google.com and add a **Realtime Database**.
+2. Paste the web-app config into `firebase:` in `js/config.js`.
+3. Set database rules so that people can only add data, not delete it.
+
+This also turns on the visitor counter and shared poll results.
+
+## Live market rates (बाजारभाव)
+The rates table shows real daily APMC rates for **Wai** and **Satara**. Visitors can switch between them with the tabs. The rates come from the Maharashtra State Agricultural Marketing Board (MSAMB, www.msamb.com), where the market committees upload them each day.
+- `tools/update-mandi.js` fetches the rates and saves them to `data/mandi.json`. It needs Node.js 18 or newer and no API key.
+- To update by hand, run `node tools/update-mandi.js` and then upload `data/mandi.json`.
+- To update automatically, host the site on GitHub. `.github/workflows/mandi.yml` runs the script every day at 7 PM IST and commits the new file.
+- To add markets, edit the `MARKETS` list at the top of the script. For example: Karad 105, Phaltan 106, Lonand 069, Vaduj 169.
+- If `data/mandi.json` is missing, the sample rates in `MANDI` (`js/data.js`) are shown and labelled "नमुना दर".
+- When the site is opened straight from disk (file://), the browser blocks reading the JSON, so you will see the sample rates. Use a web server or the hosted site to see the real ones.
+
+## Image credits
+- `images/shivaji-maharaj.jpg`: portrait of Chhatrapati Shivaji Maharaj, c. 1680s, British Museum. Public domain, via Wikimedia Commons (`Shivaji_British_Museum.jpg`). Cropped for the site.
+- `images/gallery/sahyadri-dongar.jpg`: "Sahyadri Hills" (Mahabaleshwar, Satara) by Sonu Singh Bhati, CC BY-SA 4.0, via Wikimedia Commons. Cropped.
+- `images/gallery/hirvigar-sheti.jpg`: "Sugarcane farm, Bhuinj 01" by Pratishkhedekar, CC BY-SA 4.0, via Wikimedia Commons. Cropped.
+- `images/gallery/krishna-nadi-wai.jpg`: "Krishna maai ghaat at wai satara" by Prashant Kharote, CC BY-SA 4.0, via Wikimedia Commons. Cropped.
+- To use your own village photos instead, save them under the same file names, or change `src` in `GALLERY` in `js/data.js` and remove `credit`.
+
+## Hosting (free)
+GitHub Pages, Netlify or Cloudflare Pages: upload this folder. For a nice WhatsApp link preview, replace `og:image` in `index.html` with the **full URL** of a JPG/PNG banner, because WhatsApp does not show SVG previews.

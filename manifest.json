@@ -1,0 +1,14 @@
+{
+  "name": "खानापूर, ता. वाई, जि. सातारा",
+  "short_name": "खानापूर",
+  "description": "Khanapur village — news, jobs, agriculture, education and chat",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF9F0",
+  "theme_color": "#E85D04",
+  "lang": "mr",
+  "icons": [
+    { "src": "images/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

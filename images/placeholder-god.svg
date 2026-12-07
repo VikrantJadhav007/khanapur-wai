@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".4" r=".8">
+      <stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#E85D04"/>
+    </radialGradient>
+  </defs>
+  <rect width="300" height="400" fill="url(#bg)"/>
+  <!-- Temple shikhara -->
+  <path d="M150 40 L150 60" stroke="#9D0208" stroke-width="4"/>
+  <path d="M150 52 L172 60 L150 66 Z" fill="#E85D04"/>
+  <path d="M150 66 C128 110 110 140 96 180 H204 C190 140 172 110 150 66 Z" fill="#9D0208"/>
+  <rect x="84" y="180" width="132" height="16" fill="#6A040F"/>
+  <rect x="96" y="196" width="108" height="110" fill="#9D0208"/>
+  <path d="M130 306 V250 a20 20 0 0 1 40 0 V306 Z" fill="#FFBA08"/>
+  <!-- diya -->
+  <ellipse cx="150" cy="290" rx="10" ry="4" fill="#6A040F"/>
+  <path d="M150 272 q6 8 0 16 q-6 -8 0 -16Z" fill="#FF7B00"/>
+  <rect x="70" y="306" width="160" height="14" fill="#6A040F"/>
+  <text x="150" y="358" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#6A040F">Add photo:</text>
+  <text x="150" y="381" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#6A040F">images/village-god.jpg</text>
+</svg>

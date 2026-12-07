@@ -1,0 +1,418 @@
+/* =========================================================
+   SITE CONTENT — add / edit news, jobs, etc. here.
+   Every text has a Marathi (mr) and English (en) version.
+   Newest items first. Dates in YYYY-MM-DD format.
+   ========================================================= */
+
+/* ---------- UI labels ---------- */
+const I18N = {
+  mr: {
+    jai: "॥ जय शिवराय ॥",
+    welcome: "आपले हार्दिक स्वागत आहे",
+    tagline: "आपले गाव, आपली ओळख, आपला अभिमान",
+    taluka: "ता.", district: "जि.",
+    nav_home: "मुख्यपृष्ठ", nav_updates: "गाव बातम्या", nav_career: "नोकरी",
+    nav_agri: "शेती", nav_edu: "शिक्षण", nav_history: "इतिहास",
+    nav_gallery: "फोटो", nav_ads: "जाहिराती", nav_chat: "गप्पा",
+    nav_contact: "संपर्क", nav_events: "कार्यक्रम",
+    breaking: "ताज्या घडामोडी",
+    shivaji: "छत्रपती शिवाजी महाराज",
+    at_glance: "गाव एका दृष्टिक्षेपात",
+    population: "लोकसंख्या", households: "कुटुंबे", literacy: "साक्षरता %",
+    farmland: "शेती (हेक्टर)",
+    updates_title: "दैनिक गाव बातम्या", updates_sub: "गावातील रोजच्या घडामोडी एका ठिकाणी",
+    career_title: "नोकरी व करिअर", career_sub: "तरुणांसाठी सरकारी व खाजगी नोकरीच्या संधी",
+    agri_title: "शेती व शेतकरी", agri_sub: "शेतकऱ्यांसाठी बातम्या, बाजारभाव व योजना",
+    edu_title: "शिक्षण व ज्ञान", edu_sub: "विद्यार्थ्यांसाठी माहिती, शिष्यवृत्ती व अभ्यास साहित्य",
+    history_title: "गावाचा इतिहास", history_sub: "आपल्या गावाची गौरवशाली परंपरा",
+    events_title: "आगामी कार्यक्रम", gallery_title: "फोटो गॅलरी",
+    ads_title: "जाहिरात विभाग", ads_sub: "स्थानिक व्यवसायांना प्रोत्साहन द्या",
+    chat_title: "गाव गप्पा", chat_sub: "गावकऱ्यांशी संवाद साधा",
+    contact_title: "संपर्क व मदत", emergency: "आपत्कालीन क्रमांक",
+    panchayat: "ग्रामपंचायत", useful_links: "उपयुक्त सरकारी संकेतस्थळे",
+    mandi: "आजचे बाजारभाव (सातारा/वाई बाजार समिती)", crop: "पीक", min: "किमान", max: "कमाल", unit: "₹/क्विंटल", mandi_live: "थेट दर", mandi_sample: "नमुना दर", mandi_src: "स्रोत: महाराष्ट्र राज्य कृषि पणन मंडळ (MSAMB)", apmc: "बाजार समिती", modal: "सरासरी",
+    schemes: "शेतकरी योजना", scholarships: "शिष्यवृत्ती व परीक्षा", study: "अभ्यास साहित्य",
+    last_date: "शेवटची तारीख", days_left: "दिवस बाकी", expired: "मुदत संपली", today_last: "आज शेवटचा दिवस",
+    share: "शेअर", read: "ऐका", all: "सर्व", apply: "अर्ज करा",
+    search_ph: "शोधा... (नोकरी, शेती, बातमी)",
+    post_ad: "आपली जाहिरात द्या", ad_name: "व्यवसायाचे नाव", ad_phone: "मोबाईल क्रमांक", ad_text: "जाहिरातीचा मजकूर",
+    send_whatsapp: "WhatsApp वर पाठवा",
+    chat_name: "आपले नाव", chat_msg: "संदेश लिहा...", send: "पाठवा", join: "सामील व्हा",
+    chat_local: "टीप: सध्या गप्पा फक्त या डिव्हाइसवर दिसतात. सर्वांसाठी लाइव्ह गप्पांसाठी config.js मध्ये Firebase जोडा.",
+    chat_live: "🟢 लाइव्ह गप्पा — सर्व गावकरी पाहू शकतात",
+    chat_rules: "कृपया सभ्य भाषा वापरा. राजकीय/धार्मिक वाद टाळा.",
+    complaint: "तक्रार / सूचना", complaint_ph: "आपली तक्रार किंवा सूचना लिहा...",
+    send_news: "गावाची बातमी पाठवा",
+    weather: "आजचे हवामान", humidity: "आर्द्रता", wind: "वारा", rain: "पाऊस",
+    farm_tip: "शेती सल्ला",
+    poll_title: "आजचा प्रश्न", votes: "मते",
+    install: "ॲप इंस्टॉल करा", footer_made: "गावकऱ्यांनी गावकऱ्यांसाठी ❤️ बनवलेले",
+    rights: "सर्व हक्क राखीव.", designed_by: "संकल्पना व निर्मिती:",
+    visitors: "भेट देणारे",
+    know_more: "अधिक वाचा", close: "बंद करा",
+    fact_title: "तुम्हाला माहित आहे का?",
+    no_results: "काहीही सापडले नाही",
+    nav_life: "उपक्रम", life_title: "गावातील उपक्रम", life_sub: "भक्ती, शिक्षण आणि क्रीडा — गावाची खरी ओळख",
+    bhakti: "भक्ती", haripath: "साप्ताहिक हरिपाठ", every_thu: "दर गुरुवारी", next_haripath: "पुढील हरिपाठ",
+    today_evening: "आज", tomorrow: "उद्या", in_days: "दिवसांनी", at: "वा.",
+    remind: "आठवण शेअर करा", weekly_cal: "दर आठवड्याला कॅलेंडरमध्ये",
+    invite_bhajan: "भजनासाठी निमंत्रण द्या", occasions: "प्रसंग",
+    school: "शाळा", standards: "इयत्ता", std: "इ.", enquire: "प्रवेश चौकशी",
+    sports: "क्रीडा", achievements: "कामगिरी", join_team: "संघात सामील व्हा", cheer: "शुभेच्छा द्या",
+    our_library: "आमचे ग्रंथालय", lib_enquiry: "ग्रंथालय चौकशी / सदस्यत्व",
+    view_toppers: "गुणवंत यादी पहा", toppers_title: "गावातील दहावीचे गुणवंत (मार्च २०२६)",
+    lib_founded: "स्थापना", lib_books: "पुस्तके", lib_fee: "मासिक सदस्यत्व", librarian: "ग्रंथपाल"
+  },
+  en: {
+    jai: "॥ Jai Shivray ॥",
+    welcome: "A Warm Welcome To",
+    tagline: "Our Village, Our Identity, Our Pride",
+    taluka: "Tal.", district: "Dist.",
+    nav_home: "Home", nav_updates: "Village News", nav_career: "Jobs",
+    nav_agri: "Agriculture", nav_edu: "Education", nav_history: "History",
+    nav_gallery: "Gallery", nav_ads: "Ads", nav_chat: "Chat",
+    nav_contact: "Contact", nav_events: "Events",
+    breaking: "Latest Updates",
+    shivaji: "Chhatrapati Shivaji Maharaj",
+    at_glance: "Village at a Glance",
+    population: "Population", households: "Households", literacy: "Literacy %",
+    farmland: "Farmland (ha)",
+    updates_title: "Daily Village Updates", updates_sub: "Everything happening in the village, in one place",
+    career_title: "Jobs & Career", career_sub: "Government and private job opportunities for youth",
+    agri_title: "Agriculture & Farmers", agri_sub: "News, market rates and schemes for farmers",
+    edu_title: "Education & Knowledge", edu_sub: "Information, scholarships and study material for students",
+    history_title: "Village History", history_sub: "The proud heritage of our village",
+    events_title: "Upcoming Events", gallery_title: "Photo Gallery",
+    ads_title: "Advertisements", ads_sub: "Support local businesses",
+    chat_title: "Village Chat", chat_sub: "Talk with fellow villagers",
+    contact_title: "Contact & Help", emergency: "Emergency Numbers",
+    panchayat: "Gram Panchayat", useful_links: "Useful Government Websites",
+    mandi: "Today's Market Rates (Satara/Wai APMC)", crop: "Crop", min: "Min", max: "Max", unit: "₹/quintal", mandi_live: "Live", mandi_sample: "Sample rates", mandi_src: "Source: Maharashtra State Agricultural Marketing Board (MSAMB)", apmc: "APMC", modal: "Modal",
+    schemes: "Farmer Schemes", scholarships: "Scholarships & Exams", study: "Study Resources",
+    last_date: "Last date", days_left: "days left", expired: "Closed", today_last: "Last day today",
+    share: "Share", read: "Listen", all: "All", apply: "Apply",
+    search_ph: "Search... (jobs, farming, news)",
+    post_ad: "Post Your Ad", ad_name: "Business name", ad_phone: "Mobile number", ad_text: "Ad text",
+    send_whatsapp: "Send on WhatsApp",
+    chat_name: "Your name", chat_msg: "Type a message...", send: "Send", join: "Join",
+    chat_local: "Note: messages are currently stored on this device only. Add Firebase in config.js for live chat for everyone.",
+    chat_live: "🟢 Live chat — visible to all villagers",
+    chat_rules: "Please be respectful. Avoid political/religious arguments.",
+    complaint: "Complaint / Suggestion", complaint_ph: "Write your complaint or suggestion...",
+    send_news: "Send Village News",
+    weather: "Today's Weather", humidity: "Humidity", wind: "Wind", rain: "Rain",
+    farm_tip: "Farming tip",
+    poll_title: "Question of the Day", votes: "votes",
+    install: "Install App", footer_made: "Made with ❤️ by villagers, for villagers",
+    rights: "All rights reserved.", designed_by: "Designed & developed by",
+    visitors: "Visitors",
+    know_more: "Read more", close: "Close",
+    fact_title: "Did you know?",
+    no_results: "Nothing found",
+    nav_life: "Village Life", life_title: "Village Life", life_sub: "Devotion, education and sport — the true spirit of our village",
+    bhakti: "Bhakti", haripath: "Weekly Haripath", every_thu: "Every Thursday", next_haripath: "Next Haripath",
+    today_evening: "Today", tomorrow: "Tomorrow", in_days: "days away", at: "",
+    remind: "Share reminder", weekly_cal: "Add weekly to calendar",
+    invite_bhajan: "Invite for Bhajan", occasions: "Occasions",
+    school: "School", standards: "Standards", std: "Std.", enquire: "Admission enquiry",
+    sports: "Sports", achievements: "Achievements", join_team: "Join the team", cheer: "Send wishes",
+    our_library: "Our Library", lib_enquiry: "Library enquiry / Membership",
+    view_toppers: "View toppers", toppers_title: "Village SSC Toppers (March 2026)",
+    lib_founded: "Founded", lib_books: "Books", lib_fee: "Monthly membership", librarian: "Librarian"
+  }
+};
+
+/* ---------- Village life: Bhakti, School, Sports ----------
+   TODO: confirm time/place/names marked below. */
+const LIFE = {
+  haripath: {
+    weekday: 4,                 // 0=Sun … 4=Thursday
+    time: "21:00",              // 9 PM (24-hour format)
+    place: { mr: "श्री भैरवनाथ जोगुबाई व विठ्ठल मंदिर", en: "Shri Bhairavnath Jogubai & Vitthal Mandir" },
+    desc: { mr: "दर गुरुवारी रात्री ९ वाजता गावात सामूहिक हरिपाठ होतो. ज्ञानेश्वर माउलींच्या हरिपाठाच्या अभंगांनी संपूर्ण गाव भक्तिमय होते. सर्व आबालवृद्धांनी सहभागी व्हावे.",
+            en: "Every Thursday at 9 PM the village gathers for a collective Haripath. Sant Dnyaneshwar's Haripath abhangas fill the village with devotion. Everyone, young and old, is welcome." }
+  },
+  bhajani: {
+    name: { mr: "अंबिका भजनी मंडळ", en: "Ambika Bhajani Mandal" },
+    desc: { mr: "सण-उत्सव, सप्ताह, विवाह, वास्तुशांती व इतर शुभप्रसंगी भजन सादर करणारे गावातील सक्रिय भजनी मंडळ.",
+            en: "The village's active bhajan group, performing at festivals, saptah, weddings, house-warmings and other auspicious occasions." },
+    occasions: [
+      { mr: "सण-उत्सव", en: "Festivals" }, { mr: "अखंड हरिनाम सप्ताह", en: "Harinam Saptah" },
+      { mr: "विवाह", en: "Weddings" }, { mr: "वास्तुशांती", en: "House-warming" }, { mr: "पुण्यतिथी", en: "Death anniversaries" }
+    ],
+    phone: ""                   // TODO: Mandal contact (e.g. "9198XXXXXXXX"); empty = admin number
+  },
+  school: {
+    name: { mr: "माध्यमिक विद्यालय, खानापूर", en: "Madhyamik Vidyalaya, Khanapur" },  // TODO: full official name
+    standards: ["8", "9", "10"],
+    desc: { mr: "गावातील इ. ८ वी ते १० वी पर्यंतचे माध्यमिक विद्यालय. गावातच दर्जेदार माध्यमिक शिक्षण उपलब्ध.",
+            en: "The village secondary school for Std. 8th to 10th, giving quality secondary education right in the village." },
+    highlights: [                // TODO: replace with real details
+      { icon: "🏆", text: { mr: "SSC निकाल (मार्च २०२६): १००%", en: "SSC result (March 2026): 100%" }, star: true },
+      { icon: "💻", text: { mr: "संगणक कक्ष", en: "Computer lab" } },
+      { icon: "📚", text: { mr: "ग्रंथालय", en: "Library" } },
+      { icon: "🏃", text: { mr: "क्रीडांगण", en: "Playground" } }
+    ],
+    phone: ""                    // TODO: school office number; empty = admin number
+  },
+  cricket: {
+    name: { mr: "खानापूर क्रिकेट संघ", en: "Khanapur Cricket Team" },  // TODO: team name
+    desc: { mr: "गावाचा सक्रिय क्रिकेट संघ जिल्हास्तरीय स्पर्धांमध्ये उत्कृष्ट कामगिरी करत आहे. नवीन खेळाडूंचे स्वागत!",
+            en: "The village's active cricket team performs strongly in district-level tournaments. New players are welcome!" },
+    achievements: [              // TODO: add real results, newest first
+      { year: "2026", text: { mr: "जिल्हास्तरीय स्पर्धा — उत्कृष्ट कामगिरी", en: "District-level tournament — strong performance" } }
+    ],
+    phone: ""                    // TODO: captain/contact; empty = admin number
+  }
+};
+
+/* ---------- Village stats (TODO: update with census / GP figures) ---------- */
+const STATS = { population: 3500, households: 720, literacy: 82, farmland: 950 };
+
+/* ---------- Daily village updates ---------- */
+const UPDATES = [
+  { date: "2026-12-07", tag: "achievement", highlight: true,
+    image: "images/March_2026_SSC_Toppers.jpeg",
+    title: { mr: "🎉 माध्यमिक विद्यालयाचा SSC निकाल १००% — हार्दिक अभिनंदन!", en: "🎉 Madhyamik Vidyalaya SSC Result 100% — Congratulations!" },
+    desc:  { mr: "आपल्या गावातील माध्यमिक विद्यालयाचा इ. १० वी (मार्च २०२६) चा निकाल १००% लागला आहे! गावात प्रथम: कु. क्रांती किरण मंडले (९३.८०%). सर्व गुणवंत व उत्तीर्ण विद्यार्थ्यांचे, शिक्षकवृंदाचे व पालकांचे संपूर्ण ग्रामस्थांतर्फे हार्दिक अभिनंदन व पुढील वाटचालीस मनःपूर्वक शुभेच्छा! गावाची मान अभिमानाने उंचावली आहे.",
+             en: "Our village Madhyamik Vidyalaya has achieved a 100% result in the Std. 10th (March 2026) SSC exam! Village topper: Kranti Kiran Mandle (93.80%). Heartiest congratulations from all villagers to every student, their teachers and parents, with best wishes for the future. The whole village is proud!" },
+    toppers: [
+      { name: { mr: "कु. क्रांती किरण मंडले", en: "Kranti Kiran Mandle" },       pct: "93.80", school: { mr: "माध्यमिक विद्यालय खानापूर", en: "Madhyamik Vidyalaya Khanapur" } },
+      { name: { mr: "कु. श्रावणी अजित जाधव", en: "Shravani Ajit Jadhav" },     pct: "89.20", school: { mr: "कन्या शाळा वाई", en: "Kanya Shala Wai" } },
+      { name: { mr: "कु. विनय नारायण जाधव", en: "Vinay Narayan Jadhav" },     pct: "84.60", school: { mr: "वाई हायस्कूल वाई", en: "Wai High School, Wai" } },
+      { name: { mr: "कु. शुभम सचिन जाधव", en: "Shubham Sachin Jadhav" },       pct: "83.00", school: { mr: "माध्यमिक विद्यालय खानापूर", en: "Madhyamik Vidyalaya Khanapur" } },
+      { name: { mr: "कु. मानव राजेंद्र सोनवणे", en: "Manav Rajendra Sonawane" }, pct: "82.60", school: { mr: "रमेश गरवारे स्कूल वाई", en: "Ramesh Garware School, Wai" } },
+      { name: { mr: "कु. ओमकार प्रकाश जाधव", en: "Omkar Prakash Jadhav" },     pct: "81.80", school: { mr: "रमेश गरवारे स्कूल वाई", en: "Ramesh Garware School, Wai" } },
+      { name: { mr: "कु. श्रेयस वैभव जाधव", en: "Shreyas Vaibhav Jadhav" },     pct: "81.80", school: { mr: "माध्यमिक विद्यालय खानापूर", en: "Madhyamik Vidyalaya Khanapur" } },
+      { name: { mr: "कु. सुजन अनिल जाधव", en: "Sujan Anil Jadhav" },          pct: "81.20", school: { mr: "रमेश गरवारे स्कूल वाई", en: "Ramesh Garware School, Wai" } },
+      { name: { mr: "कु. दुर्गा नंदकुमार जाधव", en: "Durga Nandkumar Jadhav" },  pct: "77.80", school: { mr: "माध्यमिक विद्यालय खानापूर", en: "Madhyamik Vidyalaya Khanapur" } },
+      { name: { mr: "कु. स्नेहा राजेंद्र जाधव", en: "Sneha Rajendra Jadhav" },   pct: "77.00", school: { mr: "माध्यमिक विद्यालय खानापूर", en: "Madhyamik Vidyalaya Khanapur" } },
+      { name: { mr: "कु. दिव्या सुनिल यादव", en: "Divya Sunil Yadav" },        pct: "75.20", school: { mr: "माध्यमिक विद्यालय खानापूर", en: "Madhyamik Vidyalaya Khanapur" } }
+    ] },
+  { date: "2026-12-07", tag: "panchayat",
+    title: { mr: "ग्रामसभा १५ डिसेंबर रोजी", en: "Gram Sabha on 15 December" },
+    desc:  { mr: "ग्रामपंचायत कार्यालयात सकाळी ११ वाजता ग्रामसभा होणार आहे. पाणीपुरवठा व रस्ते कामांवर चर्चा. सर्व ग्रामस्थांनी उपस्थित राहावे.",
+             en: "Gram Sabha at the Gram Panchayat office at 11 AM. Agenda: water supply and road works. All villagers are requested to attend." } },
+  { date: "2026-12-06", tag: "health",
+    title: { mr: "मोफत आरोग्य तपासणी शिबीर", en: "Free Health Check-up Camp" },
+    desc:  { mr: "प्राथमिक आरोग्य केंद्रातर्फे रविवारी जिल्हा परिषद शाळेत मोफत रक्तदाब, मधुमेह व डोळे तपासणी.",
+             en: "Primary Health Centre will hold free BP, diabetes and eye check-ups at the ZP school on Sunday." } },
+  { date: "2026-12-05", tag: "utility",
+    title: { mr: "उद्या वीजपुरवठा खंडित", en: "Power Cut Tomorrow" },
+    desc:  { mr: "देखभाल कामासाठी सकाळी ९ ते दुपारी २ पर्यंत वीजपुरवठा बंद राहील — महावितरण.",
+             en: "Power supply will be off from 9 AM to 2 PM for maintenance — MSEDCL." } },
+  { date: "2026-12-04", tag: "sports",
+    title: { mr: "कबड्डी स्पर्धेत गावाच्या संघाला विजेतेपद", en: "Village Team Wins Kabaddi Tournament" },
+    desc:  { mr: "तालुकास्तरीय कबड्डी स्पर्धेत आपल्या गावाच्या संघाने प्रथम क्रमांक पटकावला. सर्व खेळाडूंचे अभिनंदन!",
+             en: "Our village team won first place in the taluka-level Kabaddi tournament. Congratulations to all players!" } },
+  { date: "2026-12-02", tag: "panchayat",
+    title: { mr: "घरपट्टी व पाणीपट्टी भरण्याचे आवाहन", en: "Pay Property & Water Tax" },
+    desc:  { mr: "३१ डिसेंबरपूर्वी घरपट्टी व पाणीपट्टी भरल्यास ५% सूट मिळेल.",
+             en: "Get a 5% rebate on property and water tax if paid before 31 December." } }
+];
+
+/* ---------- Jobs ---------- */
+const JOBS = [
+  { lastDate: "2026-12-31", type: "govt", link: "https://www.ncs.gov.in/",
+    title: { mr: "पोलीस भरती २०२६ — महाराष्ट्र पोलीस", en: "Police Bharti 2026 — Maharashtra Police" },
+    desc:  { mr: "पात्रता: १२वी उत्तीर्ण. वयोमर्यादा १८–२८. शारीरिक व लेखी परीक्षा.",
+             en: "Eligibility: 12th pass. Age 18–28. Physical and written test." } },
+  { lastDate: "2026-12-20", type: "govt", link: "https://www.ncs.gov.in/",
+    title: { mr: "जिल्हा परिषद सातारा — आरोग्य सेवक", en: "ZP Satara — Health Worker" },
+    desc:  { mr: "पात्रता: १२वी विज्ञान + संबंधित प्रशिक्षण. स्थानिक उमेदवारांना प्राधान्य.",
+             en: "Eligibility: 12th Science + relevant training. Local candidates preferred." } },
+  { lastDate: "2027-01-10", type: "private", link: "https://www.ncs.gov.in/",
+    title: { mr: "MIDC सातारा — मशीन ऑपरेटर (५० जागा)", en: "MIDC Satara — Machine Operator (50 posts)" },
+    desc:  { mr: "ITI / डिप्लोमा. पगार ₹१५,०००–₹२२,०००. मुलाखत थेट कंपनीत.",
+             en: "ITI / Diploma. Salary ₹15,000–₹22,000. Walk-in interview at company." } },
+  { lastDate: "2027-01-05", type: "training", link: "https://www.skillindiadigital.gov.in/",
+    title: { mr: "मोफत कौशल्य प्रशिक्षण — संगणक व टॅली", en: "Free Skill Training — Computer & Tally" },
+    desc:  { mr: "३ महिन्यांचा मोफत कोर्स, प्रमाणपत्रासह. वाई येथे प्रशिक्षण केंद्र.",
+             en: "Free 3-month course with certificate. Training centre at Wai." } }
+];
+
+/* ---------- Agriculture news ---------- */
+const AGRI = [
+  { date: "2026-12-06", tag: "scheme",
+    title: { mr: "पीएम किसान हप्ता लवकरच", en: "PM-KISAN Instalment Coming Soon" },
+    desc:  { mr: "ई-केवायसी पूर्ण नसल्यास हप्ता थांबू शकतो. जवळच्या CSC केंद्रात ई-केवायसी करून घ्या.",
+             en: "Instalment may be held if e-KYC is pending. Complete e-KYC at your nearest CSC centre." } },
+  { date: "2026-12-04", tag: "advice",
+    title: { mr: "रब्बी गहू — पहिले पाणी २१ दिवसांनी", en: "Rabi Wheat — First Irrigation at 21 Days" },
+    desc:  { mr: "मुकुटमुळे फुटण्याच्या अवस्थेत (पेरणीनंतर १८–२१ दिवस) पहिले पाणी देणे महत्त्वाचे.",
+             en: "First irrigation at crown-root initiation stage (18–21 days after sowing) is critical." } },
+  { date: "2026-12-02", tag: "market",
+    title: { mr: "स्ट्रॉबेरी हंगाम सुरू — चांगले दर", en: "Strawberry Season Starts — Good Prices" },
+    desc:  { mr: "महाबळेश्वर–वाई परिसरात स्ट्रॉबेरीला चांगली मागणी. योग्य पॅकिंगमुळे दर वाढतो.",
+             en: "Strong demand for strawberries in the Mahabaleshwar–Wai belt. Good packing fetches better rates." } },
+  { date: "2026-11-30", tag: "weather",
+    title: { mr: "थंडीपासून पिकांचे संरक्षण", en: "Protect Crops from Cold" },
+    desc:  { mr: "रात्री तापमान घटल्यास हलके पाणी द्यावे व शेताच्या बांधावर धूर करावा.",
+             en: "If night temperature drops, give light irrigation and create smoke along field bunds." } }
+];
+
+/* Market rates — TODO: update daily (source: msamb.com / agmarknet.gov.in) */
+/* Sample rates — shown only if data/mandi.json is missing (run: node tools/update-mandi.js) */
+const MANDI = [
+  { crop: { mr: "सोयाबीन", en: "Soybean" },  min: 4200, max: 4650 },
+  { crop: { mr: "ज्वारी", en: "Jowar" },     min: 2800, max: 3600 },
+  { crop: { mr: "गहू", en: "Wheat" },        min: 2600, max: 3100 },
+  { crop: { mr: "कांदा", en: "Onion" },      min: 1500, max: 2600 },
+  { crop: { mr: "बटाटा", en: "Potato" },     min: 1400, max: 2000 },
+  { crop: { mr: "हळद", en: "Turmeric" },     min: 12000, max: 15500 },
+  { crop: { mr: "ऊस (FRP)", en: "Sugarcane (FRP)" }, min: 340, max: 355, unit: { mr: "₹/क्विंटल", en: "₹/quintal" } }
+];
+
+const SCHEMES = [
+  { name: { mr: "पीएम किसान सन्मान निधी", en: "PM-KISAN Samman Nidhi" }, link: "https://pmkisan.gov.in/" },
+  { name: { mr: "पीक विमा योजना (PMFBY)", en: "Crop Insurance (PMFBY)" }, link: "https://pmfby.gov.in/" },
+  { name: { mr: "महाडीबीटी शेतकरी योजना", en: "MahaDBT Farmer Schemes" }, link: "https://mahadbt.maharashtra.gov.in/" },
+  { name: { mr: "मृदा आरोग्य पत्रिका", en: "Soil Health Card" }, link: "https://soilhealth.dac.gov.in/" },
+  { name: { mr: "ई-नाम ऑनलाइन बाजार", en: "e-NAM Online Market" }, link: "https://enam.gov.in/" }
+];
+
+/* ---------- Education ---------- */
+const EDU = [
+  { date: "2026-12-05", tag: "exam",
+    title: { mr: "१०वी / १२वी बोर्ड परीक्षा वेळापत्रक जाहीर", en: "SSC / HSC Board Exam Timetable Released" },
+    desc:  { mr: "महाराष्ट्र राज्य मंडळाचे वेळापत्रक mahahsscboard.in वर उपलब्ध. सराव प्रश्नपत्रिका सोडवा.",
+             en: "Maharashtra State Board timetable is available on mahahsscboard.in. Practise past papers." } },
+  { date: "2026-12-01", tag: "scholarship",
+    title: { mr: "महाडीबीटी शिष्यवृत्ती अर्ज सुरू", en: "MahaDBT Scholarship Applications Open" },
+    desc:  { mr: "पोस्ट-मॅट्रिक शिष्यवृत्तीसाठी ऑनलाइन अर्ज करा. उत्पन्न दाखला व जात प्रमाणपत्र तयार ठेवा.",
+             en: "Apply online for post-matric scholarships. Keep income and caste certificates ready." } },
+  { date: "2026-11-28", tag: "career",
+    title: { mr: "१२वी नंतर काय? मोफत करिअर मार्गदर्शन", en: "What After 12th? Free Career Guidance" },
+    desc:  { mr: "महर्षी वेदव्यास सार्वजनिक ग्रंथालयात दर शनिवारी करिअर मार्गदर्शन सत्र — इंजिनिअरिंग, वैद्यकीय, स्पर्धा परीक्षा.",
+             en: "Career guidance session every Saturday at Maharshi Ved Vyas Sarvajanik Granthalaya — engineering, medical, competitive exams." } }
+];
+
+/* Village library */
+const LIBRARY = {
+  name: { mr: "महर्षी वेदव्यास सार्वजनिक ग्रंथालय, खानापूर", en: "Maharshi Ved Vyas Sarvajanik Granthalaya, Khanapur" },
+  desc: { mr: "गावातील सार्वजनिक ग्रंथालय — विद्यार्थी, तरुण व सर्व वाचकांसाठी ज्ञानाचे केंद्र. वाचनाची आवड जोपासा!",
+          en: "The village public library — a centre of knowledge for students, youth and every reader. Nurture the joy of reading!" },
+  founded: "2023",
+  books: "5000+",
+  fee: { mr: "₹२० / महिना", en: "₹20 / month" },
+  services: [
+    { icon: "🪑", text: { mr: "अभ्यासिका", en: "Study room" } },
+    { icon: "📰", text: { mr: "दैनिक वृत्तपत्रे", en: "Daily newspapers" } },
+    { icon: "💼", text: { mr: "रोजगार वृत्तपत्र व मार्गदर्शन", en: "Employment News & guidance" } },
+    { icon: "🎯", text: { mr: "MPSC व स्पर्धा परीक्षा पुस्तके", en: "MPSC & competitive exam books" } },
+    { icon: "📘", text: { mr: "शैक्षणिक पुस्तके", en: "Educational books" } },
+    { icon: "📚", text: { mr: "कथा व कादंबऱ्या", en: "Stories & novels" } },
+    { icon: "🧸", text: { mr: "बालसाहित्य", en: "Children's books" } },
+    { icon: "✒️", text: { mr: "साहित्य", en: "Literature" } }
+  ],
+  timings: { mr: "आठवड्याचे सातही दिवस खुले • सकाळी १० ते रात्री ८ वा.", en: "Open all 7 days • 10:00 AM to 8:00 PM" },
+  librarian: { mr: "श्री. प्रकाश आबा", en: "Shri Prakash Aaba" },
+  phone: "918482997873"        // librarian WhatsApp
+};
+
+const STUDY = [
+  { name: { mr: "दीक्षा — पाठ्यपुस्तक व व्हिडिओ", en: "DIKSHA — Textbooks & Videos" }, link: "https://diksha.gov.in/" },
+  { name: { mr: "बालभारती ई-पुस्तके", en: "Balbharati e-Books" }, link: "https://books.ebalbharati.in/" },
+  { name: { mr: "स्वयम् — मोफत ऑनलाइन कोर्स", en: "SWAYAM — Free Online Courses" }, link: "https://swayam.gov.in/" },
+  { name: { mr: "राष्ट्रीय शिष्यवृत्ती पोर्टल", en: "National Scholarship Portal" }, link: "https://scholarships.gov.in/" },
+  { name: { mr: "एमपीएससी", en: "MPSC" }, link: "https://mpsc.gov.in/" }
+];
+
+const FACTS = [
+  { mr: "छत्रपती शिवाजी महाराजांचा जन्म १९ फेब्रुवारी १६३० रोजी शिवनेरी किल्ल्यावर झाला.", en: "Chhatrapati Shivaji Maharaj was born on 19 February 1630 at Shivneri Fort." },
+  { mr: "वाई शहर कृष्णा नदीकाठी वसलेले असून त्याला 'दक्षिण काशी' म्हणतात.", en: "Wai lies on the banks of the Krishna river and is called 'Dakshin Kashi'." },
+  { mr: "सातारा ही मराठा साम्राज्याची एक काळ राजधानी होती.", en: "Satara was once a capital of the Maratha Empire." },
+  { mr: "कास पठार हे युनेस्को जागतिक वारसा स्थळाचा भाग असून ते फुलांच्या पठारासाठी प्रसिद्ध आहे.", en: "Kaas Plateau is part of a UNESCO World Heritage Site and famous for its wildflowers." }
+];
+
+/* ---------- History timeline (TODO: replace with your village's real history) ---------- */
+const HISTORY_INTRO = {
+  mr: "खानापूर हे सातारा जिल्ह्यातील वाई तालुक्यातील एक निसर्गरम्य गाव आहे. कृष्णा खोऱ्यातील सुपीक जमीन, सह्याद्रीच्या डोंगररांगा आणि मराठा इतिहासाचा वारसा यामुळे या परिसराला विशेष महत्त्व आहे. (टीप: गावातील ज्येष्ठांकडून माहिती घेऊन हा इतिहास अद्ययावत करा.)",
+  en: "Khanapur is a scenic village in Wai taluka of Satara district. The fertile land of the Krishna valley, the Sahyadri ranges and the legacy of Maratha history give this region special importance. (Note: update this history with information from village elders.)"
+};
+const HISTORY = [
+  { year: "१७ वे शतक / 17th c.",
+    title: { mr: "स्वराज्याचा काळ", en: "Era of Swarajya" },
+    desc:  { mr: "वाई–सातारा परिसर छत्रपती शिवाजी महाराजांच्या स्वराज्याचा महत्त्वाचा भाग होता. जवळचे पांडवगड, कमळगड हे किल्ले त्या काळाचे साक्षीदार आहेत.",
+             en: "The Wai–Satara region was an important part of Chhatrapati Shivaji Maharaj's Swarajya. Nearby forts like Pandavgad and Kamalgad bear witness to that era." } },
+  { year: "१८ वे शतक / 18th c.",
+    title: { mr: "मंदिरे व घाटांची उभारणी", en: "Temples and Ghats Built" },
+    desc:  { mr: "पेशवेकाळात वाई परिसरात अनेक मंदिरे व कृष्णाकाठी घाट बांधले गेले. गावाचे ग्रामदैवत मंदिरही गावाच्या श्रद्धेचे केंद्र बनले.",
+             en: "During the Peshwa era many temples and ghats were built along the Krishna around Wai. The village deity's temple became the centre of village faith." } },
+  { year: "१९४७",
+    title: { mr: "स्वातंत्र्य लढ्यात योगदान", en: "Role in the Freedom Struggle" },
+    desc:  { mr: "सातारा जिल्ह्याने 'प्रति सरकार' चळवळीसह स्वातंत्र्य लढ्यात मोठे योगदान दिले.",
+             en: "Satara district contributed greatly to the freedom struggle, including the 'Prati Sarkar' movement." } },
+  { year: "आज / Today",
+    title: { mr: "प्रगतीशील गाव", en: "A Progressive Village" },
+    desc:  { mr: "आज गावात शाळा, आरोग्य केंद्र, पक्के रस्ते व पाणीपुरवठा योजना असून गाव डिजिटल होत आहे.",
+             en: "Today the village has schools, a health centre, paved roads and water supply, and is going digital." } }
+];
+
+/* ---------- Events ---------- */
+const EVENTS = [
+  { date: "2026-12-15", title: { mr: "ग्रामसभा", en: "Gram Sabha" }, place: { mr: "ग्रामपंचायत कार्यालय", en: "Gram Panchayat Office" } },
+  { date: "2026-12-21", title: { mr: "आरोग्य शिबीर", en: "Health Camp" }, place: { mr: "जि.प. शाळा", en: "ZP School" } },
+  { date: "2027-01-26", title: { mr: "प्रजासत्ताक दिन ध्वजारोहण", en: "Republic Day Flag Hoisting" }, place: { mr: "ग्रामपंचायत प्रांगण", en: "Gram Panchayat Ground" } },
+  { date: "2027-02-19", title: { mr: "शिवजयंती उत्सव", en: "Shiv Jayanti Celebration" }, place: { mr: "गाव चौक", en: "Village Square" } }
+];
+
+/* ---------- Ads (TODO: replace with real local businesses) ---------- */
+const ADS = [
+  { icon: "🏪", name: { mr: "श्री किराणा स्टोअर्स", en: "Shree Kirana Stores" }, text: { mr: "सर्व किराणा माल योग्य दरात. घरपोच सेवा.", en: "All groceries at fair prices. Home delivery." }, phone: "919999999991" },
+  { icon: "🚜", name: { mr: "जय किसान ट्रॅक्टर सेवा", en: "Jai Kisan Tractor Service" }, text: { mr: "नांगरणी, रोटाव्हेटर, ट्रॉली भाड्याने.", en: "Ploughing, rotavator, trolley on rent." }, phone: "919999999992" },
+  { icon: "🌱", name: { mr: "कृषी सेवा केंद्र", en: "Krushi Seva Kendra" }, text: { mr: "बियाणे, खते, औषधे — तज्ज्ञ सल्ल्यासह.", en: "Seeds, fertilisers, pesticides — with expert advice." }, phone: "919999999993" },
+  { icon: "💻", name: { mr: "डिजिटल सेवा केंद्र", en: "Digital Seva Kendra" }, text: { mr: "ऑनलाइन फॉर्म, आधार, पॅन, प्रिंट, झेरॉक्स.", en: "Online forms, Aadhaar, PAN, print, xerox." }, phone: "919999999994" }
+];
+
+/* ---------- Gallery (put photos in images/gallery/ and list them here) ---------- */
+const GALLERY = [
+  { src: "images/gallery/1.jpg", caption: { mr: "ग्रामदैवत मंदिर", en: "Village Temple" }, emoji: "🛕" },
+  { src: "images/gallery/sahyadri-dongar.jpg", caption: { mr: "सह्याद्री डोंगररांगा", en: "Sahyadri Hills" }, emoji: "⛰️",
+    credit: "Photo: Sonu Singh Bhati, Wikimedia Commons, CC BY-SA 4.0" },
+  { src: "images/gallery/hirvigar-sheti.jpg", caption: { mr: "हिरवीगार शेती", en: "Lush Green Fields" }, emoji: "🌾",
+    credit: "Photo: Pratishkhedekar (Bhuinj, Satara), Wikimedia Commons, CC BY-SA 4.0" },
+  { src: "images/gallery/krishna-nadi-wai.jpg", caption: { mr: "कृष्णा नदी घाट, वाई", en: "Krishna River Ghat, Wai" }, emoji: "🏞️",
+    credit: "Photo: Prashant Kharote, Wikimedia Commons, CC BY-SA 4.0" },
+  { src: "images/gallery/4.jpg", caption: { mr: "जि.प. शाळा", en: "ZP School" }, emoji: "🏫" },
+  { src: "images/gallery/5.jpg", caption: { mr: "यात्रा उत्सव", en: "Village Fair" }, emoji: "🎉" }
+];
+
+/* ---------- Gram Panchayat (TODO: real names) ---------- */
+const PANCHAYAT = [
+  { role: { mr: "सरपंच", en: "Sarpanch" }, name: { mr: "श्री. ______", en: "Shri ______" } },
+  { role: { mr: "उपसरपंच", en: "Deputy Sarpanch" }, name: { mr: "श्री. ______", en: "Shri ______" } },
+  { role: { mr: "ग्रामसेवक", en: "Gram Sevak" }, name: { mr: "श्री. ______", en: "Shri ______" } },
+  { role: { mr: "पोलीस पाटील", en: "Police Patil" }, name: { mr: "श्री. ______", en: "Shri ______" } }
+];
+
+const EMERGENCY = [
+  { icon: "🚨", label: { mr: "आपत्कालीन", en: "Emergency" }, num: "112" },
+  { icon: "🚑", label: { mr: "रुग्णवाहिका", en: "Ambulance" }, num: "108" },
+  { icon: "👮", label: { mr: "पोलीस", en: "Police" }, num: "100" },
+  { icon: "🚒", label: { mr: "अग्निशमन", en: "Fire" }, num: "101" },
+  { icon: "👩", label: { mr: "महिला हेल्पलाइन", en: "Women Helpline" }, num: "181" },
+  { icon: "🧒", label: { mr: "बाल हेल्पलाइन", en: "Child Helpline" }, num: "1098" },
+  { icon: "⚡", label: { mr: "महावितरण", en: "MSEDCL Power" }, num: "1912" },
+  { icon: "🌾", label: { mr: "किसान कॉल सेंटर", en: "Kisan Call Centre" }, num: "18001801551" }
+];
+
+const LINKS = [
+  { name: { mr: "आपले सरकार सेवा", en: "Aaple Sarkar Services" }, link: "https://aaplesarkar.mahaonline.gov.in/" },
+  { name: { mr: "७/१२ उतारा — महाभूमी", en: "7/12 Extract — Mahabhumi" }, link: "https://bhulekh.mahabhumi.gov.in/" },
+  { name: { mr: "सातारा जिल्हा संकेतस्थळ", en: "Satara District Website" }, link: "https://satara.gov.in/" },
+  { name: { mr: "भारतीय हवामान विभाग", en: "IMD Weather" }, link: "https://mausam.imd.gov.in/" },
+  { name: { mr: "राष्ट्रीय करिअर सेवा", en: "National Career Service" }, link: "https://www.ncs.gov.in/" }
+];
+
+/* ---------- Poll ---------- */
+const POLL = {
+  id: "poll-2026-12",
+  q: { mr: "गावात सर्वात आधी कोणती सुविधा हवी?", en: "Which facility does the village need first?" },
+  options: [
+    { mr: "ग्रंथालयात ई-लायब्ररी व अभ्यासिका", en: "E-library & study room in the library" },
+    { mr: "व्यायामशाळा", en: "Gym" },
+    { mr: "सीसीटीव्ही कॅमेरे", en: "CCTV cameras" },
+    { mr: "सोलर पथदिवे", en: "Solar street lights" }
+  ]
+};

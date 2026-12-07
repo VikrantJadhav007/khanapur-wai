@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>खानापूर, ता. वाई, जि. सातारा | Khanapur Village</title>
+  <meta name="description" content="Khanapur, Taluka Wai, District Satara — village news, jobs, agriculture, education, history and community chat. खानापूर गावाचे अधिकृत संकेतस्थळ.">
+  <meta name="theme-color" content="#E85D04">
+  <meta name="author" content="Vikrant Kalyan Jadhav">
+  <!-- Social share preview (WhatsApp / Facebook) -->
+  <meta property="og:title" content="खानापूर, ता. वाई, जि. सातारा">
+  <meta property="og:description" content="गाव बातम्या, नोकरी, शेती, शिक्षण — सर्व एका ठिकाणी">
+  <meta property="og:image" content="images/og-banner.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== Top bar ===== -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span id="liveDate" class="live-date"></span>
+    <div class="topbar-actions">
+      <button class="chip" id="fontDown" title="A-">A-</button>
+      <button class="chip" id="fontUp" title="A+">A+</button>
+      <button class="chip" id="themeToggle" title="Dark / Light">🌙</button>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button data-lang="mr" class="active">मराठी</button>
+        <button data-lang="en">English</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Header / Nav ===== -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#home" class="brand">
+      <img src="images/icon.svg" alt="" class="brand-logo">
+      <span>
+        <strong data-cfg="villageName"></strong>
+        <small><span data-i18n="taluka"></span> <span data-cfg="taluka"></span>, <span data-i18n="district"></span> <span data-cfg="district"></span></small>
+      </span>
+    </a>
+    <button class="search-btn" id="searchOpen" aria-label="Search">🔍</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="#home" data-i18n="nav_home"></a>
+      <a href="#updates" data-i18n="nav_updates"></a>
+      <a href="#career" data-i18n="nav_career"></a>
+      <a href="#agri" data-i18n="nav_agri"></a>
+      <a href="#edu" data-i18n="nav_edu"></a>
+      <a href="#history" data-i18n="nav_history"></a>
+      <a href="#life" data-i18n="nav_life"></a>
+      <a href="#gallery" data-i18n="nav_gallery"></a>
+      <a href="#ads" data-i18n="nav_ads"></a>
+      <a href="#chat" data-i18n="nav_chat"></a>
+      <a href="#contact" data-i18n="nav_contact"></a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="container hero-inner">
+    <figure class="portrait portrait-left">
+      <div class="portrait-frame">
+        <img src="images/shivaji-maharaj.jpg" alt="Chhatrapati Shivaji Maharaj"
+             onerror="this.onerror=null;this.src='images/placeholder-shivaji.svg'">
+      </div>
+      <figcaption data-i18n="shivaji"></figcaption>
+    </figure>
+
+    <div class="hero-center">
+      <div class="jai" data-i18n="jai"></div>
+      <p class="welcome" data-i18n="welcome"></p>
+      <h1 class="village-title" data-cfg="villageName"></h1>
+      <p class="village-sub">
+        <span data-i18n="taluka"></span> <span data-cfg="taluka"></span> &nbsp;•&nbsp;
+        <span data-i18n="district"></span> <span data-cfg="district"></span> &nbsp;•&nbsp;
+        <span data-cfg="state"></span>
+      </p>
+      <p class="tagline" data-i18n="tagline"></p>
+      <div class="hero-cta">
+        <a href="#updates" class="btn btn-primary" data-i18n="nav_updates"></a>
+        <button class="btn btn-wa" id="shareSite">🟢 WhatsApp <span data-i18n="share"></span></button>
+      </div>
+    </div>
+
+    <figure class="portrait portrait-right">
+      <div class="portrait-frame">
+        <img src="images/village-god.jpg" alt="Village deity"
+             onerror="this.onerror=null;this.src='images/placeholder-god.svg'">
+      </div>
+      <figcaption data-cfg="villageGod"></figcaption>
+    </figure>
+  </div>
+  <div class="toran" aria-hidden="true"></div>
+</section>
+
+<!-- ===== Breaking ticker ===== -->
+<div class="ticker">
+  <span class="ticker-label" data-i18n="breaking"></span>
+  <div class="ticker-track"><div class="ticker-move" id="ticker"></div></div>
+</div>
+
+<!-- ===== Quick tiles ===== -->
+<section class="container quick">
+  <a href="#updates" class="tile t1"><span>📰</span><b data-i18n="nav_updates"></b></a>
+  <a href="#career" class="tile t2"><span>💼</span><b data-i18n="nav_career"></b></a>
+  <a href="#agri" class="tile t3"><span>🌾</span><b data-i18n="nav_agri"></b></a>
+  <a href="#edu" class="tile t4"><span>🎓</span><b data-i18n="nav_edu"></b></a>
+  <a href="#events" class="tile t5"><span>📅</span><b data-i18n="nav_events"></b></a>
+  <a href="#chat" class="tile t6"><span>💬</span><b data-i18n="nav_chat"></b></a>
+</section>
+
+<!-- ===== Weather + stats + fact ===== -->
+<section class="container info-row">
+  <div class="card weather-card" id="weather">
+    <h3 data-i18n="weather"></h3>
+    <div class="weather-body"><div class="loader"></div></div>
+  </div>
+  <div class="card stats-card">
+    <h3 data-i18n="at_glance"></h3>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="card fact-card">
+    <h3>💡 <span data-i18n="fact_title"></span></h3>
+    <p id="fact"></p>
+  </div>
+</section>
+
+<!-- ===== Daily updates ===== -->
+<section class="section" id="updates">
+  <div class="container">
+    <div class="section-head">
+      <h2>📰 <span data-i18n="updates_title"></span></h2>
+      <p data-i18n="updates_sub"></p>
+    </div>
+    <div class="filters" id="updateFilters"></div>
+    <div class="grid cards" id="updateList"></div>
+    <div class="center"><button class="btn btn-outline" data-wa-form="news">✍️ <span data-i18n="send_news"></span></button></div>
+  </div>
+</section>
+
+<!-- ===== Career ===== -->
+<section class="section alt" id="career">
+  <div class="container">
+    <div class="section-head">
+      <h2>💼 <span data-i18n="career_title"></span></h2>
+      <p data-i18n="career_sub"></p>
+    </div>
+    <div class="grid cards" id="jobList"></div>
+  </div>
+</section>
+
+<!-- ===== Agriculture ===== -->
+<section class="section" id="agri">
+  <div class="container">
+    <div class="section-head">
+      <h2>🌾 <span data-i18n="agri_title"></span></h2>
+      <p data-i18n="agri_sub"></p>
+    </div>
+    <div class="agri-layout">
+      <div class="grid cards" id="agriList"></div>
+      <aside class="agri-side">
+        <div class="card">
+          <h3>📊 <span data-i18n="mandi"></span></h3>
+          <div id="mandiTabs"></div>
+          <table class="mandi" id="mandi"></table>
+        </div>
+        <div class="card">
+          <h3>🏛️ <span data-i18n="schemes"></span></h3>
+          <ul class="link-list" id="schemes"></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Education ===== -->
+<section class="section alt" id="edu">
+  <div class="container">
+    <div class="section-head">
+      <h2>🎓 <span data-i18n="edu_title"></span></h2>
+      <p data-i18n="edu_sub"></p>
+    </div>
+    <div class="agri-layout">
+      <div class="grid cards" id="eduList"></div>
+      <aside class="agri-side">
+        <div class="card library" id="library"></div>
+        <div class="card">
+          <h3>📚 <span data-i18n="study"></span></h3>
+          <ul class="link-list" id="study"></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== History ===== -->
+<section class="section history" id="history">
+  <div class="container">
+    <div class="section-head light">
+      <h2>🏰 <span data-i18n="history_title"></span></h2>
+      <p data-i18n="history_sub"></p>
+    </div>
+    <p class="history-intro" id="historyIntro"></p>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ===== Village life: Bhakti / School / Cricket ===== -->
+<section class="section life" id="life">
+  <div class="container">
+    <div class="section-head">
+      <h2>🚩 <span data-i18n="life_title"></span></h2>
+      <p data-i18n="life_sub"></p>
+    </div>
+    <div class="life-grid" id="lifeGrid"></div>
+  </div>
+</section>
+
+<!-- ===== Events + Poll ===== -->
+<section class="section" id="events">
+  <div class="container two-col">
+    <div>
+      <div class="section-head left"><h2>📅 <span data-i18n="events_title"></span></h2></div>
+      <div id="eventList" class="events"></div>
+    </div>
+    <div>
+      <div class="section-head left"><h2>🗳️ <span data-i18n="poll_title"></span></h2></div>
+      <div class="card poll" id="poll"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Gallery ===== -->
+<section class="section alt" id="gallery">
+  <div class="container">
+    <div class="section-head"><h2>📸 <span data-i18n="gallery_title"></span></h2></div>
+    <div class="gallery" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ===== Ads ===== -->
+<section class="section" id="ads">
+  <div class="container">
+    <div class="section-head">
+      <h2>📢 <span data-i18n="ads_title"></span></h2>
+      <p data-i18n="ads_sub"></p>
+    </div>
+    <div class="grid ads" id="adList"></div>
+    <div class="center"><button class="btn btn-primary" data-wa-form="ad">➕ <span data-i18n="post_ad"></span></button></div>
+  </div>
+</section>
+
+<!-- ===== Chat ===== -->
+<section class="section alt" id="chat">
+  <div class="container">
+    <div class="section-head">
+      <h2>💬 <span data-i18n="chat_title"></span></h2>
+      <p data-i18n="chat_sub"></p>
+    </div>
+    <div class="chat-box card">
+      <div class="chat-status" id="chatStatus"></div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <form class="chat-form" id="chatForm" autocomplete="off">
+        <input id="chatName" maxlength="30" required>
+        <input id="chatText" maxlength="500" required>
+        <button class="btn btn-primary" data-i18n="send"></button>
+      </form>
+      <small class="muted" data-i18n="chat_rules"></small>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head"><h2>☎️ <span data-i18n="contact_title"></span></h2></div>
+    <h3 class="sub-h">🚨 <span data-i18n="emergency"></span></h3>
+    <div class="emergency" id="emergency"></div>
+    <div class="three-col">
+      <div class="card">
+        <h3>🏛️ <span data-i18n="panchayat"></span></h3>
+        <ul class="people" id="panchayat"></ul>
+      </div>
+      <div class="card">
+        <h3>🔗 <span data-i18n="useful_links"></span></h3>
+        <ul class="link-list" id="links"></ul>
+      </div>
+      <div class="card">
+        <h3>✉️ <span data-i18n="complaint"></span></h3>
+        <textarea id="complaintText" rows="4"></textarea>
+        <button class="btn btn-wa full" id="complaintSend">🟢 <span data-i18n="send_whatsapp"></span></button>
+      </div>
+    </div>
+    <div class="map card">
+      <iframe id="mapFrame" loading="lazy" title="Map" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer-title"><span data-cfg="villageName"></span>, <span data-i18n="taluka"></span> <span data-cfg="taluka"></span>, <span data-i18n="district"></span> <span data-cfg="district"></span></p>
+    <p data-i18n="footer_made"></p>
+    <p class="muted"><span id="visitWrap" hidden>👁️ <span data-i18n="visitors"></span>: <b id="visitCount">—</b> &nbsp;|&nbsp; </span>© <span id="year"></span> <b data-cfg="owner"></b>. <span data-i18n="rights"></span></p>
+    <p class="muted credit"><span data-i18n="designed_by"></span> <b data-cfg="owner"></b></p>
+    <button class="btn btn-outline light" id="installBtn" hidden>📲 <span data-i18n="install"></span></button>
+  </div>
+</footer>
+
+<!-- Mobile bottom nav -->
+<nav class="bottom-nav">
+  <a href="#home">🏠<span data-i18n="nav_home"></span></a>
+  <a href="#updates">📰<span data-i18n="nav_updates"></span></a>
+  <a href="#career">💼<span data-i18n="nav_career"></span></a>
+  <a href="#agri">🌾<span data-i18n="nav_agri"></span></a>
+  <a href="#chat">💬<span data-i18n="nav_chat"></span></a>
+</nav>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<!-- Search overlay -->
+<div class="overlay" id="searchOverlay" hidden>
+  <div class="search-panel">
+    <div class="search-row">
+      <input id="searchInput" type="search">
+      <button class="chip" id="searchClose">✕</button>
+    </div>
+    <div id="searchResults"></div>
+  </div>
+</div>
+
+<!-- Modal (lightbox / forms) -->
+<div class="overlay" id="modal" hidden>
+  <div class="modal-panel">
+    <button class="chip modal-close" id="modalClose">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

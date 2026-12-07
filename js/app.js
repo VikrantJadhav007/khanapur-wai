@@ -1,0 +1,649 @@
+/* =========================================================
+   Village website — app logic (no framework, no build step)
+   ========================================================= */
+(() => {
+  "use strict";
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const store = {
+    get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+    set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+
+  // ?lang=en or ?lang=mr in the URL overrides the saved choice (handy for sharing)
+  const qLang = new URLSearchParams(location.search).get("lang");
+  let lang = ["mr", "en"].includes(qLang) ? qLang : store.get("lang", "mr");
+  const t = (k) => I18N[lang]?.[k] ?? I18N.en[k] ?? k;
+  const L = (o) => (o && typeof o === "object") ? (o[lang] ?? o.en ?? "") : (o ?? "");
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const locale = () => (lang === "mr" ? "mr-IN" : "en-IN");
+  const fmtDate = (d, opts = { day: "numeric", month: "short", year: "numeric" }) =>
+    new Date(d + (d.length === 10 ? "T00:00:00" : "")).toLocaleDateString(locale(), opts);
+  const num = (n) => Number(n).toLocaleString(locale());
+  const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+  const daysUntil = (d) => Math.round((new Date(d + "T00:00:00") - today()) / 86400000);
+  const isNew = (d) => daysUntil(d) >= -2;
+  const siteUrl = () => location.href.split("#")[0];
+
+  const TAGS = {
+    panchayat: { mr: "ग्रामपंचायत", en: "Panchayat" }, health: { mr: "आरोग्य", en: "Health" },
+    utility: { mr: "सुविधा", en: "Utility" }, sports: { mr: "क्रीडा", en: "Sports" },
+    scheme: { mr: "योजना", en: "Scheme" }, advice: { mr: "सल्ला", en: "Advice" },
+    market: { mr: "बाजार", en: "Market" }, weather: { mr: "हवामान", en: "Weather" },
+    exam: { mr: "परीक्षा", en: "Exam" }, scholarship: { mr: "शिष्यवृत्ती", en: "Scholarship" },
+    career: { mr: "करिअर", en: "Career" }, achievement: { mr: "अभिनंदन", en: "Congratulations" }, govt: { mr: "सरकारी", en: "Government" },
+    private: { mr: "खाजगी", en: "Private" }, training: { mr: "प्रशिक्षण", en: "Training" }
+  };
+
+  /* ---------------- Toast ---------------- */
+  let toastTimer;
+  function toast(msg) {
+    const el = $("#toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  /* ---------------- Sharing ---------------- */
+  function waShare(text) {
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+  }
+  function waAdmin(text) {
+    window.open(`https://wa.me/${CONFIG.adminWhatsApp}?text=` + encodeURIComponent(text), "_blank", "noopener");
+  }
+  function shareText(item) {
+    return `*${L(item.title)}*\n\n${L(item.desc)}\n\n📍 ${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}\n🔗 ${siteUrl()}`;
+  }
+  async function nativeShare(item) {
+    const data = { title: L(item.title), text: L(item.desc), url: siteUrl() };
+    if (navigator.share) { try { await navigator.share(data); } catch {} }
+    else { try { await navigator.clipboard.writeText(shareText(item)); toast("📋 Copied"); } catch { waShare(shareText(item)); } }
+  }
+
+  /* ---------------- Read aloud ---------------- */
+  function speak(text) {
+    if (!("speechSynthesis" in window)) return toast("Speech not supported");
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === "mr" ? "mr-IN" : "en-IN";
+    const v = speechSynthesis.getVoices().find(v => v.lang === u.lang) ||
+              (lang === "mr" && speechSynthesis.getVoices().find(v => v.lang === "hi-IN"));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  }
+
+  /* ---------------- Card builder ---------------- */
+  const registry = new Map(); let regId = 0;
+  function reg(item) { const id = "i" + (++regId); registry.set(id, item); return id; }
+
+  function newsCard(item, opts = {}) {
+    const id = reg(item);
+    const tag = item.tag || item.type;
+    let right = item.date ? `<span>📅 ${fmtDate(item.date)}</span>` : "";
+    if (item.lastDate) {
+      const d = daysUntil(item.lastDate);
+      const cls = d < 0 ? "closed" : d <= 7 ? "urgent" : "";
+      const label = d < 0 ? t("expired") : d === 0 ? t("today_last") : `⏳ ${num(d)} ${t("days_left")}`;
+      right = `<span class="countdown ${cls}">${label}</span>`;
+    }
+    return `
+      <article class="news reveal ${item.highlight ? "celebrate" : ""}" style="${opts.color ? `border-top-color:${opts.color}` : ""}">
+        ${item.date && isNew(item.date) ? `<span class="new-badge">${lang === "mr" ? "नवीन" : "NEW"}</span>` : ""}
+        <div class="meta">${tag ? `<span class="tag">${esc(L(TAGS[tag]) || tag)}</span>` : "<span></span>"}${right}</div>
+        <h4>${esc(L(item.title))}</h4>
+        ${item.image ? `<button class="news-img" data-act="zoom" data-id="${id}" aria-label="View photo"><img src="${esc(item.image)}" alt="${esc(L(item.title))}" loading="lazy"><span>🔍</span></button>` : ""}
+        <p>${esc(L(item.desc))}</p>
+        ${item.toppers ? `<button class="btn btn-primary btn-sm toppers-btn" data-act="zoom" data-id="${id}">🏅 ${t("view_toppers")} (${num(item.toppers.length)})</button>` : ""}
+        ${item.lastDate ? `<small class="muted">${t("last_date")}: ${fmtDate(item.lastDate)}</small>` : ""}
+        <div class="actions">
+          <button class="act wa" data-act="wa" data-id="${id}">🟢 WhatsApp</button>
+          <button class="act" data-act="share" data-id="${id}">↗ ${t("share")}</button>
+          <button class="act" data-act="speak" data-id="${id}">🔊 ${t("read")}</button>
+          ${item.link ? `<a class="act" href="${esc(item.link)}" target="_blank" rel="noopener">✅ ${t("apply")}</a>` : ""}
+        </div>
+      </article>`;
+  }
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const item = registry.get(b.dataset.id); if (!item) return;
+    if (b.dataset.act === "wa") waShare(shareText(item));
+    if (b.dataset.act === "share") nativeShare(item);
+    if (b.dataset.act === "speak") speak(L(item.title) + ". " + L(item.desc));
+    if (b.dataset.act === "zoom") openToppers(item);
+  });
+
+  function openToppers(item) {
+    const medal = (i) => ["🥇", "🥈", "🥉"][i] || `${num(i + 1)}.`;
+    openModal(`
+      <h3>${esc(L(item.title))}</h3>
+      ${item.image ? `<a href="${esc(item.image)}" target="_blank" rel="noopener"><img src="${esc(item.image)}" alt=""></a>` : ""}
+      ${item.toppers ? `
+        <h4 class="tp-head">🏅 ${t("toppers_title")}</h4>
+        <ol class="toppers">${item.toppers.map((s, i) => `
+          <li class="${i === 0 ? "first" : ""}"><span class="tp-rank">${medal(i)}</span>
+            <div><b>${esc(L(s.name))}</b><small>${esc(L(s.school))}</small></div>
+            <span class="tp-pct">${digits(s.pct)}%</span></li>`).join("")}
+        </ol>` : ""}
+      <button class="btn btn-wa full" id="tpShare">🟢 WhatsApp ${t("share")}</button>`);
+    $("#tpShare").onclick = () => {
+      const list = (item.toppers || []).map((s, i) => `${medal(i)} ${L(s.name)} — ${digits(s.pct)}% (${L(s.school)})`).join("\n");
+      waShare(`*${L(item.title)}*\n\n${list}\n\n🙏 ${lang === "mr" ? "सर्व गुणवंतांना हार्दिक शुभेच्छा!" : "Best wishes to all achievers!"}\n🔗 ${siteUrl()}`);
+    };
+  }
+
+  /* ---------------- Renderers ---------------- */
+  let updateFilter = "all";
+  function renderUpdates() {
+    const tags = ["all", ...new Set(UPDATES.map(u => u.tag))];
+    $("#updateFilters").innerHTML = tags.map(tg =>
+      `<button data-f="${tg}" class="${tg === updateFilter ? "active" : ""}">${tg === "all" ? t("all") : esc(L(TAGS[tg]) || tg)}</button>`).join("");
+    const list = UPDATES.filter(u => updateFilter === "all" || u.tag === updateFilter);
+    $("#updateList").innerHTML = list.map(u => newsCard(u)).join("");
+  }
+  $("#updateFilters").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    updateFilter = b.dataset.f; renderUpdates(); observeReveal();
+  });
+
+  function renderJobs() {
+    const colors = { govt: "#3A0CA3", private: "#0F766E", training: "#7B2CBF" };
+    const sorted = [...JOBS].sort((a, b) => (daysUntil(a.lastDate) < 0) - (daysUntil(b.lastDate) < 0) || a.lastDate.localeCompare(b.lastDate));
+    $("#jobList").innerHTML = sorted.map(j => newsCard(j, { color: colors[j.type] })).join("");
+  }
+
+  function renderAgri() {
+    $("#agriList").innerHTML = AGRI.map(a => newsCard(a, { color: "#2D6A4F" })).join("");
+    renderMandi();
+    $("#schemes").innerHTML = linkItems(SCHEMES);
+  }
+
+  /* ---- Market rates: data/mandi.json (APMC rates from MSAMB, refreshed daily by tools/update-mandi.js) ---- */
+  let mandiData = null;                       // { markets: [{ code, name, date, rows }] }
+  let mandiPick = store.get("mandiMarket", null);
+  function renderMandi() {
+    const mkts = mandiData?.markets || [];
+    const mk = mkts.find(m => m.code === mandiPick) || mkts[0];
+    const live = mk && mk.rows.length;
+    const rows = live
+      ? mk.rows.map(r => ({ crop: L(r.crop) + (/quintal/i.test(r.unit.en) ? "" : ` (₹/${L(r.unit)})`), min: r.min, max: r.max, modal: r.modal }))
+      : MANDI.map(m => ({ crop: L(m.crop), min: m.min, max: m.max }));
+    const tabs = mkts.length > 1
+      ? `<div class="mandi-tabs">${mkts.map(m => `<button type="button" data-mk="${esc(m.code)}" class="${m === mk ? "on" : ""}">${esc(L(m.name))}</button>`).join("")}</div>` : "";
+    const foot = live
+      ? `<span class="live-dot"></span> ${t("mandi_live")} • ${esc(L(mk.name))} ${t("apmc")} • ${fmtDate(mk.date)} • ${t("unit")}<br><a href="https://www.msamb.com/ApmcDetail/APMCPriceInformation" target="_blank" rel="noopener">${t("mandi_src")}</a>`
+      : `${t("unit")} • ${t("mandi_sample")}`;
+    $("#mandiTabs").innerHTML = tabs;
+    $("#mandi").innerHTML =
+      `<tr><th>${t("crop")}</th><th>${t("min")}</th><th>${t("max")}</th>${live ? `<th>${t("modal")}</th>` : ""}</tr>` +
+      rows.map(r => `<tr><td>${esc(r.crop)}</td><td>₹${num(r.min)}</td><td class="up">₹${num(r.max)}</td>${live ? `<td>₹${num(r.modal)}</td>` : ""}</tr>`).join("") +
+      `<tr><td colspan="${live ? 4 : 3}" class="muted mandi-foot">${foot}</td></tr>`;
+    $$("#mandiTabs button").forEach(b => b.onclick = () => { mandiPick = b.dataset.mk; store.set("mandiMarket", mandiPick); renderMandi(); });
+  }
+  async function loadMandi() {
+    try {
+      const res = await fetch("data/mandi.json", { cache: "no-cache" });
+      if (!res.ok) return;
+      mandiData = await res.json();
+      renderMandi();
+    } catch { /* offline or opened as a local file → sample rates stay */ }
+  }
+
+  function renderEdu() {
+    $("#eduList").innerHTML = EDU.map(a => newsCard(a, { color: "#9D0208" })).join("");
+    $("#study").innerHTML = linkItems(STUDY);
+    $("#library").innerHTML = `
+      <div class="lib-head"><span>📖</span><div><small>${t("our_library")}</small><h3>${esc(L(LIBRARY.name))}</h3></div></div>
+      <div class="lib-stats">
+        <div><b>${digits(LIBRARY.founded)}</b><small>${t("lib_founded")}</small></div>
+        <div><b>${digits(LIBRARY.books)}</b><small>${t("lib_books")}</small></div>
+        <div class="fee"><b>${esc(L(LIBRARY.fee))}</b><small>${t("lib_fee")}</small></div>
+      </div>
+      <p class="muted">${esc(L(LIBRARY.desc))}</p>
+      <ul class="lib-list">${LIBRARY.services.map(s => `<li><span>${s.icon}</span>${esc(L(s.text))}</li>`).join("")}</ul>
+      <p class="lib-time">🕘 ${esc(L(LIBRARY.timings))}</p>
+      <div class="lib-person">
+        <span>👤</span><div><small>${t("librarian")}</small><b>${esc(L(LIBRARY.librarian))}</b></div>
+        <a class="act" href="tel:+${LIBRARY.phone}" aria-label="Call">📞</a>
+      </div>
+      <a class="btn btn-wa btn-sm" target="_blank" rel="noopener"
+         href="https://wa.me/${LIBRARY.phone || CONFIG.adminWhatsApp}?text=${encodeURIComponent(`🙏 ${L(LIBRARY.librarian)},\n📖 ${L(LIBRARY.name)}\n${t("lib_enquiry")}:\n`)}">🟢 ${t("lib_enquiry")}</a>`;
+  }
+  const linkItems = (arr) => arr.map(s => `<li><a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(L(s.name))}</a></li>`).join("");
+
+  function renderHistory() {
+    $("#historyIntro").textContent = L(HISTORY_INTRO);
+    $("#timeline").innerHTML = HISTORY.map(h => `
+      <div class="tl-item reveal"><div class="tl-card">
+        <div class="tl-year">${esc(h.year)}</div><h4>${esc(L(h.title))}</h4><p>${esc(L(h.desc))}</p>
+      </div></div>`).join("");
+  }
+
+  /* ---------------- Village life ---------------- */
+  const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  // Next Haripath: today if it's the day and the programme hasn't finished (+2h), else the coming weekday
+  function nextHaripath() {
+    const h = LIFE.haripath, [hh, mm] = h.time.split(":").map(Number);
+    const d = new Date(); d.setHours(hh, mm, 0, 0);
+    let add = (h.weekday - d.getDay() + 7) % 7;
+    if (add === 0 && Date.now() > d.getTime() + 2 * 3600e3) add = 7;
+    d.setDate(d.getDate() + add);
+    return d;
+  }
+  const deva = (s) => String(s).replace(/\d/g, c => "०१२३४५६७८९"[c]);
+  const digits = (s) => lang === "mr" ? deva(s) : String(s);
+  // Marathi style: "सायं. ७:०० वा." ; English: "7:00 PM"
+  const fmtTime = (d) => {
+    if (lang !== "mr") return d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+    const h = d.getHours(), part = h < 12 ? "सकाळी" : h < 16 ? "दुपारी" : h < 20 ? "सायं." : "रात्री";
+    return `${part} ${deva(((h + 11) % 12) + 1)}:${deva(String(d.getMinutes()).padStart(2, "0"))}`;
+  };
+  const haripathEvent = () => {
+    const d = nextHaripath();
+    return { date: ymd(d), time: LIFE.haripath.time, rrule: "FREQ=WEEKLY;BYDAY=TH",
+      title: { mr: "🪔 साप्ताहिक हरिपाठ", en: "🪔 Weekly Haripath" }, place: LIFE.haripath.place };
+  };
+  const contact = (p) => p || CONFIG.adminWhatsApp;
+
+  function renderLife() {
+    const H = LIFE.haripath, B = LIFE.bhajani, S = LIFE.school, C = LIFE.cricket;
+    const nd = nextHaripath(), dd = Math.round((new Date(nd).setHours(0, 0, 0, 0) - today()) / 86400000);
+    const when = dd === 0 ? t("today_evening") : dd === 1 ? t("tomorrow") : `${num(dd)} ${t("in_days")}`;
+    $("#lifeGrid").innerHTML = `
+      <article class="life-card bhakti reveal">
+        <header><span class="life-icon">🪔</span><div><small>${t("bhakti")}</small><h3>${t("haripath")}</h3></div></header>
+        <div class="life-body">
+          <div class="hp-next ${dd === 0 ? "today" : ""}">
+            <span class="hp-badge">📿 ${t("every_thu")}</span>
+            <div class="hp-when"><small>${t("next_haripath")}</small>
+              <b>${nd.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "short" })} • ${fmtTime(nd)} ${t("at")}</b>
+              <span class="hp-count">${dd === 0 ? "🔔 " : "⏳ "}${when}</span></div>
+            <p class="muted">📍 ${esc(L(H.place))}</p>
+          </div>
+          <p>${esc(L(H.desc))}</p>
+          <div class="actions">
+            <button class="act wa" id="hpShare">🟢 ${t("remind")}</button>
+            <button class="act" id="hpCal">📆 ${t("weekly_cal")}</button>
+          </div>
+          <hr>
+          <h4>🎶 ${esc(L(B.name))}</h4>
+          <p>${esc(L(B.desc))}</p>
+          <div class="chips"><small class="muted">${t("occasions")}:</small> ${B.occasions.map(o => `<span>${esc(L(o))}</span>`).join("")}</div>
+          <a class="btn btn-primary btn-sm" target="_blank" rel="noopener"
+             href="https://wa.me/${contact(B.phone)}?text=${encodeURIComponent(`🙏 ${L(B.name)}\n${t("invite_bhajan")}:\n📅 \n📍 \n🎉 `)}">🙏 ${t("invite_bhajan")}</a>
+        </div>
+      </article>
+
+      <article class="life-card school reveal">
+        <header><span class="life-icon">🏫</span><div><small>${t("school")}</small><h3>${esc(L(S.name))}</h3></div></header>
+        <div class="life-body">
+          <div class="std-row"><small class="muted">${t("standards")}:</small>
+            ${S.standards.map(s => `<span class="std">${t("std")} ${num(s)}${lang === "mr" ? " वी" : "th"}</span>`).join("")}</div>
+          <p>${esc(L(S.desc))}</p>
+          <div class="hl-grid">${S.highlights.map(h => `<div class="${h.star ? "star" : ""}"><span>${h.icon}</span>${esc(L(h.text))}</div>`).join("")}</div>
+          <div class="actions">
+            <a class="btn btn-primary btn-sm" target="_blank" rel="noopener"
+               href="https://wa.me/${contact(S.phone)}?text=${encodeURIComponent(`🏫 ${L(S.name)} — ${t("enquire")}\n👤 \n${t("std")} `)}">📝 ${t("enquire")}</a>
+            <a class="btn btn-outline btn-sm" href="#edu">🎓 ${t("nav_edu")}</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="life-card cricket reveal">
+        <header><span class="life-icon">🏏</span><div><small>${t("sports")}</small><h3>${esc(L(C.name))}</h3></div></header>
+        <div class="life-body">
+          <p>${esc(L(C.desc))}</p>
+          <h4>🏆 ${t("achievements")}</h4>
+          <ul class="trophies">${C.achievements.map(a => `<li><b>${esc(digits(a.year))}</b>${esc(L(a.text))}</li>`).join("")}</ul>
+          <div class="actions">
+            <a class="btn btn-primary btn-sm" target="_blank" rel="noopener"
+               href="https://wa.me/${contact(C.phone)}?text=${encodeURIComponent(`🏏 ${L(C.name)} — ${t("join_team")}\n👤 \n🎂 `)}">🙋 ${t("join_team")}</a>
+            <button class="btn btn-wa btn-sm" id="cricketCheer">👏 ${t("cheer")}</button>
+          </div>
+        </div>
+      </article>`;
+    $("#hpShare").onclick = () => waShare(`🪔 *${t("haripath")}* — ${L(CONFIG.villageName)}\n📿 ${t("every_thu")}\n📅 ${nd.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" })}, ${fmtTime(nd)}\n📍 ${L(H.place)}\n\n🙏 राम कृष्ण हरि 🙏\n🔗 ${siteUrl()}`);
+    $("#hpCal").onclick = () => downloadIcs(haripathEvent());
+    $("#cricketCheer").onclick = () => waShare(`🏏 ${L(C.name)} — ${lang === "mr" ? "हार्दिक शुभेच्छा! 🏆 असेच यश मिळवत राहा!" : "Best wishes! 🏆 Keep winning!"}\n🔗 ${siteUrl()}#life`);
+  }
+
+  function renderEvents() {
+    const upcoming = [...EVENTS, haripathEvent()].filter(e => daysUntil(e.date) >= 0).sort((a, b) => a.date.localeCompare(b.date));
+    $("#eventList").innerHTML = upcoming.map((ev, i) => {
+      const d = new Date(ev.date + "T00:00:00");
+      return `<div class="event reveal">
+        <div class="event-date"><b>${d.toLocaleDateString(locale(), { day: "numeric" })}</b><small>${d.toLocaleDateString(locale(), { month: "short" })}</small></div>
+        <div><h4>${esc(L(ev.title))}</h4><p>📍 ${esc(L(ev.place))}</p></div>
+        <button class="act" data-ics="${i}" title="Add to calendar">📆 +</button>
+      </div>`;
+    }).join("");
+    $$("#eventList [data-ics]").forEach(b => b.onclick = () => downloadIcs(upcoming[b.dataset.ics]));
+  }
+  function downloadIcs(ev) {
+    const d = ev.date.replace(/-/g, "");
+    const start = ev.time ? `DTSTART:${d}T${ev.time.replace(":", "")}00` : `DTSTART;VALUE=DATE:${d}`;
+    const end = ev.time ? `DTEND:${d}T${String(+ev.time.slice(0, 2) + 1).padStart(2, "0")}${ev.time.slice(3)}00` : null;
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Village//EN", "BEGIN:VEVENT",
+      `UID:${d}-${Math.random().toString(36).slice(2)}@village`, start, end, ev.rrule ? `RRULE:${ev.rrule}` : null,
+      `SUMMARY:${L(ev.title)}`, `LOCATION:${L(ev.place)}, ${L(CONFIG.villageName)}`, "END:VEVENT", "END:VCALENDAR"]
+      .filter(Boolean).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = "event.ics"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  let pollShared = null; // filled from Firebase when live chat is configured
+  function renderPoll() {
+    const votes = store.get(POLL.id, { counts: POLL.options.map(() => 0), mine: null });
+    if (pollShared) votes.counts = pollShared;
+    const total = votes.counts.reduce((a, b) => a + b, 0);
+    $("#poll").innerHTML = `<h4>${esc(L(POLL.q))}</h4>` + POLL.options.map((o, i) => {
+      const pct = total ? Math.round(votes.counts[i] / total * 100) : 0;
+      return `<button class="poll-opt ${votes.mine === i ? "voted" : ""}" data-i="${i}">
+        <div class="bar" style="width:${votes.mine !== null ? pct : 0}%"></div>
+        <span><span>${votes.mine === i ? "✔ " : ""}${esc(L(o))}</span>${votes.mine !== null ? `<b>${num(pct)}%</b>` : ""}</span>
+      </button>`;
+    }).join("") + `<small class="muted">${num(total)} ${t("votes")}</small>`;
+    $$("#poll .poll-opt").forEach(b => b.onclick = () => {
+      if (votes.mine !== null) return;
+      const i = +b.dataset.i; votes.mine = i;
+      if (chat.live) { store.set(POLL.id, { counts: [], mine: i }); chat.db.ref(`polls/${POLL.id}/${i}`).transaction(n => (n || 0) + 1); }
+      else { votes.counts[i]++; store.set(POLL.id, votes); }
+      renderPoll();
+    });
+  }
+
+  function renderGallery() {
+    $("#galleryGrid").innerHTML = GALLERY.map((g, i) => `
+      <figure class="g-item reveal" data-g="${i}">
+        <span class="g-emoji">${g.emoji || "🖼️"}</span>
+        <img src="${esc(g.src)}" alt="${esc(L(g.caption))}" loading="lazy" onerror="this.remove()">
+        <figcaption>${esc(L(g.caption))}</figcaption>
+      </figure>`).join("");
+    $$("#galleryGrid .g-item").forEach(f => f.onclick = () => {
+      const g = GALLERY[f.dataset.g]; const img = f.querySelector("img");
+      openModal(`<h3>${esc(L(g.caption))}</h3>` + (img ? `<img src="${esc(g.src)}" alt="">` : `<div style="font-size:8rem;text-align:center">${g.emoji}</div>`) + (g.credit ? `<p class="muted g-credit">📷 ${esc(g.credit)}</p>` : ""));
+    });
+  }
+
+  function renderAds() {
+    $("#adList").innerHTML = ADS.map(a => `
+      <div class="ad reveal">
+        <div class="ad-icon">${a.icon}</div>
+        <h4>${esc(L(a.name))}</h4><p>${esc(L(a.text))}</p>
+        <div class="actions">
+          <a class="act" href="tel:+${esc(a.phone)}">📞 Call</a>
+          <a class="act wa" href="https://wa.me/${esc(a.phone)}" target="_blank" rel="noopener">🟢 WhatsApp</a>
+        </div>
+      </div>`).join("");
+  }
+
+  function renderContact() {
+    $("#emergency").innerHTML = EMERGENCY.map(e =>
+      `<a class="em" href="tel:${e.num}"><span>${e.icon}</span><div><b>${e.num}</b><small>${esc(L(e.label))}</small></div></a>`).join("");
+    $("#panchayat").innerHTML = PANCHAYAT.map(p => `<li><b>${esc(L(p.role))}</b><span>${esc(L(p.name))}</span></li>`).join("");
+    $("#links").innerHTML = linkItems(LINKS);
+    $("#complaintText").placeholder = t("complaint_ph");
+    const q = encodeURIComponent(`${CONFIG.villageName.en}, ${CONFIG.taluka.en}, ${CONFIG.district.en}, ${CONFIG.state.en}`);
+    const f = $("#mapFrame"); const src = `https://maps.google.com/maps?q=${q}&z=13&output=embed`;
+    if (f.src !== src) f.src = src;
+  }
+
+  function renderTicker() {
+    const items = [...UPDATES.slice(0, 4), ...JOBS.slice(0, 2), ...AGRI.slice(0, 2)];
+    let html = items.map(i => `<span>🔸 ${esc(L(i.title))}</span>`).join("");
+    const nd = nextHaripath();
+    if (ymd(nd) === ymd(new Date()))   // Thursday: Haripath leads the ticker
+      html = `<span>🪔 ${t("today_evening")} ${fmtTime(nd)} ${t("at")} — ${t("haripath")}, ${esc(L(LIFE.haripath.place))}</span>` + html;
+    $("#ticker").innerHTML = html;
+  }
+
+  function renderStats() {
+    const keys = ["population", "households", "literacy", "farmland"];
+    $("#stats").innerHTML = keys.map(k => `<div class="stat"><b data-count="${STATS[k]}">0</b><span>${t(k)}</span></div>`).join("");
+    animateCounters();
+  }
+  function animateCounters() {
+    $$("[data-count]").forEach(el => {
+      const target = +el.dataset.count; const start = performance.now();
+      const step = (now) => {
+        const p = Math.min((now - start) / 1500, 1);
+        el.textContent = num(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  let factIdx = 0;
+  function showFact() {
+    const el = $("#fact"); el.style.opacity = 0;
+    setTimeout(() => { el.textContent = L(FACTS[factIdx % FACTS.length]); el.style.opacity = 1; }, 300);
+  }
+  setInterval(() => { factIdx++; showFact(); }, 9000);
+
+  /* ---------------- Weather (Open-Meteo, free, no key) ---------------- */
+  let weatherData = null;
+  const WMO = (c) => c === 0 ? ["☀️", "निरभ्र", "Clear"] : c <= 2 ? ["🌤️", "अंशतः ढगाळ", "Partly cloudy"] :
+    c === 3 ? ["☁️", "ढगाळ", "Cloudy"] : c <= 48 ? ["🌫️", "धुके", "Fog"] : c <= 57 ? ["🌦️", "रिमझिम", "Drizzle"] :
+    c <= 67 ? ["🌧️", "पाऊस", "Rain"] : c <= 77 ? ["❄️", "हिम", "Snow"] : c <= 82 ? ["🌧️", "सरी", "Showers"] : ["⛈️", "वादळी पाऊस", "Thunderstorm"];
+  async function loadWeather() {
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${CONFIG.lat}&longitude=${CONFIG.lon}` +
+        `&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code` +
+        `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=5`;
+      const r = await fetch(url); if (!r.ok) throw 0;
+      weatherData = await r.json(); renderWeather();
+    } catch {
+      $("#weather .weather-body").innerHTML = `<p class="muted">⚠️ Weather unavailable offline</p>`;
+    }
+  }
+  function renderWeather() {
+    if (!weatherData) return;
+    const c = weatherData.current, d = weatherData.daily, w = WMO(c.weather_code);
+    const rainMax = Math.max(...d.precipitation_probability_max.slice(0, 2));
+    const tMin = d.temperature_2m_min[0], tMax = d.temperature_2m_max[0];
+    const tip = rainMax >= 60 ? { mr: "पावसाची शक्यता — फवारणी व खत टाकणे पुढे ढकला.", en: "Rain likely — postpone spraying and fertiliser application." }
+      : tMin < 10 ? { mr: "थंडी जास्त — रात्री हलके पाणी द्या, जनावरांची काळजी घ्या.", en: "Cold night — give light irrigation, protect livestock." }
+      : tMax > 35 ? { mr: "उष्णता जास्त — सकाळी/सायंकाळी पाणी द्या, आच्छादन करा.", en: "High heat — irrigate morning/evening, use mulching." }
+      : { mr: "हवामान अनुकूल — फवारणीसाठी सकाळची वेळ उत्तम.", en: "Favourable weather — mornings are best for spraying." };
+    $("#weather .weather-body").innerHTML = `
+      <div class="w-icon">${w[0]}</div>
+      <div><div class="w-temp">${Math.round(c.temperature_2m)}°C</div><div>${lang === "mr" ? w[1] : w[2]}</div></div>
+      <div class="w-meta">💧 ${t("humidity")} ${num(c.relative_humidity_2m)}%<br>🌬️ ${t("wind")} ${num(Math.round(c.wind_speed_10m))} km/h<br>☔ ${t("rain")} ${num(d.precipitation_probability_max[0] ?? 0)}%</div>
+      <div class="w-days">${d.time.map((day, i) => `<div>${new Date(day).toLocaleDateString(locale(), { weekday: "short" })}<br>${WMO(d.weather_code[i])[0]}<br>${Math.round(d.temperature_2m_max[i])}°/${Math.round(d.temperature_2m_min[i])}°</div>`).join("")}</div>
+      <div class="w-tip">🌱 <b>${t("farm_tip")}:</b> ${L(tip)}</div>`;
+  }
+
+  /* ---------------- Live date/time ---------------- */
+  function tick() {
+    $("#liveDate").textContent = "🕉️ " + new Date().toLocaleString(locale(), { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+  setInterval(tick, 30000);
+
+  /* ---------------- Modal & WhatsApp forms ---------------- */
+  function openModal(html) { $("#modalBody").innerHTML = html; $("#modal").hidden = false; }
+  function closeModal() { $("#modal").hidden = true; $("#modalBody").innerHTML = ""; }
+  $("#modalClose").onclick = closeModal;
+  $("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-wa-form]"); if (!b) return;
+    const isAd = b.dataset.waForm === "ad";
+    openModal(`
+      <h3>${isAd ? "📢 " + t("post_ad") : "✍️ " + t("send_news")}</h3>
+      <form id="waForm">
+        <label>${isAd ? t("ad_name") : t("chat_name")}</label><input name="a" required maxlength="80">
+        <label>${t("ad_phone")}</label><input name="b" type="tel" pattern="[0-9+ ]{10,15}" required>
+        <label>${isAd ? t("ad_text") : t("updates_title")}</label><textarea name="c" rows="4" required maxlength="800"></textarea>
+        <button class="btn btn-wa full">🟢 ${t("send_whatsapp")}</button>
+      </form>`);
+    $("#waForm").onsubmit = (ev) => {
+      ev.preventDefault(); const f = new FormData(ev.target);
+      const head = isAd ? "📢 *नवीन जाहिरात / New Ad*" : "📰 *गाव बातमी / Village News*";
+      waAdmin(`${head}\n\n👤 ${f.get("a")}\n📞 ${f.get("b")}\n\n${f.get("c")}`); closeModal();
+    };
+  });
+
+  $("#complaintSend").onclick = () => {
+    const txt = $("#complaintText").value.trim(); if (!txt) return $("#complaintText").focus();
+    waAdmin(`✉️ *तक्रार / सूचना — Complaint*\n\n${txt}`); $("#complaintText").value = "";
+  };
+  $("#shareSite").onclick = () => waShare(`🚩 ${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}\n${t("tagline")}\n\n📰 ${t("nav_updates")} • 💼 ${t("nav_career")} • 🌾 ${t("nav_agri")} • 🎓 ${t("nav_edu")}\n🔗 ${siteUrl()}`);
+
+  /* ---------------- Chat ---------------- */
+  const chat = {
+    name: store.get("chat-name", ""),
+    msgs: [],
+    live: false,
+    db: null,
+    async init() {
+      $("#chatName").value = this.name;
+      if (CONFIG.firebase) {
+        try {
+          await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
+          await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js");
+          firebase.initializeApp(CONFIG.firebase);
+          this.db = firebase.database(); this.live = true;
+          this.db.ref("chat").limitToLast(100).on("child_added", s => { this.msgs.push(s.val()); this.render(); });
+          if (!sessionStorage.getItem("counted")) { this.db.ref("visits").transaction(n => (n || 0) + 1); sessionStorage.setItem("counted", 1); }
+          this.db.ref("visits").on("value", s => { $("#visitWrap").hidden = false; $("#visitCount").textContent = num(s.val() || 0); });
+          this.db.ref("polls/" + POLL.id).on("value", s => { const v = s.val() || {}; pollShared = POLL.options.map((_, i) => v[i] || 0); renderPoll(); });
+        } catch (e) { console.warn("Firebase failed, using local chat", e); this.live = false; }
+      }
+      if (!this.live) {
+        this.msgs = store.get("chat-msgs", [
+          { name: "ग्रामपंचायत", text: "सर्व गावकऱ्यांचे गाव गप्पांमध्ये स्वागत! 🙏 Welcome to village chat!", ts: Date.now() - 3600e3 }
+        ]);
+        window.addEventListener("storage", e => { if (e.key === "chat-msgs") { this.msgs = store.get("chat-msgs", []); this.render(); } });
+      }
+      this.status(); this.render();
+    },
+    status() { $("#chatStatus").textContent = this.live ? t("chat_live") : "ℹ️ " + t("chat_local"); },
+    send(name, text) {
+      const m = { name: name.slice(0, 30), text: text.slice(0, 500), ts: Date.now() };
+      if (this.live) this.db.ref("chat").push(m);
+      else { this.msgs.push(m); this.msgs = this.msgs.slice(-200); store.set("chat-msgs", this.msgs); this.render(); }
+    },
+    render() {
+      const box = $("#chatMessages");
+      box.innerHTML = this.msgs.map(m => `
+        <div class="msg ${m.name === this.name ? "me" : ""}">
+          <b>${esc(m.name)}</b>${esc(m.text)}
+          <time>${new Date(m.ts).toLocaleString(locale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</time>
+        </div>`).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+  };
+  $("#chatForm").onsubmit = (e) => {
+    e.preventDefault();
+    const name = $("#chatName").value.trim(), text = $("#chatText").value.trim();
+    if (!name || !text) return;
+    chat.name = name; store.set("chat-name", name);
+    chat.send(name, text); $("#chatText").value = "";
+  };
+  function loadScript(src) {
+    return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  }
+
+  /* ---------------- Search ---------------- */
+  function searchIndex() {
+    return [
+      ...UPDATES.map(i => ({ i, sec: "updates", lbl: "nav_updates" })),
+      ...JOBS.map(i => ({ i, sec: "career", lbl: "nav_career" })),
+      ...AGRI.map(i => ({ i, sec: "agri", lbl: "nav_agri" })),
+      ...EDU.map(i => ({ i, sec: "edu", lbl: "nav_edu" })),
+      ...HISTORY.map(i => ({ i, sec: "history", lbl: "nav_history" })),
+      ...ADS.map(i => ({ i: { title: i.name, desc: i.text }, sec: "ads", lbl: "nav_ads" })),
+      ...EVENTS.map(i => ({ i: { title: i.title, desc: i.place }, sec: "events", lbl: "nav_events" })),
+      { i: { title: { mr: "हरिपाठ — दर गुरुवारी", en: "Haripath — every Thursday" }, desc: LIFE.haripath.desc }, sec: "life", lbl: "nav_life" },
+      { i: { title: LIFE.bhajani.name, desc: LIFE.bhajani.desc }, sec: "life", lbl: "nav_life" },
+      { i: { title: LIFE.school.name, desc: LIFE.school.desc }, sec: "life", lbl: "nav_life" },
+      { i: { title: LIBRARY.name, desc: LIBRARY.desc }, sec: "edu", lbl: "nav_edu" },
+      { i: { title: LIFE.cricket.name, desc: LIFE.cricket.desc }, sec: "life", lbl: "nav_life" }
+    ];
+  }
+  function doSearch(q) {
+    q = q.trim().toLowerCase();
+    if (!q) return $("#searchResults").innerHTML = "";
+    const res = searchIndex().filter(({ i }) =>
+      [i.title?.mr, i.title?.en, i.desc?.mr, i.desc?.en, ...(i.toppers || []).flatMap(s => [s.name.mr, s.name.en])]
+        .some(s => s && s.toLowerCase().includes(q)));
+    $("#searchResults").innerHTML = res.length ? res.map(({ i, sec, lbl }) =>
+      `<a class="s-result" href="#${sec}"><small>${t(lbl)}</small><div><b>${esc(L(i.title))}</b></div></a>`).join("")
+      : `<p class="muted" style="padding:1rem">${t("no_results")}</p>`;
+  }
+  $("#searchOpen").onclick = () => { $("#searchOverlay").hidden = false; $("#searchInput").focus(); };
+  $("#searchClose").onclick = () => $("#searchOverlay").hidden = true;
+  $("#searchOverlay").addEventListener("click", e => { if (e.target.id === "searchOverlay" || e.target.closest(".s-result")) $("#searchOverlay").hidden = true; });
+  $("#searchInput").addEventListener("input", e => doSearch(e.target.value));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { $("#searchOverlay").hidden = true; closeModal(); }
+    if (e.key === "/" && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); $("#searchOpen").click(); }
+  });
+
+  /* ---------------- Language ---------------- */
+  function applyLang() {
+    document.documentElement.lang = lang;
+    $$("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+    $$("[data-cfg]").forEach(el => el.textContent = L(CONFIG[el.dataset.cfg]));
+    $$(".lang-switch button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+    $("#searchInput").placeholder = t("search_ph");
+    $("#chatName").placeholder = t("chat_name");
+    $("#chatText").placeholder = t("chat_msg");
+    document.title = `${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`;
+    registry.clear();
+    renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu();
+    renderHistory(); renderLife(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderContact();
+    renderWeather(); chat.status(); chat.render(); tick();
+    $("#fact").textContent = L(FACTS[factIdx % FACTS.length]);
+    observeReveal();
+  }
+  $$(".lang-switch button").forEach(b => b.onclick = () => { lang = b.dataset.lang; store.set("lang", lang); applyLang(); });
+
+  /* ---------------- Theme & font size ---------------- */
+  function setTheme(th) {
+    document.documentElement.dataset.theme = th; store.set("theme", th);
+    $("#themeToggle").textContent = th === "dark" ? "☀️" : "🌙";
+  }
+  setTheme(store.get("theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  $("#themeToggle").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  let fs = store.get("fs", 16);
+  const setFs = v => { fs = Math.min(22, Math.max(13, v)); document.documentElement.style.setProperty("--fs", fs + "px"); store.set("fs", fs); };
+  setFs(fs);
+  $("#fontUp").onclick = () => setFs(fs + 1);
+  $("#fontDown").onclick = () => setFs(fs - 1);
+
+  /* ---------------- Nav / scroll ---------------- */
+  $("#menuBtn").onclick = () => $("#nav").classList.toggle("open");
+  $$("#nav a").forEach(a => a.addEventListener("click", () => $("#nav").classList.remove("open")));
+  window.addEventListener("scroll", () => $("#toTop").classList.toggle("show", scrollY > 600), { passive: true });
+  $("#toTop").onclick = () => scrollTo({ top: 0 });
+
+  const secObs = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    $$(".nav a, .bottom-nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  $$("section[id]").forEach(s => secObs.observe(s));
+
+  const revObs = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); revObs.unobserve(en.target); }
+  }), { threshold: .1 });
+  function observeReveal() { $$(".reveal:not(.in)").forEach(el => revObs.observe(el)); }
+
+  /* ---------------- PWA ---------------- */
+  let deferredPrompt;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; $("#installBtn").hidden = false; });
+  $("#installBtn").onclick = async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $("#installBtn").hidden = true; };
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+
+  /* ---------------- Boot ---------------- */
+  const yr = new Date().getFullYear(), since = CONFIG.copyrightSince || yr;
+  $("#year").textContent = since < yr ? `${since}–${yr}` : yr;
+  if ("speechSynthesis" in window) speechSynthesis.getVoices();
+  chat.init();
+  applyLang();
+  loadWeather();
+  loadMandi();
+})();
