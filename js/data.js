@@ -52,13 +52,14 @@ const I18N = {
     know_more: "अधिक वाचा", close: "बंद करा",
     fact_title: "तुम्हाला माहित आहे का?",
     no_results: "काहीही सापडले नाही",
-    nav_life: "उपक्रम", life_title: "गावातील उपक्रम", life_sub: "भक्ती, शिक्षण आणि क्रीडा — गावाची खरी ओळख",
+    nav_life: "उपक्रम", life_title: "गावातील उपक्रम", life_sub: "भक्ती, शिक्षण, क्रीडा आणि देशसेवा — गावाची खरी ओळख",
     bhakti: "भक्ती", haripath: "साप्ताहिक हरिपाठ", every_thu: "दर गुरुवारी", next_haripath: "पुढील हरिपाठ",
     today_evening: "आज", tomorrow: "उद्या", in_days: "दिवसांनी", at: "वा.",
     remind: "आठवण शेअर करा", weekly_cal: "दर आठवड्याला कॅलेंडरमध्ये",
     invite_bhajan: "भजनासाठी निमंत्रण द्या", occasions: "प्रसंग",
     school: "शाळा", standards: "इयत्ता", std: "इ.", enquire: "प्रवेश चौकशी",
     sports: "क्रीडा", achievements: "कामगिरी", join_team: "संघात सामील व्हा", cheer: "शुभेच्छा द्या",
+    nation_service: "देशसेवा", activities: "उपक्रम", army_guidance: "सैन्य भरती मार्गदर्शन", join_army: "भारतीय सेना भरती", salute: "सलाम करा", president: "अध्यक्ष", members: "सदस्य", jai_hind: "जय हिंद! जय जवान!",
     our_library: "आमचे ग्रंथालय", lib_enquiry: "ग्रंथालय चौकशी / सदस्यत्व",
     view_toppers: "गुणवंत यादी पहा", toppers_title: "गावातील दहावीचे गुणवंत (मार्च २०२६)",
     lib_founded: "स्थापना", lib_books: "पुस्तके", lib_fee: "मासिक सदस्यत्व", librarian: "ग्रंथपाल"
@@ -109,13 +110,14 @@ const I18N = {
     know_more: "Read more", close: "Close",
     fact_title: "Did you know?",
     no_results: "Nothing found",
-    nav_life: "Village Life", life_title: "Village Life", life_sub: "Devotion, education and sport — the true spirit of our village",
+    nav_life: "Village Life", life_title: "Village Life", life_sub: "Devotion, education, sport and service to the nation — the true spirit of our village",
     bhakti: "Bhakti", haripath: "Weekly Haripath", every_thu: "Every Thursday", next_haripath: "Next Haripath",
     today_evening: "Today", tomorrow: "Tomorrow", in_days: "days away", at: "",
     remind: "Share reminder", weekly_cal: "Add weekly to calendar",
     invite_bhajan: "Invite for Bhajan", occasions: "Occasions",
     school: "School", standards: "Standards", std: "Std.", enquire: "Admission enquiry",
     sports: "Sports", achievements: "Achievements", join_team: "Join the team", cheer: "Send wishes",
+    nation_service: "Service to the Nation", activities: "Activities", army_guidance: "Army recruitment guidance", join_army: "Join Indian Army", salute: "Send a salute", president: "President", members: "Members", jai_hind: "Jai Hind! Jai Jawan!",
     our_library: "Our Library", lib_enquiry: "Library enquiry / Membership",
     view_toppers: "View toppers", toppers_title: "Village SSC Toppers (March 2026)",
     lib_founded: "Founded", lib_books: "Books", lib_fee: "Monthly membership", librarian: "Librarian"
@@ -163,6 +165,21 @@ const LIFE = {
       { year: "2026", text: { mr: "जिल्हास्तरीय स्पर्धा — उत्कृष्ट कामगिरी", en: "District-level tournament — strong performance" } }
     ],
     phone: ""                    // TODO: captain/contact; empty = admin number
+  },
+  sainik: {
+    name: { mr: "आजी-माजी सैनिक संघटना, खानापूर", en: "Serving & Ex-Servicemen Association, Khanapur" },
+    desc: { mr: "देशसेवेत असलेले (आजी) व सेवानिवृत्त (माजी) सैनिकांची गावातील संघटना. सैनिकांच्या परंपरेसाठी ओळखल्या जाणाऱ्या सातारा जिल्ह्याचा हा अभिमान गावातही जपला जातो — तरुणांना प्रेरणा आणि सैनिक कुटुंबांना आधार.",
+            en: "The village association of serving and retired soldiers. Satara district is known for its proud military tradition, and our village carries it forward by inspiring youth and supporting soldiers' families." },
+    activities: [                // TODO: confirm / edit to match what the Sanghatna actually does
+      { icon: "flag", text: { mr: "२६ जानेवारी व १५ ऑगस्ट ध्वजवंदन", en: "Flag hoisting on 26 January & 15 August" } },
+      { icon: "🕯️", text: { mr: "शहीद जवानांना श्रद्धांजली", en: "Tributes to martyred soldiers" } },
+      { icon: "🏃", text: { mr: "सैन्य व पोलीस भरतीसाठी तरुणांना मार्गदर्शन", en: "Guidance for youth joining the Army & Police" } },
+      { icon: "🤝", text: { mr: "माजी सैनिक, वीरपत्नी व कुटुंबांना योजनांसाठी मदत", en: "Help for ex-servicemen, veer naris & families with welfare schemes" } },
+      { icon: "🌳", text: { mr: "वृक्षारोपण, रक्तदान व सामाजिक उपक्रम", en: "Tree plantation, blood donation & social work" } }
+    ],
+    president: { mr: "", en: "" }, // TODO: e.g. { mr: "श्री. ______ (सुभेदार, नि.)", en: "Shri ______ (Subedar, Retd.)" }; empty = hidden
+    members: "",                 // TODO: e.g. "45"; empty = hidden
+    phone: ""                    // TODO: Sanghatna contact; empty = admin number
   }
 };
 

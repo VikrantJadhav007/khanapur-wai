@@ -245,7 +245,7 @@
   const contact = (p) => p || CONFIG.adminWhatsApp;
 
   function renderLife() {
-    const H = LIFE.haripath, B = LIFE.bhajani, S = LIFE.school, C = LIFE.cricket;
+    const H = LIFE.haripath, B = LIFE.bhajani, S = LIFE.school, C = LIFE.cricket, J = LIFE.sainik;
     const nd = nextHaripath(), dd = Math.round((new Date(nd).setHours(0, 0, 0, 0) - today()) / 86400000);
     const when = dd === 0 ? t("today_evening") : dd === 1 ? t("tomorrow") : `${num(dd)} ${t("in_days")}`;
     $("#lifeGrid").innerHTML = `
@@ -300,9 +300,29 @@
             <button class="btn btn-wa btn-sm" id="cricketCheer">👏 ${t("cheer")}</button>
           </div>
         </div>
+      </article>
+
+      <article class="life-card sainik reveal">
+        <header><span class="life-icon">🎖️</span><div><small>${t("nation_service")}</small><h3>${esc(L(J.name))}</h3></div>
+          <span class="jai-hind">${t("jai_hind")}</span></header>
+        <div class="life-body">
+          <div class="sainik-main">
+            <p>${esc(L(J.desc))}</p>
+            ${(L(J.president) || J.members) ? `<div class="sainik-meta">${L(J.president) ? `<span>👤 ${t("president")}: <b>${esc(L(J.president))}</b></span>` : ""}${J.members ? `<span>🪖 ${t("members")}: <b>${esc(digits(J.members))}</b></span>` : ""}</div>` : ""}
+            <div class="actions">
+              <a class="btn btn-primary btn-sm" target="_blank" rel="noopener"
+                 href="https://wa.me/${contact(J.phone)}?text=${encodeURIComponent(`🎖️ ${L(J.name)}\n${t("army_guidance")}:\n👤 \n🎂 \n🎓 `)}">🏃 ${t("army_guidance")}</a>
+              <a class="btn btn-outline btn-sm" href="https://joinindianarmy.nic.in/" target="_blank" rel="noopener">🪖 ${t("join_army")}</a>
+              <button class="btn btn-wa btn-sm" id="sainikSalute">🫡 ${t("salute")}</button>
+            </div>
+          </div>
+          <div><h4>${t("activities")}</h4>
+            <ul class="sainik-list">${J.activities.map(x => `<li><span>${x.icon === "flag" ? `<i class="tiranga" aria-hidden="true"></i>` : x.icon}</span>${esc(L(x.text))}</li>`).join("")}</ul></div>
+        </div>
       </article>`;
     $("#hpShare").onclick = () => waShare(`🪔 *${t("haripath")}* — ${L(CONFIG.villageName)}\n📿 ${t("every_thu")}\n📅 ${nd.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" })}, ${fmtTime(nd)}\n📍 ${L(H.place)}\n\n🙏 राम कृष्ण हरि 🙏\n🔗 ${siteUrl()}`);
     $("#hpCal").onclick = () => downloadIcs(haripathEvent());
+    $("#sainikSalute").onclick = () => waShare(`🇮🇳 *${L(J.name)}*\n🫡 ${lang === "mr" ? "देशासाठी सेवा करणाऱ्या आपल्या गावातील सर्व आजी-माजी सैनिकांना मानाचा सलाम!" : "A proud salute to all serving and retired soldiers of our village!"}\n${t("jai_hind")} 🇮🇳\n🔗 ${siteUrl()}#life`);
     $("#cricketCheer").onclick = () => waShare(`🏏 ${L(C.name)} — ${lang === "mr" ? "हार्दिक शुभेच्छा! 🏆 असेच यश मिळवत राहा!" : "Best wishes! 🏆 Keep winning!"}\n🔗 ${siteUrl()}#life`);
   }
 
@@ -559,7 +579,8 @@
       { i: { title: LIFE.bhajani.name, desc: LIFE.bhajani.desc }, sec: "life", lbl: "nav_life" },
       { i: { title: LIFE.school.name, desc: LIFE.school.desc }, sec: "life", lbl: "nav_life" },
       { i: { title: LIBRARY.name, desc: LIBRARY.desc }, sec: "edu", lbl: "nav_edu" },
-      { i: { title: LIFE.cricket.name, desc: LIFE.cricket.desc }, sec: "life", lbl: "nav_life" }
+      { i: { title: LIFE.cricket.name, desc: LIFE.cricket.desc }, sec: "life", lbl: "nav_life" },
+      { i: { title: LIFE.sainik.name, desc: { mr: LIFE.sainik.desc.mr + " सैनिक जवान सेना फौजी", en: LIFE.sainik.desc.en + " soldier army jawan fauji" } }, sec: "life", lbl: "nav_life" }
     ];
   }
   function doSearch(q) {

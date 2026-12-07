@@ -514,3 +514,19 @@ input:focus, textarea:focus { outline: none; border-color: var(--saffron); }
 .mandi-tabs { display: flex; gap: .4rem; margin: -.2rem 0 .6rem; }
 .mandi-tabs button { border: 1px solid var(--border); background: transparent; color: var(--text); border-radius: 999px; padding: .25rem .8rem; font: inherit; font-size: .85rem; cursor: pointer; }
 .mandi-tabs button.on { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
+/* Aaji-Maaji Sainik Sanghatna: full-width card with tricolour accent */
+.life-card.sainik { grid-column: 1 / -1; }
+.sainik header { background: linear-gradient(135deg, #3A4A2A, #5B6B3A 60%, #6F7F45); }
+.sainik header::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, #FF9933 33.3%, #fff 33.3% 66.6%, #138808 66.6%); }
+.sainik .jai-hind { margin-left: auto; font-weight: 800; font-size: .95rem; color: #FFD166; white-space: nowrap; }
+.sainik .life-body { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.4rem; }
+.sainik-meta { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: .4rem 0 .8rem; font-size: .92rem; }
+.sainik-list { list-style: none; padding: 0; margin: .4rem 0 0; display: grid; gap: .45rem; }
+.sainik-list li { display: flex; gap: .6rem; align-items: flex-start; padding: .5rem .7rem; border-radius: 10px; background: color-mix(in srgb, #5B6B3A 9%, transparent); border-left: 3px solid #5B6B3A; }
+@media (max-width: 720px) {
+  .sainik .life-body { grid-template-columns: 1fr; }
+  .sainik .jai-hind { display: none; }
+}
+.tiranga { display: inline-block; width: 1.2em; height: .8em; border-radius: 2px; vertical-align: -.05em; box-shadow: 0 0 0 1px rgba(0,0,0,.15);
+  background: radial-gradient(circle, #000080 0 .09em, transparent .1em), linear-gradient(#FF9933 33.3%, #fff 33.3% 66.6%, #138808 66.6%); }
+.sainik-main .actions { margin-top: .9rem; }
