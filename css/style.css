@@ -530,3 +530,16 @@ input:focus, textarea:focus { outline: none; border-color: var(--saffron); }
 .tiranga { display: inline-block; width: 1.2em; height: .8em; border-radius: 2px; vertical-align: -.05em; box-shadow: 0 0 0 1px rgba(0,0,0,.15);
   background: radial-gradient(circle, #000080 0 .09em, transparent .1em), linear-gradient(#FF9933 33.3%, #fff 33.3% 66.6%, #138808 66.6%); }
 .sainik-main .actions { margin-top: .9rem; }
+/* Ads with a photo/banner; featured ad spans two columns on wide screens */
+.ad.featured { grid-column: span 2; border-color: var(--gold); }
+.ad-img { display: block; width: calc(100% + 2.6rem); margin: -1.3rem -1.3rem .2rem; padding: 0; border: 0; background: #000; cursor: zoom-in; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; }
+.ad-img img { display: block; width: 100%; aspect-ratio: 1076 / 622; object-fit: cover; transition: transform .4s; }
+.ad-img:hover img { transform: scale(1.03); }
+.ad-body { display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+.ad-owner, .ad-addr { color: var(--muted); font-size: .85rem; }
+.ad .chips span { font-size: .78rem; }
+.ad.featured::before { z-index: 2; background: var(--card); }
+@media (max-width: 620px) { .ad.featured { grid-column: auto; } }
+.grid.ads { align-items: start; }
+.ad.featured::before { content: none; }
+.ad-tag { font-size: .62rem; font-weight: 800; color: var(--muted); border: 1px solid var(--border); padding: 0 .35rem; border-radius: 4px; vertical-align: middle; margin-left: .4rem; }

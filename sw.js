@@ -1,6 +1,6 @@
 ﻿/* Service worker: makes the site load offline / on weak mobile networks.
    Bump CACHE version after editing content so visitors get the update. */
-const CACHE = "village-v16";
+const CACHE = "village-v17";
 const ASSETS = [
   "./", "./index.html", "./css/style.css",
   "./js/config.js", "./js/data.js", "./js/app.js",

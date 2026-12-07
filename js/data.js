@@ -376,6 +376,19 @@ const EVENTS = [
 
 /* ---------- Ads (TODO: replace with real local businesses) ---------- */
 const ADS = [
+  { icon: "🎛️", featured: true,
+    image: "images/ads/dj-electronics-satara.jpg", full: "images/ads/dj-electronics-satara-card.jpg",
+    name: { mr: "डीजे इलेक्ट्रॉनिक्स, सातारा", en: "DJ Electronic's Satara" },
+    owner: { mr: "श्री. दीपक जाधव", en: "Shri Deepak Jadhav" },
+    text: { mr: "सर्व प्रकारचे पिक्सेल LED डिझायनिंग, कंट्रोलर प्रोग्रामिंग व DJ अ‍ॅम्प्लिफायर. यात्रा, मिरवणूक, गणेशोत्सव, लग्न व सर्व कार्यक्रमांसाठी आकर्षक लाइटिंग.",
+            en: "All types of Pixel LED designing, controller programming and DJ amplifiers. Eye-catching lighting for jatras, processions, Ganeshotsav, weddings and every event." },
+    services: [
+      { mr: "पिक्सेल गेट", en: "Pixel Gate" }, { mr: "तोरण", en: "Thoran" }, { mr: "पिक्सेल चक्री", en: "Pixel Chakri" },
+      { mr: "पिक्सेल राउंड", en: "Pixel Round" }, { mr: "पिक्सेल बेल्ट", en: "Pixel Belt" }, { mr: "DJ अ‍ॅम्प्लिफायर", en: "DJ Amplifiers" },
+      { mr: "कंट्रोलर प्रोग्रामिंग", en: "Controller Programming" }
+    ],
+    address: { mr: "राणाप्रताप नगर, सैदापूर, सातारा - ४१५००२", en: "Ranapratap Nagar, Saidapur, Satara - 415002" },
+    phone: "919975385497" },
   { icon: "🏪", name: { mr: "श्री किराणा स्टोअर्स", en: "Shree Kirana Stores" }, text: { mr: "सर्व किराणा माल योग्य दरात. घरपोच सेवा.", en: "All groceries at fair prices. Home delivery." }, phone: "919999999991" },
   { icon: "🚜", name: { mr: "जय किसान ट्रॅक्टर सेवा", en: "Jai Kisan Tractor Service" }, text: { mr: "नांगरणी, रोटाव्हेटर, ट्रॉली भाड्याने.", en: "Ploughing, rotavator, trolley on rent." }, phone: "919999999992" },
   { icon: "🌱", name: { mr: "कृषी सेवा केंद्र", en: "Krushi Seva Kendra" }, text: { mr: "बियाणे, खते, औषधे — तज्ज्ञ सल्ल्यासह.", en: "Seeds, fertilisers, pesticides — with expert advice." }, phone: "919999999993" },

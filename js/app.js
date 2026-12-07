@@ -386,15 +386,29 @@
   }
 
   function renderAds() {
-    $("#adList").innerHTML = ADS.map(a => `
-      <div class="ad reveal">
-        <div class="ad-icon">${a.icon}</div>
-        <h4>${esc(L(a.name))}</h4><p>${esc(L(a.text))}</p>
-        <div class="actions">
-          <a class="act" href="tel:+${esc(a.phone)}">📞 Call</a>
-          <a class="act wa" href="https://wa.me/${esc(a.phone)}" target="_blank" rel="noopener">🟢 WhatsApp</a>
+    $("#adList").innerHTML = ADS.map((a, i) => `
+      <div class="ad reveal ${a.featured ? "featured" : ""}">
+        ${a.image ? `<button class="ad-img" data-ad="${i}" aria-label="${esc(L(a.name))}"><img src="${esc(a.image)}" alt="${esc(L(a.name))}" loading="lazy"></button>` : `<div class="ad-icon">${a.icon}</div>`}
+        <div class="ad-body">
+          <h4>${a.image ? a.icon + " " : ""}${esc(L(a.name))}${a.featured ? `<span class="ad-tag">AD</span>` : ""}</h4>
+          ${a.owner ? `<small class="ad-owner">👤 ${esc(L(a.owner))}</small>` : ""}
+          <p>${esc(L(a.text))}</p>
+          ${a.services ? `<div class="chips">${a.services.map(s => `<span>${esc(L(s))}</span>`).join("")}</div>` : ""}
+          ${a.address ? `<small class="ad-addr">📍 ${esc(L(a.address))}</small>` : ""}
+          <div class="actions">
+            <a class="act" href="tel:+${esc(a.phone)}">📞 ${lang === "mr" ? "कॉल" : "Call"}</a>
+            <a class="act wa" href="https://wa.me/${esc(a.phone)}?text=${encodeURIComponent(`🙏 ${L(a.name)}
+${lang === "mr" ? "आपली जाहिरात खानापूर गावाच्या वेबसाइटवर पाहिली. माहिती हवी आहे:" : "I saw your ad on the Khanapur village website. I'd like to know more:"}
+`)}" target="_blank" rel="noopener">🟢 WhatsApp</a>
+          </div>
         </div>
       </div>`).join("");
+    $$("#adList .ad-img").forEach(b => b.onclick = () => {
+      const a = ADS[b.dataset.ad];
+      openModal(`<h3>${esc(L(a.name))}</h3><a href="${esc(a.full || a.image)}" target="_blank" rel="noopener"><img src="${esc(a.full || a.image)}" alt="${esc(L(a.name))}"></a>
+        <div class="actions" style="margin-top:.8rem"><a class="btn btn-primary btn-sm" href="tel:+${esc(a.phone)}">📞 ${lang === "mr" ? "कॉल करा" : "Call"}</a>
+        <a class="btn btn-wa btn-sm" href="https://wa.me/${esc(a.phone)}" target="_blank" rel="noopener">🟢 WhatsApp</a></div>`);
+    });
   }
 
   function renderContact() {
