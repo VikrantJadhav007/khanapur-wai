@@ -63,4 +63,4 @@ The rates table shows real daily APMC rates for **Wai** and **Satara**. Visitors
 - To use your own village photos instead, save them under the same file names, or change `src` in `GALLERY` in `js/data.js` and remove `credit`.
 
 ## Hosting (free)
-GitHub Pages, Netlify or Cloudflare Pages: upload this folder. For a nice WhatsApp link preview, replace `og:image` in `index.html` with the **full URL** of a JPG/PNG banner, because WhatsApp does not show SVG previews.
+GitHub Pages, Netlify or Cloudflare Pages: upload this folder. Live site: https://vikrantjadhav007.github.io/khanapur-wai/. The WhatsApp link preview uses `images/og-banner.jpg` (1200×630). If you move the site, update the full URLs in the `og:` tags in `index.html`.
