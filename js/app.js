@@ -425,6 +425,8 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
   function renderTicker() {
     const items = [...UPDATES.slice(0, 4), ...JOBS.slice(0, 2), ...AGRI.slice(0, 2)];
     let html = items.map(i => `<span>🔸 ${esc(L(i.title))}</span>`).join("");
+    const bdays = birthdaysIn(0);
+    if (bdays.length) html = `<span>🎂 ${t("bd_today")}: ${bdays.map(({ b }) => esc(L(b.name))).join(", ")} — ${t("bd_wish_line")}</span>` + html;
     const nd = nextHaripath();
     if (ymd(nd) === ymd(new Date()))   // Thursday: Haripath leads the ticker
       html = `<span>🪔 ${t("today_evening")} ${fmtTime(nd)} ${t("at")} — ${t("haripath")}, ${esc(L(LIFE.haripath.place))}</span>` + html;
@@ -556,6 +558,70 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
       // refresh every minute so the count grows live as new people visit
       setInterval(async () => { if (!document.hidden) try { showVisits(await read("get"), true); } catch {} }, 60000);
     } catch { /* counter unreachable: keep it hidden */ }
+  }
+
+  /* ---------------- Birthday wishes corner ---------------- */
+  const mmdd = (d) => `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  function birthdaysIn(days) {           // [{ b, inDays }] for the next `days` days (0 = today)
+    const out = [];
+    for (let k = 0; k <= days; k++) {
+      const d = new Date(); d.setDate(d.getDate() + k);
+      BIRTHDAYS.filter(b => b.date === mmdd(d)).forEach(b => out.push({ b, inDays: k, d }));
+    }
+    return out;
+  }
+  const wishCounts = {};
+  const wishKey = (b) => { const vc = CONFIG.visitCounter || {}; return `${vc.namespace || "khanapur-wai"}/wish-${b.id}-${new Date().getFullYear()}${location.hostname === vc.liveHost ? "" : "-test"}`; };
+  const wishText = (b) => lang === "mr"
+    ? `🎂🎉 *${L(b.name)}* यांना वाढदिवसाच्या हार्दिक शुभेच्छा! 🎉🎂\nआपणांस उत्तम आरोग्य, सुख, समृद्धी व यश लाभो, हीच श्री भैरवनाथ-जोगुबाई चरणी प्रार्थना! 🙏${b.note ? `\n✨ ${L(b.note)}` : ""}\n\n— ${L(CONFIG.villageName)} ग्रामस्थ\n🔗 ${siteUrl()}#birthdays`
+    : `🎂🎉 Happy Birthday, *${L(b.name)}*! 🎉🎂\nWishing you good health, happiness, prosperity and success. May Shri Bhairavnath-Jogubai bless you! 🙏${b.note ? `\n✨ ${L(b.note)}` : ""}\n\n— Villagers of ${L(CONFIG.villageName)}\n🔗 ${siteUrl()}#birthdays`;
+  function renderBirthdays() {
+    const today = birthdaysIn(0), soon = birthdaysIn(7).filter(x => x.inDays > 0);
+    const card = ({ b }) => `
+      <article class="bd-card reveal">
+        <div class="bd-photo">${b.photo ? `<img src="${esc(b.photo)}" alt="${esc(L(b.name))}" loading="lazy">` : "🎂"}</div>
+        <h3>${esc(L(b.name))}</h3>
+        ${b.note ? `<p class="bd-note">✨ ${esc(L(b.note))}</p>` : ""}
+        <p class="bd-msg">${t("bd_wish_line")}</p>
+        ${b.from ? `<small class="muted">${esc(L(b.from))}</small>` : ""}
+        <button class="btn btn-wa btn-sm" data-wish="${esc(b.id)}">🎉 ${t("bd_send")}</button>
+        <small class="bd-count" data-wc="${esc(b.id)}">${wishCounts[b.id] ? `💐 ${num(wishCounts[b.id])} ${t("bd_wished")}` : ""}</small>
+      </article>`;
+    $("#bdBox").innerHTML = `
+      ${today.length
+        ? `<div class="bd-today"><div class="bd-banner">🎈 ${t("bd_today")} 🎈</div><div class="bd-grid">${today.map(card).join("")}</div></div>`
+        : `<p class="bd-empty">🎂 ${t("bd_none_today")}</p>`}
+      <div class="bd-side">
+        ${soon.length ? `<h4>📅 ${t("bd_upcoming")}</h4><ul class="bd-soon">${soon.map(({ b, d, inDays }) =>
+          `<li><span>🎁 ${esc(L(b.name))}</span><small>${d.toLocaleDateString(locale(), { day: "numeric", month: "short" })} • ${inDays === 1 ? t("tomorrow") : `${num(inDays)} ${t("in_days")}`}</small></li>`).join("")}</ul>` : ""}
+        <button class="btn btn-primary btn-sm" id="bdAdd">➕ ${t("bd_add")}</button>
+        <small class="muted">${t("bd_rules")}</small>
+      </div>`;
+    if (today.length && !sessionStorage.getItem("bd-confetti")) { sessionStorage.setItem("bd-confetti", 1); confetti($("#birthdays")); }
+    $("#bdAdd").onclick = () => window.open(`https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(t("bd_form"))}`, "_blank", "noopener");
+    $$("[data-wish]").forEach(btn => btn.onclick = async () => {
+      const b = BIRTHDAYS.find(x => x.id === btn.dataset.wish);
+      waShare(wishText(b));
+      const done = store.get("wished", []), k = wishKey(b);
+      if (done.includes(k)) return;
+      store.set("wished", [...done, k]);
+      try { const r = await (await fetch(`https://abacus.jasoncameron.dev/hit/${k}`)).json(); wishCounts[b.id] = r.value; } catch { wishCounts[b.id] = (wishCounts[b.id] || 0) + 1; }
+      const el = $(`[data-wc="${b.id}"]`); if (el) el.textContent = `💐 ${num(wishCounts[b.id])} ${t("bd_wished")}`;
+    });
+    today.forEach(async ({ b }) => {
+      if (wishCounts[b.id] != null) return;
+      try { const r = await (await fetch(`https://abacus.jasoncameron.dev/get/${wishKey(b)}`)).json(); wishCounts[b.id] = r.value || 0; } catch { wishCounts[b.id] = 0; }
+      const el = $(`[data-wc="${b.id}"]`); if (el && wishCounts[b.id]) el.textContent = `💐 ${num(wishCounts[b.id])} ${t("bd_wished")}`;
+    });
+  }
+  function confetti(host) {
+    if (!host || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const layer = document.createElement("div"); layer.className = "confetti";
+    const colors = ["#F59E0B", "#EF4444", "#10B981", "#3B82F6", "#A855F7", "#EC4899"];
+    layer.innerHTML = Array.from({ length: 60 }, (_, i) =>
+      `<i style="left:${Math.random() * 100}%;background:${colors[i % colors.length]};animation-delay:${(Math.random() * 1.2).toFixed(2)}s;animation-duration:${(2.2 + Math.random() * 1.8).toFixed(2)}s;transform:rotate(${Math.round(Math.random() * 360)}deg)"></i>`).join("");
+    host.style.position = "relative"; host.appendChild(layer);
+    setTimeout(() => layer.remove(), 5000);
   }
 
   /* ---------------- Entertainment & Talent (मनोरंजन व कलागुण) ---------------- */
@@ -829,6 +895,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
       { i: { title: { mr: "ग्राम आपत्कालीन निधी", en: "Village Emergency Fund" }, desc: { mr: FUND.desc.mr + " देणगी मदत निधी QR UPI", en: FUND.desc.en + " donate donation help QR UPI" } }, sec: "fund", lbl: "nav_fund" },
       ...TALENT.map(x => ({ i: { title: x.title, desc: { mr: L(x.author) + " " + (x.text?.mr || ""), en: (x.author?.en || "") + " " + (x.text?.en || "") } }, sec: "talent", lbl: "nav_talent" })),
       { i: { title: { mr: "प्रश्नमंजुषा, कोडे, म्हण, विनोद", en: "Quiz, riddles, proverbs, jokes" }, desc: { mr: "मनोरंजन कलागुण कविता", en: "entertainment fun talent poem" } }, sec: "talent", lbl: "nav_talent" },
+      ...BIRTHDAYS.map(b => ({ i: { title: { mr: "🎂 " + b.name.mr, en: "🎂 " + b.name.en }, desc: { mr: "वाढदिवस", en: "birthday" } }, sec: "birthdays", lbl: "bd_title" })),
       { i: { title: { mr: "वेबसाइटविषयी — विक्रांत कल्याण जाधव", en: "About this website — Vikrant Kalyan Jadhav" }, desc: ABOUT.bio[0] }, sec: "about", lbl: "about_title" }
     ];
   }
@@ -863,7 +930,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     document.title = `${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`;
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu();
-    renderHistory(); renderLife(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderFund(); renderContact(); renderAbout();
+    renderHistory(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderFund(); renderContact(); renderAbout();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
     $("#fact").textContent = L(FACTS[factIdx % FACTS.length]);

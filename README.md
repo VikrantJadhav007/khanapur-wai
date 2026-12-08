@@ -73,6 +73,11 @@ The QR code is `images/VillageEmergencyFund_QR.jpeg`. To move the fund to a comm
 - **Likes:** like counts are shared across all visitors, using the same free counter as the visitor count.
 - **Daily fun:** the thought, riddle, proverb and joke change each day, from `FUN` in `js/data.js`. Quiz questions are in `QUIZ`. Add more items to any of these lists.
 
+## Birthday wishes corner (वाढदिवस शुभेच्छा)
+- **Adding a birthday:** people request it with the "वाढदिवस नोंदवा" button, which opens WhatsApp to the admin. Add each one to `BIRTHDAYS` in `js/data.js` with `date: "MM-DD"`. Photos are optional; put them in `images/birthdays/`.
+- **What visitors see:** on the day, the person's card appears with confetti and in the news ticker. Visitors can send wishes on WhatsApp, and the "💐 N people sent wishes" count is shared across visitors. Birthdays in the next 7 days are listed as upcoming.
+- **Privacy:** only the day and month are shown. Add a birthday only with the person's or family's consent.
+
 ## Image credits
 - `images/shivaji-maharaj.jpg`: portrait of Chhatrapati Shivaji Maharaj, c. 1680s, British Museum. Public domain, via Wikimedia Commons (`Shivaji_British_Museum.jpg`). Cropped for the site.
 - `images/gallery/sahyadri-dongar.jpg`: "Sahyadri Hills" (Mahabaleshwar, Satara) by Sonu Singh Bhati, CC BY-SA 4.0, via Wikimedia Commons. Cropped.

@@ -49,7 +49,9 @@ const I18N = {
     install: "ॲप इंस्टॉल करा", footer_made: "गावकऱ्यांनी गावकऱ्यांसाठी ❤️ बनवलेले",
     rights: "सर्व हक्क राखीव.", designed_by: "संकल्पना व निर्मिती:",
     visitors: "भेट देणारे", visitors_total: "एकूण भेट देणारे",
-    about_title: "वेबसाइटविषयी — संकल्पना व निर्मिती", nav_talent: "कलागुण", talent_title: "मनोरंजन व कलागुण", talent_sub: "गावकऱ्यांच्या कविता, लेख, चित्रं व उपक्रम — आणि रोजचा विरंगुळा", talent_heading: "गावचे कलागुण", fun_heading: "आजचा विरंगुळा",
+    about_title: "वेबसाइटविषयी — संकल्पना व निर्मिती", nav_talent: "कलागुण", bd_title: "वाढदिवस शुभेच्छा", bd_today: "आज वाढदिवस", bd_wish_line: "वाढदिवसाच्या हार्दिक शुभेच्छा! उत्तम आरोग्य, सुख व यश लाभो! 🙏", bd_send: "शुभेच्छा पाठवा", bd_wished: "जणांनी शुभेच्छा दिल्या", bd_upcoming: "येत्या आठवड्यातील वाढदिवस", bd_none_today: "आज कोणाचाही वाढदिवस नोंदलेला नाही. तुमच्या घरच्यांचा वाढदिवस जोडा आणि संपूर्ण गावाकडून शुभेच्छा मिळवा!", bd_add: "वाढदिवस नोंदवा",
+    bd_rules: "फक्त स्वतःच्या किंवा घरच्यांच्या संमतीने नोंदवा. फक्त दिवस व महिना दाखवला जातो; जन्मवर्ष किंवा वय नाही.",
+    bd_form: "🎂 वाढदिवस नोंदणी — खानापूर वेबसाइट\n👤 नाव: \n📅 वाढदिवस (दिवस व महिना): \n✨ विशेष (उदा. ५० वा वाढदिवस) — ऐच्छिक: \n💐 शुभेच्छुक (उदा. जाधव परिवार) — ऐच्छिक: \n📷 फोटो (ऐच्छिक) सोबत पाठवा\n\n✅ हा वाढदिवस वेबसाइटवर दाखवण्यास संबंधित व्यक्तीची / कुटुंबाची संमती आहे.", talent_title: "मनोरंजन व कलागुण", talent_sub: "वाढदिवस शुभेच्छा, गावकऱ्यांच्या कविता, लेख, चित्रं व उपक्रम — आणि रोजचा विरंगुळा", talent_heading: "गावचे कलागुण", fun_heading: "आजचा विरंगुळा",
     sample: "नमुना", read_more: "पूर्ण वाचा", liked_already: "तुम्ही आधीच पसंती दिली आहे", talent_invite: "तुमची कला इथे झळकू द्या!", talent_invite_sub: "कविता, लेख, चित्र, फोटो, गाणे, व्हिडिओ किंवा एखादा छान उपक्रम — WhatsApp वर पाठवा. निवडक साहित्य येथे प्रसिद्ध केले जाईल.", talent_send: "तुमची कला पाठवा",
     talent_rules: "प्रसिद्धीपूर्वी साहित्य तपासले जाईल. स्वतःचेच साहित्य पाठवा; १८ वर्षांखालील मुलांसाठी पालकांची परवानगी आवश्यक.",
     talent_form: "🎭 कलागुण — माझे साहित्य\n👤 नाव: \n🎂 वय / इयत्ता: \n📂 प्रकार (कविता / लेख / चित्र / फोटो / व्हिडिओ / उपक्रम): \n📝 शीर्षक: \n✍️ कविता किंवा लेख येथे लिहा, किंवा चित्र / फोटो / व्हिडिओ लिंक पाठवा:\n\n✅ हे माझे स्वतःचे साहित्य आहे व ते वेबसाइटवर प्रसिद्ध करण्यास माझी (लहान मुलांसाठी पालकांची) परवानगी आहे.",
@@ -120,7 +122,9 @@ const I18N = {
     install: "Install App", footer_made: "Made with ❤️ by villagers, for villagers",
     rights: "All rights reserved.", designed_by: "Designed & developed by",
     visitors: "Visitors", visitors_total: "Total visitors",
-    about_title: "About this Website", nav_talent: "Talent", talent_title: "Entertainment & Talent", talent_sub: "Poems, blogs, art and activities by villagers — plus your daily dose of fun", talent_heading: "Village Talent", fun_heading: "Daily Fun",
+    about_title: "About this Website", nav_talent: "Talent", bd_title: "Birthday Wishes", bd_today: "Birthdays today", bd_wish_line: "Many happy returns of the day! Wishing you good health, happiness and success! 🙏", bd_send: "Send wishes", bd_wished: "people sent wishes", bd_upcoming: "Birthdays this week", bd_none_today: "No birthdays listed for today. Add your family's birthdays and get wishes from the whole village!", bd_add: "Add a birthday",
+    bd_rules: "Add only with the person's or family's consent. Only the day and month are shown, never the year or age.",
+    bd_form: "🎂 Birthday listing — Khanapur website\n👤 Name: \n📅 Birthday (day & month): \n✨ Special (e.g. 50th birthday), optional: \n💐 Wishes from (e.g. Jadhav family), optional: \n📷 Photo (optional): send it along\n\n✅ The person / family agrees to show this birthday on the website.", talent_title: "Entertainment & Talent", talent_sub: "Birthday wishes, poems, blogs, art and activities by villagers — plus your daily dose of fun", talent_heading: "Village Talent", fun_heading: "Daily Fun",
     sample: "Sample", read_more: "Read more", liked_already: "You have already liked this", talent_invite: "Let your talent shine here!", talent_invite_sub: "A poem, blog, drawing, photo, song, video or a great activity: send it on WhatsApp. Selected work will be published here.", talent_send: "Send your work",
     talent_rules: "Work is checked before publishing. Send only your own work; under-18s need a parent's permission.",
     talent_form: "🎭 Village Talent — my work\n👤 Name: \n🎂 Age / Std.: \n📂 Type (poem / blog / drawing / photo / video / activity): \n📝 Title: \n✍️ Write your poem or blog here, or send the drawing / photo / video link:\n\n✅ This is my own work and I (or my parent, for children) allow it to be published on the website.",
@@ -227,6 +231,14 @@ const TALENT = [
     author: { mr: "खानापूर वेबसाइट", en: "Khanapur Website" },
     text: { mr: "पहाटे मंदिरातल्या घंटेच्या नादानं गाव हळूहळू जागं होतं. अंगणात सडा-रांगोळी, गोठ्यात गाई-म्हशींची हालचाल आणि चुलीवरच्या चहाचा सुगंध — शहरातल्या गजराच्या घड्याळापेक्षा हा गजर कितीतरी गोड.\n\nसूर्य सह्याद्रीच्या डोंगरामागून डोकावतो तेव्हा शेतकरी बैलजोडी घेऊन शिवाराकडे निघालेले असतात. शाळेची घंटा वाजण्याआधी मुलांचा गलका, पारावरच्या आजोबांच्या गप्पा आणि दूधवाल्याची सायकलची घंटी — गावाची सकाळ म्हणजे एक जिवंत गाणंच.\n\nकामानिमित्त गावाबाहेर राहणाऱ्या प्रत्येक खानापूरकराच्या मनात ही सकाळ कायम जपलेली असते. तुमच्या आठवणीतली गावाकडची सकाळ कशी होती? तुमचा लेख आम्हाला नक्की पाठवा!",
             en: "At dawn, the village slowly wakes to the sound of the temple bell. Courtyards are swept and decorated with rangoli, cattle stir in the sheds and the smell of tea rises from the stove. It is a far sweeter alarm than any clock in the city.\n\nWhen the sun peeps over the Sahyadri hills, farmers are already heading to the fields with their bullocks. Children chatter before the school bell, elders talk under the banyan tree and the milkman's cycle bell rings. A village morning is a living song.\n\nEvery Khanapur person who lives away for work carries this morning in their heart. What was a village morning like in your memory? Do send us your story!" } }
+];
+
+/* ---------- Birthday wishes corner (वाढदिवस शुभेच्छा) ----------
+   Add only when the person (or their family) asks. Shown every year on that day; no year or age is shown.
+   { id: "bd-unique", date: "MM-DD", name: { mr, en }, photo: "images/birthdays/….jpg" (optional),
+     note: { mr, en } (optional, e.g. { mr: "५० वा वाढदिवस", en: "50th birthday" }),
+     from: { mr, en } (optional, e.g. { mr: "शुभेच्छुक: जाधव परिवार", en: "From: Jadhav family" }) } */
+const BIRTHDAYS = [
 ];
 
 /* ---------- Daily fun (आजचा विरंगुळा): one of each is shown per day ---------- */
