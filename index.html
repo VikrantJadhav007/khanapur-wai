@@ -120,6 +120,9 @@
   <div class="ticker-track"><div class="ticker-move" id="ticker"></div></div>
 </div>
 
+<!-- ===== Water / power notices (shown only when there is a notice) ===== -->
+<section class="container notice-strip" id="noticeStrip" hidden></section>
+
 <!-- ===== Quick tiles ===== -->
 <section class="container quick">
   <a href="#updates" class="tile t1"><span>📰</span><b data-i18n="nav_updates"></b></a>
@@ -153,9 +156,11 @@
       <h2>📰 <span data-i18n="updates_title"></span></h2>
       <p data-i18n="updates_sub"></p>
     </div>
+    <div class="tributes" id="tributeBox" hidden></div>
     <div class="filters" id="updateFilters"></div>
     <div class="grid cards" id="updateList"></div>
-    <div class="center"><button class="btn btn-outline" data-wa-form="news">✍️ <span data-i18n="send_news"></span></button></div>
+    <div class="center"><button class="btn btn-outline" data-wa-form="news">✍️ <span data-i18n="send_news"></span></button>
+      <button class="btn btn-outline" id="tributeSend">🙏 <span data-i18n="tribute_send"></span></button></div>
   </div>
 </section>
 
@@ -296,6 +301,13 @@
     </div>
     <div class="grid ads" id="adList"></div>
     <div class="center"><button class="btn btn-primary" data-wa-form="ad">➕ <span data-i18n="post_ad"></span></button></div>
+    <div class="bazar" id="bazar">
+      <h3 class="sub-h">🛒 <span data-i18n="bazar_title"></span></h3>
+      <p class="muted bazar-sub" data-i18n="bazar_sub"></p>
+      <div class="talent-tabs" id="bazarTabs"></div>
+      <div class="bazar-grid" id="bazarList"></div>
+      <div class="center"><button class="btn btn-primary" id="bazarPost">🛒 <span data-i18n="bazar_post"></span></button></div>
+    </div>
   </div>
 </section>
 
@@ -325,6 +337,7 @@
     <div class="section-head"><h2>☎️ <span data-i18n="contact_title"></span></h2></div>
     <h3 class="sub-h">🚨 <span data-i18n="emergency"></span></h3>
     <div class="emergency" id="emergency"></div>
+    <div class="card utility" id="utilityBox"></div>
     <div class="three-col">
       <div class="card">
         <h3>🏛️ <span data-i18n="panchayat"></span></h3>

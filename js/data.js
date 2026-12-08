@@ -49,7 +49,13 @@ const I18N = {
     install: "ॲप इंस्टॉल करा", footer_made: "गावकऱ्यांनी गावकऱ्यांसाठी ❤️ बनवलेले",
     rights: "सर्व हक्क राखीव.", designed_by: "संकल्पना व निर्मिती:",
     visitors: "भेट देणारे", visitors_total: "एकूण भेट देणारे",
-    about_title: "वेबसाइटविषयी — संकल्पना व निर्मिती", nav_talent: "कलागुण", bd_title: "वाढदिवस शुभेच्छा", bd_today: "आज वाढदिवस", bd_wish_line: "वाढदिवसाच्या हार्दिक शुभेच्छा! उत्तम आरोग्य, सुख व यश लाभो! 🙏", bd_send: "शुभेच्छा पाठवा", bd_wished: "जणांनी शुभेच्छा दिल्या", bd_upcoming: "येत्या आठवड्यातील वाढदिवस", bd_none_today: "आज कोणाचाही वाढदिवस नोंदलेला नाही. तुमच्या घरच्यांचा वाढदिवस जोडा आणि संपूर्ण गावाकडून शुभेच्छा मिळवा!", bd_add: "वाढदिवस नोंदवा", bd_direct: "शुभेच्छा थेट त्यांच्या WhatsApp वर जातील", bd_group: "ग्रुपमध्ये शेअर करा",
+    about_title: "वेबसाइटविषयी — संकल्पना व निर्मिती", nav_talent: "कलागुण", today: "आज", days_ago: "दिवसांपूर्वी", villagers: "ग्रामस्थ",
+    notices_today: "महत्त्वाच्या सूचना", water_today: "आज पाणीपुरवठा", utility_title: "पाणीपुरवठा व वीज", water_schedule: "पाणीपुरवठा वेळापत्रक", water_none: "वेळापत्रक लवकरच येथे दिले जाईल.", current_alerts: "चालू सूचना", no_alerts: "सध्या कोणतीही सूचना नाही", msedcl_complaint: "वीज तक्रार", notice_send: "सूचना कळवा",
+    notice_form: "📢 पाणी / वीज सूचना — खानापूर वेबसाइट\n⚡/💧 प्रकार (वीज / पाणी / इतर): \n📅 तारीख: \n⏰ वेळ (पासून - पर्यंत): \n📍 भाग: \n📝 सूचना: \n🏢 कोणाकडून (उदा. महावितरण / ग्रामपंचायत): ",
+    tribute_head: "भावपूर्ण श्रद्धांजली", tribute_died: "निधन", tribute_offer: "श्रद्धांजली अर्पण करा", tribute_count: "जणांनी श्रद्धांजली वाहिली", tribute_thanks: "आपली श्रद्धांजली नोंदवली गेली", tribute_done: "आपण आधीच श्रद्धांजली वाहिली आहे", tribute_send: "श्रद्धांजली कळवा",
+    tribute_form: "🙏 श्रद्धांजली — खानापूर वेबसाइट\n👤 नाव: \n📅 निधन दिनांक: \n🪔 विधी (दशक्रिया / तेरावा इ.) — दिनांक, वेळ, ठिकाण: \n👨‍👩‍👧 शोकाकुल परिवार: \n📷 फोटो (ऐच्छिक) सोबत पाठवा\n\n✅ कुटुंबाच्या संमतीने पाठवत आहे.",
+    bazar_title: "गाव बाजार", bazar_sub: "खरेदी, विक्री व भाड्याने — गावकऱ्यांसाठी मोफत जाहिरात (३० दिवस)", bazar_empty: "सध्या कोणतीही जाहिरात नाही. जनावरे, वाहने, बियाणे-चारा, घर-जमीन — तुमची जाहिरात मोफत द्या!", bazar_post: "मोफत जाहिरात द्या", bazar_enquiry: "आपली जाहिरात खानापूर वेबसाइटवर पाहिली. अधिक माहिती हवी आहे.",
+    bazar_form: "🛒 गाव बाजार जाहिरात — खानापूर वेबसाइट\n📂 प्रकार (विक्री / खरेदी हवी / भाड्याने): \n🏷️ वर्ग (जनावरे / वाहने-अवजारे / बियाणे-खते-चारा / घर-जमीन / इतर): \n📝 काय आहे: \n💰 किंमत: \n📍 ठिकाण: \n📱 संपर्क नंबर: \n📷 फोटो (ऐच्छिक) सोबत पाठवा\n\n(जाहिरात ३० दिवस दिसेल)", bd_title: "वाढदिवस शुभेच्छा", bd_today: "आज वाढदिवस", bd_wish_line: "वाढदिवसाच्या हार्दिक शुभेच्छा! उत्तम आरोग्य, सुख व यश लाभो! 🙏", bd_send: "शुभेच्छा पाठवा", bd_wished: "जणांनी शुभेच्छा दिल्या", bd_upcoming: "येत्या आठवड्यातील वाढदिवस", bd_none_today: "आज कोणाचाही वाढदिवस नोंदलेला नाही. तुमच्या घरच्यांचा वाढदिवस जोडा आणि संपूर्ण गावाकडून शुभेच्छा मिळवा!", bd_add: "वाढदिवस नोंदवा", bd_direct: "शुभेच्छा थेट त्यांच्या WhatsApp वर जातील", bd_group: "ग्रुपमध्ये शेअर करा",
     bd_rules: "फक्त स्वतःच्या किंवा घरच्यांच्या संमतीने नोंदवा. फक्त दिवस व महिना दाखवला जातो; जन्मवर्ष किंवा वय नाही.",
     bd_form: "🎂 वाढदिवस नोंदणी — खानापूर वेबसाइट\n👤 नाव: \n📅 वाढदिवस (दिवस व महिना): \n✨ विशेष (उदा. ५० वा वाढदिवस) — ऐच्छिक: \n💐 शुभेच्छुक (उदा. जाधव परिवार) — ऐच्छिक: \n📱 WhatsApp नंबर (गावकऱ्यांच्या शुभेच्छा थेट मिळण्यासाठी) — ऐच्छिक: \n📷 फोटो (ऐच्छिक) सोबत पाठवा\n\n✅ हा वाढदिवस वेबसाइटवर दाखवण्यास संबंधित व्यक्तीची / कुटुंबाची संमती आहे.", talent_title: "मनोरंजन व कलागुण", talent_sub: "वाढदिवस शुभेच्छा, गावकऱ्यांच्या कविता, लेख, चित्रं व उपक्रम — आणि रोजचा विरंगुळा", talent_heading: "गावचे कलागुण", fun_heading: "आजचा विरंगुळा",
     sample: "नमुना", read_more: "पूर्ण वाचा", liked_already: "तुम्ही आधीच पसंती दिली आहे", talent_invite: "तुमची कला इथे झळकू द्या!", talent_invite_sub: "कविता, लेख, चित्र, फोटो, गाणे, व्हिडिओ किंवा एखादा छान उपक्रम — WhatsApp वर पाठवा. निवडक साहित्य येथे प्रसिद्ध केले जाईल.", talent_send: "तुमची कला पाठवा",
@@ -122,7 +128,13 @@ const I18N = {
     install: "Install App", footer_made: "Made with ❤️ by villagers, for villagers",
     rights: "All rights reserved.", designed_by: "Designed & developed by",
     visitors: "Visitors", visitors_total: "Total visitors",
-    about_title: "About this Website", nav_talent: "Talent", bd_title: "Birthday Wishes", bd_today: "Birthdays today", bd_wish_line: "Many happy returns of the day! Wishing you good health, happiness and success! 🙏", bd_send: "Send wishes", bd_wished: "people sent wishes", bd_upcoming: "Birthdays this week", bd_none_today: "No birthdays listed for today. Add your family's birthdays and get wishes from the whole village!", bd_add: "Add a birthday", bd_direct: "Wishes go straight to their WhatsApp", bd_group: "Share in a group",
+    about_title: "About this Website", nav_talent: "Talent", today: "Today", days_ago: "days ago", villagers: "villagers",
+    notices_today: "Important notices", water_today: "Water supply today", utility_title: "Water supply & power", water_schedule: "Water supply schedule", water_none: "The schedule will be posted here soon.", current_alerts: "Current notices", no_alerts: "No notices right now", msedcl_complaint: "Power complaint", notice_send: "Report a notice",
+    notice_form: "📢 Water / power notice — Khanapur website\n⚡/💧 Type (power / water / other): \n📅 Date: \n⏰ Time (from - to): \n📍 Area: \n📝 Notice: \n🏢 From (e.g. MSEDCL / Gram Panchayat): ",
+    tribute_head: "Heartfelt tribute", tribute_died: "Passed away", tribute_offer: "Offer tribute", tribute_count: "people paid tribute", tribute_thanks: "Your tribute has been recorded", tribute_done: "You have already paid tribute", tribute_send: "Report a tribute",
+    tribute_form: "🙏 Tribute — Khanapur website\n👤 Name: \n📅 Date of passing: \n🪔 Rites (Dashkriya / Terava etc.) — date, time, place: \n👨‍👩‍👧 Family: \n📷 Photo (optional): send it along\n\n✅ Sent with the family's consent.",
+    bazar_title: "Village Market", bazar_sub: "Buy, sell and rent — free ads for villagers (30 days)", bazar_empty: "No ads right now. Livestock, vehicles, seeds and fodder, house or land — post your ad free!", bazar_post: "Post a free ad", bazar_enquiry: "I saw your ad on the Khanapur website. I'd like more details.",
+    bazar_form: "🛒 Village Market ad — Khanapur website\n📂 Type (for sale / wanted / for rent): \n🏷️ Category (livestock / vehicles-tools / seeds-fertiliser-fodder / house-land / other): \n📝 What is it: \n💰 Price: \n📍 Place: \n📱 Contact number: \n📷 Photo (optional): send it along\n\n(The ad shows for 30 days)", bd_title: "Birthday Wishes", bd_today: "Birthdays today", bd_wish_line: "Many happy returns of the day! Wishing you good health, happiness and success! 🙏", bd_send: "Send wishes", bd_wished: "people sent wishes", bd_upcoming: "Birthdays this week", bd_none_today: "No birthdays listed for today. Add your family's birthdays and get wishes from the whole village!", bd_add: "Add a birthday", bd_direct: "Wishes go straight to their WhatsApp", bd_group: "Share in a group",
     bd_rules: "Add only with the person's or family's consent. Only the day and month are shown, never the year or age.",
     bd_form: "🎂 Birthday listing — Khanapur website\n👤 Name: \n📅 Birthday (day & month): \n✨ Special (e.g. 50th birthday), optional: \n💐 Wishes from (e.g. Jadhav family), optional: \n📱 WhatsApp number (to receive wishes directly), optional: \n📷 Photo (optional): send it along\n\n✅ The person / family agrees to show this birthday on the website.", talent_title: "Entertainment & Talent", talent_sub: "Birthday wishes, poems, blogs, art and activities by villagers — plus your daily dose of fun", talent_heading: "Village Talent", fun_heading: "Daily Fun",
     sample: "Sample", read_more: "Read more", liked_already: "You have already liked this", talent_invite: "Let your talent shine here!", talent_invite_sub: "A poem, blog, drawing, photo, song, video or a great activity: send it on WhatsApp. Selected work will be published here.", talent_send: "Send your work",
@@ -231,6 +243,38 @@ const TALENT = [
     author: { mr: "खानापूर वेबसाइट", en: "Khanapur Website" },
     text: { mr: "पहाटे मंदिरातल्या घंटेच्या नादानं गाव हळूहळू जागं होतं. अंगणात सडा-रांगोळी, गोठ्यात गाई-म्हशींची हालचाल आणि चुलीवरच्या चहाचा सुगंध — शहरातल्या गजराच्या घड्याळापेक्षा हा गजर कितीतरी गोड.\n\nसूर्य सह्याद्रीच्या डोंगरामागून डोकावतो तेव्हा शेतकरी बैलजोडी घेऊन शिवाराकडे निघालेले असतात. शाळेची घंटा वाजण्याआधी मुलांचा गलका, पारावरच्या आजोबांच्या गप्पा आणि दूधवाल्याची सायकलची घंटी — गावाची सकाळ म्हणजे एक जिवंत गाणंच.\n\nकामानिमित्त गावाबाहेर राहणाऱ्या प्रत्येक खानापूरकराच्या मनात ही सकाळ कायम जपलेली असते. तुमच्या आठवणीतली गावाकडची सकाळ कशी होती? तुमचा लेख आम्हाला नक्की पाठवा!",
             en: "At dawn, the village slowly wakes to the sound of the temple bell. Courtyards are swept and decorated with rangoli, cattle stir in the sheds and the smell of tea rises from the stove. It is a far sweeter alarm than any clock in the city.\n\nWhen the sun peeps over the Sahyadri hills, farmers are already heading to the fields with their bullocks. Children chatter before the school bell, elders talk under the banyan tree and the milkman's cycle bell rings. A village morning is a living song.\n\nEvery Khanapur person who lives away for work carries this morning in their heart. What was a village morning like in your memory? Do send us your story!" } }
+];
+
+/* ---------- Water supply & power notices (पाणीपुरवठा व वीज सूचना) ----------
+   water: regular supply times. days: list of weekdays (0=Sun … 6=Sat); leave it out for daily.
+     { area: { mr: "मुख्य गाव", en: "Main village" }, from: "07:00", to: "08:00" }
+   alerts: one-off notices, shown from the day before until the end date.
+     { type: "power" | "water" | "other", date: "YYYY-MM-DD", until: "YYYY-MM-DD" (optional),
+       from: "09:00", to: "14:00" (optional), text: { mr, en }, by: { mr: "महावितरण", en: "MSEDCL" } (optional) } */
+const NOTICES = {
+  water: [
+    // TODO: add the real supply schedule, e.g.
+    // { area: { mr: "मुख्य गाव", en: "Main village" }, from: "07:00", to: "08:00" },
+  ],
+  alerts: [
+  ]
+};
+
+/* ---------- Tributes (श्रद्धांजली) ----------
+   Add only at the family's request. Shown for `days` days (default 30) after `date`.
+   { id: "tr-unique", name: { mr, en }, date: "YYYY-MM-DD", photo: "images/tributes/….jpg" (optional),
+     text: { mr, en } (optional short note), family: { mr, en } (optional, e.g. "शोकाकुल: जाधव परिवार"),
+     rites: [ { label: { mr: "दशक्रिया विधी", en: "Dashkriya" }, date: "YYYY-MM-DD", time: "10:00", place: { mr, en } } ] } */
+const TRIBUTES = [
+];
+
+/* ---------- Village marketplace (गाव बाजार) ----------
+   Free buy / sell / rent ads from villagers. Each ad hides itself after `days` days (default 30).
+   { id: "bz-unique", kind: "sell" | "buy" | "rent", cat: "animals" | "vehicles" | "farm" | "property" | "other",
+     title: { mr, en }, desc: { mr, en }, price: 45000 (optional), priceNote: { mr: "चर्चा करून", en: "negotiable" } (optional),
+     place: { mr, en } (optional), phone: "91XXXXXXXXXX", date: "YYYY-MM-DD", image: "images/bazar/….jpg" (optional) }
+   Marathi-only text is fine: English view falls back to Marathi. */
+const BAZAR = [
 ];
 
 /* ---------- Birthday wishes corner (वाढदिवस शुभेच्छा) ----------

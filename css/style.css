@@ -682,3 +682,53 @@ input:focus, textarea:focus { outline: none; border-color: var(--saffron); }
 .bd-card .bd-group { align-self: center; font-size: .85rem; }
 .bd-direct { color: #15803D; font-weight: 700; font-size: .78rem; }
 .bd-card .bd-group { align-self: center; font-size: .85rem; }
+/* Water & power notices */
+.notice-strip { margin-top: 1.2rem; display: grid; gap: .5rem; padding: 1rem 1.2rem; border-radius: var(--radius); background: #FFFBEB; border: 1px solid #FCD34D; box-shadow: var(--shadow); }
+[data-theme="dark"] .notice-strip { background: var(--card); }
+.nt-head { font-weight: 800; color: #92400E; }
+[data-theme="dark"] .nt-head { color: var(--gold); }
+.nt-item { display: flex; gap: .6rem; align-items: flex-start; padding: .5rem .7rem; border-radius: 10px; background: var(--card); border-left: 4px solid #F59E0B; }
+.nt-item.nt-power { border-left-color: #EAB308; }
+.nt-item.nt-water { border-left-color: #0EA5E9; }
+.nt-ic { font-size: 1.3rem; line-height: 1.2; }
+.card.utility { margin: 1.2rem 0; }
+.ut-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: .6rem 0 1rem; }
+.ut-list { list-style: none; padding: 0; margin: .4rem 0 0; display: grid; gap: .4rem; }
+.ut-list li { display: flex; justify-content: space-between; gap: .6rem; padding: .45rem .7rem; border-radius: 10px; background: var(--bg-alt); }
+.ut-list b { white-space: nowrap; }
+@media (max-width: 720px) { .ut-grid { grid-template-columns: 1fr; } }
+
+/* Tributes */
+.tributes { display: grid; gap: 1rem; margin-bottom: 1.4rem; }
+.tribute { display: grid; grid-template-columns: 130px 1fr; gap: 1.2rem; align-items: center; padding: 1.2rem 1.4rem; border-radius: var(--radius);
+  background: linear-gradient(135deg, #1F2937, #374151); color: #F3F4F6; box-shadow: var(--shadow); border: 1px solid #4B5563; }
+.tr-photo { width: 130px; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; display: grid; place-items: center; font-size: 3.4rem; background: #111827;
+  border: 3px solid #F5F5F4; outline: 3px dotted #FDBA74; outline-offset: 3px; filter: grayscale(.25); }
+.tr-photo img { width: 100%; height: 100%; object-fit: cover; }
+.tr-body { display: flex; flex-direction: column; gap: .35rem; }
+.tr-head { color: #FDBA74; font-weight: 800; letter-spacing: .5px; }
+.tribute h3 { color: #fff; font-size: 1.4rem; }
+.tr-date { color: #D1D5DB; margin: 0; }
+.tr-rites { list-style: none; padding: 0; margin: .3rem 0; display: grid; gap: .3rem; }
+.tr-rites li { display: flex; flex-wrap: wrap; gap: .2rem .7rem; padding: .4rem .7rem; border-radius: 8px; background: rgba(255,255,255,.08); }
+.tr-family { color: #E5E7EB; font-style: italic; margin: 0; }
+.tr-btn { background: #F59E0B; color: #1F2937; }
+.tr-count { color: #FDBA74; font-weight: 700; align-self: center; }
+@media (max-width: 600px) { .tribute { grid-template-columns: 1fr; justify-items: center; text-align: center; } .tribute .actions { justify-content: center; } }
+
+/* Village marketplace */
+.bazar { margin-top: 2.4rem; }
+.bazar-sub { margin: -.4rem 0 .8rem; }
+.bazar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 1rem; align-items: start; }
+.bz-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem; display: flex; flex-direction: column; gap: .45rem; border-top: 5px solid #16A34A; }
+.bz-card.kind-buy { border-top-color: #2563EB; }
+.bz-card.kind-rent { border-top-color: #9333EA; }
+.bz-meta { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; font-size: .8rem; font-weight: 600; }
+.bz-meta .muted { margin-left: auto; }
+.bz-kind { color: #fff; background: #16A34A; border-radius: 999px; padding: .05rem .6rem; }
+.kind-buy .bz-kind { background: #2563EB; }
+.kind-rent .bz-kind { background: #9333EA; }
+.bz-card h3 { font-size: 1.1rem; }
+.bz-price { font-size: 1.35rem; font-weight: 800; color: #15803D; }
+.bz-price small { font-size: .8rem; color: var(--muted); font-weight: 600; }
+.bz-empty { grid-column: 1 / -1; margin: 0; padding: 1.2rem; border-radius: var(--radius); background: var(--card); border: 2px dashed #86EFAC; color: var(--muted); text-align: center; }

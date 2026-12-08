@@ -426,6 +426,9 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     const items = [...UPDATES.slice(0, 4), ...JOBS.slice(0, 2), ...AGRI.slice(0, 2)];
     let html = items.map(i => `<span>🔸 ${esc(L(i.title))}</span>`).join("");
     const bdays = birthdaysIn(0);
+    const trs = activeTributes(), als = activeAlerts();
+    if (als.length) html = als.map(x => `<span>${alertIcon(x)} ${alertWhen(x)} — ${esc(LM(x.text))}</span>`).join("") + html;
+    if (trs.length) html = `<span>🙏 ${t("tribute_head")}: ${trs.map(x => esc(LM(x.name))).join(", ")}</span>` + html;
     if (bdays.length) html = `<span>🎂 ${t("bd_today")}: ${bdays.map(({ b }) => esc(L(b.name))).join(", ")} — ${t("bd_wish_line")}</span>` + html;
     const nd = nextHaripath();
     if (ymd(nd) === ymd(new Date()))   // Thursday: Haripath leads the ticker
@@ -558,6 +561,134 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
       // refresh every minute so the count grows live as new people visit
       setInterval(async () => { if (!document.hidden) try { showVisits(await read("get"), true); } catch {} }, 60000);
     } catch { /* counter unreachable: keep it hidden */ }
+  }
+
+  /* ---------------- Water & power notices, tributes, village marketplace ---------------- */
+  const LM = (o) => (o && typeof o === "object") ? (o[lang] || o.mr || o.en || "") : (o ?? "");
+  const addDays = (s, n) => { const d = new Date(s + "T00:00:00"); d.setDate(d.getDate() + n); return ymd(d); };
+  const todayStr = () => ymd(new Date());
+  const hm = (s) => { const [h, m] = s.split(":").map(Number); const d = new Date(); d.setHours(h, m, 0, 0); return fmtTime(d); };
+
+  function activeAlerts() {
+    const td = todayStr();
+    return NOTICES.alerts.filter(a => addDays(a.date, -1) <= td && td <= (a.until || a.date))
+      .sort((x, y) => x.date.localeCompare(y.date));
+  }
+  function waterToday() {
+    const wd = new Date().getDay();
+    return NOTICES.water.filter(w => !w.days || w.days.includes(wd));
+  }
+  const alertIcon = (a) => a.type === "power" ? "⚡" : a.type === "water" ? "💧" : "📢";
+  const alertWhen = (a) => {
+    const td = todayStr(), tm = addDays(td, 1);
+    const day = a.date === td || (a.date < td && td <= (a.until || a.date)) ? t("today") : a.date === tm ? t("tomorrow") : fmtDate(a.date);
+    return `${day}${a.from ? `, ${hm(a.from)}${a.to ? ` – ${hm(a.to)}` : ""}` : ""}`;
+  };
+  function renderNotices() {
+    const al = activeAlerts(), wt = waterToday();
+    const strip = $("#noticeStrip");
+    const items = [
+      ...al.map(a => `<div class="nt-item nt-${esc(a.type || "other")}"><span class="nt-ic">${alertIcon(a)}</span><div><b>${alertWhen(a)}</b> — ${esc(LM(a.text))}${a.by ? ` <small>(${esc(LM(a.by))})</small>` : ""}</div></div>`),
+      ...(wt.length ? [`<div class="nt-item nt-water"><span class="nt-ic">💧</span><div><b>${t("water_today")}:</b> ${wt.map(w => `${esc(LM(w.area))} ${hm(w.from)}${w.to ? `–${hm(w.to)}` : ""}`).join(" • ")}</div></div>`] : [])
+    ];
+    strip.hidden = !items.length;
+    strip.innerHTML = items.length ? `<div class="nt-head">📢 ${t("notices_today")}</div>${items.join("")}` : "";
+
+    $("#utilityBox").innerHTML = `
+      <h3>💧⚡ ${t("utility_title")}</h3>
+      <div class="ut-grid">
+        <div><h4>💧 ${t("water_schedule")}</h4>
+          ${NOTICES.water.length ? `<ul class="ut-list">${NOTICES.water.map(w => `<li><span>${esc(LM(w.area))}${w.days ? ` <small class="muted">(${w.days.map(d => new Date(2024, 0, 7 + d).toLocaleDateString(locale(), { weekday: "short" })).join(", ")})</small>` : ""}</span><b>${hm(w.from)}${w.to ? ` – ${hm(w.to)}` : ""}</b></li>`).join("")}</ul>`
+            : `<p class="muted">${t("water_none")}</p>`}</div>
+        <div><h4>📢 ${t("current_alerts")}</h4>
+          ${al.length ? `<ul class="ut-list">${al.map(a => `<li><span>${alertIcon(a)} ${esc(LM(a.text))}</span><b>${alertWhen(a)}</b></li>`).join("")}</ul>` : `<p class="muted">✅ ${t("no_alerts")}</p>`}</div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-outline btn-sm" href="tel:1912">⚡ ${t("msedcl_complaint")}: 1912</a>
+        <button class="btn btn-primary btn-sm" id="noticeSend">📝 ${t("notice_send")}</button>
+      </div>`;
+    $("#noticeSend").onclick = () => window.open(`https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(t("notice_form"))}`, "_blank", "noopener");
+  }
+
+  /* Tributes */
+  const tributeKey = (tr) => { const vc = CONFIG.visitCounter || {}; return `${vc.namespace || "khanapur-wai"}/tribute-${tr.id}${location.hostname === vc.liveHost ? "" : "-test"}`; };
+  const tributeCounts = {};
+  const activeTributes = () => { const td = todayStr(); return TRIBUTES.filter(tr => tr.date <= td && td <= addDays(tr.date, tr.days || 30)).sort((a, b) => b.date.localeCompare(a.date)); };
+  function renderTributes() {
+    const list = activeTributes(), box = $("#tributeBox");
+    $("#tributeSend").onclick = () => window.open(`https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(t("tribute_form"))}`, "_blank", "noopener");
+    box.hidden = !list.length;
+    box.innerHTML = list.map(tr => `
+      <article class="tribute reveal">
+        <div class="tr-photo">${tr.photo ? `<img src="${esc(tr.photo)}" alt="${esc(LM(tr.name))}" loading="lazy">` : "🪔"}</div>
+        <div class="tr-body">
+          <small class="tr-head">🙏 ${t("tribute_head")} 🙏</small>
+          <h3>${esc(LM(tr.name))}</h3>
+          <p class="tr-date">${t("tribute_died")}: ${fmtDate(tr.date)}</p>
+          ${tr.text ? `<p>${esc(LM(tr.text))}</p>` : ""}
+          ${tr.rites?.length ? `<ul class="tr-rites">${tr.rites.map(r => `<li><b>${esc(LM(r.label))}</b><span>📅 ${fmtDate(r.date)}${r.time ? `, ${hm(r.time)}` : ""}${r.place ? ` • 📍 ${esc(LM(r.place))}` : ""}</span></li>`).join("")}</ul>` : ""}
+          ${tr.family ? `<p class="tr-family">${esc(LM(tr.family))}</p>` : ""}
+          <div class="actions">
+            <button class="btn btn-sm tr-btn" data-tribute="${esc(tr.id)}">🪔 ${t("tribute_offer")}</button>
+            <button class="btn btn-wa btn-sm" data-tribute-share="${esc(tr.id)}">🟢 WhatsApp</button>
+            <small class="tr-count" data-tc="${esc(tr.id)}"></small>
+          </div>
+        </div>
+      </article>`).join("");
+    const showCount = (id) => { const el = $(`[data-tc="${id}"]`); if (el && tributeCounts[id]) el.textContent = `🙏 ${num(tributeCounts[id])} ${t("tribute_count")}`; };
+    list.forEach(async tr => {
+      if (tributeCounts[tr.id] == null) {
+        try { tributeCounts[tr.id] = (await (await fetch(`https://abacus.jasoncameron.dev/get/${tributeKey(tr)}`)).json()).value || 0; } catch { tributeCounts[tr.id] = 0; }
+      }
+      showCount(tr.id);
+    });
+    $$("[data-tribute]").forEach(b => b.onclick = async () => {
+      const tr = TRIBUTES.find(x => x.id === b.dataset.tribute), done = store.get("tributed", []);
+      if (done.includes(tr.id)) return toast("🙏 " + t("tribute_done"));
+      store.set("tributed", [...done, tr.id]); toast("🪔 " + t("tribute_thanks"));
+      try { tributeCounts[tr.id] = (await (await fetch(`https://abacus.jasoncameron.dev/hit/${tributeKey(tr)}`)).json()).value; } catch { tributeCounts[tr.id] = (tributeCounts[tr.id] || 0) + 1; }
+      showCount(tr.id);
+    });
+    $$("[data-tribute-share]").forEach(b => b.onclick = () => {
+      const tr = TRIBUTES.find(x => x.id === b.dataset.tributeShare);
+      waShare(`🙏 *${t("tribute_head")}* 🙏\n🪔 ${LM(tr.name)}\n${t("tribute_died")}: ${fmtDate(tr.date)}${(tr.rites || []).map(r => `\n• ${LM(r.label)}: ${fmtDate(r.date)}${r.time ? `, ${hm(r.time)}` : ""}${r.place ? `, ${LM(r.place)}` : ""}`).join("")}${tr.family ? `\n${LM(tr.family)}` : ""}\n\n— ${L(CONFIG.villageName)} ${t("villagers")}`);
+    });
+  }
+
+  /* Village marketplace */
+  const BZ_CATS = {
+    animals:  { icon: "🐄", mr: "जनावरे", en: "Livestock" },
+    vehicles: { icon: "🚜", mr: "वाहने व अवजारे", en: "Vehicles & tools" },
+    farm:     { icon: "🌱", mr: "बियाणे, खते, चारा", en: "Seeds, fertiliser, fodder" },
+    property: { icon: "🏠", mr: "घर / जमीन", en: "House / land" },
+    other:    { icon: "📦", mr: "इतर", en: "Other" }
+  };
+  const BZ_KIND = { sell: { mr: "विक्री", en: "For sale" }, buy: { mr: "खरेदी हवी", en: "Wanted" }, rent: { mr: "भाड्याने", en: "For rent" } };
+  let bzFilter = "all";
+  const activeBazar = () => { const td = todayStr(); return BAZAR.filter(x => x.date <= td && td <= addDays(x.date, x.days || 30)).sort((a, b) => b.date.localeCompare(a.date)); };
+  function renderBazar() {
+    const all = activeBazar();
+    const cats = ["all", ...Object.keys(BZ_CATS).filter(k => all.some(x => x.cat === k))];
+    $("#bazarTabs").innerHTML = all.length ? cats.map(k => `<button data-bz="${k}" class="${k === bzFilter ? "on" : ""}">${k === "all" ? "✨ " + t("all") : BZ_CATS[k].icon + " " + BZ_CATS[k][lang]}</button>`).join("") : "";
+    const list = all.filter(x => bzFilter === "all" || x.cat === bzFilter);
+    $("#bazarList").innerHTML = list.length ? list.map(x => {
+      const c = BZ_CATS[x.cat] || BZ_CATS.other, ago = -daysUntil(x.date);
+      return `
+      <article class="bz-card kind-${esc(x.kind)} reveal">
+        ${x.image ? `<button class="tl-img" data-tl-img="${esc(x.image)}"><img src="${esc(x.image)}" alt="" loading="lazy"></button>` : ""}
+        <div class="bz-meta"><span class="bz-kind">${BZ_KIND[x.kind]?.[lang] || ""}</span><span>${c.icon} ${c[lang]}</span><span class="muted">${ago <= 0 ? t("today") : `${num(ago)} ${t("days_ago")}`}</span></div>
+        <h3>${esc(LM(x.title))}</h3>
+        ${x.price ? `<div class="bz-price">₹${num(x.price)}${x.priceNote ? ` <small>(${esc(LM(x.priceNote))})</small>` : ""}</div>` : x.priceNote ? `<div class="bz-price"><small>${esc(LM(x.priceNote))}</small></div>` : ""}
+        ${x.desc ? `<p>${esc(LM(x.desc))}</p>` : ""}
+        ${x.place ? `<small class="muted">📍 ${esc(LM(x.place))}</small>` : ""}
+        <div class="actions">
+          <a class="act" href="tel:+${esc(x.phone)}">📞 ${lang === "mr" ? "कॉल" : "Call"}</a>
+          <a class="act wa" target="_blank" rel="noopener" href="https://wa.me/${esc(x.phone)}?text=${encodeURIComponent(`🛒 ${t("bazar_title")}: ${LM(x.title)}\n${t("bazar_enquiry")}`)}">🟢 WhatsApp</a>
+        </div>
+      </article>`; }).join("")
+      : `<p class="bz-empty">🛒 ${t("bazar_empty")}</p>`;
+    $$("#bazarTabs button").forEach(b => b.onclick = () => { bzFilter = b.dataset.bz; renderBazar(); observeReveal(); });
+    $("#bazarPost").onclick = () => window.open(`https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(t("bazar_form"))}`, "_blank", "noopener");
   }
 
   /* ---------------- Birthday wishes corner ---------------- */
@@ -912,6 +1043,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ...TALENT.map(x => ({ i: { title: x.title, desc: { mr: L(x.author) + " " + (x.text?.mr || ""), en: (x.author?.en || "") + " " + (x.text?.en || "") } }, sec: "talent", lbl: "nav_talent" })),
       { i: { title: { mr: "प्रश्नमंजुषा, कोडे, म्हण, विनोद", en: "Quiz, riddles, proverbs, jokes" }, desc: { mr: "मनोरंजन कलागुण कविता", en: "entertainment fun talent poem" } }, sec: "talent", lbl: "nav_talent" },
       ...BIRTHDAYS.map(b => ({ i: { title: { mr: "🎂 " + b.name.mr, en: "🎂 " + b.name.en }, desc: { mr: "वाढदिवस", en: "birthday" } }, sec: "birthdays", lbl: "bd_title" })),
+      ...BAZAR.map(x => ({ i: { title: x.title, desc: x.desc || { mr: "", en: "" } }, sec: "bazar", lbl: "bazar_title" })),
       { i: { title: { mr: "वेबसाइटविषयी — विक्रांत कल्याण जाधव", en: "About this website — Vikrant Kalyan Jadhav" }, desc: ABOUT.bio[0] }, sec: "about", lbl: "about_title" }
     ];
   }
@@ -946,7 +1078,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     document.title = `${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`;
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu();
-    renderHistory(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderFund(); renderContact(); renderAbout();
+    renderHistory(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
     $("#fact").textContent = L(FACTS[factIdx % FACTS.length]);

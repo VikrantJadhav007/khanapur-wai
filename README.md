@@ -78,6 +78,14 @@ The QR code is `images/VillageEmergencyFund_QR.jpeg`. To move the fund to a comm
 - **What visitors see:** on the day, the person's card appears with confetti and in the news ticker. Visitors can send wishes on WhatsApp, and the "💐 N people sent wishes" count is shared across visitors. Birthdays in the next 7 days are listed as upcoming.
 - **Privacy:** only the day and month are shown. Add a birthday only with the person's or family's consent.
 
+## Water & power notices, tributes and village market
+All three are edited in `js/data.js`. The comment above each list explains its fields.
+- **`NOTICES.water`:** the regular water supply times for each area. Today's times appear in the notice strip at the top of the home page and in the "पाणीपुरवठा व वीज" card in the Contact section.
+- **`NOTICES.alerts`:** one-off power, water or other notices. Each shows from the day before its date until its end date, in the top strip, the ticker and the Contact card. Old notices drop off automatically.
+- **`TRIBUTES`:** add only at the family's request. Each shows at the top of Village News for 30 days, with rites, date, time and place. Visitors can tap "श्रद्धांजली अर्पण करा" (a shared count) or share on WhatsApp.
+- **`BAZAR`:** free buy, sell and rent ads from villagers, which hide automatically after 30 days. Ads can be in Marathi only.
+- **How requests arrive:** villagers send notices, tributes and ads through WhatsApp forms that come to the admin number.
+
 ## Image credits
 - `images/shivaji-maharaj.jpg`: portrait of Chhatrapati Shivaji Maharaj, c. 1680s, British Museum. Public domain, via Wikimedia Commons (`Shivaji_British_Museum.jpg`). Cropped for the site.
 - `images/gallery/sahyadri-dongar.jpg`: "Sahyadri Hills" (Mahabaleshwar, Satara) by Sonu Singh Bhati, CC BY-SA 4.0, via Wikimedia Commons. Cropped.
