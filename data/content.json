@@ -1,0 +1,1801 @@
+{
+ "_meta": {
+  "updated": "2026-12-08T13:09:13.566Z",
+  "by": "export-content.js"
+ },
+ "UPDATES": [
+  {
+   "date": "2026-12-07",
+   "tag": "achievement",
+   "highlight": true,
+   "image": "images/March_2026_SSC_Toppers.jpeg",
+   "title": {
+    "mr": "🎉 माध्यमिक विद्यालयाचा SSC निकाल १००% — हार्दिक अभिनंदन!",
+    "en": "🎉 Madhyamik Vidyalaya SSC Result 100% — Congratulations!"
+   },
+   "desc": {
+    "mr": "आपल्या गावातील माध्यमिक विद्यालयाचा इ. १० वी (मार्च २०२६) चा निकाल १००% लागला आहे! गावात प्रथम: कु. क्रांती किरण मंडले (९३.८०%). सर्व गुणवंत व उत्तीर्ण विद्यार्थ्यांचे, शिक्षकवृंदाचे व पालकांचे संपूर्ण ग्रामस्थांतर्फे हार्दिक अभिनंदन व पुढील वाटचालीस मनःपूर्वक शुभेच्छा! गावाची मान अभिमानाने उंचावली आहे.",
+    "en": "Our village Madhyamik Vidyalaya has achieved a 100% result in the Std. 10th (March 2026) SSC exam! Village topper: Kranti Kiran Mandle (93.80%). Heartiest congratulations from all villagers to every student, their teachers and parents, with best wishes for the future. The whole village is proud!"
+   },
+   "toppers": [
+    {
+     "name": {
+      "mr": "कु. क्रांती किरण मंडले",
+      "en": "Kranti Kiran Mandle"
+     },
+     "pct": "93.80",
+     "school": {
+      "mr": "माध्यमिक विद्यालय खानापूर",
+      "en": "Madhyamik Vidyalaya Khanapur"
+     }
+    },
+    {
+     "name": {
+      "mr": "कु. श्रावणी अजित जाधव",
+      "en": "Shravani Ajit Jadhav"
+     },
+     "pct": "89.20",
+     "school": {
+      "mr": "कन्या शाळा वाई",
+      "en": "Kanya Shala Wai"
+     }
+    },
+    {
+     "name": {
+      "mr": "कु. विनय नारायण जाधव",
+      "en": "Vinay Narayan Jadhav"
+     },
+     "pct": "84.60",
+     "school": {
+      "mr": "वाई हायस्कूल वाई",
+      "en": "Wai High School, Wai"
+     }
+    },
+    {
+     "name": {
+      "mr": "कु. शुभम सचिन जाधव",
+      "en": "Shubham Sachin Jadhav"
+     },
+     "pct": "83.00",
+     "school": {
+      "mr": "माध्यमिक विद्यालय खानापूर",
+      "en": "Madhyamik Vidyalaya Khanapur"
+     }
+    },
+    {
+     "name": {
+      "mr": "कु. मानव राजेंद्र सोनवणे",
+      "en": "Manav Rajendra Sonawane"
+     },
+     "pct": "82.60",
+     "school": {
+      "mr": "रमेश गरवारे स्कूल वाई",
+      "en": "Ramesh Garware School, Wai"
+     }
+    },
+    {
+     "name": {
+      "mr": "कु. ओमकार प्रकाश जाधव",
+      "en": "Omkar Prakash Jadhav"
+     },
+     "pct": "81.80",
+     "school": {
+      "mr": "रमेश गरवारे स्कूल वाई",
+      "en": "Ramesh Garware School, Wai"
+     }
+    },
+    {
+     "name": {
+      "mr": "कु. श्रेयस वैभव जाधव",
+      "en": "Shreyas Vaibhav Jadhav"
+     },
+     "pct": "81.80",
+     "school": {
+      "mr": "माध्यमिक विद्यालय खानापूर",
+      "en": "Madhyamik Vidyalaya Khanapur"
+     }
+    },
+    {
+     "name": {
+      "mr": "कु. सुजन अनिल जाधव",
+      "en": "Sujan Anil Jadhav"
+     },
+     "pct": "81.20",
+     "school": {
+      "mr": "रमेश गरवारे स्कूल वाई",
+      "en": "Ramesh Garware School, Wai"
+     }
+    },
+    {
+     "name": {
+      "mr": "कु. दुर्गा नंदकुमार जाधव",
+      "en": "Durga Nandkumar Jadhav"
+     },
+     "pct": "77.80",
+     "school": {
+      "mr": "माध्यमिक विद्यालय खानापूर",
+      "en": "Madhyamik Vidyalaya Khanapur"
+     }
+    },
+    {
+     "name": {
+      "mr": "कु. स्नेहा राजेंद्र जाधव",
+      "en": "Sneha Rajendra Jadhav"
+     },
+     "pct": "77.00",
+     "school": {
+      "mr": "माध्यमिक विद्यालय खानापूर",
+      "en": "Madhyamik Vidyalaya Khanapur"
+     }
+    },
+    {
+     "name": {
+      "mr": "कु. दिव्या सुनिल यादव",
+      "en": "Divya Sunil Yadav"
+     },
+     "pct": "75.20",
+     "school": {
+      "mr": "माध्यमिक विद्यालय खानापूर",
+      "en": "Madhyamik Vidyalaya Khanapur"
+     }
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "tag": "panchayat",
+   "title": {
+    "mr": "ग्रामसभा १५ डिसेंबर रोजी",
+    "en": "Gram Sabha on 15 December"
+   },
+   "desc": {
+    "mr": "ग्रामपंचायत कार्यालयात सकाळी ११ वाजता ग्रामसभा होणार आहे. पाणीपुरवठा व रस्ते कामांवर चर्चा. सर्व ग्रामस्थांनी उपस्थित राहावे.",
+    "en": "Gram Sabha at the Gram Panchayat office at 11 AM. Agenda: water supply and road works. All villagers are requested to attend."
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "tag": "health",
+   "title": {
+    "mr": "मोफत आरोग्य तपासणी शिबीर",
+    "en": "Free Health Check-up Camp"
+   },
+   "desc": {
+    "mr": "प्राथमिक आरोग्य केंद्रातर्फे रविवारी जिल्हा परिषद शाळेत मोफत रक्तदाब, मधुमेह व डोळे तपासणी.",
+    "en": "Primary Health Centre will hold free BP, diabetes and eye check-ups at the ZP school on Sunday."
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "tag": "utility",
+   "title": {
+    "mr": "उद्या वीजपुरवठा खंडित",
+    "en": "Power Cut Tomorrow"
+   },
+   "desc": {
+    "mr": "देखभाल कामासाठी सकाळी ९ ते दुपारी २ पर्यंत वीजपुरवठा बंद राहील — महावितरण.",
+    "en": "Power supply will be off from 9 AM to 2 PM for maintenance — MSEDCL."
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "tag": "sports",
+   "title": {
+    "mr": "कबड्डी स्पर्धेत गावाच्या संघाला विजेतेपद",
+    "en": "Village Team Wins Kabaddi Tournament"
+   },
+   "desc": {
+    "mr": "तालुकास्तरीय कबड्डी स्पर्धेत आपल्या गावाच्या संघाने प्रथम क्रमांक पटकावला. सर्व खेळाडूंचे अभिनंदन!",
+    "en": "Our village team won first place in the taluka-level Kabaddi tournament. Congratulations to all players!"
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "tag": "panchayat",
+   "title": {
+    "mr": "घरपट्टी व पाणीपट्टी भरण्याचे आवाहन",
+    "en": "Pay Property & Water Tax"
+   },
+   "desc": {
+    "mr": "३१ डिसेंबरपूर्वी घरपट्टी व पाणीपट्टी भरल्यास ५% सूट मिळेल.",
+    "en": "Get a 5% rebate on property and water tax if paid before 31 December."
+   }
+  }
+ ],
+ "TRIBUTES": [],
+ "JOBS": [
+  {
+   "lastDate": "2026-12-31",
+   "type": "govt",
+   "link": "https://www.ncs.gov.in/",
+   "title": {
+    "mr": "पोलीस भरती २०२६ — महाराष्ट्र पोलीस",
+    "en": "Police Bharti 2026 — Maharashtra Police"
+   },
+   "desc": {
+    "mr": "पात्रता: १२वी उत्तीर्ण. वयोमर्यादा १८–२८. शारीरिक व लेखी परीक्षा.",
+    "en": "Eligibility: 12th pass. Age 18–28. Physical and written test."
+   }
+  },
+  {
+   "lastDate": "2026-12-20",
+   "type": "govt",
+   "link": "https://www.ncs.gov.in/",
+   "title": {
+    "mr": "जिल्हा परिषद सातारा — आरोग्य सेवक",
+    "en": "ZP Satara — Health Worker"
+   },
+   "desc": {
+    "mr": "पात्रता: १२वी विज्ञान + संबंधित प्रशिक्षण. स्थानिक उमेदवारांना प्राधान्य.",
+    "en": "Eligibility: 12th Science + relevant training. Local candidates preferred."
+   }
+  },
+  {
+   "lastDate": "2027-01-10",
+   "type": "private",
+   "link": "https://www.ncs.gov.in/",
+   "title": {
+    "mr": "MIDC सातारा — मशीन ऑपरेटर (५० जागा)",
+    "en": "MIDC Satara — Machine Operator (50 posts)"
+   },
+   "desc": {
+    "mr": "ITI / डिप्लोमा. पगार ₹१५,०००–₹२२,०००. मुलाखत थेट कंपनीत.",
+    "en": "ITI / Diploma. Salary ₹15,000–₹22,000. Walk-in interview at company."
+   }
+  },
+  {
+   "lastDate": "2027-01-05",
+   "type": "training",
+   "link": "https://www.skillindiadigital.gov.in/",
+   "title": {
+    "mr": "मोफत कौशल्य प्रशिक्षण — संगणक व टॅली",
+    "en": "Free Skill Training — Computer & Tally"
+   },
+   "desc": {
+    "mr": "३ महिन्यांचा मोफत कोर्स, प्रमाणपत्रासह. वाई येथे प्रशिक्षण केंद्र.",
+    "en": "Free 3-month course with certificate. Training centre at Wai."
+   }
+  }
+ ],
+ "AGRI": [
+  {
+   "date": "2026-12-06",
+   "tag": "scheme",
+   "title": {
+    "mr": "पीएम किसान हप्ता लवकरच",
+    "en": "PM-KISAN Instalment Coming Soon"
+   },
+   "desc": {
+    "mr": "ई-केवायसी पूर्ण नसल्यास हप्ता थांबू शकतो. जवळच्या CSC केंद्रात ई-केवायसी करून घ्या.",
+    "en": "Instalment may be held if e-KYC is pending. Complete e-KYC at your nearest CSC centre."
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "tag": "advice",
+   "title": {
+    "mr": "रब्बी गहू — पहिले पाणी २१ दिवसांनी",
+    "en": "Rabi Wheat — First Irrigation at 21 Days"
+   },
+   "desc": {
+    "mr": "मुकुटमुळे फुटण्याच्या अवस्थेत (पेरणीनंतर १८–२१ दिवस) पहिले पाणी देणे महत्त्वाचे.",
+    "en": "First irrigation at crown-root initiation stage (18–21 days after sowing) is critical."
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "tag": "market",
+   "title": {
+    "mr": "स्ट्रॉबेरी हंगाम सुरू — चांगले दर",
+    "en": "Strawberry Season Starts — Good Prices"
+   },
+   "desc": {
+    "mr": "महाबळेश्वर–वाई परिसरात स्ट्रॉबेरीला चांगली मागणी. योग्य पॅकिंगमुळे दर वाढतो.",
+    "en": "Strong demand for strawberries in the Mahabaleshwar–Wai belt. Good packing fetches better rates."
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "tag": "weather",
+   "title": {
+    "mr": "थंडीपासून पिकांचे संरक्षण",
+    "en": "Protect Crops from Cold"
+   },
+   "desc": {
+    "mr": "रात्री तापमान घटल्यास हलके पाणी द्यावे व शेताच्या बांधावर धूर करावा.",
+    "en": "If night temperature drops, give light irrigation and create smoke along field bunds."
+   }
+  }
+ ],
+ "SCHEMES": [
+  {
+   "name": {
+    "mr": "पीएम किसान सन्मान निधी",
+    "en": "PM-KISAN Samman Nidhi"
+   },
+   "link": "https://pmkisan.gov.in/"
+  },
+  {
+   "name": {
+    "mr": "पीक विमा योजना (PMFBY)",
+    "en": "Crop Insurance (PMFBY)"
+   },
+   "link": "https://pmfby.gov.in/"
+  },
+  {
+   "name": {
+    "mr": "महाडीबीटी शेतकरी योजना",
+    "en": "MahaDBT Farmer Schemes"
+   },
+   "link": "https://mahadbt.maharashtra.gov.in/"
+  },
+  {
+   "name": {
+    "mr": "मृदा आरोग्य पत्रिका",
+    "en": "Soil Health Card"
+   },
+   "link": "https://soilhealth.dac.gov.in/"
+  },
+  {
+   "name": {
+    "mr": "ई-नाम ऑनलाइन बाजार",
+    "en": "e-NAM Online Market"
+   },
+   "link": "https://enam.gov.in/"
+  }
+ ],
+ "EDU": [
+  {
+   "date": "2026-12-05",
+   "tag": "exam",
+   "title": {
+    "mr": "१०वी / १२वी बोर्ड परीक्षा वेळापत्रक जाहीर",
+    "en": "SSC / HSC Board Exam Timetable Released"
+   },
+   "desc": {
+    "mr": "महाराष्ट्र राज्य मंडळाचे वेळापत्रक mahahsscboard.in वर उपलब्ध. सराव प्रश्नपत्रिका सोडवा.",
+    "en": "Maharashtra State Board timetable is available on mahahsscboard.in. Practise past papers."
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "tag": "scholarship",
+   "title": {
+    "mr": "महाडीबीटी शिष्यवृत्ती अर्ज सुरू",
+    "en": "MahaDBT Scholarship Applications Open"
+   },
+   "desc": {
+    "mr": "पोस्ट-मॅट्रिक शिष्यवृत्तीसाठी ऑनलाइन अर्ज करा. उत्पन्न दाखला व जात प्रमाणपत्र तयार ठेवा.",
+    "en": "Apply online for post-matric scholarships. Keep income and caste certificates ready."
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "tag": "career",
+   "title": {
+    "mr": "१२वी नंतर काय? मोफत करिअर मार्गदर्शन",
+    "en": "What After 12th? Free Career Guidance"
+   },
+   "desc": {
+    "mr": "महर्षी वेदव्यास सार्वजनिक ग्रंथालयात दर शनिवारी करिअर मार्गदर्शन सत्र — इंजिनिअरिंग, वैद्यकीय, स्पर्धा परीक्षा.",
+    "en": "Career guidance session every Saturday at Maharshi Ved Vyas Sarvajanik Granthalaya — engineering, medical, competitive exams."
+   }
+  }
+ ],
+ "STUDY": [
+  {
+   "name": {
+    "mr": "दीक्षा — पाठ्यपुस्तक व व्हिडिओ",
+    "en": "DIKSHA — Textbooks & Videos"
+   },
+   "link": "https://diksha.gov.in/"
+  },
+  {
+   "name": {
+    "mr": "बालभारती ई-पुस्तके",
+    "en": "Balbharati e-Books"
+   },
+   "link": "https://books.ebalbharati.in/"
+  },
+  {
+   "name": {
+    "mr": "स्वयम् — मोफत ऑनलाइन कोर्स",
+    "en": "SWAYAM — Free Online Courses"
+   },
+   "link": "https://swayam.gov.in/"
+  },
+  {
+   "name": {
+    "mr": "राष्ट्रीय शिष्यवृत्ती पोर्टल",
+    "en": "National Scholarship Portal"
+   },
+   "link": "https://scholarships.gov.in/"
+  },
+  {
+   "name": {
+    "mr": "एमपीएससी",
+    "en": "MPSC"
+   },
+   "link": "https://mpsc.gov.in/"
+  }
+ ],
+ "LIBRARY": {
+  "name": {
+   "mr": "महर्षी वेदव्यास सार्वजनिक ग्रंथालय, खानापूर",
+   "en": "Maharshi Ved Vyas Sarvajanik Granthalaya, Khanapur"
+  },
+  "desc": {
+   "mr": "गावातील सार्वजनिक ग्रंथालय — विद्यार्थी, तरुण व सर्व वाचकांसाठी ज्ञानाचे केंद्र. वाचनाची आवड जोपासा!",
+   "en": "The village public library — a centre of knowledge for students, youth and every reader. Nurture the joy of reading!"
+  },
+  "founded": "2023",
+  "books": "5000+",
+  "fee": {
+   "mr": "₹२० / महिना",
+   "en": "₹20 / month"
+  },
+  "services": [
+   {
+    "icon": "🪑",
+    "text": {
+     "mr": "अभ्यासिका",
+     "en": "Study room"
+    }
+   },
+   {
+    "icon": "📰",
+    "text": {
+     "mr": "दैनिक वृत्तपत्रे",
+     "en": "Daily newspapers"
+    }
+   },
+   {
+    "icon": "💼",
+    "text": {
+     "mr": "रोजगार वृत्तपत्र व मार्गदर्शन",
+     "en": "Employment News & guidance"
+    }
+   },
+   {
+    "icon": "🎯",
+    "text": {
+     "mr": "MPSC व स्पर्धा परीक्षा पुस्तके",
+     "en": "MPSC & competitive exam books"
+    }
+   },
+   {
+    "icon": "📘",
+    "text": {
+     "mr": "शैक्षणिक पुस्तके",
+     "en": "Educational books"
+    }
+   },
+   {
+    "icon": "📚",
+    "text": {
+     "mr": "कथा व कादंबऱ्या",
+     "en": "Stories & novels"
+    }
+   },
+   {
+    "icon": "🧸",
+    "text": {
+     "mr": "बालसाहित्य",
+     "en": "Children's books"
+    }
+   },
+   {
+    "icon": "✒️",
+    "text": {
+     "mr": "साहित्य",
+     "en": "Literature"
+    }
+   }
+  ],
+  "timings": {
+   "mr": "आठवड्याचे सातही दिवस खुले • सकाळी १० ते रात्री ८ वा.",
+   "en": "Open all 7 days • 10:00 AM to 8:00 PM"
+  },
+  "librarian": {
+   "mr": "श्री. प्रकाश आबा",
+   "en": "Shri Prakash Aaba"
+  },
+  "phone": "918482997873"
+ },
+ "HISTORY_INTRO": {
+  "mr": "खानापूर हे सातारा जिल्ह्यातील वाई तालुक्यातील एक निसर्गरम्य गाव आहे. कृष्णा खोऱ्यातील सुपीक जमीन, सह्याद्रीच्या डोंगररांगा आणि मराठा इतिहासाचा वारसा यामुळे या परिसराला विशेष महत्त्व आहे. (टीप: गावातील ज्येष्ठांकडून माहिती घेऊन हा इतिहास अद्ययावत करा.)",
+  "en": "Khanapur is a scenic village in Wai taluka of Satara district. The fertile land of the Krishna valley, the Sahyadri ranges and the legacy of Maratha history give this region special importance. (Note: update this history with information from village elders.)"
+ },
+ "HISTORY": [
+  {
+   "year": "१७ वे शतक / 17th c.",
+   "title": {
+    "mr": "स्वराज्याचा काळ",
+    "en": "Era of Swarajya"
+   },
+   "desc": {
+    "mr": "वाई–सातारा परिसर छत्रपती शिवाजी महाराजांच्या स्वराज्याचा महत्त्वाचा भाग होता. जवळचे पांडवगड, कमळगड हे किल्ले त्या काळाचे साक्षीदार आहेत.",
+    "en": "The Wai–Satara region was an important part of Chhatrapati Shivaji Maharaj's Swarajya. Nearby forts like Pandavgad and Kamalgad bear witness to that era."
+   }
+  },
+  {
+   "year": "१८ वे शतक / 18th c.",
+   "title": {
+    "mr": "मंदिरे व घाटांची उभारणी",
+    "en": "Temples and Ghats Built"
+   },
+   "desc": {
+    "mr": "पेशवेकाळात वाई परिसरात अनेक मंदिरे व कृष्णाकाठी घाट बांधले गेले. गावाचे ग्रामदैवत मंदिरही गावाच्या श्रद्धेचे केंद्र बनले.",
+    "en": "During the Peshwa era many temples and ghats were built along the Krishna around Wai. The village deity's temple became the centre of village faith."
+   }
+  },
+  {
+   "year": "१९४७",
+   "title": {
+    "mr": "स्वातंत्र्य लढ्यात योगदान",
+    "en": "Role in the Freedom Struggle"
+   },
+   "desc": {
+    "mr": "सातारा जिल्ह्याने 'प्रति सरकार' चळवळीसह स्वातंत्र्य लढ्यात मोठे योगदान दिले.",
+    "en": "Satara district contributed greatly to the freedom struggle, including the 'Prati Sarkar' movement."
+   }
+  },
+  {
+   "year": "आज / Today",
+   "title": {
+    "mr": "प्रगतीशील गाव",
+    "en": "A Progressive Village"
+   },
+   "desc": {
+    "mr": "आज गावात शाळा, आरोग्य केंद्र, पक्के रस्ते व पाणीपुरवठा योजना असून गाव डिजिटल होत आहे.",
+    "en": "Today the village has schools, a health centre, paved roads and water supply, and is going digital."
+   }
+  }
+ ],
+ "FACTS": [
+  {
+   "mr": "छत्रपती शिवाजी महाराजांचा जन्म १९ फेब्रुवारी १६३० रोजी शिवनेरी किल्ल्यावर झाला.",
+   "en": "Chhatrapati Shivaji Maharaj was born on 19 February 1630 at Shivneri Fort."
+  },
+  {
+   "mr": "वाई शहर कृष्णा नदीकाठी वसलेले असून त्याला 'दक्षिण काशी' म्हणतात.",
+   "en": "Wai lies on the banks of the Krishna river and is called 'Dakshin Kashi'."
+  },
+  {
+   "mr": "सातारा ही मराठा साम्राज्याची एक काळ राजधानी होती.",
+   "en": "Satara was once a capital of the Maratha Empire."
+  },
+  {
+   "mr": "कास पठार हे युनेस्को जागतिक वारसा स्थळाचा भाग असून ते फुलांच्या पठारासाठी प्रसिद्ध आहे.",
+   "en": "Kaas Plateau is part of a UNESCO World Heritage Site and famous for its wildflowers."
+  }
+ ],
+ "LIFE": {
+  "haripath": {
+   "weekday": 4,
+   "time": "21:00",
+   "place": {
+    "mr": "श्री भैरवनाथ जोगुबाई व विठ्ठल मंदिर",
+    "en": "Shri Bhairavnath Jogubai & Vitthal Mandir"
+   },
+   "desc": {
+    "mr": "दर गुरुवारी रात्री ९ वाजता गावात सामूहिक हरिपाठ होतो. ज्ञानेश्वर माउलींच्या हरिपाठाच्या अभंगांनी संपूर्ण गाव भक्तिमय होते. सर्व आबालवृद्धांनी सहभागी व्हावे.",
+    "en": "Every Thursday at 9 PM the village gathers for a collective Haripath. Sant Dnyaneshwar's Haripath abhangas fill the village with devotion. Everyone, young and old, is welcome."
+   }
+  },
+  "bhajani": {
+   "name": {
+    "mr": "अंबिका भजनी मंडळ",
+    "en": "Ambika Bhajani Mandal"
+   },
+   "desc": {
+    "mr": "सण-उत्सव, सप्ताह, विवाह, वास्तुशांती व इतर शुभप्रसंगी भजन सादर करणारे गावातील सक्रिय भजनी मंडळ.",
+    "en": "The village's active bhajan group, performing at festivals, saptah, weddings, house-warmings and other auspicious occasions."
+   },
+   "occasions": [
+    {
+     "mr": "सण-उत्सव",
+     "en": "Festivals"
+    },
+    {
+     "mr": "अखंड हरिनाम सप्ताह",
+     "en": "Harinam Saptah"
+    },
+    {
+     "mr": "विवाह",
+     "en": "Weddings"
+    },
+    {
+     "mr": "वास्तुशांती",
+     "en": "House-warming"
+    },
+    {
+     "mr": "पुण्यतिथी",
+     "en": "Death anniversaries"
+    }
+   ],
+   "phone": ""
+  },
+  "school": {
+   "name": {
+    "mr": "माध्यमिक विद्यालय, खानापूर",
+    "en": "Madhyamik Vidyalaya, Khanapur"
+   },
+   "standards": [
+    "8",
+    "9",
+    "10"
+   ],
+   "desc": {
+    "mr": "गावातील इ. ८ वी ते १० वी पर्यंतचे माध्यमिक विद्यालय. गावातच दर्जेदार माध्यमिक शिक्षण उपलब्ध.",
+    "en": "The village secondary school for Std. 8th to 10th, giving quality secondary education right in the village."
+   },
+   "highlights": [
+    {
+     "icon": "🏆",
+     "text": {
+      "mr": "SSC निकाल (मार्च २०२६): १००%",
+      "en": "SSC result (March 2026): 100%"
+     },
+     "star": true
+    },
+    {
+     "icon": "💻",
+     "text": {
+      "mr": "संगणक कक्ष",
+      "en": "Computer lab"
+     }
+    },
+    {
+     "icon": "📚",
+     "text": {
+      "mr": "ग्रंथालय",
+      "en": "Library"
+     }
+    },
+    {
+     "icon": "🏃",
+     "text": {
+      "mr": "क्रीडांगण",
+      "en": "Playground"
+     }
+    }
+   ],
+   "phone": ""
+  },
+  "cricket": {
+   "name": {
+    "mr": "खानापूर क्रिकेट संघ",
+    "en": "Khanapur Cricket Team"
+   },
+   "desc": {
+    "mr": "गावाचा सक्रिय क्रिकेट संघ जिल्हास्तरीय स्पर्धांमध्ये उत्कृष्ट कामगिरी करत आहे. नवीन खेळाडूंचे स्वागत!",
+    "en": "The village's active cricket team performs strongly in district-level tournaments. New players are welcome!"
+   },
+   "achievements": [
+    {
+     "year": "2026",
+     "text": {
+      "mr": "जिल्हास्तरीय स्पर्धा — उत्कृष्ट कामगिरी",
+      "en": "District-level tournament — strong performance"
+     }
+    }
+   ],
+   "phone": ""
+  },
+  "sainik": {
+   "name": {
+    "mr": "आजी-माजी सैनिक संघटना, खानापूर",
+    "en": "Serving & Ex-Servicemen Association, Khanapur"
+   },
+   "desc": {
+    "mr": "देशसेवेत असलेले (आजी) व सेवानिवृत्त (माजी) सैनिकांची गावातील संघटना. सैनिकांच्या परंपरेसाठी ओळखल्या जाणाऱ्या सातारा जिल्ह्याचा हा अभिमान गावातही जपला जातो — तरुणांना प्रेरणा आणि सैनिक कुटुंबांना आधार.",
+    "en": "The village association of serving and retired soldiers. Satara district is known for its proud military tradition, and our village carries it forward by inspiring youth and supporting soldiers' families."
+   },
+   "activities": [
+    {
+     "icon": "flag",
+     "text": {
+      "mr": "२६ जानेवारी व १५ ऑगस्ट ध्वजवंदन",
+      "en": "Flag hoisting on 26 January & 15 August"
+     }
+    },
+    {
+     "icon": "🕯️",
+     "text": {
+      "mr": "शहीद जवानांना श्रद्धांजली",
+      "en": "Tributes to martyred soldiers"
+     }
+    },
+    {
+     "icon": "🏃",
+     "text": {
+      "mr": "सैन्य व पोलीस भरतीसाठी तरुणांना मार्गदर्शन",
+      "en": "Guidance for youth joining the Army & Police"
+     }
+    },
+    {
+     "icon": "🤝",
+     "text": {
+      "mr": "माजी सैनिक, वीरपत्नी व कुटुंबांना योजनांसाठी मदत",
+      "en": "Help for ex-servicemen, veer naris & families with welfare schemes"
+     }
+    },
+    {
+     "icon": "🌳",
+     "text": {
+      "mr": "वृक्षारोपण, रक्तदान व सामाजिक उपक्रम",
+      "en": "Tree plantation, blood donation & social work"
+     }
+    }
+   ],
+   "president": {
+    "mr": "",
+    "en": ""
+   },
+   "members": "",
+   "phone": ""
+  }
+ },
+ "BIRTHDAYS": [
+  {
+   "id": "bd-vikrant-jadhav",
+   "date": "01-20",
+   "name": {
+    "mr": "विक्रांत जाधव",
+    "en": "Vikrant Jadhav"
+   },
+   "photo": "images/vikrant-jadhav.jpg",
+   "phone": "919970541908"
+  },
+  {
+   "id": "bd-deepak-jadhav",
+   "date": "11-26",
+   "name": {
+    "mr": "श्री. दीपक जाधव",
+    "en": "Shri Deepak Jadhav"
+   },
+   "photo": "images/birthdays/deepak-jadhav.jpg",
+   "phone": "919975385497",
+   "also": [
+    "2026-12-08"
+   ],
+   "note": {
+    "mr": "संचालक, डीजे इलेक्ट्रॉनिक्स, सातारा",
+    "en": "Owner, DJ Electronic's Satara"
+   }
+  }
+ ],
+ "TALENT": [
+  {
+   "id": "sample-poem-1",
+   "type": "poem",
+   "sample": true,
+   "date": "2026-12-08",
+   "title": {
+    "mr": "माझं गाव — खानापूर",
+    "en": "My Village — Khanapur"
+   },
+   "author": {
+    "mr": "खानापूर वेबसाइट",
+    "en": "Khanapur Website"
+   },
+   "text": {
+    "mr": "सह्याद्रीच्या कुशीत वसलं, माझं गाव खानापूर,\nकृष्णामाईच्या आशीर्वादानं, हिरवंगार शिवार दूरवर.\nभैरवनाथ-जोगुबाईची, गावावरती कृपा छाया,\nगुरुवारच्या हरिपाठानं, भक्तिरसात न्हाते काया.\nशाळेमधली हुशार पोरं, मैदानावर शूर गडी,\nदेशासाठी लढणारे जवान, गावाची ही उंच गुढी.\nकुठेही राहा, कुठेही जा, मनात असू दे एकच सूर —\nजिथे माझी माती आहे, तेच माझं खानापूर!",
+    "en": "Cradled in the Sahyadri hills lies my village, Khanapur,\nBlessed by Mother Krishna, green fields stretch far and sure.\nBhairavnath and Jogubai watch over every home,\nThursday's Haripath stays with us wherever we roam.\nBright young minds in school, brave players on the ground,\nSoldiers serving the nation — our pride is all around.\nWherever you live, wherever you go, let one tune ring true:\nWhere my soil is, there is Khanapur — it lives in me and you!"
+   }
+  },
+  {
+   "id": "sample-blog-1",
+   "type": "blog",
+   "sample": true,
+   "date": "2026-12-08",
+   "title": {
+    "mr": "गावाकडची सकाळ",
+    "en": "A Morning in the Village"
+   },
+   "author": {
+    "mr": "खानापूर वेबसाइट",
+    "en": "Khanapur Website"
+   },
+   "text": {
+    "mr": "पहाटे मंदिरातल्या घंटेच्या नादानं गाव हळूहळू जागं होतं. अंगणात सडा-रांगोळी, गोठ्यात गाई-म्हशींची हालचाल आणि चुलीवरच्या चहाचा सुगंध — शहरातल्या गजराच्या घड्याळापेक्षा हा गजर कितीतरी गोड.\n\nसूर्य सह्याद्रीच्या डोंगरामागून डोकावतो तेव्हा शेतकरी बैलजोडी घेऊन शिवाराकडे निघालेले असतात. शाळेची घंटा वाजण्याआधी मुलांचा गलका, पारावरच्या आजोबांच्या गप्पा आणि दूधवाल्याची सायकलची घंटी — गावाची सकाळ म्हणजे एक जिवंत गाणंच.\n\nकामानिमित्त गावाबाहेर राहणाऱ्या प्रत्येक खानापूरकराच्या मनात ही सकाळ कायम जपलेली असते. तुमच्या आठवणीतली गावाकडची सकाळ कशी होती? तुमचा लेख आम्हाला नक्की पाठवा!",
+    "en": "At dawn, the village slowly wakes to the sound of the temple bell. Courtyards are swept and decorated with rangoli, cattle stir in the sheds and the smell of tea rises from the stove. It is a far sweeter alarm than any clock in the city.\n\nWhen the sun peeps over the Sahyadri hills, farmers are already heading to the fields with their bullocks. Children chatter before the school bell, elders talk under the banyan tree and the milkman's cycle bell rings. A village morning is a living song.\n\nEvery Khanapur person who lives away for work carries this morning in their heart. What was a village morning like in your memory? Do send us your story!"
+   }
+  }
+ ],
+ "FUN": {
+  "thoughts": [
+   {
+    "mr": "प्रयत्नांती परमेश्वर.",
+    "en": "Where there is effort, there is God."
+   },
+   {
+    "mr": "शिक्षण हे वाघिणीचे दूध आहे; जो ते पिईल तो गुरगुरल्याशिवाय राहणार नाही. — डॉ. बाबासाहेब आंबेडकर",
+    "en": "Education is the milk of a tigress; whoever drinks it will roar. — Dr. Babasaheb Ambedkar"
+   },
+   {
+    "mr": "एकमेकां साह्य करू, अवघे धरू सुपंथ. — संत तुकाराम",
+    "en": "Let us help one another and all walk the right path. — Sant Tukaram"
+   },
+   {
+    "mr": "वाचाल तर वाचाल.",
+    "en": "If you read, you will succeed."
+   },
+   {
+    "mr": "झाडे लावा, झाडे जगवा.",
+    "en": "Plant trees, and help them grow."
+   },
+   {
+    "mr": "कष्टाविना फळ नाही.",
+    "en": "There is no fruit without hard work."
+   },
+   {
+    "mr": "स्वच्छ गाव, सुंदर गाव.",
+    "en": "A clean village is a beautiful village."
+   },
+   {
+    "mr": "ज्ञान ही अशी संपत्ती आहे जी कोणी चोरू शकत नाही.",
+    "en": "Knowledge is wealth that no one can steal."
+   }
+  ],
+  "riddles": [
+   {
+    "q": {
+     "mr": "एवढासा पिटुकला, घरभर उजेड केला. ओळखा पाहू मी कोण?",
+     "en": "Tiny little thing, yet I light up the whole house. Who am I?"
+    },
+    "a": {
+     "mr": "दिवा",
+     "en": "A lamp"
+    }
+   },
+   {
+    "q": {
+     "mr": "पांढरं शेत, काळं बी; हातानं पेरी, तोंडानं वेची.",
+     "en": "A white field with black seeds; sown by hand, gathered by mouth."
+    },
+    "a": {
+     "mr": "पुस्तक / पत्र (लिहिणं व वाचणं)",
+     "en": "A book or letter (writing and reading)"
+    }
+   },
+   {
+    "q": {
+     "mr": "मला दात आहेत, पण मी कधीच खात नाही.",
+     "en": "I have teeth, but I never eat."
+    },
+    "a": {
+     "mr": "कंगवा",
+     "en": "A comb"
+    }
+   },
+   {
+    "q": {
+     "mr": "जितकं जास्त काढाल, तितका मी मोठा होतो.",
+     "en": "The more you take out of me, the bigger I get."
+    },
+    "a": {
+     "mr": "खड्डा",
+     "en": "A hole"
+    }
+   },
+   {
+    "q": {
+     "mr": "सकाळी चार पायांवर, दुपारी दोन पायांवर, संध्याकाळी तीन पायांवर चालतो.",
+     "en": "Walks on four legs in the morning, two at noon and three in the evening."
+    },
+    "a": {
+     "mr": "माणूस (बालपण, तरुणपण, म्हातारपणी काठी)",
+     "en": "A human (baby, adult, old age with a stick)"
+    }
+   },
+   {
+    "q": {
+     "mr": "मी जितका सुकतो, तितका जास्त ओला होतो.",
+     "en": "The more I dry, the wetter I get."
+    },
+    "a": {
+     "mr": "टॉवेल",
+     "en": "A towel"
+    }
+   },
+   {
+    "q": {
+     "mr": "हात नाही, पाय नाही, तरी आकाशात चढतो.",
+     "en": "No hands, no feet, yet I climb into the sky."
+    },
+    "a": {
+     "mr": "धूर",
+     "en": "Smoke"
+    }
+   },
+   {
+    "q": {
+     "mr": "एक घर, त्याला ना दार ना खिडकी; आत बसलाय पिवळा राजा.",
+     "en": "A house with no door or window, and a yellow king inside."
+    },
+    "a": {
+     "mr": "अंडे",
+     "en": "An egg"
+    }
+   },
+   {
+    "q": {
+     "mr": "माझ्याकडे अनेक कळा (किल्ल्या) आहेत, पण एकही कुलूप उघडत नाही.",
+     "en": "I have many keys, but I can't open a single lock."
+    },
+    "a": {
+     "mr": "कीबोर्ड / पेटी (हार्मोनियम)",
+     "en": "A keyboard or harmonium"
+    }
+   },
+   {
+    "q": {
+     "mr": "मान आहे पण डोकं नाही, बाह्या आहेत पण हात नाहीत.",
+     "en": "I have a neck but no head, sleeves but no arms."
+    },
+    "a": {
+     "mr": "सदरा / शर्ट",
+     "en": "A shirt"
+    }
+   }
+  ],
+  "proverbs": [
+   {
+    "p": {
+     "mr": "थेंबे थेंबे तळे साचे",
+     "en": "Drop by drop, a lake fills up"
+    },
+    "m": {
+     "mr": "थोडे थोडे जमवल्याने मोठा संचय होतो.",
+     "en": "Small savings add up to something big."
+    }
+   },
+   {
+    "p": {
+     "mr": "गर्वाचे घर खाली",
+     "en": "The house of pride falls down"
+    },
+    "m": {
+     "mr": "गर्विष्ठ माणसाचा शेवटी पराभव होतो.",
+     "en": "Pride comes before a fall."
+    }
+   },
+   {
+    "p": {
+     "mr": "नाचता येईना अंगण वाकडे",
+     "en": "Can't dance, so blames the crooked courtyard"
+    },
+    "m": {
+     "mr": "स्वतःची कमतरता लपवण्यासाठी दुसऱ्याला दोष देणे.",
+     "en": "Blaming others to hide one's own weakness."
+    }
+   },
+   {
+    "p": {
+     "mr": "अति तेथे माती",
+     "en": "Too much turns to dust"
+    },
+    "m": {
+     "mr": "कोणत्याही गोष्टीचा अतिरेक वाईटच.",
+     "en": "Excess of anything is harmful."
+    }
+   },
+   {
+    "p": {
+     "mr": "आपला हात जगन्नाथ",
+     "en": "Your own hand is your lord"
+    },
+    "m": {
+     "mr": "स्वतःचे काम स्वतः करणे सर्वांत चांगले.",
+     "en": "Self-reliance is best."
+    }
+   },
+   {
+    "p": {
+     "mr": "एक ना धड भाराभर चिंध्या",
+     "en": "Not one thing done well, just a heap of rags"
+    },
+    "m": {
+     "mr": "अनेक कामे हाती घेऊन एकही नीट पूर्ण न करणे.",
+     "en": "Starting many tasks and finishing none properly."
+    }
+   },
+   {
+    "p": {
+     "mr": "दुरून डोंगर साजरे",
+     "en": "Hills look lovely from afar"
+    },
+    "m": {
+     "mr": "दुरून गोष्टी चांगल्या दिसतात; जवळ गेल्यावर खरे स्वरूप कळते.",
+     "en": "Things look better from a distance than up close."
+    }
+   },
+   {
+    "p": {
+     "mr": "पळसाला पाने तीनच",
+     "en": "The palas tree always has three leaves"
+    },
+    "m": {
+     "mr": "सगळीकडे परिस्थिती सारखीच असते.",
+     "en": "Things are the same everywhere."
+    }
+   }
+  ],
+  "jokes": [
+   {
+    "mr": "शिक्षक: पाण्याचे रासायनिक सूत्र सांग.\nबंड्या: H I J K L M N O.\nशिक्षक: हे काय?\nबंड्या: तुम्हीच तर म्हणालात, H to O!",
+    "en": "Teacher: What is the formula for water?\nStudent: H I J K L M N O.\nTeacher: What's that?\nStudent: You said it's H to O!"
+   },
+   {
+    "mr": "पाहुणा: तुमचा कुत्रा चावतो का?\nगण्या: नाही.\n(कुत्रा चावतो)\nपाहुणा: अहो, तुम्ही तर नाही म्हणालात!\nगण्या: हा माझा कुत्रा नाहीये!",
+    "en": "Guest: Does your dog bite?\nGanya: No.\n(The dog bites)\nGuest: But you said it doesn't!\nGanya: That's not my dog!"
+   },
+   {
+    "mr": "डॉक्टर: रोज सकाळी चालायला जात जा.\nरुग्ण: जातो ना साहेब, रोज — चहाच्या टपरीपर्यंत!",
+    "en": "Doctor: Go for a walk every morning.\nPatient: I do, sir, every day: to the tea stall!"
+   },
+   {
+    "mr": "आई: अभ्यास झाला का?\nमुलगा: हो! मी पुस्तकाकडे पाहिलं, पुस्तकानं माझ्याकडे पाहिलं... आणि दोघांनाही काही कळलं नाही!",
+    "en": "Mother: Done studying?\nSon: Yes! I looked at the book, the book looked at me... and neither of us understood anything!"
+   },
+   {
+    "mr": "शेतकरी: पाऊस नेमका कधी येणार?\nआजोबा: तू छत्री घरी विसरून बाहेर पडशील तेव्हा!",
+    "en": "Farmer: When exactly will it rain?\nGrandpa: The day you leave your umbrella at home!"
+   },
+   {
+    "mr": "शिक्षक: उशिरा का आलास?\nबाळ्या: पाटीवर लिहिलं होतं — 'शाळा पुढे आहे, हळू चला!'",
+    "en": "Teacher: Why are you late?\nBalya: The sign said: 'School ahead, go slow!'"
+   }
+  ]
+ },
+ "QUIZ": [
+  {
+   "q": {
+    "mr": "कृष्णा नदीचा उगम कोठे होतो?",
+    "en": "Where does the Krishna river originate?"
+   },
+   "o": [
+    {
+     "mr": "महाबळेश्वर",
+     "en": "Mahabaleshwar"
+    },
+    {
+     "mr": "नाशिक",
+     "en": "Nashik"
+    },
+    {
+     "mr": "कोल्हापूर",
+     "en": "Kolhapur"
+    },
+    {
+     "mr": "पुणे",
+     "en": "Pune"
+    }
+   ],
+   "ans": 0
+  },
+  {
+   "q": {
+    "mr": "वाई शहराला कोणत्या नावाने ओळखले जाते?",
+    "en": "Wai is also known as…?"
+   },
+   "o": [
+    {
+     "mr": "विद्येचे माहेरघर",
+     "en": "Home of learning"
+    },
+    {
+     "mr": "दक्षिण काशी",
+     "en": "Dakshin Kashi"
+    },
+    {
+     "mr": "सांस्कृतिक राजधानी",
+     "en": "Cultural capital"
+    },
+    {
+     "mr": "साखरेचे शहर",
+     "en": "Sugar city"
+    }
+   ],
+   "ans": 1
+  },
+  {
+   "q": {
+    "mr": "'फुलांचे पठार' म्हणून प्रसिद्ध कास पठार कोणत्या जिल्ह्यात आहे?",
+    "en": "Kaas plateau, famous for its flowers, is in which district?"
+   },
+   "o": [
+    {
+     "mr": "पुणे",
+     "en": "Pune"
+    },
+    {
+     "mr": "रत्नागिरी",
+     "en": "Ratnagiri"
+    },
+    {
+     "mr": "सातारा",
+     "en": "Satara"
+    },
+    {
+     "mr": "सांगली",
+     "en": "Sangli"
+    }
+   ],
+   "ans": 2
+  },
+  {
+   "q": {
+    "mr": "शिवाजी महाराज व अफझलखान यांची भेट कोणत्या किल्ल्याजवळ झाली?",
+    "en": "Near which fort did Shivaji Maharaj meet Afzal Khan?"
+   },
+   "o": [
+    {
+     "mr": "रायगड",
+     "en": "Raigad"
+    },
+    {
+     "mr": "सिंहगड",
+     "en": "Sinhagad"
+    },
+    {
+     "mr": "पन्हाळा",
+     "en": "Panhala"
+    },
+    {
+     "mr": "प्रतापगड",
+     "en": "Pratapgad"
+    }
+   ],
+   "ans": 3
+  },
+  {
+   "q": {
+    "mr": "छत्रपती शिवाजी महाराजांचा राज्याभिषेक कोणत्या किल्ल्यावर झाला?",
+    "en": "At which fort was Chhatrapati Shivaji Maharaj crowned?"
+   },
+   "o": [
+    {
+     "mr": "रायगड",
+     "en": "Raigad"
+    },
+    {
+     "mr": "शिवनेरी",
+     "en": "Shivneri"
+    },
+    {
+     "mr": "प्रतापगड",
+     "en": "Pratapgad"
+    },
+    {
+     "mr": "अजिंक्यतारा",
+     "en": "Ajinkyatara"
+    }
+   ],
+   "ans": 0
+  },
+  {
+   "q": {
+    "mr": "महाराष्ट्र राज्याची स्थापना कधी झाली?",
+    "en": "When was the state of Maharashtra formed?"
+   },
+   "o": [
+    {
+     "mr": "१५ ऑगस्ट १९४७",
+     "en": "15 August 1947"
+    },
+    {
+     "mr": "२६ जानेवारी १९५०",
+     "en": "26 January 1950"
+    },
+    {
+     "mr": "१ मे १९६०",
+     "en": "1 May 1960"
+    },
+    {
+     "mr": "१ नोव्हेंबर १९५६",
+     "en": "1 November 1956"
+    }
+   ],
+   "ans": 2
+  },
+  {
+   "q": {
+    "mr": "महाबळेश्वर कोणत्या फळासाठी प्रसिद्ध आहे?",
+    "en": "Mahabaleshwar is famous for which fruit?"
+   },
+   "o": [
+    {
+     "mr": "आंबा",
+     "en": "Mango"
+    },
+    {
+     "mr": "स्ट्रॉबेरी",
+     "en": "Strawberry"
+    },
+    {
+     "mr": "द्राक्षे",
+     "en": "Grapes"
+    },
+    {
+     "mr": "डाळिंब",
+     "en": "Pomegranate"
+    }
+   ],
+   "ans": 1
+  },
+  {
+   "q": {
+    "mr": "सातारा शहराजवळील प्रसिद्ध किल्ला कोणता?",
+    "en": "Which famous fort overlooks Satara city?"
+   },
+   "o": [
+    {
+     "mr": "तोरणा",
+     "en": "Torna"
+    },
+    {
+     "mr": "लोहगड",
+     "en": "Lohagad"
+    },
+    {
+     "mr": "अजिंक्यतारा",
+     "en": "Ajinkyatara"
+    },
+    {
+     "mr": "शिवनेरी",
+     "en": "Shivneri"
+    }
+   ],
+   "ans": 2
+  },
+  {
+   "q": {
+    "mr": "वाईजवळ कृष्णा नदीवर कोणते धरण आहे?",
+    "en": "Which dam is on the Krishna river near Wai?"
+   },
+   "o": [
+    {
+     "mr": "धोम",
+     "en": "Dhom"
+    },
+    {
+     "mr": "कोयना",
+     "en": "Koyna"
+    },
+    {
+     "mr": "उजनी",
+     "en": "Ujani"
+    },
+    {
+     "mr": "खडकवासला",
+     "en": "Khadakwasla"
+    }
+   ],
+   "ans": 0
+  },
+  {
+   "q": {
+    "mr": "महाराष्ट्राचे राज्यफूल कोणते?",
+    "en": "What is Maharashtra's state flower?"
+   },
+   "o": [
+    {
+     "mr": "कमळ",
+     "en": "Lotus"
+    },
+    {
+     "mr": "गुलाब",
+     "en": "Rose"
+    },
+    {
+     "mr": "झेंडू",
+     "en": "Marigold"
+    },
+    {
+     "mr": "ताम्हण (जारुल)",
+     "en": "Tamhan (Jarul)"
+    }
+   ],
+   "ans": 3
+  }
+ ],
+ "EVENTS": [
+  {
+   "date": "2026-12-15",
+   "title": {
+    "mr": "ग्रामसभा",
+    "en": "Gram Sabha"
+   },
+   "place": {
+    "mr": "ग्रामपंचायत कार्यालय",
+    "en": "Gram Panchayat Office"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "title": {
+    "mr": "आरोग्य शिबीर",
+    "en": "Health Camp"
+   },
+   "place": {
+    "mr": "जि.प. शाळा",
+    "en": "ZP School"
+   }
+  },
+  {
+   "date": "2027-01-26",
+   "title": {
+    "mr": "प्रजासत्ताक दिन ध्वजारोहण",
+    "en": "Republic Day Flag Hoisting"
+   },
+   "place": {
+    "mr": "ग्रामपंचायत प्रांगण",
+    "en": "Gram Panchayat Ground"
+   }
+  },
+  {
+   "date": "2027-02-19",
+   "title": {
+    "mr": "शिवजयंती उत्सव",
+    "en": "Shiv Jayanti Celebration"
+   },
+   "place": {
+    "mr": "गाव चौक",
+    "en": "Village Square"
+   }
+  }
+ ],
+ "POLL": {
+  "id": "poll-2026-12",
+  "q": {
+   "mr": "गावात सर्वात आधी कोणती सुविधा हवी?",
+   "en": "Which facility does the village need first?"
+  },
+  "options": [
+   {
+    "mr": "ग्रंथालयात ई-लायब्ररी व अभ्यासिका",
+    "en": "E-library & study room in the library"
+   },
+   {
+    "mr": "व्यायामशाळा",
+    "en": "Gym"
+   },
+   {
+    "mr": "सीसीटीव्ही कॅमेरे",
+    "en": "CCTV cameras"
+   },
+   {
+    "mr": "सोलर पथदिवे",
+    "en": "Solar street lights"
+   }
+  ]
+ },
+ "GALLERY": [
+  {
+   "src": "images/gallery/1.jpg",
+   "caption": {
+    "mr": "ग्रामदैवत मंदिर",
+    "en": "Village Temple"
+   },
+   "emoji": "🛕"
+  },
+  {
+   "src": "images/gallery/sahyadri-dongar.jpg",
+   "caption": {
+    "mr": "सह्याद्री डोंगररांगा",
+    "en": "Sahyadri Hills"
+   },
+   "emoji": "⛰️",
+   "credit": "Photo: Sonu Singh Bhati, Wikimedia Commons, CC BY-SA 4.0"
+  },
+  {
+   "src": "images/gallery/hirvigar-sheti.jpg",
+   "caption": {
+    "mr": "हिरवीगार शेती",
+    "en": "Lush Green Fields"
+   },
+   "emoji": "🌾",
+   "credit": "Photo: Pratishkhedekar (Bhuinj, Satara), Wikimedia Commons, CC BY-SA 4.0"
+  },
+  {
+   "src": "images/gallery/krishna-nadi-wai.jpg",
+   "caption": {
+    "mr": "कृष्णा नदी घाट, वाई",
+    "en": "Krishna River Ghat, Wai"
+   },
+   "emoji": "🏞️",
+   "credit": "Photo: Prashant Kharote, Wikimedia Commons, CC BY-SA 4.0"
+  },
+  {
+   "src": "images/gallery/4.jpg",
+   "caption": {
+    "mr": "जि.प. शाळा",
+    "en": "ZP School"
+   },
+   "emoji": "🏫"
+  },
+  {
+   "src": "images/gallery/5.jpg",
+   "caption": {
+    "mr": "यात्रा उत्सव",
+    "en": "Village Fair"
+   },
+   "emoji": "🎉"
+  }
+ ],
+ "ADS": [
+  {
+   "icon": "🎛️",
+   "featured": true,
+   "image": "images/ads/dj-electronics-satara.jpg",
+   "full": "images/ads/dj-electronics-satara-card.jpg",
+   "name": {
+    "mr": "डीजे इलेक्ट्रॉनिक्स, सातारा",
+    "en": "DJ Electronic's Satara"
+   },
+   "owner": {
+    "mr": "श्री. दीपक जाधव",
+    "en": "Shri Deepak Jadhav"
+   },
+   "text": {
+    "mr": "सर्व प्रकारचे पिक्सेल LED डिझायनिंग, कंट्रोलर प्रोग्रामिंग व DJ अ‍ॅम्प्लिफायर. यात्रा, मिरवणूक, गणेशोत्सव, लग्न व सर्व कार्यक्रमांसाठी आकर्षक लाइटिंग.",
+    "en": "All types of Pixel LED designing, controller programming and DJ amplifiers. Eye-catching lighting for jatras, processions, Ganeshotsav, weddings and every event."
+   },
+   "services": [
+    {
+     "mr": "पिक्सेल गेट",
+     "en": "Pixel Gate"
+    },
+    {
+     "mr": "तोरण",
+     "en": "Thoran"
+    },
+    {
+     "mr": "पिक्सेल चक्री",
+     "en": "Pixel Chakri"
+    },
+    {
+     "mr": "पिक्सेल राउंड",
+     "en": "Pixel Round"
+    },
+    {
+     "mr": "पिक्सेल बेल्ट",
+     "en": "Pixel Belt"
+    },
+    {
+     "mr": "DJ अ‍ॅम्प्लिफायर",
+     "en": "DJ Amplifiers"
+    },
+    {
+     "mr": "कंट्रोलर प्रोग्रामिंग",
+     "en": "Controller Programming"
+    }
+   ],
+   "address": {
+    "mr": "राणाप्रताप नगर, सैदापूर, सातारा - ४१५००२",
+    "en": "Ranapratap Nagar, Saidapur, Satara - 415002"
+   },
+   "phone": "919975385497"
+  },
+  {
+   "icon": "🏪",
+   "name": {
+    "mr": "श्री किराणा स्टोअर्स",
+    "en": "Shree Kirana Stores"
+   },
+   "text": {
+    "mr": "सर्व किराणा माल योग्य दरात. घरपोच सेवा.",
+    "en": "All groceries at fair prices. Home delivery."
+   },
+   "phone": "919999999991"
+  },
+  {
+   "icon": "🚜",
+   "name": {
+    "mr": "जय किसान ट्रॅक्टर सेवा",
+    "en": "Jai Kisan Tractor Service"
+   },
+   "text": {
+    "mr": "नांगरणी, रोटाव्हेटर, ट्रॉली भाड्याने.",
+    "en": "Ploughing, rotavator, trolley on rent."
+   },
+   "phone": "919999999992"
+  },
+  {
+   "icon": "🌱",
+   "name": {
+    "mr": "कृषी सेवा केंद्र",
+    "en": "Krushi Seva Kendra"
+   },
+   "text": {
+    "mr": "बियाणे, खते, औषधे — तज्ज्ञ सल्ल्यासह.",
+    "en": "Seeds, fertilisers, pesticides — with expert advice."
+   },
+   "phone": "919999999993"
+  },
+  {
+   "icon": "💻",
+   "name": {
+    "mr": "डिजिटल सेवा केंद्र",
+    "en": "Digital Seva Kendra"
+   },
+   "text": {
+    "mr": "ऑनलाइन फॉर्म, आधार, पॅन, प्रिंट, झेरॉक्स.",
+    "en": "Online forms, Aadhaar, PAN, print, xerox."
+   },
+   "phone": "919999999994"
+  }
+ ],
+ "BAZAR": [],
+ "FUND": {
+  "qr": "images/VillageEmergencyFund_QR.jpeg",
+  "upi": "9970541908@slc",
+  "payee": {
+   "mr": "श्री. विक्रांत कल्याण जाधव",
+   "en": "Mr Vikrant Kalyan Jadhav"
+  },
+  "collected": 0,
+  "donors": 0,
+  "goal": 0,
+  "updated": "2026-12-08",
+  "desc": {
+   "mr": "अपघात, गंभीर आजारपण, नैसर्गिक आपत्ती किंवा अचानक आलेल्या संकटात गावातील गरजू कुटुंबांना तात्काळ आर्थिक मदत करण्यासाठी हा निधी गोळा केला जात आहे. प्रत्येक रुपयाचा हिशोब येथे पारदर्शकपणे दिला जाईल.",
+   "en": "This fund gives immediate financial help to needy village families hit by an accident, serious illness, natural disaster or sudden crisis. Every rupee will be accounted for transparently here."
+  },
+  "uses": [
+   {
+    "icon": "🚑",
+    "text": {
+     "mr": "अपघात व वैद्यकीय आणीबाणी",
+     "en": "Accidents & medical emergencies"
+    }
+   },
+   {
+    "icon": "🌧️",
+    "text": {
+     "mr": "पूर, आग व नैसर्गिक आपत्ती",
+     "en": "Floods, fire & natural disasters"
+    }
+   },
+   {
+    "icon": "🤝",
+    "text": {
+     "mr": "गरजू कुटुंबांना तात्काळ मदत",
+     "en": "Urgent help for needy families"
+    }
+   }
+  ],
+  "recent": []
+ },
+ "NOTICES": {
+  "water": [],
+  "alerts": []
+ },
+ "PANCHAYAT": [
+  {
+   "role": {
+    "mr": "सरपंच",
+    "en": "Sarpanch"
+   },
+   "name": {
+    "mr": "श्री. ______",
+    "en": "Shri ______"
+   }
+  },
+  {
+   "role": {
+    "mr": "उपसरपंच",
+    "en": "Deputy Sarpanch"
+   },
+   "name": {
+    "mr": "श्री. ______",
+    "en": "Shri ______"
+   }
+  },
+  {
+   "role": {
+    "mr": "ग्रामसेवक",
+    "en": "Gram Sevak"
+   },
+   "name": {
+    "mr": "श्री. ______",
+    "en": "Shri ______"
+   }
+  },
+  {
+   "role": {
+    "mr": "पोलीस पाटील",
+    "en": "Police Patil"
+   },
+   "name": {
+    "mr": "श्री. ______",
+    "en": "Shri ______"
+   }
+  }
+ ],
+ "EMERGENCY": [
+  {
+   "icon": "🚨",
+   "label": {
+    "mr": "आपत्कालीन",
+    "en": "Emergency"
+   },
+   "num": "112"
+  },
+  {
+   "icon": "🚑",
+   "label": {
+    "mr": "रुग्णवाहिका",
+    "en": "Ambulance"
+   },
+   "num": "108"
+  },
+  {
+   "icon": "👮",
+   "label": {
+    "mr": "पोलीस",
+    "en": "Police"
+   },
+   "num": "100"
+  },
+  {
+   "icon": "🚒",
+   "label": {
+    "mr": "अग्निशमन",
+    "en": "Fire"
+   },
+   "num": "101"
+  },
+  {
+   "icon": "👩",
+   "label": {
+    "mr": "महिला हेल्पलाइन",
+    "en": "Women Helpline"
+   },
+   "num": "181"
+  },
+  {
+   "icon": "🧒",
+   "label": {
+    "mr": "बाल हेल्पलाइन",
+    "en": "Child Helpline"
+   },
+   "num": "1098"
+  },
+  {
+   "icon": "⚡",
+   "label": {
+    "mr": "महावितरण",
+    "en": "MSEDCL Power"
+   },
+   "num": "1912"
+  },
+  {
+   "icon": "🌾",
+   "label": {
+    "mr": "किसान कॉल सेंटर",
+    "en": "Kisan Call Centre"
+   },
+   "num": "18001801551"
+  }
+ ],
+ "LINKS": [
+  {
+   "name": {
+    "mr": "आपले सरकार सेवा",
+    "en": "Aaple Sarkar Services"
+   },
+   "link": "https://aaplesarkar.mahaonline.gov.in/"
+  },
+  {
+   "name": {
+    "mr": "७/१२ उतारा — महाभूमी",
+    "en": "7/12 Extract — Mahabhumi"
+   },
+   "link": "https://bhulekh.mahabhumi.gov.in/"
+  },
+  {
+   "name": {
+    "mr": "सातारा जिल्हा संकेतस्थळ",
+    "en": "Satara District Website"
+   },
+   "link": "https://satara.gov.in/"
+  },
+  {
+   "name": {
+    "mr": "भारतीय हवामान विभाग",
+    "en": "IMD Weather"
+   },
+   "link": "https://mausam.imd.gov.in/"
+  },
+  {
+   "name": {
+    "mr": "राष्ट्रीय करिअर सेवा",
+    "en": "National Career Service"
+   },
+   "link": "https://www.ncs.gov.in/"
+  }
+ ],
+ "STATS": {
+  "population": 3500,
+  "households": 720,
+  "literacy": 82,
+  "farmland": 950
+ },
+ "ABOUT": {
+  "photo": "images/vikrant-jadhav.jpg",
+  "name": {
+   "mr": "विक्रांत कल्याण जाधव",
+   "en": "Vikrant Kalyan Jadhav"
+  },
+  "role": {
+   "mr": "सिनियर डायरेक्टर",
+   "en": "Senior Director"
+  },
+  "quote": {
+   "mr": "गाव जोडले तर विकास घडतो.",
+   "en": "When the village is connected, progress follows."
+  },
+  "bio": [
+   {
+    "mr": "मी विक्रांत कल्याण जाधव, खानापूरचा सुपुत्र. सॉफ्टवेअर क्षेत्रात १५ वर्षांहून अधिक काळ काम करत असून सध्या सिनियर डायरेक्टर म्हणून कार्यरत आहे. या प्रवासात तंत्रज्ञानामुळे शहरांमध्ये माहिती, संधी आणि सुविधा किती सहज उपलब्ध होतात हे जवळून पाहिले. तीच सोय आपल्या गावालाही मिळावी, या भावनेतून ही वेबसाइट उभी राहिली.",
+    "en": "I am Vikrant Kalyan Jadhav, a son of Khanapur. I have spent more than 15 years in the software industry and currently work as a Senior Director. Along the way I have seen how easily technology brings information, opportunities and services to people in cities. This website was built so that our village gets the same."
+   },
+   {
+    "mr": "नोकरीच्या संधी, शेतमालाचे रोजचे बाजारभाव, विद्यार्थ्यांसाठी मार्गदर्शन, गावातील घडामोडी आणि संकटात मदत — ही सर्व माहिती प्रत्येक गावकऱ्याला मोबाईलवर, एका क्लिकवर आणि आपल्या मायबोली मराठीत मिळावी, हाच यामागचा उद्देश. कामानिमित्त गावाबाहेर असलेल्या खानापूरकरांना गावाशी जोडून ठेवणे आणि गावाचा इतिहास, परंपरा व अभिमान पुढच्या पिढीपर्यंत पोहोचवणे, हे या उपक्रमामागचे स्वप्न आहे.",
+    "en": "Job openings, daily crop prices, guidance for students, village news and help in a crisis: the aim is for every villager to get all of this on their mobile, in one tap, in our own Marathi. The dream behind it is to keep Khanapur people who live away for work connected to the village, and to carry our history, traditions and pride to the next generation."
+   },
+   {
+    "mr": "ही वेबसाइट माझी नाही, संपूर्ण गावाची आहे. तुमच्या सूचना, बातम्या आणि सहभागाचे मनःपूर्वक स्वागत!",
+    "en": "This website does not belong to me. It belongs to the whole village. Your suggestions, news and participation are always welcome!"
+   }
+  ],
+  "mission": [
+   {
+    "icon": "💼",
+    "text": {
+     "mr": "तरुणांसाठी नोकरी व करिअरच्या संधी",
+     "en": "Jobs and career opportunities for youth"
+    }
+   },
+   {
+    "icon": "🌾",
+    "text": {
+     "mr": "शेतकऱ्यांसाठी रोजचे बाजारभाव व सल्ला",
+     "en": "Daily market rates and advice for farmers"
+    }
+   },
+   {
+    "icon": "🎓",
+    "text": {
+     "mr": "विद्यार्थ्यांसाठी मार्गदर्शन व प्रेरणा",
+     "en": "Guidance and inspiration for students"
+    }
+   },
+   {
+    "icon": "📢",
+    "text": {
+     "mr": "गावातील घडामोडी सर्वांपर्यंत तात्काळ",
+     "en": "Village news to everyone, instantly"
+    }
+   },
+   {
+    "icon": "🤝",
+    "text": {
+     "mr": "गावाबाहेरील खानापूरकरांना गावाशी जोडणे",
+     "en": "Connecting Khanapur people living away"
+    }
+   },
+   {
+    "icon": "🆘",
+    "text": {
+     "mr": "संकटात एकमेकांना तात्काळ मदत",
+     "en": "Quick help for each other in a crisis"
+    }
+   }
+  ]
+ }
+}

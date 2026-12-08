@@ -15,7 +15,8 @@
   const qLang = new URLSearchParams(location.search).get("lang");
   let lang = ["mr", "en"].includes(qLang) ? qLang : store.get("lang", "mr");
   const t = (k) => I18N[lang]?.[k] ?? I18N.en[k] ?? k;
-  const L = (o) => (o && typeof o === "object") ? (o[lang] ?? o.en ?? "") : (o ?? "");
+  // Bilingual text: falls back to the other language when one is empty (Admin may fill only Marathi)
+  const L = (o) => (o && typeof o === "object") ? (o[lang] || o.mr || o.en || "") : (o ?? "");
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const locale = () => (lang === "mr" ? "mr-IN" : "en-IN");
   const fmtDate = (d, opts = { day: "numeric", month: "short", year: "numeric" }) =>
@@ -1124,13 +1125,37 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   }
 
+  /* ---------------- Admin content (data/content.json) ----------------
+     The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
+     defaults from js/data.js in place, so every renderer sees the latest content. */
+  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, FACTS, LIFE,
+    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT };
+  function applyContent(data) {
+    for (const [k, target] of Object.entries(CONTENT)) {
+      const src = data[k];
+      if (src == null || typeof src !== "object" || Array.isArray(src) !== Array.isArray(target)) continue;
+      if (Array.isArray(target)) target.splice(0, target.length, ...src);
+      else { for (const key of Object.keys(target)) delete target[key]; Object.assign(target, src); }
+    }
+  }
+  async function loadContent() {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000);
+    try {
+      const r = await fetch("data/content.json?t=" + Date.now(), { cache: "no-store", signal: ctl.signal });
+      if (r.ok) applyContent(await r.json());
+    } catch { /* offline or missing: keep the defaults from data.js */ }
+    finally { clearTimeout(timer); }
+  }
+
   /* ---------------- Boot ---------------- */
   const yr = new Date().getFullYear(), since = CONFIG.copyrightSince || yr;
   $("#year").textContent = since < yr ? `${since}–${yr}` : yr;
   if ("speechSynthesis" in window) speechSynthesis.getVoices();
-  chat.init();
-  applyLang();
-  loadWeather();
-  loadMandi();
-  initVisits();
+  loadContent().finally(() => {
+    chat.init();
+    applyLang();
+    loadWeather();
+    loadMandi();
+    initVisits();
+  });
 })();

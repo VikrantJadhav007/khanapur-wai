@@ -1,6 +1,6 @@
 ﻿/* Service worker: makes the site load offline / on weak mobile networks.
    Bump CACHE version after editing content so visitors get the update. */
-const CACHE = "village-v26";
+const CACHE = "village-v27";
 const ASSETS = [
   "./", "./index.html", "./css/style.css",
   "./js/config.js", "./js/data.js", "./js/app.js",
@@ -19,11 +19,13 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  // data/content.json is fetched with ?t=… to skip stale copies: cache it under one key for offline use
+  const key = url.pathname.endsWith("/data/content.json") ? new Request(url.origin + url.pathname) : e.request;
   e.respondWith(
     fetch(e.request).then(res => {
       const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
+      if (res.ok) caches.open(CACHE).then(c => c.put(key, copy));
       return res;
-    }).catch(() => caches.match(e.request))
+    }).catch(() => caches.match(key))
   );
 });

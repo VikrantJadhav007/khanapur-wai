@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Admin — खानापूर वेबसाइट</title>
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="./" target="_blank" rel="noopener">🚩 खानापूर <small>Admin</small></a>
+  <span class="who" id="who"></span>
+</header>
+
+<!-- ===== Login ===== -->
+<main id="login" class="login">
+  <form class="card" id="loginForm" autocomplete="off">
+    <h1>🔐 Admin लॉगिन</h1>
+    <p>वेबसाइटवरील बातम्या, सूचना, फोटो, जाहिराती इ. येथून बदलता येतात. लॉगिनसाठी तुमचे स्वतःचे <b>GitHub टोकन</b> वापरा.</p>
+    <label class="lbl" for="tokenIn">GitHub टोकन</label>
+    <input class="inp" id="tokenIn" type="password" placeholder="github_pat_…" spellcheck="false" autocapitalize="off" required>
+    <label class="chk"><input type="checkbox" id="remember" checked> या मोबाइल / कॉम्प्युटरवर लक्षात ठेवा</label>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="btn btn-primary" id="loginBtn">लॉगिन</button>
+    <details>
+      <summary>टोकन कसे बनवायचे? (एकदाच)</summary>
+      <ol>
+        <li>GitHub मध्ये लॉगिन करा → <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+        <li>Name: <i>khanapur-admin</i>, Expiration: 90 दिवस (किंवा तुमच्या सोयीनुसार).</li>
+        <li>Repository access: <b>Only select repositories</b> → <b id="repoName"></b>.</li>
+        <li>Permissions → Repository permissions → <b>Contents: Read and write</b>. (बाकी काहीही नको.)</li>
+        <li>Generate token → टोकन कॉपी करून वर पेस्ट करा.</li>
+      </ol>
+      <p class="muted">⚠️ टोकन हा पासवर्डसारखा आहे — कोणालाही पाठवू नका, WhatsApp वर शेअर करू नका. दुसऱ्याच्या / सार्वजनिक मोबाइलवर "लक्षात ठेवा" काढा आणि काम झाल्यावर लॉगआउट करा. टोकन फक्त याच ब्राउझरमध्ये राहते.</p>
+      <p class="muted">दुसऱ्या admin ला परवानगी द्यायची असल्यास: GitHub repository → Settings → Collaborators मध्ये त्यांना जोडा; ते स्वतःचे टोकन बनवतील.</p>
+    </details>
+  </form>
+</main>
+
+<!-- ===== Editor ===== -->
+<div id="app" hidden>
+  <nav class="tabs" id="tabs" aria-label="विभाग"></nav>
+  <main class="main" id="main"></main>
+  <div class="save-bar" id="saveBar">
+    <div class="save-text"><span id="saveInfo">—</span><small id="lastSave"></small></div>
+    <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">लॉगआउट</button>
+    <a class="btn btn-ghost btn-sm" href="./" target="_blank" rel="noopener">🌐 वेबसाइट</a>
+    <button class="btn btn-primary" id="saveBtn" type="button">💾 जतन करा</button>
+  </div>
+</div>
+
+<!-- ===== Donation ===== -->
+<dialog id="donation" class="card">
+  <form id="dnForm">
+    <h2>💰 देणगी नोंदवा</h2>
+    <label class="lbl" for="dnAmt">रक्कम (₹) *</label>
+    <input class="inp" id="dnAmt" type="number" inputmode="numeric" min="1" required>
+    <label class="lbl" for="dnName">देणगीदाराचे नाव (ऐच्छिक)</label>
+    <input class="inp" id="dnName" type="text" placeholder="रिकामे = गुप्त दाता">
+    <label class="lbl" for="dnDate">दिनांक</label>
+    <input class="inp" id="dnDate" type="date">
+    <label class="chk"><input type="checkbox" id="dnShow" checked> "अलीकडील देणगीदार" यादीत नाव दाखवा</label>
+    <p class="muted">एकूण जमा रक्कम व देणगीदार संख्या आपोआप वाढेल.</p>
+    <div class="row-end">
+      <button class="btn btn-ghost" type="button" onclick="this.closest('dialog').close()">रद्द</button>
+      <button class="btn btn-primary">जोडा</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/content-keys.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -28,6 +28,9 @@ const CONFIG = {
   // Counts only on the live site; local previews use a separate test counter.
   visitCounter: { namespace: "khanapur-wai", key: "visitors", liveHost: "vikrantjadhav007.github.io" },
 
+  // GitHub repository the Admin panel (admin.html) saves content and photos to.
+  repo: { owner: "VikrantJadhav007", name: "khanapur-wai", branch: "main" },
+
   // Optional: Firebase Realtime Database config for LIVE shared chat.
   // Leave null to use the local (this-device-only) demo chat.
   // Create a free project at console.firebase.google.com → Realtime Database,

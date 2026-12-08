@@ -18,8 +18,19 @@ npx serve .        # or:  python -m http.server 8000
 | Gallery photos | `images/gallery/1.jpg … 6.jpg` (listed in `GALLERY`) |
 | Real ads, market rates | `js/data.js` (`ADS`, `MANDI`) |
 
-## Daily updates
-All content is in **`js/data.js`**. To post news, copy an existing block in `UPDATES` / `JOBS` / `AGRI` / `EDU` / `EVENTS`, put it at the top, and fill in both `mr` and `en`. Job cards show a countdown to `lastDate` automatically. Items from the last 2 days get a "NEW" badge. After editing, raise `CACHE` in `sw.js` (`village-v2`, …) so phones pick up the change.
+## Daily updates — Admin panel (`/admin.html`)
+Content is edited **without code** at **https://vikrantjadhav007.github.io/khanapur-wai/admin.html** (also linked as "🔐 Admin" in the footer). Works on mobile.
+
+- Every tab of the website has an admin tab: news & tributes, power/water notices & water schedule, jobs, agriculture, education & library, history & village stats, Haripath / Bhajani Mandal / school / cricket / Sainik Sanghatna, birthdays, talent, thoughts/riddles/proverbs/jokes, quiz, events & poll, photo gallery, business ads & village market, emergency fund (with a one-click "record donation"), Panchayat / emergency numbers / links, and About.
+- Add, edit, delete and reorder entries; pick photos straight from the phone (resized automatically to max 1280 px and uploaded to `images/uploads/`). Filling Marathi only is fine — the English page falls back to Marathi.
+- **💾 Save** writes `data/content.json` (plus any new photos) to this repository as one commit; GitHub Pages republishes in 1–2 minutes. Expired notices, tributes, market ads and jobs are marked and can be cleared with one click.
+
+**Login (one time per device):** each admin uses their own GitHub **fine-grained token**:
+GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token →
+Repository access: *Only select repositories* → `khanapur-wai` → Repository permissions → **Contents: Read and write** (nothing else) → Generate → paste it on the admin login page.
+The token stays only in that browser (untick "remember" on shared phones and log out when done). Never share a token on WhatsApp or anywhere else. To add another admin, invite them under repository Settings → Collaborators; they create their own token. To revoke access, delete the token on GitHub.
+
+**For developers:** `js/data.js` holds the default content; `data/content.json` overrides the sections listed in `js/content-keys.js`. Because the Admin panel commits to `main`, always `git pull --rebase` before pushing code changes. `node tools/export-content.js --force` rebuilds content.json from data.js (this discards Admin edits). `admin.html?demo` opens the editor read-only with the local content for testing.
 
 ## Features
 - Hero banner: Chhatrapati Shivaji Maharaj on the left, the Gram Daivat on the right, village name in the centre

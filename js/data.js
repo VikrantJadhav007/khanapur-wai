@@ -2,6 +2,11 @@
    SITE CONTENT — add / edit news, jobs, etc. here.
    Every text has a Marathi (mr) and English (en) version.
    Newest items first. Dates in YYYY-MM-DD format.
+
+   ⚠️ The website loads data/content.json (edited in the Admin panel, admin.html)
+   ON TOP of these values: for the sections listed in js/content-keys.js, the
+   content in data/content.json wins. Change content in the Admin panel; the
+   values here are only the fallback if content.json is missing or cannot load.
    ========================================================= */
 
 /* ---------- UI labels ---------- */

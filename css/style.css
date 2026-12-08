@@ -732,3 +732,5 @@ input:focus, textarea:focus { outline: none; border-color: var(--saffron); }
 .bz-price { font-size: 1.35rem; font-weight: 800; color: #15803D; }
 .bz-price small { font-size: .8rem; color: var(--muted); font-weight: 600; }
 .bz-empty { grid-column: 1 / -1; margin: 0; padding: 1.2rem; border-radius: var(--radius); background: var(--card); border: 2px dashed #86EFAC; color: var(--muted); text-align: center; }
+.admin-link { color: inherit; opacity: .75; text-decoration: none; font-size: .85em; }
+.admin-link:hover { opacity: 1; text-decoration: underline; }
