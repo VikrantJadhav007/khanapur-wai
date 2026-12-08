@@ -558,6 +558,139 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     } catch { /* counter unreachable: keep it hidden */ }
   }
 
+  /* ---------------- Entertainment & Talent (मनोरंजन व कलागुण) ---------------- */
+  const TTYPES = {
+    poem:     { icon: "📝", mr: "कविता", en: "Poem" },
+    blog:     { icon: "📖", mr: "लेख / ब्लॉग", en: "Blog" },
+    art:      { icon: "🎨", mr: "चित्र / फोटो", en: "Art / Photo" },
+    video:    { icon: "🎬", mr: "व्हिडिओ", en: "Video" },
+    activity: { icon: "🌟", mr: "उपक्रम", en: "Activity" }
+  };
+  let talentFilter = "all";
+  const likeKey = (id) => {
+    const vc = CONFIG.visitCounter || {};
+    return `${vc.namespace || "khanapur-wai"}/like-${id}${location.hostname === vc.liveHost ? "" : "-test"}`;
+  };
+  const likeCounts = {};
+  function talentCard(x) {
+    const ty = TTYPES[x.type] || TTYPES.activity, liked = store.get("liked", []).includes(x.id);
+    const text = L(x.text || "");
+    let body = "";
+    if (x.type === "poem") {
+      const lines = text.split("\n"), cut = lines.length > 10;
+      body = `<div class="poem">${esc(lines.slice(0, 10).join("\n"))}${cut ? "…" : ""}</div>${cut ? `<button class="link-btn" data-tl-open="${esc(x.id)}">${t("read_more")} →</button>` : ""}`;
+    } else if (x.type === "blog") {
+      const ex = text.replace(/\n+/g, " ");
+      body = `<p>${esc(ex.slice(0, 220))}${ex.length > 220 ? "…" : ""}</p>${ex.length > 220 ? `<button class="link-btn" data-tl-open="${esc(x.id)}">${t("read_more")} →</button>` : ""}`;
+    } else if (x.type === "video" && x.youtube) {
+      body = `<button class="tl-video" data-yt="${esc(x.youtube)}" aria-label="Play"><img src="https://i.ytimg.com/vi/${esc(x.youtube)}/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>${text ? `<p>${esc(text)}</p>` : ""}`;
+    } else {
+      body = `${x.image ? `<button class="tl-img" data-tl-img="${esc(x.image)}"><img src="${esc(x.image)}" alt="${esc(L(x.title))}" loading="lazy"></button>` : ""}${text ? `<p>${esc(text)}</p>` : ""}`;
+    }
+    return `
+      <article class="tl-card type-${esc(x.type)} reveal">
+        <div class="tl-meta"><span class="tl-type">${ty.icon} ${ty[lang]}</span>${x.sample ? `<span class="tl-sample">${t("sample")}</span>` : ""}<span class="muted">${fmtDate(x.date)}</span></div>
+        <h3>${esc(L(x.title))}</h3>
+        <small class="tl-author">✍️ ${esc(L(x.author))}${x.age ? ` • ${esc(L(x.age))}` : ""}</small>
+        ${body}
+        <div class="actions">
+          <button class="act like ${liked ? "on" : ""}" data-like="${esc(x.id)}">${liked ? "❤️" : "🤍"} <b>${likeCounts[x.id] != null ? num(likeCounts[x.id]) : ""}</b></button>
+          ${["poem", "blog"].includes(x.type) ? `<button class="act" data-tl-speak="${esc(x.id)}">🔊 ${t("read")}</button>` : ""}
+          <button class="act wa" data-tl-share="${esc(x.id)}">🟢 WhatsApp</button>
+        </div>
+      </article>`;
+  }
+  function renderTalent() {
+    const types = ["all", ...Object.keys(TTYPES).filter(k => TALENT.some(x => x.type === k))];
+    $("#talentTabs").innerHTML = types.map(k => `<button data-tf="${k}" class="${k === talentFilter ? "on" : ""}">${k === "all" ? "✨ " + t("all") : TTYPES[k].icon + " " + TTYPES[k][lang]}</button>`).join("");
+    const list = TALENT.filter(x => talentFilter === "all" || x.type === talentFilter).sort((a, b) => b.date.localeCompare(a.date));
+    $("#talentList").innerHTML = list.map(talentCard).join("") + `
+      <article class="tl-card tl-invite reveal">
+        <span class="tl-invite-icon">🎤</span>
+        <h3>${t("talent_invite")}</h3>
+        <p>${t("talent_invite_sub")}</p>
+        <div class="chips">${Object.values(TTYPES).map(ty => `<span>${ty.icon} ${ty[lang]}</span>`).join("")}</div>
+        <button class="btn btn-primary btn-sm" id="talentSubmit">✍️ ${t("talent_send")}</button>
+        <small class="muted">${t("talent_rules")}</small>
+      </article>`;
+    $$("#talentTabs button").forEach(b => b.onclick = () => { talentFilter = b.dataset.tf; renderTalent(); observeReveal(); });
+    $("#talentSubmit").onclick = () => window.open(`https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(t("talent_form"))}`, "_blank", "noopener");
+    loadLikes(list);
+  }
+  async function loadLikes(list) {
+    await Promise.all(list.filter(x => likeCounts[x.id] == null).map(async x => {
+      try { const r = await (await fetch(`https://abacus.jasoncameron.dev/get/${likeKey(x.id)}`)).json(); likeCounts[x.id] = r.value || 0; }
+      catch { likeCounts[x.id] = 0; }
+    }));
+    list.forEach(x => { const b = $(`[data-like="${x.id}"] b`); if (b) b.textContent = num(likeCounts[x.id] || 0); });
+  }
+  const talentById = (id) => TALENT.find(x => x.id === id);
+  document.addEventListener("click", async (e) => {
+    const el = e.target.closest("[data-like],[data-tl-open],[data-tl-speak],[data-tl-share],[data-yt],[data-tl-img]");
+    if (!el) return;
+    if (el.dataset.like) {
+      const id = el.dataset.like, liked = store.get("liked", []);
+      if (liked.includes(id)) return toast("❤️ " + t("liked_already"));
+      store.set("liked", [...liked, id]);
+      el.classList.add("on"); el.firstChild.textContent = "❤️ ";
+      likeCounts[id] = (likeCounts[id] || 0) + 1; el.querySelector("b").textContent = num(likeCounts[id]);
+      try { const r = await (await fetch(`https://abacus.jasoncameron.dev/hit/${likeKey(id)}`)).json(); if (Number.isFinite(r.value)) { likeCounts[id] = r.value; el.querySelector("b").textContent = num(r.value); } } catch {}
+      return;
+    }
+    if (el.dataset.yt) {
+      el.outerHTML = `<div class="tl-video playing"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(el.dataset.yt)}?autoplay=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+      return;
+    }
+    if (el.dataset.tlImg) return openModal(`<img src="${esc(el.dataset.tlImg)}" alt="">`);
+    const x = talentById(el.dataset.tlOpen || el.dataset.tlSpeak || el.dataset.tlShare); if (!x) return;
+    if (el.dataset.tlOpen) openModal(`<h3>${esc(L(x.title))}</h3><p class="muted">✍️ ${esc(L(x.author))}</p><div class="${x.type === "poem" ? "poem" : "tl-full"}">${esc(L(x.text))}</div>`);
+    else if (el.dataset.tlSpeak) speak(`${L(x.title)}. ${L(x.text)}`);
+    else waShare(`${TTYPES[x.type].icon} *${L(x.title)}*\n✍️ ${L(x.author)}\n\n${L(x.text || "").slice(0, 700)}${L(x.text || "").length > 700 ? "…" : ""}\n\n🎭 ${t("talent_title")} — ${L(CONFIG.villageName)}\n🔗 ${siteUrl()}#talent`);
+  });
+
+  /* Daily fun + quiz */
+  const dayNo = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+  const funOff = { thoughts: 0, riddles: 0, proverbs: 0, jokes: 0 };
+  const pick = (arr, k) => arr[(dayNo + funOff[k]) % arr.length];
+  function renderFun() {
+    const th = pick(FUN.thoughts, "thoughts"), r = pick(FUN.riddles, "riddles"), p = pick(FUN.proverbs, "proverbs"), j = pick(FUN.jokes, "jokes");
+    $("#funGrid").innerHTML = `
+      <div class="fun-card f-thought"><h4>💭 ${t("fun_thought")}</h4><p class="fun-big">${esc(L(th))}</p></div>
+      <div class="fun-card f-riddle"><h4>🧩 ${t("fun_riddle")}</h4><p>${esc(L(r.q))}</p>
+        <details><summary>${t("fun_answer")}</summary><b>${esc(L(r.a))}</b></details>
+        <button class="link-btn" data-fun="riddles">${t("fun_next")} →</button></div>
+      <div class="fun-card f-proverb"><h4>📜 ${t("fun_proverb")}</h4><p class="fun-big">${esc(L(p.p))}</p><p class="muted">${t("fun_meaning")}: ${esc(L(p.m))}</p>
+        <button class="link-btn" data-fun="proverbs">${t("fun_next")} →</button></div>
+      <div class="fun-card f-joke"><h4>😄 ${t("fun_joke")}</h4><p class="joke">${esc(L(j))}</p>
+        <button class="link-btn" data-fun="jokes">😂 ${t("fun_next")} →</button></div>
+      <div class="fun-card f-quiz" id="quizBox"></div>`;
+    $$("[data-fun]").forEach(b => b.onclick = () => { funOff[b.dataset.fun]++; renderFun(); });
+    renderQuiz();
+  }
+  let quiz = null; // { qs: [], i, score, picked }
+  function renderQuiz() {
+    const box = $("#quizBox"); if (!box) return;
+    if (!quiz) {
+      box.innerHTML = `<h4>🧠 ${t("quiz_title")}</h4><p>${t("quiz_intro")}</p><button class="btn btn-primary btn-sm" id="quizStart">▶ ${t("quiz_start")}</button>`;
+      $("#quizStart").onclick = () => { quiz = { qs: [...QUIZ].sort(() => Math.random() - .5).slice(0, 5), i: 0, score: 0, picked: null }; renderQuiz(); };
+      return;
+    }
+    if (quiz.i >= quiz.qs.length) {
+      const s = quiz.score, n = quiz.qs.length, medal = s === n ? "🏆" : s >= 3 ? "🎉" : "👍";
+      box.innerHTML = `<h4>🧠 ${t("quiz_title")}</h4><div class="quiz-score">${medal} ${num(s)} / ${num(n)}</div>
+        <div class="actions"><button class="btn btn-wa btn-sm" id="quizShare">🟢 ${t("quiz_share")}</button><button class="btn btn-outline btn-sm" id="quizAgain">🔁 ${t("quiz_again")}</button></div>`;
+      $("#quizShare").onclick = () => waShare(`🧠 ${t("quiz_title")} — ${L(CONFIG.villageName)}\n${medal} ${t("quiz_scored")}: ${num(s)}/${num(n)}\n${t("quiz_challenge")}\n🔗 ${siteUrl()}#talent`);
+      $("#quizAgain").onclick = () => { quiz = null; renderQuiz(); $("#quizStart").click(); };
+      return;
+    }
+    const q = quiz.qs[quiz.i];
+    box.innerHTML = `<h4>🧠 ${t("quiz_title")} <small class="muted">${num(quiz.i + 1)}/${num(quiz.qs.length)}</small></h4><p><b>${esc(L(q.q))}</b></p>
+      <div class="quiz-opts">${q.o.map((o, k) => `<button data-qo="${k}" class="${quiz.picked == null ? "" : k === q.ans ? "right" : k === quiz.picked ? "wrong" : ""}" ${quiz.picked == null ? "" : "disabled"}>${esc(L(o))}</button>`).join("")}</div>
+      ${quiz.picked == null ? "" : `<div class="actions"><button class="btn btn-primary btn-sm" id="quizNext">${quiz.i + 1 < quiz.qs.length ? t("fun_next") + " →" : t("quiz_result") + " 🏁"}</button></div>`}`;
+    $$("#quizBox [data-qo]").forEach(b => b.onclick = () => { quiz.picked = +b.dataset.qo; if (quiz.picked === q.ans) quiz.score++; renderQuiz(); });
+    if ($("#quizNext")) $("#quizNext").onclick = () => { quiz.i++; quiz.picked = null; renderQuiz(); };
+  }
+
   /* ---------------- About the website / creator ---------------- */
   function renderAbout() {
     const A = ABOUT;
@@ -694,6 +827,8 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
       { i: { title: LIFE.cricket.name, desc: LIFE.cricket.desc }, sec: "life", lbl: "nav_life" },
       { i: { title: LIFE.sainik.name, desc: { mr: LIFE.sainik.desc.mr + " सैनिक जवान सेना फौजी", en: LIFE.sainik.desc.en + " soldier army jawan fauji" } }, sec: "life", lbl: "nav_life" },
       { i: { title: { mr: "ग्राम आपत्कालीन निधी", en: "Village Emergency Fund" }, desc: { mr: FUND.desc.mr + " देणगी मदत निधी QR UPI", en: FUND.desc.en + " donate donation help QR UPI" } }, sec: "fund", lbl: "nav_fund" },
+      ...TALENT.map(x => ({ i: { title: x.title, desc: { mr: L(x.author) + " " + (x.text?.mr || ""), en: (x.author?.en || "") + " " + (x.text?.en || "") } }, sec: "talent", lbl: "nav_talent" })),
+      { i: { title: { mr: "प्रश्नमंजुषा, कोडे, म्हण, विनोद", en: "Quiz, riddles, proverbs, jokes" }, desc: { mr: "मनोरंजन कलागुण कविता", en: "entertainment fun talent poem" } }, sec: "talent", lbl: "nav_talent" },
       { i: { title: { mr: "वेबसाइटविषयी — विक्रांत कल्याण जाधव", en: "About this website — Vikrant Kalyan Jadhav" }, desc: ABOUT.bio[0] }, sec: "about", lbl: "about_title" }
     ];
   }
@@ -728,7 +863,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     document.title = `${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`;
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu();
-    renderHistory(); renderLife(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderFund(); renderContact(); renderAbout();
+    renderHistory(); renderLife(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderFund(); renderContact(); renderAbout();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
     $("#fact").textContent = L(FACTS[factIdx % FACTS.length]);

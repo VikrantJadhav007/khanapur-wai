@@ -49,7 +49,12 @@ const I18N = {
     install: "ॲप इंस्टॉल करा", footer_made: "गावकऱ्यांनी गावकऱ्यांसाठी ❤️ बनवलेले",
     rights: "सर्व हक्क राखीव.", designed_by: "संकल्पना व निर्मिती:",
     visitors: "भेट देणारे", visitors_total: "एकूण भेट देणारे",
-    about_title: "वेबसाइटविषयी — संकल्पना व निर्मिती", about_sub: "ही वेबसाइट का आणि कोणासाठी?", about_mission: "या वेबसाइटचे उद्दिष्ट", about_contact: "सूचना / संपर्क", about_exp: "सॉफ्टवेअर क्षेत्रातील अनुभव", about_years: "१५+ वर्षे", about_by: "संकल्पना व निर्मिती",
+    about_title: "वेबसाइटविषयी — संकल्पना व निर्मिती", nav_talent: "कलागुण", talent_title: "मनोरंजन व कलागुण", talent_sub: "गावकऱ्यांच्या कविता, लेख, चित्रं व उपक्रम — आणि रोजचा विरंगुळा", talent_heading: "गावचे कलागुण", fun_heading: "आजचा विरंगुळा",
+    sample: "नमुना", read_more: "पूर्ण वाचा", liked_already: "तुम्ही आधीच पसंती दिली आहे", talent_invite: "तुमची कला इथे झळकू द्या!", talent_invite_sub: "कविता, लेख, चित्र, फोटो, गाणे, व्हिडिओ किंवा एखादा छान उपक्रम — WhatsApp वर पाठवा. निवडक साहित्य येथे प्रसिद्ध केले जाईल.", talent_send: "तुमची कला पाठवा",
+    talent_rules: "प्रसिद्धीपूर्वी साहित्य तपासले जाईल. स्वतःचेच साहित्य पाठवा; १८ वर्षांखालील मुलांसाठी पालकांची परवानगी आवश्यक.",
+    talent_form: "🎭 कलागुण — माझे साहित्य\n👤 नाव: \n🎂 वय / इयत्ता: \n📂 प्रकार (कविता / लेख / चित्र / फोटो / व्हिडिओ / उपक्रम): \n📝 शीर्षक: \n✍️ कविता किंवा लेख येथे लिहा, किंवा चित्र / फोटो / व्हिडिओ लिंक पाठवा:\n\n✅ हे माझे स्वतःचे साहित्य आहे व ते वेबसाइटवर प्रसिद्ध करण्यास माझी (लहान मुलांसाठी पालकांची) परवानगी आहे.",
+    fun_thought: "आजचा सुविचार", fun_riddle: "आजचे कोडे", fun_answer: "उत्तर पहा", fun_next: "पुढचे", fun_proverb: "आजची म्हण", fun_meaning: "अर्थ", fun_joke: "हसा थोडं",
+    quiz_title: "प्रश्नमंजुषा", quiz_intro: "सातारा, वाई व महाराष्ट्राविषयी ५ प्रश्न. पाहूया तुम्हाला किती माहिती आहे!", quiz_start: "सुरू करा", quiz_share: "गुण शेअर करा", quiz_again: "पुन्हा खेळा", quiz_scored: "मला मिळाले गुण", quiz_challenge: "तुम्ही यापेक्षा जास्त मिळवू शकता का? 😉", quiz_result: "निकाल", about_sub: "ही वेबसाइट का आणि कोणासाठी?", about_mission: "या वेबसाइटचे उद्दिष्ट", about_contact: "सूचना / संपर्क", about_exp: "सॉफ्टवेअर क्षेत्रातील अनुभव", about_years: "१५+ वर्षे", about_by: "संकल्पना व निर्मिती",
     nav_fund: "आपत्कालीन निधी", fund_title: "ग्राम आपत्कालीन निधी", fund_sub: "संकटात गावकऱ्यांना तात्काळ मदत — आपला खारीचा वाटा द्या",
     fund_collected: "आतापर्यंत जमा निधी", fund_goal: "उद्दिष्ट", fund_donors: "देणगीदार", fund_updated: "शेवटचे अद्ययावत",
     fund_uses: "निधीचा उपयोग", fund_scan: "स्कॅन करा व देणगी द्या", fund_payee: "खातेदार", fund_upi: "UPI आयडी",
@@ -115,7 +120,12 @@ const I18N = {
     install: "Install App", footer_made: "Made with ❤️ by villagers, for villagers",
     rights: "All rights reserved.", designed_by: "Designed & developed by",
     visitors: "Visitors", visitors_total: "Total visitors",
-    about_title: "About this Website", about_sub: "Why this website, and who is it for?", about_mission: "What this website aims to do", about_contact: "Suggestions / Contact", about_exp: "Experience in the software industry", about_years: "15+ years", about_by: "Concept & development",
+    about_title: "About this Website", nav_talent: "Talent", talent_title: "Entertainment & Talent", talent_sub: "Poems, blogs, art and activities by villagers — plus your daily dose of fun", talent_heading: "Village Talent", fun_heading: "Daily Fun",
+    sample: "Sample", read_more: "Read more", liked_already: "You have already liked this", talent_invite: "Let your talent shine here!", talent_invite_sub: "A poem, blog, drawing, photo, song, video or a great activity: send it on WhatsApp. Selected work will be published here.", talent_send: "Send your work",
+    talent_rules: "Work is checked before publishing. Send only your own work; under-18s need a parent's permission.",
+    talent_form: "🎭 Village Talent — my work\n👤 Name: \n🎂 Age / Std.: \n📂 Type (poem / blog / drawing / photo / video / activity): \n📝 Title: \n✍️ Write your poem or blog here, or send the drawing / photo / video link:\n\n✅ This is my own work and I (or my parent, for children) allow it to be published on the website.",
+    fun_thought: "Thought of the day", fun_riddle: "Riddle of the day", fun_answer: "Show answer", fun_next: "Next", fun_proverb: "Proverb of the day", fun_meaning: "Meaning", fun_joke: "Have a laugh",
+    quiz_title: "Quiz", quiz_intro: "5 questions about Satara, Wai and Maharashtra. Let's see how much you know!", quiz_start: "Start", quiz_share: "Share score", quiz_again: "Play again", quiz_scored: "My score", quiz_challenge: "Can you beat it? 😉", quiz_result: "Result", about_sub: "Why this website, and who is it for?", about_mission: "What this website aims to do", about_contact: "Suggestions / Contact", about_exp: "Experience in the software industry", about_years: "15+ years", about_by: "Concept & development",
     nav_fund: "Emergency Fund", fund_title: "Village Emergency Fund", fund_sub: "Immediate help for villagers in crisis — every contribution counts",
     fund_collected: "Collected so far", fund_goal: "Goal", fund_donors: "Donors", fund_updated: "Last updated",
     fund_uses: "How the fund is used", fund_scan: "Scan & donate", fund_payee: "Account holder", fund_upi: "UPI ID",
@@ -198,6 +208,84 @@ const LIFE = {
     phone: ""                    // TODO: Sanghatna contact; empty = admin number
   }
 };
+
+/* ---------- Village Talent (कलागुण) ----------
+   Add villagers' work here after checking it. Newest first. Fields:
+   id: unique text (used for likes) • type: "poem" | "blog" | "art" | "video" | "activity"
+   title, author: { mr, en } • age: optional e.g. { mr: "इ. ९ वी", en: "Std. 9" } • date: "YYYY-MM-DD"
+   text: { mr, en } (poem lines / blog / description) • image: "images/talent/…jpg" (art, activity)
+   youtube: video ID, e.g. "dQw4w9WgXcQ" (video) • sample: true marks a demo entry ("नमुना")
+   Children's work: publish only with a parent's permission. */
+const TALENT = [
+  { id: "sample-poem-1", type: "poem", sample: true, date: "2026-12-08",
+    title: { mr: "माझं गाव — खानापूर", en: "My Village — Khanapur" },
+    author: { mr: "खानापूर वेबसाइट", en: "Khanapur Website" },
+    text: { mr: "सह्याद्रीच्या कुशीत वसलं, माझं गाव खानापूर,\nकृष्णामाईच्या आशीर्वादानं, हिरवंगार शिवार दूरवर.\nभैरवनाथ-जोगुबाईची, गावावरती कृपा छाया,\nगुरुवारच्या हरिपाठानं, भक्तिरसात न्हाते काया.\nशाळेमधली हुशार पोरं, मैदानावर शूर गडी,\nदेशासाठी लढणारे जवान, गावाची ही उंच गुढी.\nकुठेही राहा, कुठेही जा, मनात असू दे एकच सूर —\nजिथे माझी माती आहे, तेच माझं खानापूर!",
+            en: "Cradled in the Sahyadri hills lies my village, Khanapur,\nBlessed by Mother Krishna, green fields stretch far and sure.\nBhairavnath and Jogubai watch over every home,\nThursday's Haripath stays with us wherever we roam.\nBright young minds in school, brave players on the ground,\nSoldiers serving the nation — our pride is all around.\nWherever you live, wherever you go, let one tune ring true:\nWhere my soil is, there is Khanapur — it lives in me and you!" } },
+  { id: "sample-blog-1", type: "blog", sample: true, date: "2026-12-08",
+    title: { mr: "गावाकडची सकाळ", en: "A Morning in the Village" },
+    author: { mr: "खानापूर वेबसाइट", en: "Khanapur Website" },
+    text: { mr: "पहाटे मंदिरातल्या घंटेच्या नादानं गाव हळूहळू जागं होतं. अंगणात सडा-रांगोळी, गोठ्यात गाई-म्हशींची हालचाल आणि चुलीवरच्या चहाचा सुगंध — शहरातल्या गजराच्या घड्याळापेक्षा हा गजर कितीतरी गोड.\n\nसूर्य सह्याद्रीच्या डोंगरामागून डोकावतो तेव्हा शेतकरी बैलजोडी घेऊन शिवाराकडे निघालेले असतात. शाळेची घंटा वाजण्याआधी मुलांचा गलका, पारावरच्या आजोबांच्या गप्पा आणि दूधवाल्याची सायकलची घंटी — गावाची सकाळ म्हणजे एक जिवंत गाणंच.\n\nकामानिमित्त गावाबाहेर राहणाऱ्या प्रत्येक खानापूरकराच्या मनात ही सकाळ कायम जपलेली असते. तुमच्या आठवणीतली गावाकडची सकाळ कशी होती? तुमचा लेख आम्हाला नक्की पाठवा!",
+            en: "At dawn, the village slowly wakes to the sound of the temple bell. Courtyards are swept and decorated with rangoli, cattle stir in the sheds and the smell of tea rises from the stove. It is a far sweeter alarm than any clock in the city.\n\nWhen the sun peeps over the Sahyadri hills, farmers are already heading to the fields with their bullocks. Children chatter before the school bell, elders talk under the banyan tree and the milkman's cycle bell rings. A village morning is a living song.\n\nEvery Khanapur person who lives away for work carries this morning in their heart. What was a village morning like in your memory? Do send us your story!" } }
+];
+
+/* ---------- Daily fun (आजचा विरंगुळा): one of each is shown per day ---------- */
+const FUN = {
+  thoughts: [
+    { mr: "प्रयत्नांती परमेश्वर.", en: "Where there is effort, there is God." },
+    { mr: "शिक्षण हे वाघिणीचे दूध आहे; जो ते पिईल तो गुरगुरल्याशिवाय राहणार नाही. — डॉ. बाबासाहेब आंबेडकर", en: "Education is the milk of a tigress; whoever drinks it will roar. — Dr. Babasaheb Ambedkar" },
+    { mr: "एकमेकां साह्य करू, अवघे धरू सुपंथ. — संत तुकाराम", en: "Let us help one another and all walk the right path. — Sant Tukaram" },
+    { mr: "वाचाल तर वाचाल.", en: "If you read, you will succeed." },
+    { mr: "झाडे लावा, झाडे जगवा.", en: "Plant trees, and help them grow." },
+    { mr: "कष्टाविना फळ नाही.", en: "There is no fruit without hard work." },
+    { mr: "स्वच्छ गाव, सुंदर गाव.", en: "A clean village is a beautiful village." },
+    { mr: "ज्ञान ही अशी संपत्ती आहे जी कोणी चोरू शकत नाही.", en: "Knowledge is wealth that no one can steal." }
+  ],
+  riddles: [
+    { q: { mr: "एवढासा पिटुकला, घरभर उजेड केला. ओळखा पाहू मी कोण?", en: "Tiny little thing, yet I light up the whole house. Who am I?" }, a: { mr: "दिवा", en: "A lamp" } },
+    { q: { mr: "पांढरं शेत, काळं बी; हातानं पेरी, तोंडानं वेची.", en: "A white field with black seeds; sown by hand, gathered by mouth." }, a: { mr: "पुस्तक / पत्र (लिहिणं व वाचणं)", en: "A book or letter (writing and reading)" } },
+    { q: { mr: "मला दात आहेत, पण मी कधीच खात नाही.", en: "I have teeth, but I never eat." }, a: { mr: "कंगवा", en: "A comb" } },
+    { q: { mr: "जितकं जास्त काढाल, तितका मी मोठा होतो.", en: "The more you take out of me, the bigger I get." }, a: { mr: "खड्डा", en: "A hole" } },
+    { q: { mr: "सकाळी चार पायांवर, दुपारी दोन पायांवर, संध्याकाळी तीन पायांवर चालतो.", en: "Walks on four legs in the morning, two at noon and three in the evening." }, a: { mr: "माणूस (बालपण, तरुणपण, म्हातारपणी काठी)", en: "A human (baby, adult, old age with a stick)" } },
+    { q: { mr: "मी जितका सुकतो, तितका जास्त ओला होतो.", en: "The more I dry, the wetter I get." }, a: { mr: "टॉवेल", en: "A towel" } },
+    { q: { mr: "हात नाही, पाय नाही, तरी आकाशात चढतो.", en: "No hands, no feet, yet I climb into the sky." }, a: { mr: "धूर", en: "Smoke" } },
+    { q: { mr: "एक घर, त्याला ना दार ना खिडकी; आत बसलाय पिवळा राजा.", en: "A house with no door or window, and a yellow king inside." }, a: { mr: "अंडे", en: "An egg" } },
+    { q: { mr: "माझ्याकडे अनेक कळा (किल्ल्या) आहेत, पण एकही कुलूप उघडत नाही.", en: "I have many keys, but I can't open a single lock." }, a: { mr: "कीबोर्ड / पेटी (हार्मोनियम)", en: "A keyboard or harmonium" } },
+    { q: { mr: "मान आहे पण डोकं नाही, बाह्या आहेत पण हात नाहीत.", en: "I have a neck but no head, sleeves but no arms." }, a: { mr: "सदरा / शर्ट", en: "A shirt" } }
+  ],
+  proverbs: [
+    { p: { mr: "थेंबे थेंबे तळे साचे", en: "Drop by drop, a lake fills up" }, m: { mr: "थोडे थोडे जमवल्याने मोठा संचय होतो.", en: "Small savings add up to something big." } },
+    { p: { mr: "गर्वाचे घर खाली", en: "The house of pride falls down" }, m: { mr: "गर्विष्ठ माणसाचा शेवटी पराभव होतो.", en: "Pride comes before a fall." } },
+    { p: { mr: "नाचता येईना अंगण वाकडे", en: "Can't dance, so blames the crooked courtyard" }, m: { mr: "स्वतःची कमतरता लपवण्यासाठी दुसऱ्याला दोष देणे.", en: "Blaming others to hide one's own weakness." } },
+    { p: { mr: "अति तेथे माती", en: "Too much turns to dust" }, m: { mr: "कोणत्याही गोष्टीचा अतिरेक वाईटच.", en: "Excess of anything is harmful." } },
+    { p: { mr: "आपला हात जगन्नाथ", en: "Your own hand is your lord" }, m: { mr: "स्वतःचे काम स्वतः करणे सर्वांत चांगले.", en: "Self-reliance is best." } },
+    { p: { mr: "एक ना धड भाराभर चिंध्या", en: "Not one thing done well, just a heap of rags" }, m: { mr: "अनेक कामे हाती घेऊन एकही नीट पूर्ण न करणे.", en: "Starting many tasks and finishing none properly." } },
+    { p: { mr: "दुरून डोंगर साजरे", en: "Hills look lovely from afar" }, m: { mr: "दुरून गोष्टी चांगल्या दिसतात; जवळ गेल्यावर खरे स्वरूप कळते.", en: "Things look better from a distance than up close." } },
+    { p: { mr: "पळसाला पाने तीनच", en: "The palas tree always has three leaves" }, m: { mr: "सगळीकडे परिस्थिती सारखीच असते.", en: "Things are the same everywhere." } }
+  ],
+  jokes: [
+    { mr: "शिक्षक: पाण्याचे रासायनिक सूत्र सांग.\nबंड्या: H I J K L M N O.\nशिक्षक: हे काय?\nबंड्या: तुम्हीच तर म्हणालात, H to O!", en: "Teacher: What is the formula for water?\nStudent: H I J K L M N O.\nTeacher: What's that?\nStudent: You said it's H to O!" },
+    { mr: "पाहुणा: तुमचा कुत्रा चावतो का?\nगण्या: नाही.\n(कुत्रा चावतो)\nपाहुणा: अहो, तुम्ही तर नाही म्हणालात!\nगण्या: हा माझा कुत्रा नाहीये!", en: "Guest: Does your dog bite?\nGanya: No.\n(The dog bites)\nGuest: But you said it doesn't!\nGanya: That's not my dog!" },
+    { mr: "डॉक्टर: रोज सकाळी चालायला जात जा.\nरुग्ण: जातो ना साहेब, रोज — चहाच्या टपरीपर्यंत!", en: "Doctor: Go for a walk every morning.\nPatient: I do, sir, every day: to the tea stall!" },
+    { mr: "आई: अभ्यास झाला का?\nमुलगा: हो! मी पुस्तकाकडे पाहिलं, पुस्तकानं माझ्याकडे पाहिलं... आणि दोघांनाही काही कळलं नाही!", en: "Mother: Done studying?\nSon: Yes! I looked at the book, the book looked at me... and neither of us understood anything!" },
+    { mr: "शेतकरी: पाऊस नेमका कधी येणार?\nआजोबा: तू छत्री घरी विसरून बाहेर पडशील तेव्हा!", en: "Farmer: When exactly will it rain?\nGrandpa: The day you leave your umbrella at home!" },
+    { mr: "शिक्षक: उशिरा का आलास?\nबाळ्या: पाटीवर लिहिलं होतं — 'शाळा पुढे आहे, हळू चला!'", en: "Teacher: Why are you late?\nBalya: The sign said: 'School ahead, go slow!'" }
+  ]
+};
+
+/* ---------- Quiz (प्रश्नमंजुषा): 5 random questions per round; ans = index of the right option ---------- */
+const QUIZ = [
+  { q: { mr: "कृष्णा नदीचा उगम कोठे होतो?", en: "Where does the Krishna river originate?" }, o: [{ mr: "महाबळेश्वर", en: "Mahabaleshwar" }, { mr: "नाशिक", en: "Nashik" }, { mr: "कोल्हापूर", en: "Kolhapur" }, { mr: "पुणे", en: "Pune" }], ans: 0 },
+  { q: { mr: "वाई शहराला कोणत्या नावाने ओळखले जाते?", en: "Wai is also known as…?" }, o: [{ mr: "विद्येचे माहेरघर", en: "Home of learning" }, { mr: "दक्षिण काशी", en: "Dakshin Kashi" }, { mr: "सांस्कृतिक राजधानी", en: "Cultural capital" }, { mr: "साखरेचे शहर", en: "Sugar city" }], ans: 1 },
+  { q: { mr: "'फुलांचे पठार' म्हणून प्रसिद्ध कास पठार कोणत्या जिल्ह्यात आहे?", en: "Kaas plateau, famous for its flowers, is in which district?" }, o: [{ mr: "पुणे", en: "Pune" }, { mr: "रत्नागिरी", en: "Ratnagiri" }, { mr: "सातारा", en: "Satara" }, { mr: "सांगली", en: "Sangli" }], ans: 2 },
+  { q: { mr: "शिवाजी महाराज व अफझलखान यांची भेट कोणत्या किल्ल्याजवळ झाली?", en: "Near which fort did Shivaji Maharaj meet Afzal Khan?" }, o: [{ mr: "रायगड", en: "Raigad" }, { mr: "सिंहगड", en: "Sinhagad" }, { mr: "पन्हाळा", en: "Panhala" }, { mr: "प्रतापगड", en: "Pratapgad" }], ans: 3 },
+  { q: { mr: "छत्रपती शिवाजी महाराजांचा राज्याभिषेक कोणत्या किल्ल्यावर झाला?", en: "At which fort was Chhatrapati Shivaji Maharaj crowned?" }, o: [{ mr: "रायगड", en: "Raigad" }, { mr: "शिवनेरी", en: "Shivneri" }, { mr: "प्रतापगड", en: "Pratapgad" }, { mr: "अजिंक्यतारा", en: "Ajinkyatara" }], ans: 0 },
+  { q: { mr: "महाराष्ट्र राज्याची स्थापना कधी झाली?", en: "When was the state of Maharashtra formed?" }, o: [{ mr: "१५ ऑगस्ट १९४७", en: "15 August 1947" }, { mr: "२६ जानेवारी १९५०", en: "26 January 1950" }, { mr: "१ मे १९६०", en: "1 May 1960" }, { mr: "१ नोव्हेंबर १९५६", en: "1 November 1956" }], ans: 2 },
+  { q: { mr: "महाबळेश्वर कोणत्या फळासाठी प्रसिद्ध आहे?", en: "Mahabaleshwar is famous for which fruit?" }, o: [{ mr: "आंबा", en: "Mango" }, { mr: "स्ट्रॉबेरी", en: "Strawberry" }, { mr: "द्राक्षे", en: "Grapes" }, { mr: "डाळिंब", en: "Pomegranate" }], ans: 1 },
+  { q: { mr: "सातारा शहराजवळील प्रसिद्ध किल्ला कोणता?", en: "Which famous fort overlooks Satara city?" }, o: [{ mr: "तोरणा", en: "Torna" }, { mr: "लोहगड", en: "Lohagad" }, { mr: "अजिंक्यतारा", en: "Ajinkyatara" }, { mr: "शिवनेरी", en: "Shivneri" }], ans: 2 },
+  { q: { mr: "वाईजवळ कृष्णा नदीवर कोणते धरण आहे?", en: "Which dam is on the Krishna river near Wai?" }, o: [{ mr: "धोम", en: "Dhom" }, { mr: "कोयना", en: "Koyna" }, { mr: "उजनी", en: "Ujani" }, { mr: "खडकवासला", en: "Khadakwasla" }], ans: 0 },
+  { q: { mr: "महाराष्ट्राचे राज्यफूल कोणते?", en: "What is Maharashtra's state flower?" }, o: [{ mr: "कमळ", en: "Lotus" }, { mr: "गुलाब", en: "Rose" }, { mr: "झेंडू", en: "Marigold" }, { mr: "ताम्हण (जारुल)", en: "Tamhan (Jarul)" }], ans: 3 }
+];
 
 /* ---------- About the website / creator ---------- */
 const ABOUT = {

@@ -66,6 +66,13 @@ UPI payments cannot be read automatically, so the amount on the site is updated 
 4. Commit and push (see Hosting). The site updates in 1–2 minutes.
 The QR code is `images/VillageEmergencyFund_QR.jpeg`. To move the fund to a committee bank account, replace that image and change `upi` and `payee` in `FUND`.
 
+## Entertainment & Talent (मनोरंजन व कलागुण)
+- **Publishing villagers' work:** people send it with the "तुमची कला पाठवा" button, which opens WhatsApp to the admin. After checking it, add an entry to `TALENT` in `js/data.js`. The comment above `TALENT` lists the fields: poem, blog, art, video or activity. Put pictures in `images/talent/`. For a video, give only its YouTube ID.
+- **Children's work:** publish it only with a parent's permission.
+- **Sample entries:** the two entries marked `sample: true` are demos. Remove them once real work arrives.
+- **Likes:** like counts are shared across all visitors, using the same free counter as the visitor count.
+- **Daily fun:** the thought, riddle, proverb and joke change each day, from `FUN` in `js/data.js`. Quiz questions are in `QUIZ`. Add more items to any of these lists.
+
 ## Image credits
 - `images/shivaji-maharaj.jpg`: portrait of Chhatrapati Shivaji Maharaj, c. 1680s, British Museum. Public domain, via Wikimedia Commons (`Shivaji_British_Museum.jpg`). Cropped for the site.
 - `images/gallery/sahyadri-dongar.jpg`: "Sahyadri Hills" (Mahabaleshwar, Satara) by Sonu Singh Bhati, CC BY-SA 4.0, via Wikimedia Commons. Cropped.
