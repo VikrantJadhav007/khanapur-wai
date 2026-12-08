@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-08T13:47:13.868Z",
+  "updated": "2026-12-08T13:58:53.640Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -145,16 +145,16 @@
    "date": "2026-12-07",
    "tag": "panchayat",
    "title": {
-    "mr": "ग्रामसभा १५ डिसेंबर रोजी",
-    "en": "Gram Sabha on 15 December"
+    "mr": "ग्रामसभा १२ डिसेंबर रोजी",
+    "en": "Gram Sabha on 12 December"
    },
    "desc": {
-    "mr": "ग्रामपंचायत कार्यालयात सकाळी ११ वाजता ग्रामसभा होणार आहे. पाणीपुरवठा व रस्ते कामांवर चर्चा. सर्व ग्रामस्थांनी उपस्थित राहावे.",
+    "mr": "ग्रामपंचायत कार्यालयात सकाळी ११ वाजता ग्रामसभा होणार आहे. पाणीपुरवठा व रस्ते कामांवर चर्चा. सर्व ग्रामस्थांनी उपस्थित राहावे. ",
     "en": "Gram Sabha at the Gram Panchayat office at 11 AM. Agenda: water supply and road works. All villagers are requested to attend."
    }
   },
   {
-   "date": "2026-12-06",
+   "date": "2026-12-09",
    "tag": "health",
    "title": {
     "mr": "मोफत आरोग्य तपासणी शिबीर",
@@ -181,12 +181,12 @@
    "date": "2026-12-04",
    "tag": "sports",
    "title": {
-    "mr": "कबड्डी स्पर्धेत गावाच्या संघाला विजेतेपद",
-    "en": "Village Team Wins Kabaddi Tournament"
+    "mr": "क्रिकेट स्पर्धेत गावाच्या संघाला विजेतेपद",
+    "en": "Village Team Wins cricket Tournament"
    },
    "desc": {
-    "mr": "तालुकास्तरीय कबड्डी स्पर्धेत आपल्या गावाच्या संघाने प्रथम क्रमांक पटकावला. सर्व खेळाडूंचे अभिनंदन!",
-    "en": "Our village team won first place in the taluka-level Kabaddi tournament. Congratulations to all players!"
+    "mr": "तालुकास्तरीय क्रिकेट स्पर्धेत आपल्या गावाच्या संघाने प्रथम क्रमांक पटकावला. सर्व खेळाडूंचे अभिनंदन!",
+    "en": "Our village cricket team won first place in the taluka-level cricket tournament. Congratulations to all players!"
    }
   },
   {
