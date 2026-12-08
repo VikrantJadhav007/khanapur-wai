@@ -972,6 +972,16 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   }
 
   /* ---------------- Chat ---------------- */
+  /* Village chat. Live (shared) when the Admin panel has a Firebase databaseURL; messages older than
+     24 hours are never shown, and every visitor's browser deletes them from the database
+     (the database rules allow deleting only messages older than 24 hours). */
+  const CHAT_TTL = 24 * 3600e3;
+  const chatFirebase = () => {
+    const url = (CHAT.databaseURL || "").trim().replace(/\/+$/, "");
+    if (!url) return CONFIG.firebase;
+    const host = url.replace(/^https?:\/\//, "").split(".")[0];
+    return { databaseURL: url, projectId: host.replace(/-default-rtdb$/, "") };
+  };
   const chat = {
     name: store.get("chat-name", ""),
     msgs: [],
@@ -979,20 +989,27 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     db: null,
     async init() {
       $("#chatName").value = this.name;
-      if (CONFIG.firebase) {
+      const fb = chatFirebase();
+      if (fb) {
         try {
           await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
           await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js");
-          firebase.initializeApp(CONFIG.firebase);
+          firebase.initializeApp(fb);
           this.db = firebase.database(); this.live = true;
-          this.db.ref("chat").limitToLast(100).on("child_added", s => { this.msgs.push(s.val()); this.render(); });
+          const ref = this.db.ref("chat"), cutoff = Date.now() - CHAT_TTL;
+          const recent = ref.orderByChild("ts").startAt(cutoff).limitToLast(200);
+          recent.on("child_added", s => { this.msgs.push({ ...s.val(), id: s.key }); this.render(); });
+          recent.on("child_removed", s => { this.msgs = this.msgs.filter(m => m.id !== s.key); this.render(); });
+          // housekeeping: remove messages older than 24 hours
+          ref.orderByChild("ts").endAt(cutoff).limitToFirst(100).once("value", s => s.forEach(c => { c.ref.remove().catch(() => {}); }));
+          setInterval(() => this.render(), 5 * 60e3);
           this.db.ref("polls/" + POLL.id).on("value", s => { const v = s.val() || {}; pollShared = POLL.options.map((_, i) => v[i] || 0); renderPoll(); });
         } catch (e) { console.warn("Firebase failed, using local chat", e); this.live = false; }
       }
       if (!this.live) {
         this.msgs = store.get("chat-msgs", [
           { name: "ग्रामपंचायत", text: "सर्व गावकऱ्यांचे गाव गप्पांमध्ये स्वागत! 🙏 Welcome to village chat!", ts: Date.now() - 3600e3 }
-        ]);
+        ]).filter(m => m.ts > Date.now() - CHAT_TTL);
         window.addEventListener("storage", e => { if (e.key === "chat-msgs") { this.msgs = store.get("chat-msgs", []); this.render(); } });
       }
       this.status(); this.render();
@@ -1000,12 +1017,12 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     status() { $("#chatStatus").textContent = this.live ? t("chat_live") : "ℹ️ " + t("chat_local"); },
     send(name, text) {
       const m = { name: name.slice(0, 30), text: text.slice(0, 500), ts: Date.now() };
-      if (this.live) this.db.ref("chat").push(m);
+      if (this.live) this.db.ref("chat").push({ ...m, ts: firebase.database.ServerValue.TIMESTAMP }).catch(() => toast(t("chat_fail")));
       else { this.msgs.push(m); this.msgs = this.msgs.slice(-200); store.set("chat-msgs", this.msgs); this.render(); }
     },
     render() {
-      const box = $("#chatMessages");
-      box.innerHTML = this.msgs.map(m => `
+      const box = $("#chatMessages"), cutoff = Date.now() - CHAT_TTL, hidden = new Set(CHAT.hidden || []);
+      box.innerHTML = this.msgs.filter(m => m.ts > cutoff && !hidden.has(m.id)).map(m => `
         <div class="msg ${m.name === this.name ? "me" : ""}">
           <b>${esc(m.name)}</b>${esc(m.text)}
           <time>${new Date(m.ts).toLocaleString(locale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</time>
@@ -1129,7 +1146,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
   const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, FACTS, LIFE,
-    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT };
+    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {
       const src = data[k];

@@ -43,9 +43,9 @@ const I18N = {
     post_ad: "आपली जाहिरात द्या", ad_name: "व्यवसायाचे नाव", ad_phone: "मोबाईल क्रमांक", ad_text: "जाहिरातीचा मजकूर",
     send_whatsapp: "WhatsApp वर पाठवा",
     chat_name: "आपले नाव", chat_msg: "संदेश लिहा...", send: "पाठवा", join: "सामील व्हा",
-    chat_local: "टीप: सध्या गप्पा फक्त या डिव्हाइसवर दिसतात. सर्वांसाठी लाइव्ह गप्पांसाठी config.js मध्ये Firebase जोडा.",
-    chat_live: "🟢 लाइव्ह गप्पा — सर्व गावकरी पाहू शकतात",
-    chat_rules: "कृपया सभ्य भाषा वापरा. राजकीय/धार्मिक वाद टाळा.",
+    chat_local: "टीप: लाइव्ह गप्पा अजून सुरू केलेल्या नाहीत — सध्या संदेश फक्त या डिव्हाइसवर दिसतात.",
+    chat_live: "🟢 लाइव्ह गप्पा — सर्व गावकरी पाहू शकतात • संदेश २४ तासांनी आपोआप जातात",
+    chat_rules: "कृपया सभ्य भाषा वापरा. राजकीय/धार्मिक वाद टाळा.", chat_fail: "संदेश गेला नाही — इंटरनेट तपासा",
     complaint: "तक्रार / सूचना", complaint_ph: "आपली तक्रार किंवा सूचना लिहा...",
     send_news: "गावाची बातमी पाठवा",
     weather: "आजचे हवामान", humidity: "आर्द्रता", wind: "वारा", rain: "पाऊस",
@@ -122,9 +122,9 @@ const I18N = {
     post_ad: "Post Your Ad", ad_name: "Business name", ad_phone: "Mobile number", ad_text: "Ad text",
     send_whatsapp: "Send on WhatsApp",
     chat_name: "Your name", chat_msg: "Type a message...", send: "Send", join: "Join",
-    chat_local: "Note: messages are currently stored on this device only. Add Firebase in config.js for live chat for everyone.",
-    chat_live: "🟢 Live chat — visible to all villagers",
-    chat_rules: "Please be respectful. Avoid political/religious arguments.",
+    chat_local: "Note: live chat is not switched on yet — messages are stored on this device only.",
+    chat_live: "🟢 Live chat — visible to all villagers • messages disappear after 24 hours",
+    chat_rules: "Please be respectful. Avoid political/religious arguments.", chat_fail: "Message not sent — check your internet",
     complaint: "Complaint / Suggestion", complaint_ph: "Write your complaint or suggestion...",
     send_news: "Send Village News",
     weather: "Today's Weather", humidity: "Humidity", wind: "Wind", rain: "Rain",
@@ -355,6 +355,12 @@ const QUIZ = [
 ];
 
 /* ---------- About the website / creator ---------- */
+/* ---------- Village chat (गाव गप्पा) ----------
+   Set up from the Admin panel ("💬 गप्पा" tab): databaseURL of a free Firebase Realtime Database
+   with the rules from tools/firebase-chat-rules.json. Messages are kept for 24 hours.
+   hidden: message ids the admin has hidden. */
+const CHAT = { databaseURL: "", hidden: [] };
+
 const ABOUT = {
   photo: "images/vikrant-jadhav.jpg",
   name: { mr: "विक्रांत कल्याण जाधव", en: "Vikrant Kalyan Jadhav" },

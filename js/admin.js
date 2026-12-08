@@ -17,7 +17,7 @@
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
   const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, FACTS, LIFE,
-    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT };
+    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
   const pending = new Map();   // image path -> base64 JPEG, uploaded on the next save
@@ -192,6 +192,10 @@
           F.list("recent", "अलीकडील देणगीदार", [F.bi("name", "नाव", { req: true }), F.num("amount", "रक्कम (₹)", { req: true }), F.date("date", "दिनांक")]),
           F.biText("desc", "निधीबद्दल माहिती"), F.list("uses", "निधीचा वापर", iconText),
           F.img("qr", "QR कोड"), F.text("upi", "UPI ID"), F.bi("payee", "खातेधारकाचे नाव")] }
+    ] },
+    { id: "chat", icon: "💬", name: "गप्पा", help: "गाव गप्पा सर्वांसाठी लाइव्ह सुरू करा (एकदाच), आणि आक्षेपार्ह संदेश लपवा. संदेश २४ तासांनी आपोआप जातात — रोज काहीही साफ करावे लागत नाही.", sections: [
+      { key: "CHAT", title: "लाइव्ह गप्पा", extra: chatAdmin,
+        f: [F.url("databaseURL", "Firebase Realtime Database URL", { h: "उदा. https://khanapur-chat-default-rtdb.asia-southeast1.firebasedatabase.app — रिकामे = गप्पा फक्त त्या डिव्हाइसवर" })] }
     ] },
     { id: "contact", icon: "☎️", name: "संपर्क", help: "ग्रामपंचायत पदाधिकारी, आपत्कालीन नंबर आणि उपयोगी सरकारी लिंक.", sections: [
       { key: "PANCHAYAT", title: "ग्रामपंचायत", sum: (x) => `${txt(x.role)} — ${txt(x.name)}`, add: () => ({ role: bi(), name: bi() }),
@@ -407,6 +411,7 @@
     else if (sec.add) editor = listEditor(listOf(sec), sec);
     else editor = form(objOf(sec), sec.f);
     body.append(editor);
+    if (sec.extra) body.append(sec.extra(objOf(sec)));
     const actions = [];
     if (sec.action) actions.push(h("button", { type: "button", class: "btn btn-sm", onclick: () => { sec.action[1](objOf(sec)); showTab(curTab); } }, sec.action[0]));
     if (sec.end) actions.push(h("button", { type: "button", class: "btn btn-sm btn-ghost", onclick: () => {
@@ -488,6 +493,60 @@
       toast(`₹${amt.toLocaleString("en-IN")} नोंदवले. एकूण ₹${Fd.collected.toLocaleString("en-IN")} — आता 'जतन करा' दाबा`);
       showTab("fund");
     };
+  }
+
+  /* ---------------- chat setup & moderation ---------------- */
+  const CHAT_RULES_URL = "tools/firebase-chat-rules.json";
+  function chatAdmin(cfg) {
+    const out = h("div", { class: "chat-admin" });
+    const msgBox = h("div", { class: "chat-mod" });
+    const base = () => (cfg.databaseURL || "").trim().replace(/\/+$/, "");
+    const hidden = () => (cfg.hidden ||= []);
+    async function loadMsgs() {
+      if (!base()) return msgBox.replaceChildren(h("p", { class: "muted" }, "आधी वर Database URL भरा."));
+      msgBox.replaceChildren(h("p", { class: "muted" }, "⏳ संदेश आणत आहे…"));
+      try {
+        const cutoff = Date.now() - 24 * 3600e3;
+        const r = await fetch(`${base()}/chat.json?orderBy=%22ts%22&startAt=${cutoff}`, { cache: "no-store" });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j?.error || r.status);
+        const list = Object.entries(j || {}).map(([id, m]) => ({ id, ...m })).sort((a, b) => b.ts - a.ts);
+        msgBox.replaceChildren(h("p", { class: "ok" }, `✅ गप्पा जोडलेल्या आहेत — मागील २४ तासांत ${list.length} संदेश`),
+          ...list.map(m => {
+            const isHidden = hidden().includes(m.id);
+            return h("div", { class: "cm" + (isHidden ? " hid" : "") },
+              h("div", {}, h("b", {}, m.name), " ", h("small", { class: "muted" }, new Date(m.ts).toLocaleString("mr-IN")), h("p", {}, m.text)),
+              h("button", { type: "button", class: "btn btn-sm" + (isHidden ? "" : " btn-ghost"), onclick: () => {
+                const hd = hidden(), i = hd.indexOf(m.id);
+                i >= 0 ? hd.splice(i, 1) : hd.push(m.id);
+                cfg.hidden = hd.slice(-100); changed(); loadMsgs();
+              } }, isHidden ? "↩️ परत दाखवा" : "🚫 लपवा"));
+          }));
+      } catch (e) {
+        const msg = String(e.message || e);
+        msgBox.replaceChildren(h("p", { class: "err" }, /index/i.test(msg) ? "❌ Database Rules अजून पेस्ट केलेले नाहीत (खालील पायरी ४)."
+          : /permission/i.test(msg) ? "❌ Rules चुकीचे आहेत — खालील Rules पुन्हा पेस्ट करा (पायरी ४)."
+          : "❌ जोडता आले नाही — URL तपासा. (" + msg + ")"));
+      }
+    }
+    const rulesBox = h("textarea", { class: "inp rules", rows: 8, readOnly: true });
+    fetch(CHAT_RULES_URL).then(r => r.text()).then(t => rulesBox.value = t).catch(() => {});
+    out.append(
+      h("div", { class: "sec-head" }, h("h2", {}, "🛡️ संदेश तपासा / लपवा"), h("button", { type: "button", class: "btn btn-sm", onclick: loadMsgs }, "🔄 संदेश दाखवा / कनेक्शन तपासा")),
+      h("p", { class: "muted" }, "आक्षेपार्ह संदेशासमोर '🚫 लपवा' दाबा आणि नंतर '💾 जतन करा'. १–२ मिनिटांत तो वेबसाइटवर दिसणे बंद होईल. २४ तासांनंतर सर्व संदेश आपोआप कायमचे जातात."),
+      msgBox,
+      h("details", { class: "setup", open: !base() },
+        h("summary", {}, "⚙️ लाइव्ह गप्पा सुरू करण्याच्या पायऱ्या (एकदाच, मोफत)"),
+        h("ol", {},
+          h("li", {}, "https://console.firebase.google.com वर Google खात्याने लॉगिन करा → 'Create a project' → नाव उदा. khanapur-chat (Google Analytics बंद ठेवा)."),
+          h("li", {}, "डाव्या मेनूमध्ये Build → Realtime Database → 'Create Database' → Location: Singapore (asia-southeast1) → 'Start in locked mode' → Enable."),
+          h("li", {}, "वर दिसणारी Database URL (https://…firebasedatabase.app) कॉपी करून या पानावरील 'Firebase Realtime Database URL' मध्ये पेस्ट करा."),
+          h("li", {}, "Realtime Database → 'Rules' टॅब → तिथले सर्व काढून खालील Rules पेस्ट करा → Publish.", h("br"), rulesBox,
+            h("button", { type: "button", class: "btn btn-sm", onclick: () => { navigator.clipboard.writeText(rulesBox.value).then(() => toast("Rules कॉपी झाले")); } }, "📋 Rules कॉपी करा")),
+          h("li", {}, "'🔄 संदेश दाखवा / कनेक्शन तपासा' दाबा → ✅ दिसल्यावर '💾 जतन करा'. झाले! वेबसाइटवर '🟢 लाइव्ह गप्पा' दिसेल.")),
+        h("p", { class: "muted" }, "Rules मुळे: कोणीही संदेश बदलू/पुसू शकत नाही, नाव ३० व संदेश ५०० अक्षरांपर्यंत, आणि २४ तासांपेक्षा जुने संदेश आपोआप काढले जातात. Firebase चा मोफत प्लॅन गावासाठी पुरेसा आहे.")));
+    if (base()) setTimeout(loadMsgs, 0);
+    return out;
   }
 
   /* ---------------- change tracking & validation ---------------- */
