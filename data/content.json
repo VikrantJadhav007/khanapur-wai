@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-08T13:58:53.640Z",
+  "updated": "2026-12-08T14:02:18.137Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -770,7 +770,6 @@
   {
    "id": "sample-poem-1",
    "type": "poem",
-   "sample": true,
    "date": "2026-12-08",
    "title": {
     "mr": "माझं गाव — खानापूर",
@@ -788,7 +787,6 @@
   {
    "id": "sample-blog-1",
    "type": "blog",
-   "sample": true,
    "date": "2026-12-08",
    "title": {
     "mr": "गावाकडची सकाळ",
