@@ -239,6 +239,8 @@ const TALENT = [
      note: { mr, en } (optional, e.g. { mr: "५० वा वाढदिवस", en: "50th birthday" }),
      from: { mr, en } (optional, e.g. { mr: "शुभेच्छुक: जाधव परिवार", en: "From: Jadhav family" }) } */
 const BIRTHDAYS = [
+  { id: "bd-vikrant-jadhav", date: "01-20", name: { mr: "विक्रांत जाधव", en: "Vikrant Jadhav" }, photo: "images/vikrant-jadhav.jpg" },
+  { id: "bd-deepak-jadhav", date: "11-26", name: { mr: "दीपक जाधव", en: "Deepak Jadhav" } },
 ];
 
 /* ---------- Daily fun (आजचा विरंगुळा): one of each is shown per day ---------- */
