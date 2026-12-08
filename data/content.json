@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-08T14:02:18.137Z",
+  "updated": "2026-12-08T14:28:17.348Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -1831,7 +1831,7 @@
   ]
  },
  "CHAT": {
-  "databaseURL": "",
+  "databaseURL": "https://khanapur-chat-default-rtdb.asia-southeast1.firebasedatabase.app/",
   "hidden": []
  }
 }
