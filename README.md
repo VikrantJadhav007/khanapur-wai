@@ -55,6 +55,17 @@ The rates table shows real daily APMC rates for **Wai** and **Satara**. Visitors
 - If `data/mandi.json` is missing, the sample rates in `MANDI` (`js/data.js`) are shown and labelled "नमुना दर".
 - When the site is opened straight from disk (file://), the browser blocks reading the JSON, so you will see the sample rates. Use a web server or the hosted site to see the real ones.
 
+## Visitor counter
+The 👁️ count in the top bar and footer shows unique visitors. Each browser or phone is counted once, and open pages refresh the number every minute. It uses the free abacus.jasoncameron.dev counter (`visitCounter` in `js/config.js`). Only visits to the live site count; local previews use a separate `visitors-test` counter. The counter resets if the site gets no visits for about 6 months.
+
+## Village Emergency Fund (ग्राम आपत्कालीन निधी)
+UPI payments cannot be read automatically, so the amount on the site is updated by hand after you check each payment:
+1. When a donor sends their payment screenshot on WhatsApp, check that the money reached the UPI account.
+2. In `js/data.js` → `FUND`, increase `collected` by the amount, add 1 to `donors`, and set `updated` to today's date.
+3. Optional: add the donor to `recent` (only with their permission), or set a `goal` to show a progress bar.
+4. Commit and push (see Hosting). The site updates in 1–2 minutes.
+The QR code is `images/VillageEmergencyFund_QR.jpeg`. To move the fund to a committee bank account, replace that image and change `upi` and `payee` in `FUND`.
+
 ## Image credits
 - `images/shivaji-maharaj.jpg`: portrait of Chhatrapati Shivaji Maharaj, c. 1680s, British Museum. Public domain, via Wikimedia Commons (`Shivaji_British_Museum.jpg`). Cropped for the site.
 - `images/gallery/sahyadri-dongar.jpg`: "Sahyadri Hills" (Mahabaleshwar, Satara) by Sonu Singh Bhati, CC BY-SA 4.0, via Wikimedia Commons. Cropped.
