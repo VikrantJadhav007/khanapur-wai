@@ -240,7 +240,8 @@ const TALENT = [
      from: { mr, en } (optional, e.g. { mr: "शुभेच्छुक: जाधव परिवार", en: "From: Jadhav family" }) } */
 const BIRTHDAYS = [
   { id: "bd-vikrant-jadhav", date: "01-20", name: { mr: "विक्रांत जाधव", en: "Vikrant Jadhav" }, photo: "images/vikrant-jadhav.jpg" },
-  { id: "bd-deepak-jadhav", date: "11-26", name: { mr: "दीपक जाधव", en: "Deepak Jadhav" } },
+  { id: "bd-deepak-jadhav", date: "11-26", name: { mr: "श्री. दीपक जाधव", en: "Shri Deepak Jadhav" }, photo: "images/birthdays/deepak-jadhav.jpg",
+    note: { mr: "संचालक, डीजे इलेक्ट्रॉनिक्स, सातारा", en: "Owner, DJ Electronic's Satara" } },
 ];
 
 /* ---------- Daily fun (आजचा विरंगुळा): one of each is shown per day ---------- */
