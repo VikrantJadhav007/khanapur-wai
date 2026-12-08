@@ -327,12 +327,22 @@
   </div>
 </section>
 
+<section class="section alt about" id="about">
+  <div class="container">
+    <div class="section-head">
+      <h2>💡 <span data-i18n="about_title"></span></h2>
+      <p data-i18n="about_sub"></p>
+    </div>
+    <div id="aboutBox"></div>
+  </div>
+</section>
+
 <footer class="footer">
   <div class="container">
     <p class="footer-title"><span data-cfg="villageName"></span>, <span data-i18n="taluka"></span> <span data-cfg="taluka"></span>, <span data-i18n="district"></span> <span data-cfg="district"></span></p>
     <p data-i18n="footer_made"></p>
     <p class="muted"><span id="visitWrap" hidden>👁️ <span data-i18n="visitors"></span>: <b id="visitCount" class="visit-num">—</b> &nbsp;|&nbsp; </span>© <span id="year"></span> <b data-cfg="owner"></b>. <span data-i18n="rights"></span></p>
-    <p class="muted credit"><span data-i18n="designed_by"></span> <b data-cfg="owner"></b></p>
+    <p class="muted credit"><span data-i18n="designed_by"></span> <a href="#about" class="credit-link"><b data-cfg="owner"></b></a></p>
     <button class="btn btn-outline light" id="installBtn" hidden>📲 <span data-i18n="install"></span></button>
   </div>
 </footer>

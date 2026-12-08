@@ -49,6 +49,7 @@ const I18N = {
     install: "ॲप इंस्टॉल करा", footer_made: "गावकऱ्यांनी गावकऱ्यांसाठी ❤️ बनवलेले",
     rights: "सर्व हक्क राखीव.", designed_by: "संकल्पना व निर्मिती:",
     visitors: "भेट देणारे", visitors_total: "एकूण भेट देणारे",
+    about_title: "वेबसाइटविषयी — संकल्पना व निर्मिती", about_sub: "ही वेबसाइट का आणि कोणासाठी?", about_mission: "या वेबसाइटचे उद्दिष्ट", about_contact: "सूचना / संपर्क", about_exp: "सॉफ्टवेअर क्षेत्रातील अनुभव", about_years: "१५+ वर्षे", about_by: "संकल्पना व निर्मिती",
     nav_fund: "आपत्कालीन निधी", fund_title: "ग्राम आपत्कालीन निधी", fund_sub: "संकटात गावकऱ्यांना तात्काळ मदत — आपला खारीचा वाटा द्या",
     fund_collected: "आतापर्यंत जमा निधी", fund_goal: "उद्दिष्ट", fund_donors: "देणगीदार", fund_updated: "शेवटचे अद्ययावत",
     fund_uses: "निधीचा उपयोग", fund_scan: "स्कॅन करा व देणगी द्या", fund_payee: "खातेदार", fund_upi: "UPI आयडी",
@@ -114,6 +115,7 @@ const I18N = {
     install: "Install App", footer_made: "Made with ❤️ by villagers, for villagers",
     rights: "All rights reserved.", designed_by: "Designed & developed by",
     visitors: "Visitors", visitors_total: "Total visitors",
+    about_title: "About this Website", about_sub: "Why this website, and who is it for?", about_mission: "What this website aims to do", about_contact: "Suggestions / Contact", about_exp: "Experience in the software industry", about_years: "15+ years", about_by: "Concept & development",
     nav_fund: "Emergency Fund", fund_title: "Village Emergency Fund", fund_sub: "Immediate help for villagers in crisis — every contribution counts",
     fund_collected: "Collected so far", fund_goal: "Goal", fund_donors: "Donors", fund_updated: "Last updated",
     fund_uses: "How the fund is used", fund_scan: "Scan & donate", fund_payee: "Account holder", fund_upi: "UPI ID",
@@ -195,6 +197,30 @@ const LIFE = {
     members: "",                 // TODO: e.g. "45"; empty = hidden
     phone: ""                    // TODO: Sanghatna contact; empty = admin number
   }
+};
+
+/* ---------- About the website / creator ---------- */
+const ABOUT = {
+  photo: "images/vikrant-jadhav.jpg",
+  name: { mr: "विक्रांत कल्याण जाधव", en: "Vikrant Kalyan Jadhav" },
+  role: { mr: "सिनियर डायरेक्टर", en: "Senior Director" },
+  quote: { mr: "गाव जोडले तर विकास घडतो.", en: "When the village is connected, progress follows." },
+  bio: [
+    { mr: "मी विक्रांत कल्याण जाधव, खानापूरचा सुपुत्र. सॉफ्टवेअर क्षेत्रात १५ वर्षांहून अधिक काळ काम करत असून सध्या सिनियर डायरेक्टर म्हणून कार्यरत आहे. या प्रवासात तंत्रज्ञानामुळे शहरांमध्ये माहिती, संधी आणि सुविधा किती सहज उपलब्ध होतात हे जवळून पाहिले. तीच सोय आपल्या गावालाही मिळावी, या भावनेतून ही वेबसाइट उभी राहिली.",
+      en: "I am Vikrant Kalyan Jadhav, a son of Khanapur. I have spent more than 15 years in the software industry and currently work as a Senior Director. Along the way I have seen how easily technology brings information, opportunities and services to people in cities. This website was built so that our village gets the same." },
+    { mr: "नोकरीच्या संधी, शेतमालाचे रोजचे बाजारभाव, विद्यार्थ्यांसाठी मार्गदर्शन, गावातील घडामोडी आणि संकटात मदत — ही सर्व माहिती प्रत्येक गावकऱ्याला मोबाईलवर, एका क्लिकवर आणि आपल्या मायबोली मराठीत मिळावी, हाच यामागचा उद्देश. कामानिमित्त गावाबाहेर असलेल्या खानापूरकरांना गावाशी जोडून ठेवणे आणि गावाचा इतिहास, परंपरा व अभिमान पुढच्या पिढीपर्यंत पोहोचवणे, हे या उपक्रमामागचे स्वप्न आहे.",
+      en: "Job openings, daily crop prices, guidance for students, village news and help in a crisis: the aim is for every villager to get all of this on their mobile, in one tap, in our own Marathi. The dream behind it is to keep Khanapur people who live away for work connected to the village, and to carry our history, traditions and pride to the next generation." },
+    { mr: "ही वेबसाइट माझी नाही, संपूर्ण गावाची आहे. तुमच्या सूचना, बातम्या आणि सहभागाचे मनःपूर्वक स्वागत!",
+      en: "This website does not belong to me. It belongs to the whole village. Your suggestions, news and participation are always welcome!" }
+  ],
+  mission: [
+    { icon: "💼", text: { mr: "तरुणांसाठी नोकरी व करिअरच्या संधी", en: "Jobs and career opportunities for youth" } },
+    { icon: "🌾", text: { mr: "शेतकऱ्यांसाठी रोजचे बाजारभाव व सल्ला", en: "Daily market rates and advice for farmers" } },
+    { icon: "🎓", text: { mr: "विद्यार्थ्यांसाठी मार्गदर्शन व प्रेरणा", en: "Guidance and inspiration for students" } },
+    { icon: "📢", text: { mr: "गावातील घडामोडी सर्वांपर्यंत तात्काळ", en: "Village news to everyone, instantly" } },
+    { icon: "🤝", text: { mr: "गावाबाहेरील खानापूरकरांना गावाशी जोडणे", en: "Connecting Khanapur people living away" } },
+    { icon: "🆘", text: { mr: "संकटात एकमेकांना तात्काळ मदत", en: "Quick help for each other in a crisis" } }
+  ]
 };
 
 /* ---------- Village Emergency Fund (admin updates the amounts after verifying payments) ---------- */

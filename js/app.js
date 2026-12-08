@@ -558,6 +558,30 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     } catch { /* counter unreachable: keep it hidden */ }
   }
 
+  /* ---------------- About the website / creator ---------------- */
+  function renderAbout() {
+    const A = ABOUT;
+    $("#aboutBox").innerHTML = `
+      <article class="about-card reveal">
+        <div class="about-person">
+          <div class="about-photo"><img src="${esc(A.photo)}" alt="${esc(L(A.name))}" loading="lazy"></div>
+          <small class="about-by">${t("about_by")}</small>
+          <h3>${esc(L(A.name))}</h3>
+          <p class="about-role">${esc(L(A.role))}</p>
+          <div class="about-exp"><b>${t("about_years")}</b><small>${t("about_exp")}</small></div>
+          <a class="btn btn-wa btn-sm" target="_blank" rel="noopener"
+             href="https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(`🙏 ${L(A.name)},\n${L(CONFIG.villageName)} ${t("about_contact")}:\n`)}">💬 ${t("about_contact")}</a>
+        </div>
+        <div class="about-text">
+          <blockquote>“${esc(L(A.quote))}”</blockquote>
+          ${A.bio.map(p => `<p>${esc(L(p))}</p>`).join("")}
+          <h4>🎯 ${t("about_mission")}</h4>
+          <div class="hl-grid">${A.mission.map(m => `<div><span>${m.icon}</span>${esc(L(m.text))}</div>`).join("")}</div>
+          <p class="about-sign">— ${esc(L(A.name))}</p>
+        </div>
+      </article>`;
+  }
+
   /* ---------------- Village Emergency Fund ---------------- */
   function renderFund() {
     const F = FUND, pct = F.goal ? Math.min(100, Math.round(F.collected / F.goal * 100)) : 0;
@@ -669,7 +693,8 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
       { i: { title: LIBRARY.name, desc: LIBRARY.desc }, sec: "edu", lbl: "nav_edu" },
       { i: { title: LIFE.cricket.name, desc: LIFE.cricket.desc }, sec: "life", lbl: "nav_life" },
       { i: { title: LIFE.sainik.name, desc: { mr: LIFE.sainik.desc.mr + " सैनिक जवान सेना फौजी", en: LIFE.sainik.desc.en + " soldier army jawan fauji" } }, sec: "life", lbl: "nav_life" },
-      { i: { title: { mr: "ग्राम आपत्कालीन निधी", en: "Village Emergency Fund" }, desc: { mr: FUND.desc.mr + " देणगी मदत निधी QR UPI", en: FUND.desc.en + " donate donation help QR UPI" } }, sec: "fund", lbl: "nav_fund" }
+      { i: { title: { mr: "ग्राम आपत्कालीन निधी", en: "Village Emergency Fund" }, desc: { mr: FUND.desc.mr + " देणगी मदत निधी QR UPI", en: FUND.desc.en + " donate donation help QR UPI" } }, sec: "fund", lbl: "nav_fund" },
+      { i: { title: { mr: "वेबसाइटविषयी — विक्रांत कल्याण जाधव", en: "About this website — Vikrant Kalyan Jadhav" }, desc: ABOUT.bio[0] }, sec: "about", lbl: "about_title" }
     ];
   }
   function doSearch(q) {
@@ -703,7 +728,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     document.title = `${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`;
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu();
-    renderHistory(); renderLife(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderFund(); renderContact();
+    renderHistory(); renderLife(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderFund(); renderContact(); renderAbout();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
     $("#fact").textContent = L(FACTS[factIdx % FACTS.length]);
