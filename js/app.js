@@ -572,7 +572,19 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
   }
   const wishCounts = {};
   const wishKey = (b) => { const vc = CONFIG.visitCounter || {}; return `${vc.namespace || "khanapur-wai"}/wish-${b.id}-${new Date().getFullYear()}${location.hostname === vc.liveHost ? "" : "-test"}`; };
-  const wishText = (b) => lang === "mr"
+  const wishText = (b, direct) => direct
+    ? (lang === "mr"
+      ? `🎂🎉 *${L(b.name)}*, वाढदिवसाच्या हार्दिक शुभेच्छा! 🎉🎂
+आपणांस उत्तम आरोग्य, सुख, समृद्धी व यश लाभो, हीच श्री भैरवनाथ-जोगुबाई चरणी प्रार्थना! 🙏
+
+— 
+(${L(CONFIG.villageName)} गावाच्या वेबसाइटवरून 🔗 ${siteUrl()})`
+      : `🎂🎉 Happy Birthday, *${L(b.name)}*! 🎉🎂
+Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath-Jogubai bless you! 🙏
+
+— 
+(via the ${L(CONFIG.villageName)} village website 🔗 ${siteUrl()})`)
+    : lang === "mr"
     ? `🎂🎉 *${L(b.name)}* यांना वाढदिवसाच्या हार्दिक शुभेच्छा! 🎉🎂\nआपणांस उत्तम आरोग्य, सुख, समृद्धी व यश लाभो, हीच श्री भैरवनाथ-जोगुबाई चरणी प्रार्थना! 🙏${b.note ? `\n✨ ${L(b.note)}` : ""}\n\n— ${L(CONFIG.villageName)} ग्रामस्थ\n🔗 ${siteUrl()}#birthdays`
     : `🎂🎉 Happy Birthday, *${L(b.name)}*! 🎉🎂\nWishing you good health, happiness, prosperity and success. May Shri Bhairavnath-Jogubai bless you! 🙏${b.note ? `\n✨ ${L(b.note)}` : ""}\n\n— Villagers of ${L(CONFIG.villageName)}\n🔗 ${siteUrl()}#birthdays`;
   function renderBirthdays() {
@@ -585,6 +597,8 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
         <p class="bd-msg">${t("bd_wish_line")}</p>
         ${b.from ? `<small class="muted">${esc(L(b.from))}</small>` : ""}
         <button class="btn btn-wa btn-sm" data-wish="${esc(b.id)}">🎉 ${t("bd_send")}</button>
+        ${b.phone ? `<small class="bd-direct">📲 ${t("bd_direct")}</small>
+        <button class="link-btn bd-group" data-wish-group="${esc(b.id)}">📢 ${t("bd_group")}</button>` : ""}
         <small class="bd-count" data-wc="${esc(b.id)}">${wishCounts[b.id] ? `💐 ${num(wishCounts[b.id])} ${t("bd_wished")}` : ""}</small>
       </article>`;
     $("#bdBox").innerHTML = `
@@ -599,9 +613,11 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
       </div>`;
     if (today.length && !sessionStorage.getItem("bd-confetti")) { sessionStorage.setItem("bd-confetti", 1); confetti($("#birthdays")); }
     $("#bdAdd").onclick = () => window.open(`https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(t("bd_form"))}`, "_blank", "noopener");
+    $$("[data-wish-group]").forEach(btn => btn.onclick = () => waShare(wishText(BIRTHDAYS.find(x => x.id === btn.dataset.wishGroup))));
     $$("[data-wish]").forEach(btn => btn.onclick = async () => {
       const b = BIRTHDAYS.find(x => x.id === btn.dataset.wish);
-      waShare(wishText(b));
+      if (b.phone) window.open(`https://wa.me/${b.phone}?text=${encodeURIComponent(wishText(b, true))}`, "_blank", "noopener");
+      else waShare(wishText(b));
       const done = store.get("wished", []), k = wishKey(b);
       if (done.includes(k)) return;
       store.set("wished", [...done, k]);
