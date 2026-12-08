@@ -1,7 +1,7 @@
 {
  "_meta": {
-  "updated": "2026-12-08T13:09:13.566Z",
-  "by": "export-content.js"
+  "updated": "2026-12-08T13:47:13.868Z",
+  "by": "VikrantJadhav007"
  },
  "UPDATES": [
   {
@@ -1571,8 +1571,42 @@
   "recent": []
  },
  "NOTICES": {
-  "water": [],
-  "alerts": []
+  "water": [
+   {
+    "area": {
+     "mr": "",
+     "en": "Weekly water time table"
+    },
+    "from": "07:00",
+    "to": "08:00",
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "alerts": [
+   {
+    "type": "power",
+    "date": "2026-12-08",
+    "text": {
+     "mr": "Electricity nasnar ahe",
+     "en": ""
+    },
+    "until": "2026-12-08",
+    "from": "20:12",
+    "to": "21:15",
+    "by": {
+     "mr": "Mahavitaran",
+     "en": ""
+    }
+   }
+  ]
  },
  "PANCHAYAT": [
   {
