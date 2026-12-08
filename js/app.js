@@ -524,6 +524,82 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
   };
   $("#shareSite").onclick = () => waShare(`🚩 ${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}\n${t("tagline")}\n\n📰 ${t("nav_updates")} • 💼 ${t("nav_career")} • 🌾 ${t("nav_agri")} • 🎓 ${t("nav_edu")}\n🔗 ${siteUrl()}`);
 
+  /* ---------------- Visitor counter (unique browsers) ---------------- */
+  let visitTotal = null;
+  function showVisits(n, animate) {
+    if (!Number.isFinite(n)) return;
+    const from = visitTotal ?? 0; visitTotal = n;
+    $("#visitWrap").hidden = false; $("#visitChip").hidden = false;
+    $("#visitChip").title = t("visitors_total");
+    const els = $$(".visit-num");
+    if (!animate || from === n) { els.forEach(e => e.textContent = num(n)); return; }
+    const t0 = performance.now(), dur = from ? 800 : 1400;
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur), v = Math.round(from + (n - from) * (1 - Math.pow(1 - p, 3)));
+      els.forEach(e => e.textContent = num(v));
+      if (p < 1) requestAnimationFrame(step); else if (from) $("#visitChip").classList.add("bump");
+    };
+    els.forEach(e => e.textContent = num(from));
+    requestAnimationFrame(step);
+    setTimeout(() => { els.forEach(e => e.textContent = num(n)); $("#visitChip").classList.remove("bump"); }, dur + 200); // final value even if animation frames are paused
+  }
+  async function initVisits() {
+    const vc = CONFIG.visitCounter; if (!vc) return;
+    const key = location.hostname === vc.liveHost ? vc.key : vc.key + "-test";
+    const base = `https://abacus.jasoncameron.dev`;
+    const read = async (op) => (await (await fetch(`${base}/${op}/${vc.namespace}/${key}`)).json()).value;
+    try {
+      const first = !store.get("visited", false);
+      const v = await read(first ? "hit" : "get");
+      if (first && Number.isFinite(v)) store.set("visited", true);
+      showVisits(v, true);
+      // refresh every minute so the count grows live as new people visit
+      setInterval(async () => { if (!document.hidden) try { showVisits(await read("get"), true); } catch {} }, 60000);
+    } catch { /* counter unreachable: keep it hidden */ }
+  }
+
+  /* ---------------- Village Emergency Fund ---------------- */
+  function renderFund() {
+    const F = FUND, pct = F.goal ? Math.min(100, Math.round(F.collected / F.goal * 100)) : 0;
+    const upiLink = `upi://pay?pa=${encodeURIComponent(F.upi)}&pn=${encodeURIComponent(F.payee.en)}&cu=INR&tn=${encodeURIComponent("Khanapur Emergency Fund")}`;
+    $("#fundBox").innerHTML = `
+      <div class="fund-card reveal">
+        <small class="muted">${t("fund_collected")}</small>
+        <div class="fund-amt">₹<span id="fundAmt">${num(F.collected)}</span></div>
+        ${F.goal ? `<div class="fund-bar"><i style="width:${pct}%"></i></div>
+          <div class="fund-goal"><span>${num(pct)}%</span><span>${t("fund_goal")}: ₹${num(F.goal)}</span></div>` : ""}
+        <div class="fund-stats">
+          <div><b>${num(F.donors)}</b><small>${t("fund_donors")}</small></div>
+          <div><b>${fmtDate(F.updated)}</b><small>${t("fund_updated")}</small></div>
+        </div>
+        <p>${esc(L(F.desc))}</p>
+        <h4>${t("fund_uses")}</h4>
+        <div class="hl-grid">${F.uses.map(u => `<div><span>${u.icon}</span>${esc(L(u.text))}</div>`).join("")}</div>
+        ${F.recent.length ? `<h4>${t("fund_recent")}</h4><ul class="fund-recent">${F.recent.map(r => `<li><span>🙏 ${esc(L(r.name))}</span><b>₹${num(r.amount)}</b></li>`).join("")}</ul>` : ""}
+        <div class="actions">
+          <a class="btn btn-wa btn-sm" target="_blank" rel="noopener"
+             href="https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(`🆘 ${t("fund_title")}\n${t("fund_donated_msg")}.\n👤 \n💰 ₹\n📅 ${fmtDate(new Date().toISOString().slice(0, 10))}\n(📎 screenshot)`)}">✅ ${t("fund_donated")}</a>
+          <button class="btn btn-outline btn-sm" id="fundShare">📢 ${t("fund_share")}</button>
+        </div>
+      </div>
+      <div class="fund-qr reveal">
+        <h3>📲 ${t("fund_scan")}</h3>
+        <button class="qr-img" id="fundQr" aria-label="QR"><img src="${esc(F.qr)}" alt="UPI QR — ${esc(F.upi)}"></button>
+        <div class="qr-meta">
+          <div><small>${t("fund_payee")}</small><b>${esc(L(F.payee))}</b></div>
+          <div><small>${t("fund_upi")}</small><b class="upi-id">${esc(F.upi)}</b></div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary btn-sm" href="${upiLink}" title="${t("fund_mobile")}">💸 ${t("fund_pay")}</a>
+          <button class="btn btn-outline btn-sm" id="fundCopy">📋 ${t("fund_copy")}</button>
+        </div>
+        <p class="muted fund-note">ℹ️ ${t("fund_note")}</p>
+      </div>`;
+    $("#fundCopy").onclick = async () => { try { await navigator.clipboard.writeText(F.upi); toast(t("copied") + " " + F.upi); } catch { prompt(t("fund_upi"), F.upi); } };
+    $("#fundQr").onclick = () => openModal(`<h3>${t("fund_title")}</h3><img src="${esc(F.qr)}" alt=""><p class="muted" style="text-align:center">${esc(L(F.payee))} • ${esc(F.upi)}</p>`);
+    $("#fundShare").onclick = () => waShare(`🆘 *${t("fund_title")}* — ${L(CONFIG.villageName)}\n${L(F.desc)}\n\n💰 ${t("fund_collected")}: ₹${num(F.collected)}\n📲 ${t("fund_upi")}: ${F.upi}\n🔗 ${siteUrl()}#fund`);
+  }
+
   /* ---------------- Chat ---------------- */
   const chat = {
     name: store.get("chat-name", ""),
@@ -539,8 +615,6 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
           firebase.initializeApp(CONFIG.firebase);
           this.db = firebase.database(); this.live = true;
           this.db.ref("chat").limitToLast(100).on("child_added", s => { this.msgs.push(s.val()); this.render(); });
-          if (!sessionStorage.getItem("counted")) { this.db.ref("visits").transaction(n => (n || 0) + 1); sessionStorage.setItem("counted", 1); }
-          this.db.ref("visits").on("value", s => { $("#visitWrap").hidden = false; $("#visitCount").textContent = num(s.val() || 0); });
           this.db.ref("polls/" + POLL.id).on("value", s => { const v = s.val() || {}; pollShared = POLL.options.map((_, i) => v[i] || 0); renderPoll(); });
         } catch (e) { console.warn("Firebase failed, using local chat", e); this.live = false; }
       }
@@ -594,7 +668,8 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
       { i: { title: LIFE.school.name, desc: LIFE.school.desc }, sec: "life", lbl: "nav_life" },
       { i: { title: LIBRARY.name, desc: LIBRARY.desc }, sec: "edu", lbl: "nav_edu" },
       { i: { title: LIFE.cricket.name, desc: LIFE.cricket.desc }, sec: "life", lbl: "nav_life" },
-      { i: { title: LIFE.sainik.name, desc: { mr: LIFE.sainik.desc.mr + " सैनिक जवान सेना फौजी", en: LIFE.sainik.desc.en + " soldier army jawan fauji" } }, sec: "life", lbl: "nav_life" }
+      { i: { title: LIFE.sainik.name, desc: { mr: LIFE.sainik.desc.mr + " सैनिक जवान सेना फौजी", en: LIFE.sainik.desc.en + " soldier army jawan fauji" } }, sec: "life", lbl: "nav_life" },
+      { i: { title: { mr: "ग्राम आपत्कालीन निधी", en: "Village Emergency Fund" }, desc: { mr: FUND.desc.mr + " देणगी मदत निधी QR UPI", en: FUND.desc.en + " donate donation help QR UPI" } }, sec: "fund", lbl: "nav_fund" }
     ];
   }
   function doSearch(q) {
@@ -628,7 +703,8 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     document.title = `${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`;
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu();
-    renderHistory(); renderLife(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderContact();
+    renderHistory(); renderLife(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderFund(); renderContact();
+    if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
     $("#fact").textContent = L(FACTS[factIdx % FACTS.length]);
     observeReveal();
@@ -681,4 +757,5 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
   applyLang();
   loadWeather();
   loadMandi();
+  initVisits();
 })();

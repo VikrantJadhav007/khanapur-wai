@@ -543,3 +543,36 @@ input:focus, textarea:focus { outline: none; border-color: var(--saffron); }
 .grid.ads { align-items: start; }
 .ad.featured::before { content: none; }
 .ad-tag { font-size: .62rem; font-weight: 800; color: var(--muted); border: 1px solid var(--border); padding: 0 .35rem; border-radius: 4px; vertical-align: middle; margin-left: .4rem; }
+/* Visitor counter */
+.visit-chip { display: inline-flex; align-items: center; gap: .3rem; margin-left: .8rem; padding: .1rem .65rem; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); font-size: .8rem; white-space: nowrap; }
+.visit-chip b { color: #FFD166; font-variant-numeric: tabular-nums; }
+.visit-chip.bump { animation: visitBump 1.4s ease; }
+@keyframes visitBump { 20% { transform: scale(1.15); background: rgba(255,209,102,.35); } 100% { transform: none; } }
+
+/* Village Emergency Fund */
+.btn-fund { background: linear-gradient(135deg, #B91C1C, #DC2626); color: #fff; box-shadow: 0 6px 18px rgba(185,28,28,.35); }
+.fund-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.4rem; align-items: start; }
+.fund-card, .fund-qr { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); padding: 1.4rem; display: flex; flex-direction: column; gap: .7rem; }
+.fund-card { border-top: 5px solid #DC2626; }
+.fund-amt { font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 800; line-height: 1; color: #B91C1C; font-variant-numeric: tabular-nums; }
+[data-theme="dark"] .fund-amt { color: #F87171; }
+.fund-bar { height: 12px; border-radius: 999px; background: var(--bg-alt); overflow: hidden; }
+.fund-bar i { display: block; height: 100%; background: linear-gradient(90deg, #F59E0B, #16A34A); border-radius: inherit; }
+.fund-goal { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); font-weight: 700; }
+.fund-stats { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.fund-stats div { background: var(--bg-alt); border-radius: 12px; padding: .6rem .8rem; display: flex; flex-direction: column; }
+.fund-stats b { font-size: 1.15rem; }
+.fund-stats small { color: var(--muted); }
+.fund-recent { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
+.fund-recent li { display: flex; justify-content: space-between; padding: .45rem .7rem; border-radius: 10px; background: var(--bg-alt); }
+.fund-qr { align-items: center; text-align: center; border-top: 5px solid #7C3AED; }
+.qr-img { border: 0; padding: .5rem; background: #fff; border-radius: 14px; cursor: zoom-in; box-shadow: 0 0 0 1px var(--border); }
+.qr-img img { display: block; width: min(250px, 70vw); height: auto; }
+.qr-meta { width: 100%; display: grid; gap: .4rem; }
+.qr-meta div { display: flex; justify-content: space-between; gap: .6rem; padding: .45rem .7rem; border-radius: 10px; background: var(--bg-alt); text-align: right; }
+.qr-meta small { color: var(--muted); text-align: left; }
+.upi-id { font-family: ui-monospace, Consolas, monospace; letter-spacing: .3px; }
+.fund-note { font-size: .8rem; }
+.fund-qr .actions { justify-content: center; }
+@media (max-width: 860px) { .fund-grid { grid-template-columns: 1fr; } .fund-qr { order: -1; } }
+@media (max-width: 520px) { .visit-chip { margin-left: .4rem; font-size: .72rem; } }

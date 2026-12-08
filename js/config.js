@@ -24,6 +24,10 @@ const CONFIG = {
   lat: 17.95,
   lon: 73.89,
 
+  // Visitor counter (free, no sign-up): abacus.jasoncameron.dev. Each browser is counted once.
+  // Counts only on the live site; local previews use a separate test counter.
+  visitCounter: { namespace: "khanapur-wai", key: "visitors", liveHost: "vikrantjadhav007.github.io" },
+
   // Optional: Firebase Realtime Database config for LIVE shared chat.
   // Leave null to use the local (this-device-only) demo chat.
   // Create a free project at console.firebase.google.com → Realtime Database,

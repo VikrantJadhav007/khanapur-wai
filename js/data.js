@@ -48,7 +48,14 @@ const I18N = {
     poll_title: "आजचा प्रश्न", votes: "मते",
     install: "ॲप इंस्टॉल करा", footer_made: "गावकऱ्यांनी गावकऱ्यांसाठी ❤️ बनवलेले",
     rights: "सर्व हक्क राखीव.", designed_by: "संकल्पना व निर्मिती:",
-    visitors: "भेट देणारे",
+    visitors: "भेट देणारे", visitors_total: "एकूण भेट देणारे",
+    nav_fund: "आपत्कालीन निधी", fund_title: "ग्राम आपत्कालीन निधी", fund_sub: "संकटात गावकऱ्यांना तात्काळ मदत — आपला खारीचा वाटा द्या",
+    fund_collected: "आतापर्यंत जमा निधी", fund_goal: "उद्दिष्ट", fund_donors: "देणगीदार", fund_updated: "शेवटचे अद्ययावत",
+    fund_uses: "निधीचा उपयोग", fund_scan: "स्कॅन करा व देणगी द्या", fund_payee: "खातेदार", fund_upi: "UPI आयडी",
+    fund_pay: "UPI ॲपने देणगी द्या", fund_copy: "UPI आयडी कॉपी", copied: "कॉपी झाले!", fund_donated: "देणगी दिली? कळवा",
+    fund_donated_msg: "मी ग्राम आपत्कालीन निधीसाठी देणगी दिली आहे", fund_share: "आवाहन शेअर करा", fund_recent: "अलीकडील देणगीदार",
+    fund_note: "देणगी दिल्यानंतर स्क्रीनशॉट WhatsApp वर पाठवा. जमा रक्कम पडताळणीनंतर येथे अद्ययावत केली जाते.",
+    fund_mobile: "मोबाईलवर उघडल्यास थेट UPI ॲप उघडेल",
     know_more: "अधिक वाचा", close: "बंद करा",
     fact_title: "तुम्हाला माहित आहे का?",
     no_results: "काहीही सापडले नाही",
@@ -106,7 +113,14 @@ const I18N = {
     poll_title: "Question of the Day", votes: "votes",
     install: "Install App", footer_made: "Made with ❤️ by villagers, for villagers",
     rights: "All rights reserved.", designed_by: "Designed & developed by",
-    visitors: "Visitors",
+    visitors: "Visitors", visitors_total: "Total visitors",
+    nav_fund: "Emergency Fund", fund_title: "Village Emergency Fund", fund_sub: "Immediate help for villagers in crisis — every contribution counts",
+    fund_collected: "Collected so far", fund_goal: "Goal", fund_donors: "Donors", fund_updated: "Last updated",
+    fund_uses: "How the fund is used", fund_scan: "Scan & donate", fund_payee: "Account holder", fund_upi: "UPI ID",
+    fund_pay: "Donate with a UPI app", fund_copy: "Copy UPI ID", copied: "Copied!", fund_donated: "Donated? Let us know",
+    fund_donated_msg: "I have donated to the Village Emergency Fund", fund_share: "Share appeal", fund_recent: "Recent donors",
+    fund_note: "After donating, send the payment screenshot on WhatsApp. The total is updated here after verification.",
+    fund_mobile: "On a phone this opens your UPI app directly",
     know_more: "Read more", close: "Close",
     fact_title: "Did you know?",
     no_results: "Nothing found",
@@ -181,6 +195,27 @@ const LIFE = {
     members: "",                 // TODO: e.g. "45"; empty = hidden
     phone: ""                    // TODO: Sanghatna contact; empty = admin number
   }
+};
+
+/* ---------- Village Emergency Fund (admin updates the amounts after verifying payments) ---------- */
+const FUND = {
+  qr: "images/VillageEmergencyFund_QR.jpeg",
+  upi: "9970541908@slc",
+  payee: { mr: "श्री. विक्रांत कल्याण जाधव", en: "Mr Vikrant Kalyan Jadhav" },
+  collected: 0,                // ₹ total verified so far — UPDATE after each verified donation
+  donors: 0,                   // number of donations
+  goal: 0,                     // ₹ target; 0 = hide progress bar
+  updated: "2026-12-08",       // date of last update (YYYY-MM-DD)
+  desc: { mr: "अपघात, गंभीर आजारपण, नैसर्गिक आपत्ती किंवा अचानक आलेल्या संकटात गावातील गरजू कुटुंबांना तात्काळ आर्थिक मदत करण्यासाठी हा निधी गोळा केला जात आहे. प्रत्येक रुपयाचा हिशोब येथे पारदर्शकपणे दिला जाईल.",
+          en: "This fund gives immediate financial help to needy village families hit by an accident, serious illness, natural disaster or sudden crisis. Every rupee will be accounted for transparently here." },
+  uses: [                      // TODO: confirm with the village committee
+    { icon: "🚑", text: { mr: "अपघात व वैद्यकीय आणीबाणी", en: "Accidents & medical emergencies" } },
+    { icon: "🌧️", text: { mr: "पूर, आग व नैसर्गिक आपत्ती", en: "Floods, fire & natural disasters" } },
+    { icon: "🤝", text: { mr: "गरजू कुटुंबांना तात्काळ मदत", en: "Urgent help for needy families" } }
+  ],
+  recent: [                    // optional, newest first, only with the donor's consent:
+    // { name: { mr: "श्री. ____", en: "Shri ____" }, amount: 1001, date: "2026-12-08" }
+  ]
 };
 
 /* ---------- Village stats (TODO: update with census / GP figures) ---------- */

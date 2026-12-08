@@ -31,6 +31,7 @@
 <div class="topbar">
   <div class="container topbar-inner">
     <span id="liveDate" class="live-date"></span>
+    <span class="visit-chip" id="visitChip" hidden title="">👁️ <b class="visit-num">—</b> <span data-i18n="visitors"></span></span>
     <div class="topbar-actions">
       <button class="chip" id="fontDown" title="A-">A-</button>
       <button class="chip" id="fontUp" title="A+">A+</button>
@@ -66,6 +67,7 @@
       <a href="#gallery" data-i18n="nav_gallery"></a>
       <a href="#ads" data-i18n="nav_ads"></a>
       <a href="#chat" data-i18n="nav_chat"></a>
+      <a href="#fund" data-i18n="nav_fund"></a>
       <a href="#contact" data-i18n="nav_contact"></a>
     </nav>
   </div>
@@ -95,6 +97,7 @@
       <p class="tagline" data-i18n="tagline"></p>
       <div class="hero-cta">
         <a href="#updates" class="btn btn-primary" data-i18n="nav_updates"></a>
+        <a href="#fund" class="btn btn-fund">🆘 <span data-i18n="nav_fund"></span></a>
         <button class="btn btn-wa" id="shareSite">🟢 WhatsApp <span data-i18n="share"></span></button>
       </div>
     </div>
@@ -234,6 +237,16 @@
 </section>
 
 <!-- ===== Events + Poll ===== -->
+<section class="section alt fund" id="fund">
+  <div class="container">
+    <div class="section-head">
+      <h2>🆘 <span data-i18n="fund_title"></span></h2>
+      <p data-i18n="fund_sub"></p>
+    </div>
+    <div class="fund-grid" id="fundBox"></div>
+  </div>
+</section>
+
 <section class="section" id="events">
   <div class="container two-col">
     <div>
@@ -318,7 +331,7 @@
   <div class="container">
     <p class="footer-title"><span data-cfg="villageName"></span>, <span data-i18n="taluka"></span> <span data-cfg="taluka"></span>, <span data-i18n="district"></span> <span data-cfg="district"></span></p>
     <p data-i18n="footer_made"></p>
-    <p class="muted"><span id="visitWrap" hidden>👁️ <span data-i18n="visitors"></span>: <b id="visitCount">—</b> &nbsp;|&nbsp; </span>© <span id="year"></span> <b data-cfg="owner"></b>. <span data-i18n="rights"></span></p>
+    <p class="muted"><span id="visitWrap" hidden>👁️ <span data-i18n="visitors"></span>: <b id="visitCount" class="visit-num">—</b> &nbsp;|&nbsp; </span>© <span id="year"></span> <b data-cfg="owner"></b>. <span data-i18n="rights"></span></p>
     <p class="muted credit"><span data-i18n="designed_by"></span> <b data-cfg="owner"></b></p>
     <button class="btn btn-outline light" id="installBtn" hidden>📲 <span data-i18n="install"></span></button>
   </div>
