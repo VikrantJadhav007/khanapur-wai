@@ -566,7 +566,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     const out = [];
     for (let k = 0; k <= days; k++) {
       const d = new Date(); d.setDate(d.getDate() + k);
-      BIRTHDAYS.filter(b => b.date === mmdd(d)).forEach(b => out.push({ b, inDays: k, d }));
+      BIRTHDAYS.filter(b => b.date === mmdd(d) || (b.also || []).includes(ymd(d))).forEach(b => out.push({ b, inDays: k, d }));
     }
     return out;
   }

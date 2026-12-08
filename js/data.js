@@ -236,11 +236,13 @@ const TALENT = [
 /* ---------- Birthday wishes corner (वाढदिवस शुभेच्छा) ----------
    Add only when the person (or their family) asks. Shown every year on that day; no year or age is shown.
    { id: "bd-unique", date: "MM-DD", name: { mr, en }, photo: "images/birthdays/….jpg" (optional),
+     also: ["YYYY-MM-DD"] (optional one-off extra days to show it, e.g. a belated celebration),
      note: { mr, en } (optional, e.g. { mr: "५० वा वाढदिवस", en: "50th birthday" }),
      from: { mr, en } (optional, e.g. { mr: "शुभेच्छुक: जाधव परिवार", en: "From: Jadhav family" }) } */
 const BIRTHDAYS = [
   { id: "bd-vikrant-jadhav", date: "01-20", name: { mr: "विक्रांत जाधव", en: "Vikrant Jadhav" }, photo: "images/vikrant-jadhav.jpg" },
   { id: "bd-deepak-jadhav", date: "11-26", name: { mr: "श्री. दीपक जाधव", en: "Shri Deepak Jadhav" }, photo: "images/birthdays/deepak-jadhav.jpg",
+    also: ["2026-12-08"],       // one-off extra date(s) "YYYY-MM-DD" to show the card
     note: { mr: "संचालक, डीजे इलेक्ट्रॉनिक्स, सातारा", en: "Owner, DJ Electronic's Satara" } },
 ];
 
