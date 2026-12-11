@@ -551,7 +551,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
   }
   async function initVisits() {
     const vc = CONFIG.visitCounter; if (!vc) return;
-    const key = location.hostname === vc.liveHost ? vc.key : vc.key + "-test";
+    const key = [].concat(vc.liveHost).includes(location.hostname) ? vc.key : vc.key + "-test";
     const base = `https://abacus.jasoncameron.dev`;
     const read = async (op) => (await (await fetch(`${base}/${op}/${vc.namespace}/${key}`)).json()).value;
     try {
@@ -612,7 +612,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
   }
 
   /* Tributes */
-  const tributeKey = (tr) => { const vc = CONFIG.visitCounter || {}; return `${vc.namespace || "khanapur-wai"}/tribute-${tr.id}${location.hostname === vc.liveHost ? "" : "-test"}`; };
+  const tributeKey = (tr) => { const vc = CONFIG.visitCounter || {}; return `${vc.namespace || "khanapur-wai"}/tribute-${tr.id}${[].concat(vc.liveHost).includes(location.hostname) ? "" : "-test"}`; };
   const tributeCounts = {};
   const activeTributes = () => { const td = todayStr(); return TRIBUTES.filter(tr => tr.date <= td && td <= addDays(tr.date, tr.days || 30)).sort((a, b) => b.date.localeCompare(a.date)); };
   function renderTributes() {
@@ -703,7 +703,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     return out;
   }
   const wishCounts = {};
-  const wishKey = (b) => { const vc = CONFIG.visitCounter || {}; return `${vc.namespace || "khanapur-wai"}/wish-${b.id}-${new Date().getFullYear()}${location.hostname === vc.liveHost ? "" : "-test"}`; };
+  const wishKey = (b) => { const vc = CONFIG.visitCounter || {}; return `${vc.namespace || "khanapur-wai"}/wish-${b.id}-${new Date().getFullYear()}${[].concat(vc.liveHost).includes(location.hostname) ? "" : "-test"}`; };
   const wishText = (b, direct) => direct
     ? (lang === "mr"
       ? `🎂🎉 *${L(b.name)}*, वाढदिवसाच्या हार्दिक शुभेच्छा! 🎉🎂
@@ -783,7 +783,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   let talentFilter = "all";
   const likeKey = (id) => {
     const vc = CONFIG.visitCounter || {};
-    return `${vc.namespace || "khanapur-wai"}/like-${id}${location.hostname === vc.liveHost ? "" : "-test"}`;
+    return `${vc.namespace || "khanapur-wai"}/like-${id}${[].concat(vc.liveHost).includes(location.hostname) ? "" : "-test"}`;
   };
   const likeCounts = {};
   function talentCard(x) {

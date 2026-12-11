@@ -26,7 +26,7 @@ const CONFIG = {
 
   // Visitor counter (free, no sign-up): abacus.jasoncameron.dev. Each browser is counted once.
   // Counts only on the live site; local previews use a separate test counter.
-  visitCounter: { namespace: "khanapur-wai", key: "visitors", liveHost: "vikrantjadhav007.github.io" },
+  visitCounter: { namespace: "khanapur-wai", key: "visitors", liveHost: ["apalekhanapur.in", "www.apalekhanapur.in", "vikrantjadhav007.github.io"] },
 
   // GitHub repository the Admin panel (admin.html) saves content and photos to.
   repo: { owner: "VikrantJadhav007", name: "khanapur-wai", branch: "main" },
