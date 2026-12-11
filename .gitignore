@@ -9,3 +9,6 @@ node_modules/
 images/DJ Electronics Satara.jpeg
 images/VikrantImage.jpeg
 images/DeepakImage.jpeg
+
+# promo: inauguration banner & video (local only; outputs shared directly, not via the site)
+promo/
