@@ -19,7 +19,7 @@ npx serve .        # or:  python -m http.server 8000
 | Real ads, market rates | `js/data.js` (`ADS`, `MANDI`) |
 
 ## Daily updates — Admin panel (`/admin.html`)
-Content is edited **without code** at **https://vikrantjadhav007.github.io/khanapur-wai/admin.html** (also linked as "🔐 Admin" in the footer). Works on mobile.
+Content is edited **without code** at **https://apalekhanapur.in/admin.html** (also linked as "🔐 Admin" in the footer). Works on mobile.
 
 - Every tab of the website has an admin tab: news & tributes, power/water notices & water schedule, jobs, agriculture, education & library, history & village stats, Haripath / Bhajani Mandal / school / cricket / Sainik Sanghatna, birthdays, talent, thoughts/riddles/proverbs/jokes, quiz, events & poll, photo gallery, business ads & village market, emergency fund (with a one-click "record donation"), Panchayat / emergency numbers / links, and About.
 - Add, edit, delete and reorder entries; pick photos straight from the phone (resized automatically to max 1280 px and uploaded to `images/uploads/`). Filling Marathi only is fine — the English page falls back to Marathi.
@@ -105,4 +105,4 @@ All three are edited in `js/data.js`. The comment above each list explains its f
 - To use your own village photos instead, save them under the same file names, or change `src` in `GALLERY` in `js/data.js` and remove `credit`.
 
 ## Hosting (free)
-GitHub Pages, Netlify or Cloudflare Pages: upload this folder. Live site: https://vikrantjadhav007.github.io/khanapur-wai/. The WhatsApp link preview uses `images/og-banner.jpg` (1200×630). If you move the site, update the full URLs in the `og:` tags in `index.html`.
+GitHub Pages, Netlify or Cloudflare Pages: upload this folder. Live site: https://apalekhanapur.in/ (custom domain via the `CNAME` file; DNS at GoDaddy: 4 GitHub Pages A/AAAA records for @, CNAME www → vikrantjadhav007.github.io). The old github.io address redirects here. The WhatsApp link preview uses `images/og-banner.jpg` (1200×630). If you move the site, update the full URLs in the `og:` tags in `index.html`.
