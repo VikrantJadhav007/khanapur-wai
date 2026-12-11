@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-08T14:28:17.348Z",
+  "updated": "2026-12-11T06:49:33.035Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -1591,17 +1591,17 @@
   "alerts": [
    {
     "type": "power",
-    "date": "2026-12-08",
+    "date": "2026-12-11",
     "text": {
-     "mr": "Electricity nasnar ahe",
-     "en": ""
+     "mr": "Electricity nasnar ahe.",
+     "en": "Electricity will not be there"
     },
-    "until": "2026-12-08",
-    "from": "20:12",
-    "to": "21:15",
+    "until": "2026-12-11",
+    "from": "03:12",
+    "to": "04:15",
     "by": {
      "mr": "Mahavitaran",
-     "en": ""
+     "en": "Electricity Board Wai"
     }
    }
   ]
