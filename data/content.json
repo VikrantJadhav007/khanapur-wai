@@ -1843,8 +1843,8 @@
     "en": "I am Vikrant Kalyan Jadhav, a son of Khanapur. I have spent more than 15 years in the software industry and currently work as a Senior Director. Along the way I have seen how easily technology brings information, opportunities and services to people in cities. This website was built so that our village gets the same."
    },
    {
-    "mr": "नोकरीच्या संधी, शेतमालाचे रोजचे बाजारभाव, विद्यार्थ्यांसाठी मार्गदर्शन, गावातील घडामोडी आणि संकटात मदत — ही सर्व माहिती प्रत्येक गावकऱ्याला मोबाईलवर, एका क्लिकवर आणि आपल्या मायबोली मराठीत मिळावी, हाच यामागचा उद्देश. कामानिमित्त गावाबाहेर असलेल्या खानापूरकरांना गावाशी जोडून ठेवणे आणि गावाचा इतिहास, परंपरा व अभिमान पुढच्या पिढीपर्यंत पोहोचवणे, हे या उपक्रमामागचे स्वप्न आहे.",
-    "en": "Job openings, daily crop prices, guidance for students, village news and help in a crisis: the aim is for every villager to get all of this on their mobile, in one tap, in our own Marathi. The dream behind it is to keep Khanapur people who live away for work connected to the village, and to carry our history, traditions and pride to the next generation."
+    "mr": "नोकरीच्या संधी, शेतमालाचे रोजचे बाजारभाव, विद्यार्थ्यांसाठी मार्गदर्शन, तंत्रज्ञानाच्या ताज्या बातम्या व सायबर सुरक्षेची माहिती, गावातील घडामोडी, सण-उत्सव आणि संकटात मदत — ही सर्व माहिती प्रत्येक गावकऱ्याला मोबाईलवर, एका टॅपवर आणि आपल्या मायबोली मराठीत मिळावी, हाच यामागचा उद्देश. ही वेबसाइट फोनवर ॲप म्हणूनही घेता येते, आणि गावातील ॲडमिन कोणतेही कोडिंग न करता माहिती कधीही अपडेट करू शकतात. कामानिमित्त गावाबाहेर असलेल्या खानापूरकरांना गावाशी जोडून ठेवणे आणि गावाचा इतिहास, परंपरा व अभिमान पुढच्या पिढीपर्यंत पोहोचवणे, हे या उपक्रमामागचे स्वप्न आहे.",
+    "en": "Job openings, daily crop prices, guidance for students, the latest technology news and cyber-safety advice, village news, festivals and help in a crisis: the aim is for every villager to get all of this on their mobile, in one tap, in our own Marathi. The website can also be installed on a phone as an app, and village admins can update it any time without any coding. The dream behind it is to keep Khanapur people who live away for work connected to the village, and to carry our history, traditions and pride to the next generation."
    },
    {
     "mr": "ही वेबसाइट माझी नाही, संपूर्ण गावाची आहे. तुमच्या सूचना, बातम्या आणि सहभागाचे मनःपूर्वक स्वागत!",
@@ -1862,22 +1862,57 @@
    {
     "icon": "🌾",
     "text": {
-     "mr": "शेतकऱ्यांसाठी रोजचे बाजारभाव व सल्ला",
-     "en": "Daily market rates and advice for farmers"
+     "mr": "शेतकऱ्यांसाठी रोजचे बाजारभाव, हवामान व सल्ला",
+     "en": "Daily market rates, weather and advice for farmers"
     }
    },
    {
     "icon": "🎓",
     "text": {
-     "mr": "विद्यार्थ्यांसाठी मार्गदर्शन व प्रेरणा",
-     "en": "Guidance and inspiration for students"
+     "mr": "विद्यार्थ्यांसाठी मार्गदर्शन, शिष्यवृत्ती व मोफत कोर्स",
+     "en": "Guidance, scholarships and free courses for students"
+    }
+   },
+   {
+    "icon": "💻",
+    "text": {
+     "mr": "तंत्रज्ञानाच्या बातम्या, टेक ट्रेंड व डिजिटल साक्षरता",
+     "en": "Tech news, tech trends and digital literacy"
+    }
+   },
+   {
+    "icon": "🛡️",
+    "text": {
+     "mr": "सायबर फसवणुकीपासून सावधानता (हेल्पलाइन 1930)",
+     "en": "Awareness against cyber fraud (helpline 1930)"
     }
    },
    {
     "icon": "📢",
     "text": {
-     "mr": "गावातील घडामोडी सर्वांपर्यंत तात्काळ",
-     "en": "Village news to everyone, instantly"
+     "mr": "गावातील बातम्या व वीज-पाणी सूचना तात्काळ",
+     "en": "Village news and power/water notices, instantly"
+    }
+   },
+   {
+    "icon": "🚩",
+    "text": {
+     "mr": "हरिपाठ, भजन व नवरात्र उत्सव — परंपरा व भक्ती जपणे",
+     "en": "Haripath, bhajan and Navratra — keeping our traditions alive"
+    }
+   },
+   {
+    "icon": "💬",
+    "text": {
+     "mr": "गाव गप्पा — सर्व गावकऱ्यांशी थेट संवाद",
+     "en": "Village chat — talk directly with all villagers"
+    }
+   },
+   {
+    "icon": "🎭",
+    "text": {
+     "mr": "गावकऱ्यांचे कलागुण, वाढदिवस व अभिनंदन",
+     "en": "Villagers' talent, birthdays and congratulations"
     }
    },
    {
@@ -1890,8 +1925,15 @@
    {
     "icon": "🆘",
     "text": {
-     "mr": "संकटात एकमेकांना तात्काळ मदत",
-     "en": "Quick help for each other in a crisis"
+     "mr": "आपत्कालीन निधी — संकटात एकमेकांना तात्काळ मदत",
+     "en": "Emergency fund — quick help for each other in a crisis"
+    }
+   },
+   {
+    "icon": "📲",
+    "text": {
+     "mr": "फोनवर ॲप म्हणून — एका टॅपवर, कमी नेटवर्कमध्येही",
+     "en": "As an app on your phone — one tap, even on weak network"
     }
    }
   ]
