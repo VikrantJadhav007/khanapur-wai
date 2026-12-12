@@ -683,6 +683,72 @@
    ],
    "phone": ""
   },
+  "navratra": {
+   "name": {
+    "mr": "श्री काळभैरवनाथ नवरात्र उत्सव मंडळ, खानापूर",
+    "en": "Shri Kalbhairavnath Navratra Utsav Mandal, Khanapur"
+   },
+   "desc": {
+    "mr": "श्री काळभैरवनाथ नवरात्र उत्सव मंडळातर्फे दरवर्षी गावात नऊ दिवसांचा नवरात्र उत्सव मोठ्या भक्तिभावाने साजरा केला जातो. घटस्थापनेपासून नऊ दिवस मंदिरात पूजा, आरती, भजन-कीर्तन होते आणि संपूर्ण गाव भक्तिमय होते. सर्व ग्रामस्थांनी उत्सवात सहभागी व्हावे.",
+    "en": "Every year the Shri Kalbhairavnath Navratra Utsav Mandal celebrates a nine-day Navratra festival in the village with deep devotion. From Ghatasthapana, nine days of puja, aarti, bhajan and kirtan at the temple fill the whole village with devotion. All villagers are welcome to take part."
+   },
+   "about": {
+    "mr": "उभे नवरात्र ही कठोर व्रताची परंपरा आहे. व्रत करणारे भाविक नऊ दिवस उपवास करतात आणि दिवस-रात्र न बसता, न झोपता उभ्यानेच देवाची सेवा करतात — थकवा आल्यास दोरीचा आधार घेतात. श्रद्धा, संयम आणि भक्तीचे हे दर्शन संपूर्ण गावासाठी अभिमानाची गोष्ट आहे.",
+    "en": "Ubhe Navratra (standing Navratra) is a tradition of a very strict vow. The devotees fast for nine days and serve the deity standing day and night, without sitting or lying down, leaning on a rope when tired. This display of faith, discipline and devotion is a matter of pride for the whole village."
+   },
+   "place": {
+    "mr": "श्री भैरवनाथ मंदिर, खानापूर",
+    "en": "Shri Bhairavnath Mandir, Khanapur"
+   },
+   "start": "",
+   "days": [],
+   "activities": [
+    {
+     "icon": "🪔",
+     "text": {
+      "mr": "घटस्थापना व अखंड नंदादीप",
+      "en": "Ghatasthapana & ever-burning lamp"
+     }
+    },
+    {
+     "icon": "🔔",
+     "text": {
+      "mr": "रोज सकाळ-संध्याकाळ पूजा व आरती",
+      "en": "Puja & aarti every morning and evening"
+     }
+    },
+    {
+     "icon": "🎶",
+     "text": {
+      "mr": "भजन, कीर्तन व हरिपाठ",
+      "en": "Bhajan, kirtan & Haripath"
+     }
+    },
+    {
+     "icon": "🙏",
+     "text": {
+      "mr": "उभे नवरात्र — नऊ दिवसांचे कडक व्रत",
+      "en": "Ubhe Navratra — a strict nine-day vow"
+     }
+    },
+    {
+     "icon": "🚩",
+     "text": {
+      "mr": "पालखी / छबिना मिरवणूक",
+      "en": "Palkhi / chhabina procession"
+     }
+    },
+    {
+     "icon": "🍛",
+     "text": {
+      "mr": "महाप्रसाद (भंडारा)",
+      "en": "Mahaprasad (community meal)"
+     }
+    }
+   ],
+   "devotees": [],
+   "phone": ""
+  },
   "sainik": {
    "name": {
     "mr": "आजी-माजी सैनिक संघटना, खानापूर",

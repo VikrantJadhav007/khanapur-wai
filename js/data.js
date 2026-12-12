@@ -97,6 +97,10 @@ const I18N = {
     invite_bhajan: "भजनासाठी निमंत्रण द्या", occasions: "प्रसंग",
     school: "शाळा", standards: "इयत्ता", std: "इ.", enquire: "प्रवेश चौकशी",
     sports: "क्रीडा", achievements: "कामगिरी", join_team: "संघात सामील व्हा", cheer: "शुभेच्छा द्या",
+    nv_tag: "भक्ती • नवरात्र उत्सव", nv_jai: "जय काळभैरवनाथ!", nv_what: "उभे नवरात्र म्हणजे काय?", nv_devotees: "उभे नवरात्र करणारे भाविक",
+    nv_devotees_sub: "नऊ दिवस उपवास करून उभ्याने सेवा करणाऱ्या सर्व भाविकांना साष्टांग नमन 🙏", nv_none: "यावर्षी उभे नवरात्र करणाऱ्या भाविकांची नावे लवकरच येथे जाहीर होतील.",
+    nv_day: "दिवस", nv_today: "आज नवरात्राचा", nv_today2: "वा दिवस", nv_starts: "उत्सव सुरू होण्यास", nv_done: "यंदाचा नवरात्र उत्सव भक्तिभावाने संपन्न झाला 🙏", nv_soon: "यंदाच्या उत्सवाच्या तारखा लवकरच जाहीर होतील",
+    nv_program: "नऊ दिवसांचा उत्सव", nv_register: "उभे नवरात्र — नाव कळवा", nv_invite: "निमंत्रण पाठवा", nv_bow: "नमन करा", nv_begins: "उत्सव प्रारंभ", nv_days: "दिवस", nv_cal: "कॅलेंडरमध्ये जोडा",
     nation_service: "देशसेवा", activities: "उपक्रम", army_guidance: "सैन्य भरती मार्गदर्शन", join_army: "भारतीय सेना भरती", salute: "सलाम करा", president: "अध्यक्ष", members: "सदस्य", jai_hind: "जय हिंद! जय जवान!",
     our_library: "आमचे ग्रंथालय", lib_enquiry: "ग्रंथालय चौकशी / सदस्यत्व",
     view_toppers: "गुणवंत यादी पहा", toppers_title: "गावातील दहावीचे गुणवंत (मार्च २०२६)",
@@ -188,6 +192,10 @@ const I18N = {
     invite_bhajan: "Invite for Bhajan", occasions: "Occasions",
     school: "School", standards: "Standards", std: "Std.", enquire: "Admission enquiry",
     sports: "Sports", achievements: "Achievements", join_team: "Join the team", cheer: "Send wishes",
+    nv_tag: "Bhakti • Navratra Festival", nv_jai: "Jai Kalbhairavnath!", nv_what: "What is Ubhe Navratra?", nv_devotees: "Devotees observing Ubhe Navratra",
+    nv_devotees_sub: "Our humble respects to every devotee who fasts and serves standing for nine days 🙏", nv_none: "This year's Ubhe Navratra devotees will be announced here soon.",
+    nv_day: "Day", nv_today: "Today is day", nv_today2: "of Navratra", nv_starts: "Festival begins in", nv_done: "This year's Navratra festival was celebrated with devotion 🙏", nv_soon: "This year's festival dates will be announced soon",
+    nv_program: "The nine-day festival", nv_register: "Ubhe Navratra — send your name", nv_invite: "Send invitation", nv_bow: "Pay respects", nv_begins: "Festival begins", nv_days: "days", nv_cal: "Add to calendar",
     nation_service: "Service to the Nation", activities: "Activities", army_guidance: "Army recruitment guidance", join_army: "Join Indian Army", salute: "Send a salute", president: "President", members: "Members", jai_hind: "Jai Hind! Jai Jawan!",
     our_library: "Our Library", lib_enquiry: "Library enquiry / Membership",
     view_toppers: "View toppers", toppers_title: "Village SSC Toppers (March 2026)",
@@ -236,6 +244,26 @@ const LIFE = {
       { year: "2026", text: { mr: "जिल्हास्तरीय स्पर्धा — उत्कृष्ट कामगिरी", en: "District-level tournament — strong performance" } }
     ],
     phone: ""                    // TODO: captain/contact; empty = admin number
+  },
+  navratra: {
+    name: { mr: "श्री काळभैरवनाथ नवरात्र उत्सव मंडळ, खानापूर", en: "Shri Kalbhairavnath Navratra Utsav Mandal, Khanapur" },
+    desc: { mr: "श्री काळभैरवनाथ नवरात्र उत्सव मंडळातर्फे दरवर्षी गावात नऊ दिवसांचा नवरात्र उत्सव मोठ्या भक्तिभावाने साजरा केला जातो. घटस्थापनेपासून नऊ दिवस मंदिरात पूजा, आरती, भजन-कीर्तन होते आणि संपूर्ण गाव भक्तिमय होते. सर्व ग्रामस्थांनी उत्सवात सहभागी व्हावे.",
+            en: "Every year the Shri Kalbhairavnath Navratra Utsav Mandal celebrates a nine-day Navratra festival in the village with deep devotion. From Ghatasthapana, nine days of puja, aarti, bhajan and kirtan at the temple fill the whole village with devotion. All villagers are welcome to take part." },
+    about: { mr: "उभे नवरात्र ही कठोर व्रताची परंपरा आहे. व्रत करणारे भाविक नऊ दिवस उपवास करतात आणि दिवस-रात्र न बसता, न झोपता उभ्यानेच देवाची सेवा करतात — थकवा आल्यास दोरीचा आधार घेतात. श्रद्धा, संयम आणि भक्तीचे हे दर्शन संपूर्ण गावासाठी अभिमानाची गोष्ट आहे.",
+             en: "Ubhe Navratra (standing Navratra) is a tradition of a very strict vow. The devotees fast for nine days and serve the deity standing day and night, without sitting or lying down, leaning on a rope when tired. This display of faith, discipline and devotion is a matter of pride for the whole village." },
+    place: { mr: "श्री भैरवनाथ मंदिर, खानापूर", en: "Shri Bhairavnath Mandir, Khanapur" },  // TODO: confirm
+    start: "",                   // first day of Navratra, "YYYY-MM-DD"; empty = "dates coming soon"
+    days: [],                    // optional program for each day, { mr, en }, day 1 first (max 9)
+    activities: [                // TODO: confirm / edit to match the Mandal's actual program
+      { icon: "🪔", text: { mr: "घटस्थापना व अखंड नंदादीप", en: "Ghatasthapana & ever-burning lamp" } },
+      { icon: "🔔", text: { mr: "रोज सकाळ-संध्याकाळ पूजा व आरती", en: "Puja & aarti every morning and evening" } },
+      { icon: "🎶", text: { mr: "भजन, कीर्तन व हरिपाठ", en: "Bhajan, kirtan & Haripath" } },
+      { icon: "🙏", text: { mr: "उभे नवरात्र — नऊ दिवसांचे कडक व्रत", en: "Ubhe Navratra — a strict nine-day vow" } },
+      { icon: "🚩", text: { mr: "पालखी / छबिना मिरवणूक", en: "Palkhi / chhabina procession" } },
+      { icon: "🍛", text: { mr: "महाप्रसाद (भंडारा)", en: "Mahaprasad (community meal)" } }
+    ],
+    devotees: [],                // उभे नवरात्र करणारे भाविक: { name: { mr, en }, photo: "images/uploads/…", note: { mr, en } } e.g. note "सलग ५ वे वर्ष"
+    phone: ""                    // Mandal contact; empty = admin number
   },
   sainik: {
     name: { mr: "आजी-माजी सैनिक संघटना, खानापूर", en: "Serving & Ex-Servicemen Association, Khanapur" },

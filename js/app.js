@@ -245,6 +245,58 @@
   };
   const contact = (p) => p || CONFIG.adminWhatsApp;
 
+  /* Kalbhairavnath Navratra: 9 days from LIFE.navratra.start ("YYYY-MM-DD"); before / during / after */
+  const fmtNvDate = (d) => new Date(d + "T00:00:00").toLocaleDateString(locale(), { day: "numeric", month: "long" });
+  function navratraState(N) {
+    const start = /^\d{4}-\d{2}-\d{2}$/.test(N.start || "") ? N.start : "";
+    if (!start) return { start: "", day: null };
+    return { start, day: -daysUntil(start) }; // 0..8 = festival day index
+  }
+  const navratraEvent = (N) => ({ date: N.start, title: { mr: "🔱 काळभैरवनाथ नवरात्र — " + I18N.mr.nv_begins, en: "🔱 Kalbhairavnath Navratra — " + I18N.en.nv_begins }, place: N.place });
+  function navratraCard() {
+    const N = LIFE.navratra; if (!N) return "";
+    const st = navratraState(N), days = N.days || [], dv = N.devotees || [], acts = N.activities || [];
+    let status;
+    if (!st.start) status = `<span class="nv-status">📅 ${t("nv_soon")}</span>`;
+    else if (st.day < 0) status = `<span class="nv-status">⏳ ${t("nv_starts")} <b>${num(-st.day)}</b> ${t("nv_days")}</span>`;
+    else if (st.day <= 8) status = `<span class="nv-status live">🔔 ${t("nv_today")} <b>${digits(st.day + 1)}</b> ${t("nv_today2")}</span>`;
+    else status = `<span class="nv-status">✅ ${t("nv_done")}</span>`;
+    const showStrip = st.start || days.some(d => L(d));
+    const strip = showStrip ? `<h4>📿 ${t("nv_program")}</h4><ol class="nv-days">${Array.from({ length: 9 }, (_, i) => {
+      const cls = st.start ? (i === st.day ? "now" : i < st.day ? "past" : "") : "";
+      return `<li class="${cls}"><b>${t("nv_day")} ${digits(i + 1)}</b>${st.start ? `<small>${esc(new Date(addDays(st.start, i) + "T00:00:00").toLocaleDateString(locale(), { day: "numeric", month: "short" }))}</small>` : ""}${L(days[i]) ? `<span>${esc(L(days[i]))}</span>` : ""}</li>`;
+    }).join("")}</ol>` : "";
+    const year = st.start ? ` (${digits(st.start.slice(0, 4))})` : "";
+    const people = dv.length ? `<div class="nv-people">${dv.map(d => `<div class="nv-person">
+        <div class="nv-photo">${d.photo ? `<img src="${esc(d.photo)}" alt="${esc(L(d.name))}" loading="lazy">` : "🚩"}</div>
+        <b>${esc(L(d.name))}</b>${L(d.note) ? `<small>${esc(L(d.note))}</small>` : ""}</div>`).join("")}</div>`
+      : `<p class="nv-none">🙏 ${t("nv_none")}</p>`;
+    return `<article class="life-card navratra reveal">
+        <header><span class="life-icon">🔱</span><div><small>${t("nv_tag")}</small><h3>${esc(L(N.name))}</h3></div>
+          <span class="jai-hind">${t("nv_jai")}</span></header>
+        <div class="life-body">
+          <div class="nv-main">
+            <div class="nv-when">${status}${st.start ? `<span>📅 ${fmtNvDate(st.start)} — ${fmtNvDate(addDays(st.start, 8))}</span>` : ""}${L(N.place) ? `<span>📍 ${esc(L(N.place))}</span>` : ""}</div>
+            <p>${esc(L(N.desc))}</p>
+            ${strip}
+            ${acts.length ? `<h4>${t("activities")}</h4><ul class="sainik-list nv-acts">${acts.map(x => `<li><span>${esc(x.icon || "🚩")}</span>${esc(L(x.text))}</li>`).join("")}</ul>` : ""}
+          </div>
+          <div class="nv-side">
+            ${L(N.about) ? `<div class="nv-about"><h4>🙏 ${t("nv_what")}</h4><p>${esc(L(N.about))}</p></div>` : ""}
+            <h4>🚩 ${t("nv_devotees")}${year}</h4>
+            <p class="muted nv-sub">${t("nv_devotees_sub")}</p>
+            ${people}
+            <div class="actions">
+              <button class="btn btn-wa btn-sm" id="nvBow">🙏 ${t("nv_bow")}</button>
+              <button class="btn btn-primary btn-sm" id="nvInvite">🟢 ${t("nv_invite")}</button>
+              ${st.start && st.day < 0 ? `<button class="act" id="nvCal">📆 ${t("nv_cal")}</button>` : ""}
+              <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://wa.me/${contact(N.phone)}?text=${encodeURIComponent(`🔱 ${L(N.name)}\n${t("nv_register")}:\n👤 \n📞 `)}">✍️ ${t("nv_register")}</a>
+            </div>
+          </div>
+        </div>
+      </article>`;
+  }
+
   function renderLife() {
     const H = LIFE.haripath, B = LIFE.bhajani, S = LIFE.school, C = LIFE.cricket, J = LIFE.sainik;
     const nd = nextHaripath(), dd = Math.round((new Date(nd).setHours(0, 0, 0, 0) - today()) / 86400000);
@@ -303,6 +355,8 @@
         </div>
       </article>
 
+      ${navratraCard()}
+
       <article class="life-card sainik reveal">
         <header><span class="life-icon">🎖️</span><div><small>${t("nation_service")}</small><h3>${esc(L(J.name))}</h3></div>
           <span class="jai-hind">${t("jai_hind")}</span></header>
@@ -321,6 +375,13 @@
             <ul class="sainik-list">${J.activities.map(x => `<li><span>${x.icon === "flag" ? `<i class="tiranga" aria-hidden="true"></i>` : x.icon}</span>${esc(L(x.text))}</li>`).join("")}</ul></div>
         </div>
       </article>`;
+    const N = LIFE.navratra;
+    if (N) {
+      const st = navratraState(N);
+      $("#nvInvite").onclick = () => waShare(`🔱 *${L(N.name)}*\n${st.start ? `📅 ${fmtNvDate(st.start)} — ${fmtNvDate(addDays(st.start, 8))}\n` : ""}${L(N.place) ? `📍 ${L(N.place)}\n` : ""}\n${L(N.desc)}\n\n🙏 ${t("nv_jai")} 🙏\n🔗 ${siteUrl()}#life`);
+      $("#nvBow").onclick = () => waShare(`🔱 *${L(N.name)}*\n🙏 ${t("nv_devotees_sub")}${N.devotees?.length ? `\n\n${N.devotees.map(d => `🚩 ${L(d.name)}`).join("\n")}` : ""}\n\n${t("nv_jai")}\n🔗 ${siteUrl()}#life`);
+      if (st.start && $("#nvCal")) $("#nvCal").onclick = () => downloadIcs(navratraEvent(N));
+    }
     $("#hpShare").onclick = () => waShare(`🪔 *${t("haripath")}* — ${L(CONFIG.villageName)}\n📿 ${t("every_thu")}\n📅 ${nd.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" })}, ${fmtTime(nd)}\n📍 ${L(H.place)}\n\n🙏 राम कृष्ण हरि 🙏\n🔗 ${siteUrl()}`);
     $("#hpCal").onclick = () => downloadIcs(haripathEvent());
     $("#sainikSalute").onclick = () => waShare(`🇮🇳 *${L(J.name)}*\n🫡 ${lang === "mr" ? "देशासाठी सेवा करणाऱ्या आपल्या गावातील सर्व आजी-माजी सैनिकांना मानाचा सलाम!" : "A proud salute to all serving and retired soldiers of our village!"}\n${t("jai_hind")} 🇮🇳\n🔗 ${siteUrl()}#life`);
@@ -328,7 +389,8 @@
   }
 
   function renderEvents() {
-    const upcoming = [...EVENTS, haripathEvent()].filter(e => daysUntil(e.date) >= 0).sort((a, b) => a.date.localeCompare(b.date));
+    const nvEv = LIFE.navratra && navratraState(LIFE.navratra).start ? [navratraEvent(LIFE.navratra)] : [];
+    const upcoming = [...EVENTS, ...nvEv, haripathEvent()].filter(e => daysUntil(e.date) >= 0).sort((a, b) => a.date.localeCompare(b.date));
     $("#eventList").innerHTML = upcoming.map((ev, i) => {
       const d = new Date(ev.date + "T00:00:00");
       return `<div class="event reveal">

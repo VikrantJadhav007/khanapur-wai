@@ -134,13 +134,20 @@
       { key: "FACTS", title: "तुम्हाला माहीत आहे का?", type: "biList" },
       { key: "STATS", title: "गावाची आकडेवारी", f: [F.num("population", "लोकसंख्या"), F.num("households", "घरे / कुटुंबे"), F.num("literacy", "साक्षरता (%)"), F.num("farmland", "शेती क्षेत्र (हेक्टर)")] }
     ] },
-    { id: "life", icon: "🚩", name: "उपक्रम", help: "हरिपाठ, भजनी मंडळ, शाळा, क्रिकेट संघ व आजी-माजी सैनिक संघटना — माहिती, संपर्क व उपलब्धी.", sections: [
+    { id: "life", icon: "🚩", name: "उपक्रम", help: "हरिपाठ, भजनी मंडळ, शाळा, क्रिकेट संघ, काळभैरवनाथ नवरात्र उत्सव व आजी-माजी सैनिक संघटना — माहिती, संपर्क व उपलब्धी.", sections: [
       { key: "LIFE", path: ["haripath"], title: "🙏 हरिपाठ", f: [{ k: "weekday", t: "weekday", l: "वार" }, F.time("time", "वेळ"), F.bi("place", "ठिकाण"), F.biText("desc", "माहिती")] },
       { key: "LIFE", path: ["bhajani"], title: "🪘 भजनी मंडळ", f: [F.bi("name", "नाव"), F.biText("desc", "माहिती"), F.biList("occasions", "प्रसंग"), F.phone("phone")] },
       { key: "LIFE", path: ["school"], title: "🏫 शाळा", f: [F.bi("name", "नाव"), F.strList("standards", "इयत्ता (एका ओळीत एक)"), F.biText("desc", "माहिती"),
         F.list("highlights", "वैशिष्ट्ये", [...iconText, F.bool("star", "ठळक")]), F.phone("phone")] },
       { key: "LIFE", path: ["cricket"], title: "🏏 क्रिकेट संघ", f: [F.bi("name", "नाव"), F.biText("desc", "माहिती"),
         F.list("achievements", "उपलब्धी", [F.text("year", "वर्ष"), F.bi("text", "उपलब्धी", { req: true })]), F.phone("phone")] },
+      { key: "LIFE", path: ["navratra"], title: "🔱 काळभैरवनाथ नवरात्र उत्सव मंडळ",
+        help: "दरवर्षी: पहिल्या दिवसाची तारीख टाका (९ दिवस आपोआप दिसतात) आणि उभे नवरात्र करणाऱ्या भाविकांची नावे जोडा. मागील वर्षीची नावे काढून टाका.",
+        f: [F.bi("name", "मंडळाचे नाव"), F.date("start", "नवरात्र पहिला दिवस (घटस्थापना)"), F.bi("place", "ठिकाण"), F.biText("desc", "उत्सवाची माहिती"),
+          F.biText("about", "उभे नवरात्र म्हणजे काय? (माहिती)"),
+          F.biList("days", "नऊ दिवसांचे कार्यक्रम (ओळ १ = दिवस १, जास्तीत जास्त ९)"),
+          F.list("devotees", "🚩 उभे नवरात्र करणारे भाविक", [F.bi("name", "नाव", { req: true }), F.img("photo"), F.bi("note", "छोटी नोंद (उदा. सलग ५ वे वर्ष)")]),
+          F.list("activities", "उत्सवातील उपक्रम", iconText), F.phone("phone")] },
       { key: "LIFE", path: ["sainik"], title: "🎖️ आजी-माजी सैनिक संघटना", f: [F.bi("name", "नाव"), F.biText("desc", "माहिती"), F.list("activities", "उपक्रम", iconText),
         F.bi("president", "अध्यक्ष"), F.text("members", "सदस्य संख्या"), F.phone("phone")] }
     ] },
