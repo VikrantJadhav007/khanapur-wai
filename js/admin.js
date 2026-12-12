@@ -17,7 +17,7 @@
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
   const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, FACTS, LIFE,
-    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT };
+    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
   const pending = new Map();   // image path -> base64 JPEG, uploaded on the next save
@@ -126,6 +126,22 @@
         f: [F.bi("name", "नाव", { req: true }), F.url("link", undefined, { req: true })] },
       { key: "LIBRARY", title: "वाचनालय", f: [F.bi("name", "नाव"), F.biText("desc", "माहिती"), F.text("founded", "स्थापना वर्ष"), F.text("books", "पुस्तके (संख्या)"),
         F.bi("fee", "सभासद शुल्क"), F.bi("timings", "वेळ"), F.bi("librarian", "ग्रंथपाल"), F.phone("phone"), F.list("services", "सुविधा", iconText)] }
+    ] },
+    { id: "tech", icon: "💻", name: "तंत्रज्ञान", help: "टेक ब्लॉग / माहिती लेख, सध्याचे ट्रेंड, सायबर सुरक्षा टिप्स, उपयोगी ॲप्स, मोफत कोर्स आणि 'आजचा टेक शब्द'. ताज्या टेक बातम्या दिवसातून ४ वेळा आपोआप येतात — त्यासाठी काही करायची गरज नाही.", sections: [
+      { key: "TECH", path: ["blogs"], title: "✍️ टेक ब्लॉग व माहिती लेख", addTop: true, sum: (x) => `${x.date || ""} • ${txt(x.title)}`,
+        add: () => ({ id: uid("tb"), date: today(), tag: bi(), title: bi(), author: bi(), text: bi() }),
+        f: [F.bi("title", "शीर्षक", { req: true }), F.bi("tag", "विषय (उदा. AI, सायबर सुरक्षा, मोबाइल टिप्स)"), F.date("date", "दिनांक"), F.bi("author", "लेखक"),
+          F.biText("text", "लेख (नवीन ओळीसाठी Enter)", { rows: 10, req: true }), F.img("image", "फोटो (ऐच्छिक)")] },
+      { key: "TECH", path: ["trends"], title: "📈 सध्याचे टेक ट्रेंड", sum: (x) => `${x.icon || ""} ${txt(x.title)}`, add: () => ({ icon: "📈", title: bi(), text: bi() }),
+        f: [F.emoji("icon"), F.bi("title", "ट्रेंड", { req: true }), F.biText("text", "थोडक्यात माहिती")] },
+      { key: "TECH", path: ["safety"], title: "🛡️ सायबर सुरक्षा टिप्स", sum: (x) => `${x.icon || ""} ${txt(x.text)}`, add: () => ({ icon: "✅", text: bi() }), f: iconText },
+      { key: "TECH", path: ["apps"], title: "📲 उपयोगी ॲप्स व सेवा", sum: (x) => `${x.icon || ""} ${txt(x.name)}`, add: () => ({ icon: "📱", name: bi(), desc: bi(), url: "" }),
+        f: [F.emoji("icon"), F.bi("name", "नाव", { req: true }), F.bi("desc", "कशासाठी"), F.url("url", undefined, { req: true })] },
+      { key: "TECH", path: ["learn"], title: "🎓 मोफत ऑनलाइन शिक्षण", sum: (x) => `${x.icon || ""} ${txt(x.name)}`, add: () => ({ icon: "🎓", name: bi(), desc: bi(), url: "" }),
+        f: [F.emoji("icon"), F.bi("name", "नाव", { req: true }), F.bi("desc", "कशासाठी"), F.url("url", undefined, { req: true })] },
+      { key: "TECH", path: ["words"], title: "💡 आजचा टेक शब्द (रोज एक आपोआप)", sum: (x) => txt(x.w), add: () => ({ w: bi(), m: bi() }),
+        f: [F.bi("w", "शब्द", { req: true }), F.biText("m", "अर्थ", { req: true })] },
+      { key: "TECH", title: "🤝 डिजिटल मदत केंद्र", f: [F.phone("helpPhone", "मदत केंद्राचा WhatsApp नंबर (रिकामे = Admin नंबर)")] }
     ] },
     { id: "history", icon: "📜", name: "इतिहास", help: "गावाचा इतिहास, महत्त्वाच्या घटना (वर्षानुसार), 'तुम्हाला माहीत आहे का?' आणि गावाची आकडेवारी.", sections: [
       { key: "HISTORY_INTRO", title: "इतिहास — प्रस्तावना", f: [F.biText("", "प्रस्तावना")] },

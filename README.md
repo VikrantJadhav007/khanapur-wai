@@ -62,6 +62,11 @@ The rates table shows real daily APMC rates for **Wai** and **Satara**. Visitors
 - `tools/update-mandi.js` fetches the rates and saves them to `data/mandi.json`. It needs Node.js 18 or newer and no API key.
 - To update by hand, run `node tools/update-mandi.js` and then upload `data/mandi.json`.
 - To update automatically, host the site on GitHub. `.github/workflows/mandi.yml` runs the script every day at 7 PM IST and commits the new file.
+
+### Technology news (तंत्रज्ञान tab)
+- `tools/update-tech.js` reads public RSS feeds (ABP Majha, The Hindu, Indian Express, ET Tech, Business Standard, Mint) and saves headlines, links and sources to `data/tech-news.json`. No API key.
+- `.github/workflows/tech.yml` runs it 4 times a day. Feeds are listed at the top of the script.
+- Blogs, trends, cyber-safety tips, apps, courses and tech words are edited in the Admin panel (💻 तंत्रज्ञान).
 - To add markets, edit the `MARKETS` list at the top of the script. For example: Karad 105, Phaltan 106, Lonand 069, Vaduj 169.
 - If `data/mandi.json` is missing, the sample rates in `MANDI` (`js/data.js`) are shown and labelled "नमुना दर".
 - When the site is opened straight from disk (file://), the browser blocks reading the JSON, so you will see the sample rates. Use a web server or the hosted site to see the real ones.

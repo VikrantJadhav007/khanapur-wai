@@ -17,7 +17,13 @@ const I18N = {
     tagline: "आपले गाव, आपली ओळख, आपला अभिमान",
     taluka: "ता.", district: "जि.",
     nav_home: "मुख्यपृष्ठ", nav_updates: "गाव बातम्या", nav_career: "नोकरी",
-    nav_agri: "शेती", nav_edu: "शिक्षण", nav_history: "इतिहास",
+    nav_agri: "शेती", nav_edu: "शिक्षण", nav_tech: "तंत्रज्ञान",
+    tech_title: "तंत्रज्ञान", tech_sub: "टेक बातम्या, बाजारातील ट्रेंड, सायबर सुरक्षा आणि उपयोगी ॲप्स — सोप्या मराठीत",
+    tech_news: "ताज्या टेक बातम्या", tech_cat_mr: "मराठी", tech_cat_tech: "टेक बातम्या", tech_cat_biz: "बाजार व स्टार्टअप", tech_more: "अधिक बातम्या", tech_less: "कमी दाखवा",
+    tech_updated: "आपोआप अपडेट", tech_src_note: "बातमी उघडल्यावर ती मूळ वृत्तसंस्थेच्या वेबसाइटवर वाचता येईल.", tech_none: "सध्या या विभागात बातम्या नाहीत.", tech_loading: "बातम्या आणत आहे…",
+    tech_word: "आजचा टेक शब्द", tech_trends: "सध्याचे टेक ट्रेंड", tech_blogs: "टेक ब्लॉग व माहिती", tech_read: "पूर्ण वाचा", tech_safety: "सायबर सुरक्षा — हे लक्षात ठेवा",
+    tech_helpline: "सायबर फसवणूक झाली?", tech_helpline_sub: "लगेच 1930 वर कॉल करा — जितक्या लवकर, तितके पैसे वाचण्याची शक्यता जास्त", tech_call: "1930 कॉल करा", tech_report: "ऑनलाइन तक्रार",
+    tech_apps: "उपयोगी सरकारी ॲप्स व सेवा", tech_learn: "मोफत ऑनलाइन शिका", tech_help: "डिजिटल मदत केंद्र", tech_help_sub: "ऑनलाइन फॉर्म, ॲप, मोबाइल वापरात अडचण? आम्हाला विचारा — गावातील तरुण मदत करतील.", tech_ask: "मदत मागा", tech_hours_ago: "तासांपूर्वी", tech_min_ago: "मिनिटांपूर्वी", by: "लेखक", nav_history: "इतिहास",
     nav_gallery: "फोटो", nav_ads: "जाहिराती", nav_chat: "गप्पा",
     nav_contact: "संपर्क", nav_events: "कार्यक्रम",
     breaking: "ताज्या घडामोडी",
@@ -112,7 +118,13 @@ const I18N = {
     tagline: "Our Village, Our Identity, Our Pride",
     taluka: "Tal.", district: "Dist.",
     nav_home: "Home", nav_updates: "Village News", nav_career: "Jobs",
-    nav_agri: "Agriculture", nav_edu: "Education", nav_history: "History",
+    nav_agri: "Agriculture", nav_edu: "Education", nav_tech: "Technology",
+    tech_title: "Technology", tech_sub: "Tech news, market trends, cyber safety and useful apps — in simple words",
+    tech_news: "Latest tech news", tech_cat_mr: "Marathi", tech_cat_tech: "Tech news", tech_cat_biz: "Market & startups", tech_more: "More news", tech_less: "Show less",
+    tech_updated: "Auto-updated", tech_src_note: "Stories open on the original publisher's website.", tech_none: "No stories in this section right now.", tech_loading: "Loading news…",
+    tech_word: "Tech word of the day", tech_trends: "Tech trends today", tech_blogs: "Tech blog & guides", tech_read: "Read more", tech_safety: "Cyber safety — remember this",
+    tech_helpline: "Cheated online?", tech_helpline_sub: "Call 1930 at once — the sooner you report, the better the chance of saving your money", tech_call: "Call 1930", tech_report: "Report online",
+    tech_apps: "Useful government apps & services", tech_learn: "Learn online for free", tech_help: "Digital help desk", tech_help_sub: "Stuck with an online form, app or phone? Ask us — the village youth will help.", tech_ask: "Ask for help", tech_hours_ago: "hours ago", tech_min_ago: "minutes ago", by: "By", nav_history: "History",
     nav_gallery: "Gallery", nav_ads: "Ads", nav_chat: "Chat",
     nav_contact: "Contact", nav_events: "Events",
     breaking: "Latest Updates",
@@ -412,6 +424,90 @@ const QUIZ = [
    with the rules from tools/firebase-chat-rules.json. Messages are kept for 24 hours.
    hidden: message ids the admin has hidden. */
 const CHAT = { databaseURL: "", hidden: [] };
+
+/* ---------- Technology (तंत्रज्ञान) ----------
+   Live headlines come from data/tech-news.json (tools/update-tech.js, GitHub Action 4 times a day).
+   Everything below is edited from the Admin panel ("💻 तंत्रज्ञान" tab).
+   blogs: { id, date: "YYYY-MM-DD", tag, title, author, text: { mr, en }, image }  (newest first)
+   trends / safety: { icon, title?, text }   apps / learn: { icon, name, desc, url }   words: { w, m } */
+const TECH = {
+  helpPhone: "",                 // डिजिटल मदत केंद्र WhatsApp; empty = admin number
+  trends: [
+    { icon: "🤖", title: { mr: "AI — कृत्रिम बुद्धिमत्ता", en: "AI — Artificial Intelligence" },
+      text: { mr: "ChatGPT, Gemini सारखी AI साधने आता मराठीतही बोलतात — अभ्यास, अर्ज लिहिणे, भाषांतर, शेती प्रश्न. पण AI ची उत्तरे नेहमी तपासून घ्या.",
+              en: "AI tools like ChatGPT and Gemini now work in Marathi too — for study, writing applications, translation and farm questions. Always double-check AI answers." } },
+    { icon: "💳", title: { mr: "UPI व डिजिटल पेमेंट", en: "UPI & digital payments" },
+      text: { mr: "गावातील किराणा दुकानापासून बाजारापर्यंत QR स्कॅन करून पेमेंट. रोख पैसे न बाळगता सुरक्षित व्यवहार — फक्त PIN कोणालाही सांगू नका.",
+              en: "From the village grocery to the market, pay by scanning a QR. Safe cashless payments — just never share your PIN." } },
+    { icon: "📶", title: { mr: "5G व वेगवान इंटरनेट", en: "5G & fast internet" },
+      text: { mr: "वेगवान इंटरनेटमुळे गावातूनच ऑनलाइन शिक्षण, व्हिडिओ कॉलवर डॉक्टरांचा सल्ला आणि घरून काम करणे शक्य होत आहे.",
+              en: "Fast internet makes online classes, video consultations with doctors and work-from-home possible right from the village." } },
+    { icon: "🚁", title: { mr: "ड्रोन शेती", en: "Drone farming" },
+      text: { mr: "औषध व खत फवारणीसाठी ड्रोन — वेळ, पाणी व औषधाची बचत. 'नमो ड्रोन दीदी' योजनेतून महिला बचत गटांना ड्रोन मिळतात.",
+              en: "Drones for spraying pesticide and fertiliser save time, water and chemicals. Under 'Namo Drone Didi', women's self-help groups get drones." } },
+    { icon: "☀️", title: { mr: "सौर ऊर्जा", en: "Solar power" },
+      text: { mr: "घराच्या छतावर सोलर पॅनल लावून वीज बिल कमी करा. 'PM सूर्य घर मोफत वीज योजना' मध्ये अनुदान मिळते — pmsuryaghar.gov.in",
+              en: "Rooftop solar panels cut electricity bills. The 'PM Surya Ghar Muft Bijli Yojana' gives a subsidy — pmsuryaghar.gov.in" } },
+    { icon: "🛵", title: { mr: "इलेक्ट्रिक वाहने (EV)", en: "Electric vehicles (EV)" },
+      text: { mr: "ई-स्कूटर व ई-रिक्षा — पेट्रोलचा खर्च नाही, देखभाल कमी. घरच्या प्लगवर चार्ज होतात.",
+              en: "E-scooters and e-rickshaws — no petrol cost and low maintenance. They charge from a home socket." } }
+  ],
+  blogs: [
+    { id: "tb-upi-safety", date: "2026-12-12", tag: { mr: "सायबर सुरक्षा", en: "Cyber safety" },
+      title: { mr: "UPI फसवणूक टाळण्यासाठी ७ सोप्या सवयी", en: "7 simple habits to avoid UPI fraud" },
+      author: { mr: "आपले खानापूर टीम", en: "Apale Khanapur team" },
+      text: { mr: "१. पैसे घेण्यासाठी कधीही UPI PIN टाकावा लागत नाही. PIN फक्त पैसे पाठवताना लागतो.\n२. 'पैसे मिळवण्यासाठी QR स्कॅन करा' असे कोणी सांगितले तर ती फसवणूक आहे.\n३. OTP, PIN, CVV बँक किंवा कोणतीही कंपनी कधीही विचारत नाही.\n४. ॲप फक्त Play Store / App Store वरूनच घ्या. WhatsApp वर आलेली .apk फाइल उघडू नका.\n५. 'चुकून पैसे पाठवले, परत करा' असा कॉल आला तर आधी बँक ॲपमध्ये तपासा.\n६. मोबाइल व UPI ॲपला स्क्रीन लॉक ठेवा.\n७. फसवणूक झाल्यास लगेच 1930 वर कॉल करा किंवा cybercrime.gov.in वर तक्रार करा — जितक्या लवकर, तितके पैसे परत मिळण्याची शक्यता जास्त.",
+              en: "1. You never need to enter your UPI PIN to receive money. The PIN is only for sending.\n2. If someone says 'scan this QR to receive money', it is a fraud.\n3. Banks and companies never ask for your OTP, PIN or CVV.\n4. Install apps only from the Play Store / App Store. Never open .apk files sent on WhatsApp.\n5. If someone calls saying 'I sent money by mistake, return it', first check your bank app.\n6. Keep a screen lock on your phone and UPI apps.\n7. If you are cheated, call 1930 immediately or complain at cybercrime.gov.in — the sooner you report, the better the chance of getting money back." } },
+    { id: "tb-what-is-ai", date: "2026-12-12", tag: { mr: "AI", en: "AI" },
+      title: { mr: "AI म्हणजे काय? सोप्या भाषेत", en: "What is AI? In simple words" },
+      author: { mr: "आपले खानापूर टीम", en: "Apale Khanapur team" },
+      text: { mr: "AI (Artificial Intelligence — कृत्रिम बुद्धिमत्ता) म्हणजे संगणकाला माणसासारखे शिकायला आणि उत्तर द्यायला शिकवणे. खूप सारी माहिती वाचून AI प्रश्नांची उत्तरे देते, लेख लिहिते, भाषांतर करते, फोटो ओळखते.\n\nआपल्यासाठी उपयोग:\n• विद्यार्थी — अवघड विषय सोप्या भाषेत समजून घेणे.\n• शेतकरी — पिकावरील रोगाचा फोटो काढून माहिती मिळवणे.\n• व्यवसाय — जाहिरात, पत्र किंवा अर्ज लिहिणे.\n\nलक्षात ठेवा: AI कधी कधी चुकीचे उत्तरही आत्मविश्वासाने देते. औषध, पैसे, कायदा यांबाबत तज्ज्ञांचा सल्ला घ्या. तुमची खाजगी माहिती (आधार, बँक तपशील) AI ला देऊ नका.",
+              en: "AI (Artificial Intelligence) means teaching computers to learn and answer like people. After reading huge amounts of information, AI can answer questions, write, translate and recognise photos.\n\nHow it helps us:\n• Students — understand difficult topics in simple words.\n• Farmers — photograph a diseased crop and get information.\n• Business — write ads, letters or applications.\n\nRemember: AI sometimes gives wrong answers confidently. Ask experts about medicine, money and law. Never give AI your private details (Aadhaar, bank details)." } },
+    { id: "tb-lost-phone", date: "2026-12-12", tag: { mr: "उपयोगी माहिती", en: "How-to" },
+      title: { mr: "मोबाइल हरवला? 'संचार साथी' वरून ब्लॉक करा", en: "Lost your phone? Block it with Sanchar Saathi" },
+      author: { mr: "आपले खानापूर टीम", en: "Apale Khanapur team" },
+      text: { mr: "मोबाइल हरवला किंवा चोरीला गेला तर सरकारच्या 'संचार साथी' (sancharsaathi.gov.in) वरून तो ब्लॉक करता येतो, म्हणजे दुसरा कोणी तो वापरू शकत नाही.\n\nकाय लागेल:\n• पोलीस तक्रारीचा क्रमांक (FIR / ऑनलाइन तक्रार)\n• मोबाइलचा IMEI नंबर (बॉक्सवर किंवा बिलावर असतो; *#06# डायल करूनही मिळतो — आधीच लिहून ठेवा!)\n• त्या मोबाइलमधील सिम नंबर व ओळखपत्र\n\nकसे: संचार साथी → 'Block your lost/stolen mobile' → माहिती भरा. फोन सापडल्यावर तिथूनच 'Unblock' करा.\n\nयाच वेबसाइटवर 'तुमच्या नावावर किती सिम कार्ड आहेत' हेही तपासता येते.",
+              en: "If your phone is lost or stolen, you can block it on the government's 'Sanchar Saathi' portal (sancharsaathi.gov.in) so nobody else can use it.\n\nWhat you need:\n• Police complaint number (FIR / online complaint)\n• The phone's IMEI number (on the box or bill; dial *#06# to see it — note it down in advance!)\n• The SIM number used in that phone and an ID proof\n\nHow: Sanchar Saathi → 'Block your lost/stolen mobile' → fill in the details. When the phone is found, 'Unblock' it from the same place.\n\nOn the same site you can also check how many SIM cards are registered in your name." } }
+  ],
+  safety: [
+    { icon: "🔐", text: { mr: "OTP, UPI PIN, CVV कोणालाही सांगू नका — बँक कधीच विचारत नाही.", en: "Never share OTP, UPI PIN or CVV — banks never ask for them." } },
+    { icon: "💸", text: { mr: "पैसे घेण्यासाठी PIN टाकावा लागत नाही. 'QR स्कॅन करा, पैसे मिळतील' = फसवणूक.", en: "You never need a PIN to receive money. 'Scan QR to get money' = fraud." } },
+    { icon: "📎", text: { mr: "अनोळखी लिंक किंवा .apk फाइल (उदा. 'लग्नपत्रिका.apk', 'RTO चलन.apk') उघडू नका.", en: "Don't open unknown links or .apk files (e.g. 'wedding-card.apk', 'RTO challan.apk')." } },
+    { icon: "🚔", text: { mr: "'डिजिटल अरेस्ट' असे काहीच नसते. पोलीस व्हिडिओ कॉलवर पैसे मागत नाहीत.", en: "There is no such thing as a 'digital arrest'. Police never demand money on video calls." } },
+    { icon: "🎁", text: { mr: "लॉटरी, बक्षीस, 'KYC अपडेट करा', 'वीज कनेक्शन आज बंद होईल' असे मेसेज बहुतेक फसवे असतात.", en: "Messages about lottery prizes, 'update KYC' or 'power will be cut today' are usually scams." } },
+    { icon: "👵", text: { mr: "घरातील ज्येष्ठांना या गोष्टी नक्की सांगा — फसवणूक करणारे त्यांनाच जास्त लक्ष्य करतात.", en: "Tell the elders at home about this — fraudsters target them the most." } }
+  ],
+  apps: [
+    { icon: "📂", name: { mr: "DigiLocker", en: "DigiLocker" }, desc: { mr: "आधार, पॅन, मार्कशीट, वाहन परवाना — कागदपत्रे मोबाइलमध्ये", en: "Aadhaar, PAN, marksheets, licence — documents on your phone" }, url: "https://www.digilocker.gov.in/" },
+    { icon: "🏛️", name: { mr: "UMANG", en: "UMANG" }, desc: { mr: "PF, गॅस, पासपोर्ट अशा अनेक सरकारी सेवा एका ॲपमध्ये", en: "Many government services (PF, gas, passport) in one app" }, url: "https://web.umang.gov.in/" },
+    { icon: "📱", name: { mr: "संचार साथी", en: "Sanchar Saathi" }, desc: { mr: "हरवलेला फोन ब्लॉक करा, नावावरील सिम तपासा, फसवे कॉल कळवा", en: "Block a lost phone, check SIMs in your name, report fraud calls" }, url: "https://sancharsaathi.gov.in/" },
+    { icon: "🪪", name: { mr: "mAadhaar / UIDAI", en: "mAadhaar / UIDAI" }, desc: { mr: "आधार डाउनलोड, पत्ता अपडेट, बायोमेट्रिक लॉक", en: "Download Aadhaar, update address, lock biometrics" }, url: "https://uidai.gov.in/" },
+    { icon: "🌾", name: { mr: "PM-KISAN", en: "PM-KISAN" }, desc: { mr: "हप्त्याची स्थिती व e-KYC", en: "Instalment status and e-KYC" }, url: "https://pmkisan.gov.in/" },
+    { icon: "🏢", name: { mr: "आपले सरकार", en: "Aaple Sarkar" }, desc: { mr: "महाराष्ट्र शासनाचे दाखले — उत्पन्न, जात, रहिवासी इ.", en: "Maharashtra certificates — income, caste, domicile etc." }, url: "https://aaplesarkar.mahaonline.gov.in/" },
+    { icon: "🎓", name: { mr: "महाडीबीटी", en: "MahaDBT" }, desc: { mr: "शिष्यवृत्ती व शेतकरी योजनांचे अर्ज", en: "Scholarship and farmer scheme applications" }, url: "https://mahadbt.maharashtra.gov.in/" },
+    { icon: "👷", name: { mr: "ई-श्रम", en: "e-Shram" }, desc: { mr: "असंघटित कामगारांची नोंदणी व ओळखपत्र", en: "Registration and card for unorganised workers" }, url: "https://eshram.gov.in/" }
+  ],
+  learn: [
+    { icon: "🎓", name: { mr: "SWAYAM", en: "SWAYAM" }, desc: { mr: "भारत सरकारचे मोफत ऑनलाइन कोर्स — शाळा ते पदव्युत्तर", en: "Free Government of India online courses — school to postgraduate" }, url: "https://swayam.gov.in/" },
+    { icon: "🛠️", name: { mr: "स्किल इंडिया डिजिटल", en: "Skill India Digital" }, desc: { mr: "कौशल्य प्रशिक्षण, प्रमाणपत्र व नोकरीच्या संधी", en: "Skill training, certificates and job openings" }, url: "https://www.skillindiadigital.gov.in/" },
+    { icon: "💻", name: { mr: "NPTEL", en: "NPTEL" }, desc: { mr: "IIT प्राध्यापकांचे संगणक, AI, अभियांत्रिकी कोर्स", en: "Computer, AI and engineering courses by IIT professors" }, url: "https://nptel.ac.in/" },
+    { icon: "📘", name: { mr: "दीक्षा (DIKSHA)", en: "DIKSHA" }, desc: { mr: "शालेय अभ्यासक्रमाचे व्हिडिओ व साहित्य", en: "Videos and material for the school syllabus" }, url: "https://diksha.gov.in/" }
+  ],
+  words: [
+    { w: { mr: "AI (कृत्रिम बुद्धिमत्ता)", en: "AI (Artificial Intelligence)" }, m: { mr: "संगणकाला माणसासारखे शिकायला व उत्तर द्यायला शिकवणारे तंत्रज्ञान.", en: "Technology that lets computers learn and answer like people." } },
+    { w: { mr: "OTP", en: "OTP" }, m: { mr: "One Time Password — एकदाच वापरायचा गुप्त क्रमांक. कोणालाही सांगू नका!", en: "One Time Password — a secret code used once. Never share it!" } },
+    { w: { mr: "UPI", en: "UPI" }, m: { mr: "Unified Payments Interface — मोबाइलवरून थेट बँक खात्यातून पैसे पाठवण्याची पद्धत.", en: "Unified Payments Interface — send money straight from your bank account by phone." } },
+    { w: { mr: "क्लाउड (Cloud)", en: "Cloud" }, m: { mr: "तुमचे फोटो, फाइल्स इंटरनेटवरील सर्व्हरवर साठवणे — फोन हरवला तरी डेटा सुरक्षित.", en: "Storing photos and files on internet servers — safe even if your phone is lost." } },
+    { w: { mr: "QR कोड", en: "QR code" }, m: { mr: "चौकोनी काळ्या-पांढऱ्या ठिपक्यांचा कोड — स्कॅन केल्यावर लिंक, पेमेंट किंवा माहिती उघडते.", en: "A square black-and-white code that opens a link, payment or information when scanned." } },
+    { w: { mr: "ब्राउझर", en: "Browser" }, m: { mr: "वेबसाइट उघडण्याचे ॲप — उदा. Chrome, Safari.", en: "The app used to open websites — e.g. Chrome, Safari." } },
+    { w: { mr: "सायबर क्राइम", en: "Cyber crime" }, m: { mr: "इंटरनेट/मोबाइल वापरून केलेली फसवणूक किंवा गुन्हा. तक्रार: 1930.", en: "Fraud or crime done through the internet or phone. Report: 1930." } },
+    { w: { mr: "स्टार्टअप", en: "Startup" }, m: { mr: "नवीन कल्पनेवर सुरू केलेला, वेगाने वाढू पाहणारा नवा व्यवसाय.", en: "A new business built on a fresh idea that aims to grow fast." } },
+    { w: { mr: "5G", en: "5G" }, m: { mr: "मोबाइल इंटरनेटची पाचवी पिढी — 4G पेक्षा खूप वेगवान.", en: "The fifth generation of mobile internet — much faster than 4G." } },
+    { w: { mr: "पासवर्ड", en: "Password" }, m: { mr: "खात्याचे गुप्त कुलूप. नाव/जन्मतारीख नको — अक्षरे, अंक व चिन्हे मिसळा.", en: "The secret lock of an account. Avoid names/birthdays — mix letters, numbers and symbols." } },
+    { w: { mr: "ॲप (App)", en: "App" }, m: { mr: "मोबाइलवर एखादे काम करण्यासाठीचा प्रोग्रॅम — उदा. WhatsApp, UPI ॲप.", en: "A program on your phone for a task — e.g. WhatsApp, a UPI app." } },
+    { w: { mr: "फिशिंग (Phishing)", en: "Phishing" }, m: { mr: "खरी वाटणारी बनावट लिंक/मेसेज पाठवून पासवर्ड किंवा बँक माहिती चोरणे.", en: "Stealing passwords or bank details using fake links or messages that look real." } }
+  ]
+};
 
 const ABOUT = {
   photo: "images/vikrant-jadhav.jpg",

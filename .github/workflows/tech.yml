@@ -1,0 +1,26 @@
+# Refreshes data/tech-news.json (technology headlines for the तंत्रज्ञान tab) four times a day.
+name: Update tech news
+on:
+  schedule:
+    - cron: "15 1,6,11,15 * * *"   # 6:45 AM, 11:45 AM, 4:45 PM, 8:45 PM IST
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: { group: site-data-bots, cancel-in-progress: false }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/update-tech.js
+      - name: Commit if changed
+        run: |
+          git config user.name "tech-news-bot"
+          git config user.email "tech-news-bot@users.noreply.github.com"
+          git add data/tech-news.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update tech news"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done
+          exit 1

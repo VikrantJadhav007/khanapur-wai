@@ -189,6 +189,77 @@
     } catch { /* offline or opened as a local file → sample rates stay */ }
   }
 
+  /* ---------------- Technology (तंत्रज्ञान) ----------------
+     Headlines: data/tech-news.json (tools/update-tech.js). The rest: TECH in data.js / content.json. */
+  let techNews = null, techCat = store.get("techCat", ""), techAll = false;
+  const TECH_CATS = ["mr", "tech", "biz"];
+  function ago(iso) {
+    const m = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60000));
+    if (m < 60) return `${num(m)} ${t("tech_min_ago")}`;
+    if (m < 24 * 60) return `${num(Math.round(m / 60))} ${t("tech_hours_ago")}`;
+    return fmtDate(iso.slice(0, 10));
+  }
+  function renderTechNews() {
+    if (!techNews) { $("#techList").innerHTML = `<li class="muted">${t("tech_loading")}</li>`; $("#techTabs").innerHTML = ""; return; }
+    const counts = Object.fromEntries(TECH_CATS.map(c => [c, techNews.items.filter(x => x.c === c).length]));
+    if (!techCat) techCat = counts.mr >= 4 ? "mr" : "tech";   // first visit: Marathi when there is enough of it
+    if (!counts[techCat]) techCat = TECH_CATS.find(c => counts[c]) || "tech";
+    $("#techTabs").innerHTML = TECH_CATS.map(c => `<button role="tab" class="${c === techCat ? "active" : ""}" data-tc="${c}">${t("tech_cat_" + c)} <small>${num(counts[c])}</small></button>`).join("");
+    $$("#techTabs [data-tc]").forEach(b => b.onclick = () => { techCat = b.dataset.tc; store.set("techCat", techCat); techAll = false; renderTechNews(); });
+    const list = techNews.items.filter(x => x.c === techCat), shown = techAll ? list : list.slice(0, 7);
+    $("#techList").innerHTML = shown.length ? shown.map(x => `<li><a href="${esc(x.l)}" target="_blank" rel="noopener nofollow">
+        <b>${esc(x.t)}</b><small>${esc(x.s)}${x.d ? ` • ${ago(x.d)}` : ""}</small></a></li>`).join("") : `<li class="muted">${t("tech_none")}</li>`;
+    const more = $("#techMore"); more.hidden = list.length <= 7;
+    more.textContent = techAll ? t("tech_less") : `${t("tech_more")} (${num(list.length - 7)})`;
+    more.onclick = () => { techAll = !techAll; renderTechNews(); };
+    $("#techUpdated").textContent = techNews.updated ? `🟢 ${t("tech_updated")} • ${ago(techNews.updated)}` : "";
+  }
+  async function loadTechNews() {
+    try {
+      const r = await fetch("data/tech-news.json", { cache: "no-cache" });
+      if (r.ok) techNews = await r.json();
+    } catch { /* offline: keep what we have */ }
+    if (!techNews) techNews = { items: [] };
+    renderTechNews();
+  }
+  const dayOfYear = () => Math.floor((today() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
+  function openBlog(b) {
+    openModal(`<span class="tag">${esc(L(b.tag))}</span><h3>${esc(L(b.title))}</h3>
+      <p class="muted">${L(b.author) ? `✍️ ${esc(L(b.author))} • ` : ""}📅 ${fmtDate(b.date)}</p>
+      ${b.image ? `<img src="${esc(b.image)}" alt="" style="margin:.6rem 0">` : ""}
+      <div class="blog-text">${esc(L(b.text)).replace(/\n/g, "<br>")}</div>
+      <div class="actions" style="margin-top:1rem"><button class="btn btn-wa btn-sm" id="blogWa">🟢 WhatsApp</button></div>`);
+    $("#blogWa").onclick = () => waShare(`💻 *${L(b.title)}*\n\n${L(b.text)}\n\n🔗 ${siteUrl()}#tech`);
+  }
+  function renderTech() {
+    const T = TECH, words = T.words || [];
+    const w = words.length ? words[dayOfYear() % words.length] : null;
+    $("#techTop").innerHTML = `
+      ${w ? `<div class="tech-word"><small>💡 ${t("tech_word")}</small><b>${esc(L(w.w))}</b><p>${esc(L(w.m))}</p></div>` : ""}
+      <div class="tech-1930"><span class="big">1930</span><div><b>🚨 ${t("tech_helpline")}</b><p>${t("tech_helpline_sub")}</p>
+        <div class="actions"><a class="btn btn-sm tech-call" href="tel:1930">📞 ${t("tech_call")}</a>
+        <a class="btn btn-outline light btn-sm" href="https://cybercrime.gov.in/" target="_blank" rel="noopener">🌐 ${t("tech_report")}</a></div></div></div>`;
+    $("#techSafety").innerHTML = (T.safety || []).map(x => `<li><span>${esc(x.icon || "✅")}</span>${esc(L(x.text))}</li>`).join("");
+    $("#techTrends").innerHTML = (T.trends || []).map(x => `<article class="tech-trend reveal"><span class="ti">${esc(x.icon || "📈")}</span>
+        <h4>${esc(L(x.title))}</h4><p>${esc(L(x.text))}</p></article>`).join("");
+    const blogs = [...(T.blogs || [])].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    $("#techBlogs").innerHTML = blogs.map((b, i) => `<article class="news tech-blog reveal" style="border-top-color:#3A0CA3">
+        ${b.date && isNew(b.date) ? `<span class="new-badge">${lang === "mr" ? "नवीन" : "NEW"}</span>` : ""}
+        <div class="meta"><span class="tag">${esc(L(b.tag) || "Tech")}</span><span>📅 ${fmtDate(b.date)}</span></div>
+        ${b.image ? `<img class="tb-img" src="${esc(b.image)}" alt="" loading="lazy">` : ""}
+        <h4>${esc(L(b.title))}</h4><p>${esc(L(b.text).replace(/\s+/g, " ").slice(0, 140))}…</p>
+        ${L(b.author) ? `<small class="muted">✍️ ${esc(L(b.author))}</small>` : ""}
+        <div class="actions"><button class="btn btn-primary btn-sm" data-blog="${i}">📖 ${t("tech_read")}</button></div></article>`).join("");
+    $$("#techBlogs [data-blog]").forEach(btn => btn.onclick = () => openBlog(blogs[btn.dataset.blog]));
+    const linkCard = (x) => `<a class="tech-app" href="${esc(x.url)}" target="_blank" rel="noopener"><span>${esc(x.icon || "🔗")}</span>
+        <div><b>${esc(L(x.name))}</b><small>${esc(L(x.desc))}</small></div></a>`;
+    $("#techApps").innerHTML = (T.apps || []).map(linkCard).join("");
+    $("#techLearn").innerHTML = (T.learn || []).map(linkCard).join("");
+    $("#techHelp").innerHTML = `<h4>🤝 ${t("tech_help")}</h4><p>${t("tech_help_sub")}</p>
+      <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/${contact(T.helpPhone)}?text=${encodeURIComponent(`💻 ${t("tech_help")} — ${L(CONFIG.villageName)}\n👤 \n❓ `)}">🟢 ${t("tech_ask")}</a>`;
+    renderTechNews();
+  }
+
   function renderEdu() {
     $("#eduList").innerHTML = EDU.map(a => newsCard(a, { color: "#9D0208" })).join("");
     $("#study").innerHTML = linkItems(STUDY);
@@ -1110,6 +1181,8 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ...JOBS.map(i => ({ i, sec: "career", lbl: "nav_career" })),
       ...AGRI.map(i => ({ i, sec: "agri", lbl: "nav_agri" })),
       ...EDU.map(i => ({ i, sec: "edu", lbl: "nav_edu" })),
+      ...(TECH.blogs || []).map(b => ({ i: { title: b.title, desc: b.text }, sec: "tech", lbl: "nav_tech" })),
+      ...(TECH.trends || []).map(x => ({ i: { title: x.title, desc: x.text }, sec: "tech", lbl: "nav_tech" })),
       ...HISTORY.map(i => ({ i, sec: "history", lbl: "nav_history" })),
       ...ADS.map(i => ({ i: { title: i.name, desc: i.text }, sec: "ads", lbl: "nav_ads" })),
       ...EVENTS.map(i => ({ i: { title: i.title, desc: i.place }, sec: "events", lbl: "nav_events" })),
@@ -1157,7 +1230,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     $("#chatText").placeholder = t("chat_msg");
     document.title = `${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`;
     registry.clear();
-    renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu();
+    renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu(); renderTech();
     renderHistory(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
@@ -1267,7 +1340,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
   const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, FACTS, LIFE,
-    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT };
+    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {
       const src = data[k];
@@ -1293,7 +1366,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     chat.init();
     applyLang();
     loadWeather();
-    loadMandi();
+    loadMandi(); loadTechNews();
     initVisits();
   });
 })();
