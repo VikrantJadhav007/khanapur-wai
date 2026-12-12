@@ -111,3 +111,7 @@ All three are edited in `js/data.js`. The comment above each list explains its f
 
 ## Hosting (free)
 GitHub Pages, Netlify or Cloudflare Pages: upload this folder. Live site: https://apalekhanapur.in/ (custom domain via the `CNAME` file; DNS at GoDaddy: 4 GitHub Pages A/AAAA records for @, CNAME www → vikrantjadhav007.github.io). The old github.io address redirects here. The WhatsApp link preview uses `images/og-banner.jpg` (1200×630). If you move the site, update the full URLs in the `og:` tags in `index.html`.
+
+## Licence
+
+Copyright (c) 2026 Vikrant Kalyan Jadhav. **All rights reserved.** This repository is public only for hosting; it is not open source. No part of the code or content may be copied, reused or republished without written permission. See [LICENSE](LICENSE).
