@@ -388,6 +388,8 @@
             <button class="act wa" id="hpShare">🟢 ${t("remind")}</button>
             <button class="act" id="hpCal">📆 ${t("weekly_cal")}</button>
           </div>
+          <a class="btn btn-primary btn-sm" target="_blank" rel="noopener"
+             href="https://wa.me/${contact(H.phone)}?text=${encodeURIComponent(`🪔 ${t("haripath")} — ${t("hp_enquiry")}\n👤 \n❓ `)}">🙏 ${t("hp_enquiry")}</a>
           <hr>
           <h4>🎶 ${esc(L(B.name))}</h4>
           <p>${esc(L(B.desc))}</p>

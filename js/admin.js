@@ -151,7 +151,7 @@
       { key: "STATS", title: "गावाची आकडेवारी", f: [F.num("population", "लोकसंख्या"), F.num("households", "घरे / कुटुंबे"), F.num("literacy", "साक्षरता (%)"), F.num("farmland", "शेती क्षेत्र (हेक्टर)")] }
     ] },
     { id: "life", icon: "🚩", name: "उपक्रम", help: "हरिपाठ, भजनी मंडळ, शाळा, क्रिकेट संघ, काळभैरवनाथ नवरात्र उत्सव व आजी-माजी सैनिक संघटना — माहिती, संपर्क व उपलब्धी.", sections: [
-      { key: "LIFE", path: ["haripath"], title: "🙏 हरिपाठ", f: [{ k: "weekday", t: "weekday", l: "वार" }, F.time("time", "वेळ"), F.bi("place", "ठिकाण"), F.biText("desc", "माहिती")] },
+      { key: "LIFE", path: ["haripath"], title: "🙏 हरिपाठ", f: [{ k: "weekday", t: "weekday", l: "वार" }, F.time("time", "वेळ"), F.bi("place", "ठिकाण"), F.biText("desc", "माहिती"), F.phone("phone", "चौकशीसाठी WhatsApp नंबर (रिकामे = Admin नंबर)")] },
       { key: "LIFE", path: ["bhajani"], title: "🪘 भजनी मंडळ", f: [F.bi("name", "नाव"), F.biText("desc", "माहिती"), F.biList("occasions", "प्रसंग"), F.phone("phone")] },
       { key: "LIFE", path: ["school"], title: "🏫 शाळा", f: [F.bi("name", "नाव"), F.strList("standards", "इयत्ता (एका ओळीत एक)"), F.biText("desc", "माहिती"),
         F.list("highlights", "वैशिष्ट्ये", [...iconText, F.bool("star", "ठळक")]), F.phone("phone")] },

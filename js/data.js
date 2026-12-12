@@ -100,7 +100,7 @@ const I18N = {
     bhakti: "भक्ती", haripath: "साप्ताहिक हरिपाठ", every_thu: "दर गुरुवारी", next_haripath: "पुढील हरिपाठ",
     today_evening: "आज", tomorrow: "उद्या", in_days: "दिवसांनी", at: "वा.",
     remind: "आठवण शेअर करा", weekly_cal: "दर आठवड्याला कॅलेंडरमध्ये",
-    invite_bhajan: "भजनासाठी निमंत्रण द्या", occasions: "प्रसंग",
+    invite_bhajan: "भजनासाठी निमंत्रण द्या", hp_enquiry: "हरिपाठ चौकशी / संपर्क", occasions: "प्रसंग",
     school: "शाळा", standards: "इयत्ता", std: "इ.", enquire: "प्रवेश चौकशी",
     sports: "क्रीडा", achievements: "कामगिरी", join_team: "संघात सामील व्हा", cheer: "शुभेच्छा द्या",
     nv_tag: "भक्ती • नवरात्र उत्सव", nv_jai: "जय काळभैरवनाथ!", nv_what: "उभे नवरात्र म्हणजे काय?", nv_devotees: "उभे नवरात्र करणारे भाविक",
@@ -201,7 +201,7 @@ const I18N = {
     bhakti: "Bhakti", haripath: "Weekly Haripath", every_thu: "Every Thursday", next_haripath: "Next Haripath",
     today_evening: "Today", tomorrow: "Tomorrow", in_days: "days away", at: "",
     remind: "Share reminder", weekly_cal: "Add weekly to calendar",
-    invite_bhajan: "Invite for Bhajan", occasions: "Occasions",
+    invite_bhajan: "Invite for Bhajan", hp_enquiry: "Haripath enquiry / contact", occasions: "Occasions",
     school: "School", standards: "Standards", std: "Std.", enquire: "Admission enquiry",
     sports: "Sports", achievements: "Achievements", join_team: "Join the team", cheer: "Send wishes",
     nv_tag: "Bhakti • Navratra Festival", nv_jai: "Jai Kalbhairavnath!", nv_what: "What is Ubhe Navratra?", nv_devotees: "Devotees observing Ubhe Navratra",
@@ -223,7 +223,8 @@ const LIFE = {
     time: "21:00",              // 9 PM (24-hour format)
     place: { mr: "श्री भैरवनाथ जोगुबाई व विठ्ठल मंदिर", en: "Shri Bhairavnath Jogubai & Vitthal Mandir" },
     desc: { mr: "दर गुरुवारी रात्री ९ वाजता गावात सामूहिक हरिपाठ होतो. ज्ञानेश्वर माउलींच्या हरिपाठाच्या अभंगांनी संपूर्ण गाव भक्तिमय होते. सर्व आबालवृद्धांनी सहभागी व्हावे.",
-            en: "Every Thursday at 9 PM the village gathers for a collective Haripath. Sant Dnyaneshwar's Haripath abhangas fill the village with devotion. Everyone, young and old, is welcome." }
+            en: "Every Thursday at 9 PM the village gathers for a collective Haripath. Sant Dnyaneshwar's Haripath abhangas fill the village with devotion. Everyone, young and old, is welcome." },
+    phone: ""                   // Haripath enquiry WhatsApp (e.g. "9198XXXXXXXX"); empty = admin number
   },
   bhajani: {
     name: { mr: "अंबिका भजनी मंडळ", en: "Ambika Bhajani Mandal" },
