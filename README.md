@@ -61,7 +61,7 @@ This also turns on the visitor counter and shared poll results.
 The rates table shows real daily APMC rates for **Wai** and **Satara**. Visitors can switch between them with the tabs. The rates come from the Maharashtra State Agricultural Marketing Board (MSAMB, www.msamb.com), where the market committees upload them each day.
 - `tools/update-mandi.js` fetches the rates and saves them to `data/mandi.json`. It needs Node.js 18 or newer and no API key.
 - To update by hand, run `node tools/update-mandi.js` and then upload `data/mandi.json`.
-- To update automatically, host the site on GitHub. `.github/workflows/mandi.yml` runs the script every day at 7 PM IST and commits the new file.
+- To update automatically, host the site on GitHub. `.github/workflows/mandi.yml` runs the script every hour from 3:47 PM to 11:47 PM IST (and at 7:47 AM), so the same day's rates appear as soon as the market uploads them. It commits only when the rates change. GitHub sometimes starts scheduled jobs late, which is why it runs several times.
 
 ### Technology news (तंत्रज्ञान tab)
 - `tools/update-tech.js` reads public RSS feeds (ABP Majha, The Hindu, Indian Express, ET Tech, Business Standard, Mint) and saves headlines, links and sources to `data/tech-news.json`. No API key.

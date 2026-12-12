@@ -6,7 +6,7 @@
 
   Run:   node tools/update-mandi.js
   Needs: Node.js 18 or newer. No API key.
-  Runs automatically once a day if the site is on GitHub (.github/workflows/mandi.yml).
+  Runs automatically every evening (hourly) if the site is on GitHub (.github/workflows/mandi.yml).
 */
 const fs = require("fs");
 const path = require("path");
@@ -87,6 +87,11 @@ async function main() {
     process.exitCode = 1;
     return;
   }
+  // Skip the write when nothing changed, so hourly runs don't create empty commits.
+  try {
+    const old = JSON.parse(fs.readFileSync(OUT, "utf8"));
+    if (JSON.stringify(old.markets) === JSON.stringify(markets)) { console.log("Rates unchanged; nothing to save."); return; }
+  } catch {}
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify({ source: "MSAMB (msamb.com)", updated: new Date().toISOString(), markets }, null, 1) + "\n");
   console.log(`Saved ${OUT}`);

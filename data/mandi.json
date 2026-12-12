@@ -1,6 +1,6 @@
 {
  "source": "MSAMB (msamb.com)",
- "updated": "2026-12-12T06:44:05.073Z",
+ "updated": "2026-12-12T16:14:07.298Z",
  "markets": [
   {
    "code": "170",
@@ -8,7 +8,7 @@
     "mr": "वाई",
     "en": "Wai"
    },
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "rows": [
     {
      "crop": {
@@ -23,64 +23,10 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 70,
-     "min": 1000,
+     "qty": 110,
+     "min": 800,
      "max": 1500,
-     "modal": 1250
-    },
-    {
-     "crop": {
-      "mr": "बटाटा",
-      "en": "Potato"
-     },
-     "variety": {
-      "mr": "लोकल",
-      "en": "Local"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 20,
-     "min": 1800,
-     "max": 2300,
-     "modal": 2000
-    },
-    {
-     "crop": {
-      "mr": "कोबी",
-      "en": "Cabbage"
-     },
-     "variety": {
-      "mr": "लोकल",
-      "en": "Local"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 15,
-     "min": 400,
-     "max": 600,
-     "modal": 500
-    },
-    {
-     "crop": {
-      "mr": "फ्लॉवर",
-      "en": "Cauliflower"
-     },
-     "variety": {
-      "mr": "लोकल",
-      "en": "Local"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 15,
-     "min": 500,
-     "max": 600,
-     "modal": 550
+     "modal": 1100
     },
     {
      "crop": {
@@ -95,10 +41,46 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 12,
-     "min": 2000,
-     "max": 2500,
-     "modal": 2250
+     "qty": 20,
+     "min": 1500,
+     "max": 2000,
+     "modal": 1800
+    },
+    {
+     "crop": {
+      "mr": "कोबी",
+      "en": "Cabbage"
+     },
+     "variety": {
+      "mr": "लोकल",
+      "en": "Local"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 20,
+     "min": 500,
+     "max": 600,
+     "modal": 550
+    },
+    {
+     "crop": {
+      "mr": "फ्लॉवर",
+      "en": "Cauliflower"
+     },
+     "variety": {
+      "mr": "लोकल",
+      "en": "Local"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 20,
+     "min": 1500,
+     "max": 2000,
+     "modal": 1800
     },
     {
      "crop": {
@@ -113,64 +95,10 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 10,
+     "qty": 20,
      "min": 3000,
-     "max": 5000,
+     "max": 4500,
      "modal": 4000
-    },
-    {
-     "crop": {
-      "mr": "दुधी भोपळा",
-      "en": "Bottle Gourd"
-     },
-     "variety": {
-      "mr": "लोकल",
-      "en": "Local"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 9,
-     "min": 1000,
-     "max": 1500,
-     "modal": 1230
-    },
-    {
-     "crop": {
-      "mr": "कारली",
-      "en": "Bitter Gourd"
-     },
-     "variety": {
-      "mr": "लोकल",
-      "en": "Local"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 8,
-     "min": 2500,
-     "max": 3000,
-     "modal": 2650
-    },
-    {
-     "crop": {
-      "mr": "भेडी",
-      "en": "Ladies Finger"
-     },
-     "variety": {
-      "mr": "लोकल",
-      "en": "Local"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 8,
-     "min": 600,
-     "max": 700,
-     "modal": 650
     },
     {
      "crop": {
@@ -185,28 +113,46 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 6,
-     "min": 500,
-     "max": 600,
-     "modal": 550
+     "qty": 12,
+     "min": 5000,
+     "max": 7000,
+     "modal": 6000
     },
     {
      "crop": {
-      "mr": "दोडका (शिराळी)",
-      "en": "Ridge Gourd"
+      "mr": "काकडी",
+      "en": "Cucumber"
      },
      "variety": {
-      "mr": "नं. ३",
-      "en": "No. 3"
+      "mr": "नं. २",
+      "en": "No. 2"
      },
      "unit": {
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 6,
-     "min": 3000,
-     "max": 3500,
-     "modal": 3250
+     "qty": 12,
+     "min": 2000,
+     "max": 3000,
+     "modal": 2500
+    },
+    {
+     "crop": {
+      "mr": "आले",
+      "en": "Ginger (Fresh)"
+     },
+     "variety": {
+      "mr": "लोकल",
+      "en": "Local"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 12,
+     "min": 6000,
+     "max": 8000,
+     "modal": 7000
     }
    ]
   },
