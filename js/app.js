@@ -1135,9 +1135,68 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   function observeReveal() { $$(".reveal:not(.in)").forEach(el => revObs.observe(el)); }
 
   /* ---------------- PWA ---------------- */
+  /* Install as app: Chrome/Edge/Samsung give a one-tap prompt (beforeinstallprompt). iPhone Safari and
+     in-app browsers (WhatsApp, Facebook…) have none, so there the button opens step-by-step help. */
   let deferredPrompt;
-  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; $("#installBtn").hidden = false; });
-  $("#installBtn").onclick = async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $("#installBtn").hidden = true; };
+  const ua = navigator.userAgent;
+  const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isInApp = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|; wv\)/.test(ua);
+  const isMobile = isIOS || /Android/i.test(ua);
+  const INSTALL_SNOOZE = 7 * 864e5;
+
+  function setInstallUI() {
+    const installed = isStandalone();
+    $("#installChip").hidden = installed;
+    $("#installBtn").hidden = installed;
+    if (installed) $("#installBar").hidden = true;
+  }
+  function showInstallBar() {
+    if (isStandalone() || Date.now() - store.get("installSnooze", 0) < INSTALL_SNOOZE) return;
+    $("#installBar").hidden = false;
+    requestAnimationFrame(() => $("#installBar").classList.add("show"));
+  }
+  function hideInstallBar(snooze) {
+    if (snooze) store.set("installSnooze", Date.now());
+    $("#installBar").classList.remove("show");
+    setTimeout(() => { $("#installBar").hidden = true; }, 300);
+  }
+  function installHelp() {
+    const steps = (k) => `<ol class="install-steps">${t(k).map(s => `<li>${esc(s)}</li>`).join("")}</ol>`;
+    const block = (title, k, open) => `<details class="install-os"${open ? " open" : ""}><summary>${esc(t(title))}</summary>${steps(k)}</details>`;
+    openModal(`<h3>${esc(t("install_help_title"))}</h3>
+      <p class="muted">${esc(t("install_help_intro"))}</p>
+      ${isStandalone() ? `<p><b>${esc(t("install_already"))}</b></p>` : ""}
+      ${block("install_inapp", "install_inapp_steps", isInApp)}
+      ${block("install_android", "install_android_steps", !isInApp && !isIOS)}
+      ${block("install_ios", "install_ios_steps", !isInApp && isIOS)}
+      <p style="margin-top:1rem"><button class="btn btn-outline" id="installCopy">${esc(t("install_copy"))}</button></p>`);
+    $("#installCopy").onclick = async () => {
+      const url = location.origin + location.pathname;
+      try { await navigator.clipboard.writeText(url); toast(t("copied") + " " + url); } catch { prompt("", url); }
+    };
+  }
+  async function doInstall() {
+    if (!deferredPrompt) return installHelp();
+    hideInstallBar(false);
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    if (outcome !== "accepted") store.set("installSnooze", Date.now());
+  }
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault(); deferredPrompt = e;
+    setTimeout(showInstallBar, 4000);
+  });
+  window.addEventListener("appinstalled", () => { deferredPrompt = null; hideInstallBar(false); toast(t("install_done")); setInstallUI(); });
+  matchMedia("(display-mode: standalone)").addEventListener?.("change", setInstallUI);
+  $("#installBtn").onclick = doInstall;
+  $("#installChip").onclick = doInstall;
+  $("#installBarBtn").onclick = doInstall;
+  $("#installLater").onclick = () => hideInstallBar(true);
+  setInstallUI();
+  // No automatic prompt on iPhone or inside WhatsApp/Facebook: offer the help steps instead
+  if (isMobile && (isIOS || isInApp)) setTimeout(showInstallBar, 6000);
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   }

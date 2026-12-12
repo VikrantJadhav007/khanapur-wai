@@ -1,11 +1,11 @@
 ﻿/* Service worker: makes the site load offline / on weak mobile networks.
    Bump CACHE version after editing content so visitors get the update. */
-const CACHE = "village-v30";
+const CACHE = "village-v31";
 const ASSETS = [
   "./", "./index.html", "./css/style.css",
   "./js/config.js", "./js/data.js", "./js/app.js",
   "./images/icon.svg", "./images/shivaji-maharaj.jpg", "./images/village-god.jpg", "./images/placeholder-shivaji.svg", "./images/placeholder-god.svg",
-  "./manifest.json"
+  "./manifest.json", "./images/icon-192.png", "./images/icon-512.png"
 ];
 
 self.addEventListener("install", e => {
