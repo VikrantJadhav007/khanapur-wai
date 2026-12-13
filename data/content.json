@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-13T10:05:53.897Z",
+  "updated": "2026-12-13T14:13:02.245Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -1501,7 +1501,6 @@
  "ADS": [
   {
    "icon": "🎛️",
-   "featured": true,
    "image": "images/ads/dj-electronics-satara.jpg",
    "full": "images/ads/dj-electronics-satara-card.jpg",
    "name": {
