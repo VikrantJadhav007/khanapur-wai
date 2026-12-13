@@ -1534,7 +1534,8 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     else if (Notification.permission === "denied") action = `<p class="sos-note">${t("sos_denied")}</p>`;
     else action = `<button class="btn sos-enable" id="sosEnable" type="button">${t("sos_enable")}</button>`;
     el.innerHTML = `<div class="sos-card${on ? " on" : ""}"><span class="sos-ic" aria-hidden="true">🚨</span><div class="sos-card-body">
-      <b>${t("sos_optin_title")}</b>${on ? "" : `<small>${t(push ? "sos_optin_sub" : "sos_optin_sub_wa")}</small>`}${action}${join}</div></div>`;
+      <b>${t("sos_optin_title")}</b>${on ? "" : `<small>${t(push ? "sos_optin_sub" : "sos_optin_sub_wa")}</small>`}${action}${join}</div></div>
+      <div class="rep-card"><small>${t("rep_sub")}</small><button class="btn rep-btn" type="button" data-report>${t("rep_btn")}</button></div>`;
     el.hidden = false;
     if ($("#sosEnable")) $("#sosEnable").onclick = enableSos;
     if ($("#sosOff")) $("#sosOff").onclick = disableSos;
@@ -1558,6 +1559,80 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* Pages with live chat also get the alert instantly over the same Firebase connection. */
   function sosLive() {
     if (chat.live) chat.db.ref("sos").on("value", (snap) => setSos(snap.val()), () => {});
+  }
+
+  /* ---------------- Report an emergency (any villager → Admin) ----------------
+     Only the Admin can alert the whole village. Anyone can tell the Admin: this form opens WhatsApp,
+     SMS or a call to the SOS contact number (Admin → 🚨 SOS) with the details filled in, sent from the
+     villager's own number. The WhatsApp message carries a link that opens Admin → 🚨 SOS with the
+     form already filled, so the Admin can call back, check, and press SOS. Nothing is stored online. */
+  const REP_ME = "report-me";
+  const repTo = () => String(SOS.phone || CONFIG.adminWhatsApp).replace(/\D/g, "");
+  const b64url = (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  function openReport() {
+    const me = store.get(REP_ME, {}) || {}, to = repTo();
+    const first = ["112", "108", "101", "100"].map(n => EMERGENCY.find(e => e.num === n) || { num: n, icon: "📞", label: { mr: n, en: n } });
+    let type = "", geo = null;
+    openModal(`
+      <h3>${t("rep_btn")}</h3>
+      <div class="rep-first"><b>${t("rep_life")}</b>
+        <div class="rep-calls">${first.map(e => `<a class="rep-call" href="tel:${esc(e.num)}"><span>${e.icon}</span><b>${esc(e.num)}</b><small>${esc(L(e.label))}</small></a>`).join("")}</div></div>
+      <form id="repForm" novalidate>
+        <label>${t("rep_type")}</label>
+        <div class="rep-types">${Object.entries(SOS_TYPES).map(([k, x]) => `<button type="button" class="rep-type" data-type="${k}"><span>${x.icon}</span>${esc(L(x))}</button>`).join("")}</div>
+        <label for="repWhat">${t("rep_what")}</label><textarea id="repWhat" rows="3" maxlength="300" placeholder="${esc(t("rep_what_ph"))}"></textarea>
+        <label for="repPlace">${t("rep_place")}</label><input id="repPlace" maxlength="80" placeholder="${esc(t("rep_place_ph"))}">
+        <div class="rep-gps-row"><button type="button" class="link-btn rep-gps" id="repGps">${t("rep_gps")}</button><small id="repGpsSt"></small></div>
+        <div class="rep-two">
+          <div><label for="repName">${t("rep_name")}</label><input id="repName" maxlength="60" autocomplete="name" value="${esc(me.n || "")}"></div>
+          <div><label for="repMobile">${t("rep_mobile")}</label><input id="repMobile" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" value="${esc(me.m || "")}"></div>
+        </div>
+        <p class="rep-note">${t("rep_note")}</p>
+        <p class="rep-err" id="repErr" role="alert"></p>
+        <div class="rep-send">
+          <button type="button" class="btn btn-wa" data-via="wa">${t("rep_send_wa")}</button>
+          <button type="button" class="btn rep-sms" data-via="sms">${t("rep_send_sms")}</button>
+          <a class="btn rep-adm" href="tel:+${to}">${t("rep_call")}</a>
+        </div>
+        <p class="rep-after" id="repAfter" hidden>${t("rep_sent")}</p>
+      </form>`);
+    $$(".rep-type").forEach(b => b.onclick = () => { type = b.dataset.type; $$(".rep-type").forEach(x => x.classList.toggle("on", x === b)); });
+    $("#repGps").onclick = () => {
+      const st = $("#repGpsSt");
+      if (!navigator.geolocation) { st.textContent = t("rep_gps_fail"); return; }
+      st.textContent = t("rep_gps_wait");
+      navigator.geolocation.getCurrentPosition(p => {
+        geo = [+p.coords.latitude.toFixed(5), +p.coords.longitude.toFixed(5), Math.round(p.coords.accuracy)];
+        st.textContent = `${t("rep_gps_ok")} (±${geo[2]} m)`;
+      }, () => { st.textContent = t("rep_gps_fail"); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
+    };
+    $$(".rep-send [data-via]").forEach(b => b.onclick = () => {
+      const what = $("#repWhat").value.trim(), place = $("#repPlace").value.trim(), name = $("#repName").value.trim();
+      let mob = $("#repMobile").value.replace(/\D/g, ""); if (mob.length === 12 && mob.startsWith("91")) mob = mob.slice(2);
+      const err = $("#repErr");
+      if (!type || !what || !(place || geo) || !name || !mob) { err.textContent = t("rep_missing"); return; }
+      if (!/^[6-9]\d{9}$/.test(mob)) { err.textContent = t("rep_bad_mobile"); return; }
+      err.textContent = "";
+      store.set(REP_ME, { n: name, m: mob });
+      const ty = SOS_TYPES[type], now = new Date();
+      const lines = [t("rep_msg_head"), "", `${ty.icon} *${L(ty)}*`, `📝 ${t("rep_msg_what")}: ${what}`];
+      if (place) lines.push(`📍 ${t("rep_msg_place")}: ${place}`);
+      if (geo) lines.push(`🗺️ ${t("rep_msg_map")}: https://maps.google.com/?q=${geo[0]},${geo[1]} (±${geo[2]} m)`);
+      lines.push(`👤 ${t("rep_msg_name")}: ${name}`, `📞 ${t("rep_msg_mobile")}: ${mob}`,
+        `🕐 ${t("rep_msg_time")}: ${now.toLocaleString(locale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`);
+      let msg = lines.join("\n");
+      if (b.dataset.via === "wa") {
+        const r = { v: 1, y: type, x: what, p: place, n: name, m: mob, t: now.getTime() }; if (geo) r.g = geo;
+        msg += `\n\n${t("rep_msg_admin")}\n${new URL("admin.html", siteUrl()).href}#sosr=${b64url(JSON.stringify(r))}`;
+        window.open(`https://wa.me/${to}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      } else location.href = `sms:+${to}${isIOS ? "&" : "?"}body=${encodeURIComponent(msg)}`;
+      $("#repAfter").hidden = false;
+    });
+  }
+  document.addEventListener("click", e => { if (e.target.closest("[data-report]")) { e.preventDefault(); openReport(); } });
+  function initReport() {          // apalekhanapur.in/#report opens the form (for posters / QR codes)
+    if (location.hash === "#report") openReport();
+    window.addEventListener("hashchange", () => { if (location.hash === "#report") openReport(); });
   }
 
   /* ---------------- Admin content (data/content.json) ----------------
@@ -1598,5 +1673,6 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     loadMandi(); loadTechNews();
     initVisits();
     initSos();
+    initReport();
   });
 })();

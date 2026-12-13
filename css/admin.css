@@ -197,3 +197,7 @@ a.btn { text-decoration: none; }
 .sos-check .ok { color: #1b7f3b; }
 .sos-check .bad { color: #c0392b; }
 .ok { color: #1b7f3b; font-weight: 600; }
+
+/* Villager's emergency report waiting for the Admin to check */
+.sos-report { display: grid; gap: .35rem; margin: .4rem 0 .9rem; padding: .7rem .8rem; background: #fff8e1; border: 1px solid #f0c36d; border-left: 5px solid #e09b00; border-radius: 10px; }
+.sos-report p { margin: 0; }

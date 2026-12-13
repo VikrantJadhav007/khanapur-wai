@@ -80,7 +80,7 @@
     { id: "home", icon: "🏠", name: "आज", help: "रोजची कामे एका क्लिकवर: बातमी, वीज/पाणी सूचना, श्रद्धांजली, बाजार जाहिरात, वाढदिवस, देणगी नोंद." },
     { id: "sos", icon: "🚨", name: "SOS", help: "आपत्कालीन प्रसंगी (आग, पूर, बिबट्या, अपघात, हरवलेली व्यक्ती…) सर्व गावकऱ्यांना तात्काळ सूचना: फोनवर आवाजासह नोटिफिकेशन, वेबसाइटवर लाल पडदा व सायरन, आणि WhatsApp ग्रुप / यादीतील प्रत्येकाला संदेश व कॉल. SOS फक्त Admin च पाठवू शकतात.", sections: [
       { key: "SOS", title: "⚙️ SOS सेटअप", extra: sosSetup,
-        f: [F.phone("phone", "SOS सूचनेवरील संपर्क नंबर (रिकामे = Admin नंबर)"), F.num("hours", "SOS किती तास दिसेल (रिकामे = ६ तास)")] }
+        f: [F.phone("phone", "SOS संपर्क नंबर — SOS सूचनेवर दिसेल आणि गावकऱ्यांची 🆘 आपत्कालीन माहिती याच नंबरवर येईल (रिकामे = Admin नंबर)"), F.num("hours", "SOS किती तास दिसेल (रिकामे = ६ तास)")] }
     ] },
     { id: "news", icon: "📰", name: "बातम्या", help: "गावातील ताज्या बातम्या (फोटोसह), मुख्य बातमी ठळक करणे, गुणवंत विद्यार्थी यादी, श्रद्धांजली (३० दिवस दिसते).", sections: [
       { key: "UPDATES", title: "गावातील बातम्या", addTop: true, sum: (x) => `${x.date || ""} • ${txt(x.title)}`,
@@ -586,6 +586,32 @@
      SOS password) and is decrypted only in this page's memory. */
   const SOS_FILE = "data/sos.json", SOS_TEST_FILE = "data/sos-test.json", SOS_CONTACTS_FILE = "data/sos-contacts.json";
   const sosMem = { live: undefined, file: undefined, pass: "", list: null, dirty: false, draft: { type: "", text: "", place: "" } };
+  /* A villager's emergency report arrives as a link in their WhatsApp message: admin.html#sosr=<data>.
+     It opens the SOS tab with the form filled in; the Admin calls back to check, then presses SOS. */
+  const SOS_REPORT_KEY = "sos-report";
+  function sosReportOf(r) {
+    if (!r || typeof r !== "object" || r.v !== 1) return null;
+    const s = (v, n) => String(v ?? "").slice(0, n).trim();
+    const g = Array.isArray(r.g) && r.g.length >= 2 && r.g.slice(0, 3).every(Number.isFinite) ? r.g.slice(0, 3) : null;
+    return { type: SOS_TYPES[r.y] ? r.y : "", text: s(r.x, 300), place: s(r.p, 80), name: s(r.n, 60),
+      mobile: s(r.m, 14).replace(/\D/g, "").slice(-10), ts: Number(r.t) || 0, geo: g };
+  }
+  (() => {
+    const m = location.hash.match(/^#sosr=([A-Za-z0-9_-]{10,6000})$/);
+    if (m) {
+      try {
+        const bin = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
+        const r = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+        if (sosReportOf(r)) sessionStorage.setItem(SOS_REPORT_KEY, JSON.stringify(r));
+      } catch {}
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+    try { sosMem.report = sosReportOf(JSON.parse(sessionStorage.getItem(SOS_REPORT_KEY))); } catch { sosMem.report = null; }
+    if (sosMem.report) sosMem.draft = { type: sosMem.report.type, text: sosMem.report.text, place: sosMem.report.place };
+  })();
+  function sosReportDone() { sosMem.report = null; sessionStorage.removeItem(SOS_REPORT_KEY); }
+  // another report link opened in this same tab: reload so it is read like a fresh open
+  window.addEventListener("hashchange", () => { if (/^#sosr=/.test(location.hash)) location.reload(); });
   const sosDbUrl = () => (state.CHAT?.databaseURL || "").trim().replace(/\/+$/, "");
   const sosLabel = (type) => { const x = SOS_TYPES[type] || SOS_TYPES.other; return { icon: x.icon, mr: x.mr, en: x.en }; };
   const sosPhoneOf = (s) => (s && s.phone) || state.SOS.phone || CONFIG.adminWhatsApp;
@@ -669,7 +695,21 @@
       placeholder: "काय झाले? कोणती मदत हवी? (उदा. पाटील वस्तीजवळ उसाला आग — पाणी व माणसांची गरज)" });
     const place = h("input", { class: "inp", maxLength: 80, value: d.place, oninput: (e) => { d.place = e.target.value; }, placeholder: "उदा. मारुती मंदिराजवळ" });
     const btn = h("button", { type: "button", class: "btn sos-send", onclick: () => sosSend(draw, btn) }, sosIsOn(sosMem.live) ? "🚨 नवीन SOS पाठवा (आधीची बदलेल)" : "🚨 SOS पाठवा");
-    return h("div", { class: "card sos-form" }, h("h2", {}, "🚨 नवीन SOS सूचना"),
+    const r = sosMem.report, mob = r && r.mobile.length === 10 ? r.mobile : "";
+    const rep = r ? h("div", { class: "sos-report" },
+      h("b", {}, "📨 गावकऱ्याकडून आलेली आपत्कालीन माहिती — आधी खात्री करा"),
+      h("p", {}, `👤 ${r.name || "—"} • 📞 ${mob || r.mobile || "—"}${r.ts ? ` • 🕐 ${fmtWhen(r.ts)}` : ""}`),
+      r.geo ? h("p", {}, h("a", { href: `https://maps.google.com/?q=${r.geo[0]},${r.geo[1]}`, target: "_blank", rel: "noopener" },
+        `🗺️ नकाशावर ठिकाण पहा${r.geo[2] ? ` (±${r.geo[2]} मी.)` : ""}`)) : null,
+      h("div", { class: "row-btns" },
+        mob ? h("a", { class: "btn", href: `tel:+91${mob}` }, "📞 कॉल करून खात्री करा") : null,
+        mob ? h("a", { class: "btn btn-wa", href: `https://wa.me/91${mob}`, target: "_blank", rel: "noopener" }, "💬 WhatsApp") : null,
+        h("button", { type: "button", class: "btn", onclick: () => {
+          if (!confirm("ही माहिती काढून टाकायची? (SOS पाठवली जाणार नाही)")) return;
+          sosReportDone(); sosMem.draft = { type: "", text: "", place: "" }; draw();
+        } }, "✖ खोटी / गरज नाही")),
+      h("p", { class: "muted" }, "खाली माहिती भरली आहे — खात्री झाल्यावर तपासून / बदलून लाल बटण दाबा.")) : null;
+    return h("div", { class: "card sos-form" }, h("h2", {}, "🚨 नवीन SOS सूचना"), rep,
       h("p", { class: "muted" }, "१) प्रकार निवडा  २) थोडक्यात माहिती लिहा  ३) लाल बटण दाबा. सूचना फोनवर आवाजासह आणि वेबसाइटवर लाल पडदा व सायरनसह दिसेल."),
       types, h("label", { class: "lbl" }, "माहिती *"), text, h("label", { class: "lbl" }, "ठिकाण"), place,
       h("p", { class: "muted" }, `📞 सूचनेवरील संपर्क नंबर: +${sosPhoneOf(null)} (खालील ⚙️ सेटअपमध्ये बदलता येतो)`), btn);
@@ -685,7 +725,7 @@
     btn.disabled = true; btn.textContent = "⏳ पाठवत आहे…";
     try {
       await writeRepoJson(SOS_FILE, s, `SOS: ${lb.en} — ${text.slice(0, 60)}`);
-      sosMem.live = s; sosMem.draft = { type: "", text: "", place: "" };
+      sosMem.live = s; sosMem.draft = { type: "", text: "", place: "" }; sosReportDone();
       toast("✅ SOS पाठवली! आता खालून WhatsApp वर कळवा.");
       draw();
       setTimeout(() => $(".sos-wa")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
@@ -1048,7 +1088,7 @@
       $("#main").replaceChildren(h("p", { class: "center" }, `माहिती आणता आली नाही (${e.detail || e.message}). इंटरनेट तपासून पान रीलोड करा.`));
       return;
     }
-    showTab("home"); changed();
+    showTab(sosMem.report ? "sos" : "home"); changed();
   }
   async function login(e) {
     e.preventDefault();
