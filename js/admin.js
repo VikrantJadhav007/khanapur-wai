@@ -16,7 +16,7 @@
   const DEMO = new URLSearchParams(location.search).has("demo");
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
-  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, FACTS, LIFE,
+  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
@@ -149,6 +149,11 @@
     ] },
     { id: "history", icon: "📜", name: "इतिहास", help: "गावाचा इतिहास, महत्त्वाच्या घटना (वर्षानुसार), 'तुम्हाला माहीत आहे का?' आणि गावाची आकडेवारी.", sections: [
       { key: "HISTORY_INTRO", title: "इतिहास — प्रस्तावना", f: [F.biText("", "प्रस्तावना")] },
+      { key: "HISTORY_ARTICLES", title: "📜 इतिहास लेख (पूर्ण लेख)", sum: (x) => `${txt(x.title)}${txt(x.author) ? " — ✍️ " + txt(x.author) : ""}`,
+        add: () => ({ id: uid("ha"), title: bi(), author: bi(), summary: bi(), text: bi(), note: bi() }),
+        f: [F.bi("title", "लेखाचे शीर्षक", { req: true }), F.bi("author", "लेखक"), F.biText("summary", "थोडक्यात (वेबसाइटवरील कार्डवर दिसेल)"),
+          F.biText("text", "पूर्ण लेख — WhatsApp मधून जसाच्या तसा पेस्ट करा (*ठळक* ओळ = उपशीर्षक, रिकामी ओळ = नवीन परिच्छेद)"),
+          F.biText("note", "टीप / लेखकाची सूचना (ऐच्छिक, लेखाच्या शेवटी लहान अक्षरात)")] },
       { key: "HISTORY", title: "इतिहासातील घटना", sum: (x) => `${x.year || ""} • ${txt(x.title)}`, add: () => ({ year: "", title: bi(), desc: bi() }),
         f: [F.text("year", "वर्ष / काळ", { req: true }), F.bi("title", "शीर्षक", { req: true }), F.biText("desc", "माहिती")] },
       { key: "FACTS", title: "तुम्हाला माहीत आहे का?", type: "biList" },

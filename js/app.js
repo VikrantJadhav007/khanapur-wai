@@ -282,8 +282,37 @@
   }
   const linkItems = (arr) => arr.map(s => `<li><a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(L(s.name))}</a></li>`).join("");
 
+  // WhatsApp-style text → HTML: a blank line starts a new paragraph, a paragraph that is all *…* is a
+  // sub-heading, and *bold* / _italic_ work inside a paragraph (so articles can be pasted as they are).
+  function richText(s) {
+    return String(s || "").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => {
+      const e = esc(p);
+      if (/^\*[^*\n]+\*$/.test(p)) return `<h4>${e.slice(1, -1)}</h4>`;
+      return `<p>${e.replace(/\*([^*\n]+)\*/g, "<b>$1</b>").replace(/(^|\s)_([^_\n]+)_(?=\s|$|[.,!?])/g, "$1<i>$2</i>").replace(/\n/g, "<br>")}</p>`;
+    }).join("");
+  }
+  function openArticle(a) {
+    openModal(`<article class="ha-full">
+      <span class="ha-kicker">📜 ${t("ha_kicker")}</span>
+      <h3>${esc(L(a.title))}</h3>
+      ${L(a.author) ? `<p class="ha-by">✍️ ${esc(L(a.author))}</p>` : ""}
+      <div class="ha-text">${richText(L(a.text))}</div>
+      ${L(a.note) ? `<p class="ha-note">${esc(L(a.note))}</p>` : ""}
+      <button class="btn btn-wa btn-sm" type="button" id="haShare">🟢 WhatsApp ${t("share")}</button>
+    </article>`);
+    $("#haShare").onclick = () => waShare(`📜 *${L(a.title)}*${L(a.author) ? `\n✍️ ${L(a.author)}` : ""}\n\n${L(a.summary)}\n\n📖 ${siteUrl()}#history`);
+  }
   function renderHistory() {
     $("#historyIntro").textContent = L(HISTORY_INTRO);
+    $("#historyArticles").innerHTML = HISTORY_ARTICLES.map((a, i) => `
+      <article class="ha-card reveal">
+        <span class="ha-kicker">📜 ${t("ha_kicker")}</span>
+        <h3>${esc(L(a.title))}</h3>
+        ${L(a.author) ? `<small class="ha-by">✍️ ${esc(L(a.author))}</small>` : ""}
+        ${L(a.summary) ? `<p>${esc(L(a.summary))}</p>` : ""}
+        <button class="btn ha-read" type="button" data-ha="${i}">📖 ${t("ha_read")}</button>
+      </article>`).join("");
+    $$("#historyArticles [data-ha]").forEach(b => b.onclick = () => openArticle(HISTORY_ARTICLES[b.dataset.ha]));
     $("#timeline").innerHTML = HISTORY.map(h => `
       <div class="tl-item reveal"><div class="tl-card">
         <div class="tl-year">${esc(h.year)}</div><h4>${esc(L(h.title))}</h4><p>${esc(L(h.desc))}</p>
@@ -1189,6 +1218,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ...(TECH.blogs || []).map(b => ({ i: { title: b.title, desc: b.text }, sec: "tech", lbl: "nav_tech" })),
       ...(TECH.trends || []).map(x => ({ i: { title: x.title, desc: x.text }, sec: "tech", lbl: "nav_tech" })),
       ...HISTORY.map(i => ({ i, sec: "history", lbl: "nav_history" })),
+      ...HISTORY_ARTICLES.map(a => ({ i: { title: a.title, desc: a.text }, sec: "history", lbl: "nav_history" })),
       ...ADS.map(i => ({ i: { title: i.name, desc: i.text }, sec: "ads", lbl: "nav_ads" })),
       ...EVENTS.map(i => ({ i: { title: i.title, desc: i.place }, sec: "events", lbl: "nav_events" })),
       { i: { title: { mr: "हरिपाठ — दर गुरुवारी", en: "Haripath — every Thursday" }, desc: LIFE.haripath.desc }, sec: "life", lbl: "nav_life" },
@@ -1638,7 +1668,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Admin content (data/content.json) ----------------
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
-  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, FACTS, LIFE,
+  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {

@@ -2,7 +2,7 @@
    Used by the website (app.js), the Admin panel (admin.js) and tools/export-content.js. */
 var CONTENT_KEYS = [
   "UPDATES", "TRIBUTES", "JOBS", "AGRI", "SCHEMES", "EDU", "STUDY", "LIBRARY",
-  "HISTORY_INTRO", "HISTORY", "FACTS", "LIFE", "BIRTHDAYS", "TALENT", "FUN", "QUIZ",
+  "HISTORY_INTRO", "HISTORY", "HISTORY_ARTICLES", "FACTS", "LIFE", "BIRTHDAYS", "TALENT", "FUN", "QUIZ",
   "EVENTS", "POLL", "GALLERY", "ADS", "BAZAR", "FUND", "NOTICES", "PANCHAYAT",
   "EMERGENCY", "LINKS", "STATS", "ABOUT", "CHAT", "TECH", "SOS"
 ];
