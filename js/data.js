@@ -824,7 +824,7 @@ const ADS = [
 
 /* ---------- Gallery (put photos in images/gallery/ and list them here) ---------- */
 const GALLERY = [
-  { src: "images/gallery/gramdaivat-mandir.jpg", caption: { mr: "ग्रामदैवत श्री भैरवनाथ जोगुबाई मंदिर", en: "Village Temple — Shri Bhairavnath Jogubai" }, emoji: "🛕" },
+  { src: "images/gallery/gramdaivat-mandir-closeup.jpg", caption: { mr: "ग्रामदैवत श्री भैरवनाथ जोगुबाई मंदिर", en: "Village Temple — Shri Bhairavnath Jogubai" }, emoji: "🛕" },
   { src: "images/gallery/sahyadri-dongar.jpg", caption: { mr: "सह्याद्री डोंगररांगा", en: "Sahyadri Hills" }, emoji: "⛰️",
     credit: "Photo: Sonu Singh Bhati, Wikimedia Commons, CC BY-SA 4.0" },
   { src: "images/gallery/hirvigar-sheti.jpg", caption: { mr: "हिरवीगार शेती", en: "Lush Green Fields" }, emoji: "🌾",
