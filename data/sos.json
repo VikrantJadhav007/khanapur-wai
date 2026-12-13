@@ -1,6 +1,6 @@
 {
  "id": "sos-mxlwcs6j",
- "active": true,
+ "active": false,
  "type": "theft",
  "label": {
   "icon": "🚓",
@@ -10,7 +10,9 @@
  "text": "test Alert - Chori / Sanshayit vyakti",
  "place": "Near Dhumal wadi",
  "phone": "919970541908",
- "ts": 1797169561003,
+ "ts": 1797169814410,
  "until": 1797191161003,
- "by": "VikrantJadhav007"
+ "by": "VikrantJadhav007",
+ "startTs": 1797169561003,
+ "note": "सर्व सुरक्षित आहेत. सहकार्याबद्दल धन्यवाद 🙏"
 }
