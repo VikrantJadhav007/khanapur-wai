@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-13T06:58:33.089Z",
+  "updated": "2026-12-13T10:05:53.897Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -2432,5 +2432,17 @@
     }
    }
   ]
+ },
+ "SOS": {
+  "phone": "",
+  "hours": 6,
+  "web": {
+   "apiKey": "AIzaSyAz02hZ52R9if3-xkSpQjRveiHDsxWYChE",
+   "authDomain": "khanapur-chat.firebaseapp.com",
+   "projectId": "khanapur-chat",
+   "messagingSenderId": "352300272688",
+   "appId": "1:352300272688:web:534f06b66c7311959e71f5"
+  },
+  "vapidKey": "BL-RnFJMPiUz-ZGKH0LDwdn9AhsNrp6Rj3xC-YzalI7i4Kp5JIRubQMHhmAMD33YrEbSKaTfH4OTsZ76aEWyj4c"
  }
 }
