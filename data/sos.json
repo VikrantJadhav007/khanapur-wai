@@ -1,18 +1,16 @@
 {
- "id": "sos-mxlpcnla",
- "active": false,
- "type": "fire",
+ "id": "sos-mxlpsnah",
+ "active": true,
+ "type": "flood",
  "label": {
-  "icon": "🔥",
-  "mr": "आग लागली",
-  "en": "Fire"
+  "icon": "🌊",
+  "mr": "पूर / अतिवृष्टी",
+  "en": "Flood / heavy rain"
  },
- "text": "टेस्ट अलर्ट- आग लागली आहे",
- "place": "मंदिरा जवळ",
+ "text": "test alert",
+ "place": "test",
  "phone": "919970541908",
- "ts": 1797158333704,
- "until": 1797179397742,
- "by": "VikrantJadhav007",
- "startTs": 1797157797742,
- "note": "सर्व सुरक्षित आहेत. सहकार्याबद्दल धन्यवाद 🙏"
+ "ts": 1797158543849,
+ "until": 1797180143849,
+ "by": "VikrantJadhav007"
 }
