@@ -1,19 +1,61 @@
 {
- "updated": "2026-12-12T12:57:33.114Z",
+ "updated": "2026-12-13T05:56:34.370Z",
  "items": [
+  {
+   "t": "OpenAI launches GPT-6.3 Astra with ability to work autonomously for a day",
+   "l": "https://www.business-standard.com/technology/tech-news/openai-launches-gpt-6-3-astra-with-ability-to-work-autonomously-for-a-day-126121300183_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-13T04:43:21.000Z"
+  },
+  {
+   "t": "Nvidia trades chip sales for rentals, taking on risks of aging hardware",
+   "l": "https://www.business-standard.com/technology/tech-news/nvidia-trades-chip-sales-for-rentals-taking-on-risks-of-aging-hardware-126121300159_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-13T04:06:51.000Z"
+  },
+  {
+   "t": "OpenAI sets up first mainland China subsidiary amid hardware push",
+   "l": "https://www.business-standard.com/technology/tech-news/openai-sets-up-first-mainland-china-subsidiary-amid-hardware-push-126121300145_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-13T03:49:51.000Z"
+  },
+  {
+   "t": "Delhi’s busiest traffic corridors categorised to cut waiting time by up to 20% under ITMS",
+   "l": "https://www.thehindu.com/news/cities/Delhi/delhis-busiest-traffic-corridors-categorised-to-cut-waiting-time-by-up-to-20-under-itms/article71807812.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-13T02:02:37.000Z"
+  },
+  {
+   "t": "SIM binding mandatory for new WhatsApp, other messaging app accounts from Jan 1; existing users face phased logout",
+   "l": "https://www.livemint.com/technology/sim-binding-mandatory-for-new-whatsapp-other-messaging-app-accounts-from-jan-1-existing-users-face-phased-logout-11797089343829.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-12T16:30:37.000Z"
+  },
+  {
+   "t": "External Affairs Minister Jaishankar highlights potential of responsible AI at Canada-India hackathon",
+   "l": "https://www.thehindu.com/news/national/external-affairs-minister-jaishankar-highlights-potential-of-responsible-ai-at-canada-india-hackathon/article71808070.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-12T15:26:09.000Z"
+  },
+  {
+   "t": "Messaging apps to enforce SIM binding for new and existing accounts from January 1",
+   "l": "https://www.livemint.com/technology/messaging-apps-to-enforce-sim-binding-for-new-and-existing-accounts-from-january-1-11797081263156.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-12T13:14:22.000Z"
+  },
   {
    "t": "OpenAI to finalise investment roadmap for AI, data centres in Telangana",
    "l": "https://www.business-standard.com/technology/artificial-intelligence/openai-to-finalise-investment-roadmap-for-ai-data-centres-in-telangana-126121200676_1.html",
    "s": "Business Standard",
    "c": "biz",
    "d": "2026-12-12T12:26:20.000Z"
-  },
-  {
-   "t": "Is AI changing mathematics forever? Researchers weigh the opportunities and risks",
-   "l": "https://indianexpress.com/article/technology/artificial-intelligence/is-ai-changing-mathematics-forever-researchers-weigh-the-opportunities-and-risks-11002963/",
-   "s": "Indian Express",
-   "c": "tech",
-   "d": "2026-12-12T12:14:17.000Z"
   },
   {
    "t": "AI upends mathematics as machines tackle problems once reserved for humans",
@@ -42,13 +84,6 @@
    "s": "Mint",
    "c": "biz",
    "d": "2026-12-12T08:41:21.000Z"
-  },
-  {
-   "t": "How much electricity and water does ChatGPT use? OpenAI study reveals the numbers",
-   "l": "https://indianexpress.com/article/technology/artificial-intelligence/electricity-and-water-chatgpt-use-openai-study-11002661/",
-   "s": "Indian Express",
-   "c": "tech",
-   "d": "2026-12-12T08:21:41.000Z"
   },
   {
    "t": "SoftBank sold data centre startup SkyVault over possible Alice Huang link: WSJ report",
@@ -93,81 +128,11 @@
    "d": "2026-12-12T04:53:44.000Z"
   },
   {
-   "t": "Anthropic to join ​tech heavyweights in Nasdaq 100 on December 21",
-   "l": "https://economictimes.indiatimes.com/tech/technology/anthropic-to-join-tech-heavyweights-in-nasdaq-100-on-december-21/articleshow/136672188.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-12T04:29:54.000Z"
-  },
-  {
-   "t": "Nvidia trades chip sales for rentals, taking on risks of aging hardware",
-   "l": "https://economictimes.indiatimes.com/tech/technology/nvidia-trades-chip-sales-for-rentals-taking-on-risks-of-aging-hardware/articleshow/136672084.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-12T04:20:52.000Z"
-  },
-  {
-   "t": "OpenAI unveils new Astra AI model after backlash to prior update",
-   "l": "https://www.business-standard.com/technology/tech-news/openai-unveils-new-astra-ai-model-after-backlash-to-prior-update-126121200119_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-12T03:48:36.000Z"
-  },
-  {
-   "t": "Anthropic to enter Nasdaq 100, CoreWeave to exit in index reshuffle",
-   "l": "https://www.business-standard.com/technology/tech-news/anthropic-to-enter-nasdaq-100-coreweave-to-exit-in-index-reshuffle-126121200114_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-12T03:41:49.000Z"
-  },
-  {
-   "t": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
-   "l": "https://indianexpress.com/article/technology/artificial-intelligence/openai-unveils-gpt-6-3-astra-as-it-seeks-to-keep-pace-with-anthropic-11002324/",
-   "s": "Indian Express",
-   "c": "tech",
-   "d": "2026-12-12T02:55:12.000Z"
-  },
-  {
-   "t": "OpenAI will not reveal hardware device in 2026 as planned: Fortune",
-   "l": "https://economictimes.indiatimes.com/tech/technology/openai-will-not-reveal-hardware-device-in-2026-as-planned-fortune/articleshow/136671020.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-12T02:33:14.000Z"
-  },
-  {
-   "t": "Tech challenges can zero in on global problem solvers: Hala Hanna, MIT Solve",
-   "l": "https://indianexpress.com/article/technology/tech-news-technology/tech-challenges-can-zero-in-on-global-problem-solvers-hala-hanna-mit-solve-11001741/",
-   "s": "Indian Express",
-   "c": "tech",
-   "d": "2026-12-12T01:30:32.000Z"
-  },
-  {
-   "t": "I went inside an Amazon warehouse to see how robots and humans process online orders",
-   "l": "https://indianexpress.com/article/technology/inside-mazon-fulfilment-centre-las-vegas-11001454/",
-   "s": "Indian Express",
-   "c": "tech",
-   "d": "2026-12-11T10:41:02.000Z"
-  },
-  {
    "t": "How Android’s newest OS update can change your smartphone",
    "l": "https://www.thehindu.com/sci-tech/technology/how-androids-newest-os-update-can-change-your-smartphone/article71803103.ece",
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-11T07:07:10.000Z"
-  },
-  {
-   "t": "Over 35% India tech workers want severance parity with US staff at global firms",
-   "l": "https://indianexpress.com/article/technology/tech-news-technology/india-tech-workers-severance-parity-with-us-staff-survey-findings-11000948/",
-   "s": "Indian Express",
-   "c": "tech",
-   "d": "2026-12-11T05:18:37.000Z"
-  },
-  {
-   "t": "MacBook Pro with PROLED XDR Display review: Apple finally lets you touch the power you paid for",
-   "l": "https://indianexpress.com/article/technology/tech-reviews/macbook-pro-proled-xdr-display-review-touchscreen-m5-max-11000849/",
-   "s": "Indian Express",
-   "c": "tech",
-   "d": "2026-12-11T04:57:08.000Z"
   },
   {
    "t": "U.S. lawmakers blast Nvidia despite new move to fight chip smuggling",
@@ -205,11 +170,11 @@
    "d": "2026-12-11T03:40:22.000Z"
   },
   {
-   "t": "India eases SIM-binding requirements for messaging platforms after industry pushback",
-   "l": "https://indianexpress.com/article/technology/india-eases-sim-binding-requirements-for-messaging-platforms-after-industry-pushback-11000765/",
-   "s": "Indian Express",
+   "t": "India drops plan mandating WhatsApp, other apps to stop when SIM card removed",
+   "l": "https://www.thehindu.com/news/national/india-drops-plan-mandating-whatsapp-other-apps-to-stop-when-sim-card-removed/article71800860.ece",
+   "s": "The Hindu",
    "c": "tech",
-   "d": "2026-12-11T02:43:29.000Z"
+   "d": "2026-12-11T02:30:19.000Z"
   },
   {
    "t": "WhatsApp News: आता मोबाईलमध्ये सिमकार्ड नसले तरी WhatsApp-Telegram चालणार; नेमकं काय करायचं?, A टू Z माहिती",
@@ -217,6 +182,41 @@
    "s": "ABP माझा",
    "c": "mr",
    "d": "2026-12-11T01:07:21.000Z"
+  },
+  {
+   "t": "Time names Anthropic CEO Dario Amodei as Person of the Year",
+   "l": "https://www.thehindu.com/news/international/time-names-anthropic-ceo-dario-amodei-as-person-of-the-year/article71801291.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-10T17:46:44.000Z"
+  },
+  {
+   "t": "Nvidia boss Jensen Huang agrees to $1 salary, forfeits $189 million in stock",
+   "l": "https://www.thehindu.com/news/international/nvidia-boss-jensen-huang-agrees-to-1-salary-forfeits-189-million-in-stock/article71798143.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-10T11:32:47.000Z"
+  },
+  {
+   "t": "Spotify to lay off 400 employees, more cuts possible in 2027",
+   "l": "https://www.thehindu.com/sci-tech/technology/spotify-to-lay-off-400-employees-more-cuts-possible-in-2027/article71798826.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-10T08:39:32.000Z"
+  },
+  {
+   "t": "Microsoft, DataOne, Nebuis sued by New Jersey residents over data centre noise",
+   "l": "https://www.thehindu.com/sci-tech/technology/microsoft-dataone-nebuis-sued-by-new-jersey-residents-over-data-centre-noise/article71798734.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-10T07:12:37.000Z"
+  },
+  {
+   "t": "Decoding the kitchen with data: How an IIIT-Delhi scientist is teaching AI to decode Indian flavours and invent healthier recipes",
+   "l": "https://www.thehindu.com/life-and-style/decoding-the-kitchen-with-data-how-an-iiit-delhi-scientist-is-teaching-ai-to-decode-indian-flavours-and-invent-healthier-recipes/article71794163.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-10T07:10:55.000Z"
   },
   {
    "t": "जगातील सर्वात वेगवान ट्रेन नागरिकांच्या सेवेत दाखल होणार, ताशी वेग किती असणार? कुठे सुरु होणार?",
