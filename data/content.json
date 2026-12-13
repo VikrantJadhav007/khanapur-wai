@@ -1601,6 +1601,58 @@
    "phone": "917219092370"
   },
   {
+   "icon": "📸",
+   "image": "images/ads/amol-photo-studio.jpg",
+   "full": "images/ads/amol-photo-studio-full.jpg",
+   "name": {
+    "mr": "अमोल फोटो स्टुडिओ, खानापूर",
+    "en": "Amol Photo Studio, Khanapur"
+   },
+   "owner": {
+    "mr": "श्री. अमोल जाधव",
+    "en": "Shri Amol Jadhav"
+   },
+   "text": {
+    "mr": "तुमचे खास क्षण कॅमेऱ्यात टिपण्यासाठी — HD फोटो, HD व्हिडिओ, कार्यक्रमाचे YouTube Live, अल्बम व फोटो फ्रेम्स. अर्जंट फोटो मिळतील; मोबाईलमधील फोटोवरूनही अर्जंट फोटो मिळतील.",
+    "en": "Capture your special moments — HD photos, HD video, YouTube Live of your event, albums and photo frames. Urgent photos available, even from the photos on your mobile."
+   },
+   "services": [
+    {
+     "mr": "अर्जंट फोटो",
+     "en": "Urgent photos"
+    },
+    {
+     "mr": "मोबाईल फोटोवरून प्रिंट",
+     "en": "Prints from mobile photos"
+    },
+    {
+     "mr": "HD फोटो",
+     "en": "HD photos"
+    },
+    {
+     "mr": "HD व्हिडिओ",
+     "en": "HD video"
+    },
+    {
+     "mr": "YouTube Live",
+     "en": "YouTube Live"
+    },
+    {
+     "mr": "अल्बम",
+     "en": "Albums"
+    },
+    {
+     "mr": "फोटो फ्रेम्स",
+     "en": "Photo frames"
+    }
+   ],
+   "address": {
+    "mr": "खानापूर, ता. वाई, जि. सातारा",
+    "en": "Khanapur, Tal. Wai, Dist. Satara"
+   },
+   "phone": "919764040850"
+  },
+  {
    "icon": "🏪",
    "name": {
     "mr": "श्री किराणा स्टोअर्स",
