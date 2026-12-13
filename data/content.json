@@ -1,9 +1,23 @@
 {
  "_meta": {
-  "updated": "2026-12-12T15:52:11.033Z",
+  "updated": "2026-12-13T06:58:33.089Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
+  {
+   "date": "2026-12-13",
+   "tag": "achievement",
+   "title": {
+    "mr": "खानापूर क्रिकेट क्लब चे सोळशी टूर्नामेंट मध्ये यश",
+    "en": "Khanapur Cricket Club's success in the Solshi tournament"
+   },
+   "desc": {
+    "mr": "सोळशी येथे झालेल्या क्रिकेट स्पर्धेत आपल्या खानापूर क्रिकेट क्लबने चुरशीच्या लढतींमध्ये उत्कृष्ट खेळ करत चौथा क्रमांक पटकावला. 🏆 गावाचे नाव उंचावणाऱ्या सर्व खेळाडूंचे, कर्णधाराचे व सहकार्य करणाऱ्या सर्वांचे समस्त ग्रामस्थांतर्फे हार्दिक अभिनंदन! पुढील स्पर्धांसाठी खूप खूप शुभेच्छा! 💐",
+    "en": "Our Khanapur Cricket Club played superbly in a closely fought tournament at Solshi and secured 4th place. 🏆 Heartiest congratulations from all villagers to the players, the captain and everyone who supported the team for making our village proud! Best wishes for the upcoming tournaments! 💐"
+   },
+   "image": "images/uploads/2026-12-13-ny970a.jpg",
+   "highlight": true
+  },
   {
    "date": "2026-12-07",
    "tag": "achievement",
