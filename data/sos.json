@@ -1,18 +1,16 @@
 {
- "id": "sos-mxlq94oj",
- "active": false,
- "type": "animal",
+ "id": "sos-mxlwcs6j",
+ "active": true,
+ "type": "theft",
  "label": {
-  "icon": "🐆",
-  "mr": "बिबट्या / वन्य प्राणी",
-  "en": "Leopard / wild animal"
+  "icon": "🚓",
+  "mr": "चोरी / संशयित व्यक्ती",
+  "en": "Theft / suspicious person"
  },
- "text": "Bibtya vanya prani...Khanapur awarat disala ahe",
- "place": "D mart javalil dongar",
+ "text": "test Alert - Chori / Sanshayit vyakti",
+ "place": "Near Dhumal wadi",
  "phone": "919970541908",
- "ts": 1797159455100,
- "until": 1797180912883,
- "by": "VikrantJadhav007",
- "startTs": 1797159312883,
- "note": "सर्व सुरक्षित आहेत. सहकार्याबद्दल धन्यवाद 🙏"
+ "ts": 1797169561003,
+ "until": 1797191161003,
+ "by": "VikrantJadhav007"
 }
