@@ -1,5 +1,16 @@
 {
- "id": "none",
- "active": false,
- "ts": 0
+ "id": "sos-mxlp1whm",
+ "active": true,
+ "type": "theft",
+ "label": {
+  "icon": "🚓",
+  "mr": "चोरी / संशयित व्यक्ती",
+  "en": "Theft / suspicious person"
+ },
+ "text": "sashayit vyakti firtana disat ahe...Khalchi aali Khanapur madhe",
+ "place": "Khalchi aali",
+ "phone": "919970541908",
+ "ts": 1797157296058,
+ "until": 1797178896058,
+ "by": "VikrantJadhav007"
 }
