@@ -1093,7 +1093,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       </div>
       <div class="fund-qr reveal">
         <h3>📲 ${t("fund_scan")}</h3>
-        <button class="qr-img" id="fundQr" aria-label="QR"><img src="${esc(F.qr)}" alt="UPI QR — ${esc(F.upi)}"></button>
+        <button class="qr-img" id="fundQr" aria-label="QR"><img src="${esc(F.qr)}" alt="UPI QR — ${esc(F.upi)}" loading="lazy"></button>
         <div class="qr-meta">
           <div><small>${t("fund_payee")}</small><b>${esc(L(F.payee))}</b></div>
           <div><small>${t("fund_upi")}</small><b class="upi-id">${esc(F.upi)}</b></div>
@@ -1340,6 +1340,12 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   if (isMobile && (isIOS || isInApp)) setTimeout(showInstallBar, 6000);
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    // The site opens from the phone's saved copy (sw.js). When a newer version has finished
+    // downloading in the background, switch to it the next time the visitor comes back to the
+    // tab or app, so nothing jumps while they are reading.
+    let hadSW = !!navigator.serviceWorker.controller, newVersion = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadSW) newVersion = true; hadSW = true; });
+    document.addEventListener("visibilitychange", () => { if (newVersion && document.visibilityState === "visible") location.reload(); });
   }
 
   /* ---------------- SOS emergency alerts ----------------
@@ -1567,13 +1573,18 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       else { for (const key of Object.keys(target)) delete target[key]; Object.assign(target, src); }
     }
   }
+  /* The download starts in index.html's <head>. The last good copy is kept on the phone, so on a
+     weak signal the page shows that straight away and redraws once the fresh one arrives. */
+  const CONTENT_SAVED = "content-saved";
   async function loadContent() {
-    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000);
-    try {
-      const r = await fetch("data/content.json?t=" + Date.now(), { cache: "no-store", signal: ctl.signal });
-      if (r.ok) applyContent(await r.json());
-    } catch { /* offline or missing: keep the defaults from data.js */ }
-    finally { clearTimeout(timer); }
+    const req = window.CONTENT_REQ ||
+      fetch("data/content.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : null).catch(() => null);
+    let saved = null; try { saved = localStorage.getItem(CONTENT_SAVED); } catch {}
+    const use = (txt) => { try { applyContent(JSON.parse(txt)); } catch { return false; } try { localStorage.setItem(CONTENT_SAVED, txt); } catch {} return true; };
+    const fresh = await Promise.race([req, new Promise(r => setTimeout(() => r(undefined), saved ? 1500 : 5000))]);
+    if (fresh && use(fresh)) return;
+    if (saved) { try { applyContent(JSON.parse(saved)); } catch { saved = null; } }   // offline or slow: last visit's copy
+    if (fresh === undefined) req.then(txt => { if (txt && txt !== saved && use(txt)) applyLang(); });  // still coming: redraw when it lands
   }
 
   /* ---------------- Boot ---------------- */

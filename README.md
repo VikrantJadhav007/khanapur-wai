@@ -48,6 +48,7 @@ The token stays only in that browser (untick "remember" on shared phones and log
 - Emergency numbers (tap to call), Gram Panchayat contacts, map
 - Site search (press `/`), dark mode, font-size controls, mobile bottom nav
 - Installable as a phone app (PWA) that works offline
+- Opens instantly on repeat visits, even on a weak signal: `sw.js` serves the page, code and photos from the phone, and the last content is kept on the phone until the fresh copy arrives. **Bump `CACHE` in `sw.js` on every deploy that changes `index.html`, `css/`, `js/` or `images/`**, or phones keep the old files. Admin edits (`data/*.json`) need no bump.
 
 ## Live chat for everyone (optional)
 Out of the box, chat messages and poll votes are saved **only on the device that sent them**. To make them shared and live:

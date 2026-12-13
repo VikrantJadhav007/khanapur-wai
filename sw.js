@@ -1,6 +1,8 @@
-﻿/* Service worker: makes the site load offline / on weak mobile networks.
-   Bump CACHE version after editing content so visitors get the update. */
-const CACHE = "village-v41";
+﻿/* Service worker: makes the site open instantly, offline and on weak mobile networks.
+   The page, code, styles and photos come from the saved copy, so BUMP CACHE ON EVERY DEPLOY that
+   changes index.html, css/, js/ or images/ — otherwise phones keep the old files.
+   (Admin edits to data/*.json need no bump: those are always fetched fresh.) */
+const CACHE = "village-v42";
 const ASSETS = [
   "./", "./index.html", "./css/style.css",
   "./js/config.js", "./js/data.js", "./js/app.js",
@@ -9,25 +11,34 @@ const ASSETS = [
 ];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // "no-cache": check each file with the server (cheap when unchanged) so a new version never saves an old copy
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: "no-cache" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
-// Network-first for same-origin files (fresh news), cache fallback when offline.
+const save = (key, res) => { if (res.ok && res.type === "basic") { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)); } return res; };
 self.addEventListener("fetch", e => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  // data/*.json (content, SOS alert) is fetched with ?t=… to skip stale copies: cache each under one key for offline use
-  const key = /\/data\/[^/]+\.json$/.test(url.pathname) ? new Request(url.origin + url.pathname) : e.request;
-  e.respondWith(
-    fetch(e.request).then(res => {
-      const copy = res.clone();
-      if (res.ok) caches.open(CACHE).then(c => c.put(key, copy));
-      return res;
-    }).catch(() => caches.match(key))
-  );
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== "GET" || url.origin !== location.origin) return;
+  // Live data (news & content, SOS alert, market rates) and the admin panel: network first,
+  // saved copy only when offline. data/*.json is fetched with ?t=…, so it is saved under one key.
+  if (/\/data\/[^/]+\.json$/.test(url.pathname)) {
+    const key = new Request(url.origin + url.pathname);
+    e.respondWith(fetch(req).then(res => save(key, res)).catch(() => caches.match(key)));
+    return;
+  }
+  if (/\/(admin\.html|js\/admin\.js|js\/content-keys\.js|css\/admin\.css)$/.test(url.pathname)) {
+    e.respondWith(fetch(req).then(res => save(req, res)).catch(() => caches.match(req)));
+    return;
+  }
+  // Everything else (page, code, styles, photos): answer from this version's saved copy straight
+  // away, so the site opens instantly even on a weak signal; download and save it if not saved yet.
+  // A deploy bumps CACHE, which makes every phone download the new files once.
+  const nav = req.mode === "navigate";
+  e.respondWith(caches.open(CACHE).then(c => c.match(req, { ignoreSearch: nav }))
+    .then(hit => hit || fetch(req).then(res => save(req, res))));
 });
 
 /* ---------- SOS emergency alerts (push from tools/send-sos.js via Firebase Cloud Messaging) ----------

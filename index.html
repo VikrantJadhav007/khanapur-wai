@@ -24,9 +24,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="आपले खानापूर">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <!-- Start downloading the latest content now, alongside the scripts (js/app.js picks it up) -->
+  <script>window.CONTENT_REQ = fetch("data/content.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; });</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+  <!-- Web fonts load without holding up the first paint (phone fonts show until they arrive) -->
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
