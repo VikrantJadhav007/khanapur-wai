@@ -1,6 +1,6 @@
 {
  "id": "sos-mxlpsnah",
- "active": true,
+ "active": false,
  "type": "flood",
  "label": {
   "icon": "🌊",
@@ -10,7 +10,9 @@
  "text": "test alert",
  "place": "test",
  "phone": "919970541908",
- "ts": 1797158543849,
+ "ts": 1797158663596,
  "until": 1797180143849,
- "by": "VikrantJadhav007"
+ "by": "VikrantJadhav007",
+ "startTs": 1797158543849,
+ "note": "सर्व सुरक्षित आहेत. सहकार्याबद्दल धन्यवाद 🙏"
 }
