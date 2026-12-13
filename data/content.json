@@ -192,18 +192,6 @@
    }
   },
   {
-   "date": "2026-12-04",
-   "tag": "sports",
-   "title": {
-    "mr": "क्रिकेट स्पर्धेत गावाच्या संघाला विजेतेपद",
-    "en": "Village Team Wins cricket Tournament"
-   },
-   "desc": {
-    "mr": "तालुकास्तरीय क्रिकेट स्पर्धेत आपल्या गावाच्या संघाने प्रथम क्रमांक पटकावला. सर्व खेळाडूंचे अभिनंदन!",
-    "en": "Our village cricket team won first place in the taluka-level cricket tournament. Congratulations to all players!"
-   }
-  },
-  {
    "date": "2026-12-02",
    "tag": "panchayat",
    "title": {
@@ -687,12 +675,17 @@
     "mr": "गावाचा सक्रिय क्रिकेट संघ जिल्हास्तरीय स्पर्धांमध्ये उत्कृष्ट कामगिरी करत आहे. नवीन खेळाडूंचे स्वागत!",
     "en": "The village's active cricket team performs strongly in district-level tournaments. New players are welcome!"
    },
+   "photo": "images/uploads/2026-12-13-ny970a.jpg",
+   "caption": {
+    "mr": "सोळशी क्रिकेट स्पर्धा २०२६ — चौथा क्रमांक पटकावणारा आपला संघ 🏆",
+    "en": "Our team — 4th place at the Solshi cricket tournament 2026 🏆"
+   },
    "achievements": [
     {
      "year": "2026",
      "text": {
-      "mr": "जिल्हास्तरीय स्पर्धा — उत्कृष्ट कामगिरी",
-      "en": "District-level tournament — strong performance"
+      "mr": "सोळशी क्रिकेट स्पर्धा — चौथा क्रमांक 🏅",
+      "en": "Solshi cricket tournament — 4th place 🏅"
      }
     }
    ],

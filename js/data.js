@@ -253,8 +253,10 @@ const LIFE = {
     name: { mr: "खानापूर क्रिकेट संघ", en: "Khanapur Cricket Team" },  // TODO: team name
     desc: { mr: "गावाचा सक्रिय क्रिकेट संघ जिल्हास्तरीय स्पर्धांमध्ये उत्कृष्ट कामगिरी करत आहे. नवीन खेळाडूंचे स्वागत!",
             en: "The village's active cricket team performs strongly in district-level tournaments. New players are welcome!" },
-    achievements: [              // TODO: add real results, newest first
-      { year: "2026", text: { mr: "जिल्हास्तरीय स्पर्धा — उत्कृष्ट कामगिरी", en: "District-level tournament — strong performance" } }
+    photo: "images/uploads/2026-12-13-ny970a.jpg",
+    caption: { mr: "सोळशी क्रिकेट स्पर्धा २०२६ — चौथा क्रमांक पटकावणारा आपला संघ 🏆", en: "Our team — 4th place at the Solshi cricket tournament 2026 🏆" },
+    achievements: [              // newest first
+      { year: "2026", text: { mr: "सोळशी क्रिकेट स्पर्धा — चौथा क्रमांक 🏅", en: "Solshi cricket tournament — 4th place 🏅" } }
     ],
     phone: ""                    // TODO: captain/contact; empty = admin number
   },

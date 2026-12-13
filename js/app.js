@@ -417,6 +417,7 @@
       <article class="life-card cricket reveal">
         <header><span class="life-icon">🏏</span><div><small>${t("sports")}</small><h3>${esc(L(C.name))}</h3></div></header>
         <div class="life-body">
+          ${C.photo ? `<figure class="life-photo"><img src="${esc(C.photo)}" alt="${esc(L(C.caption) || L(C.name))}" loading="lazy">${L(C.caption) ? `<figcaption>${esc(L(C.caption))}</figcaption>` : ""}</figure>` : ""}
           <p>${esc(L(C.desc))}</p>
           <h4>🏆 ${t("achievements")}</h4>
           <ul class="trophies">${C.achievements.map(a => `<li><b>${esc(digits(a.year))}</b>${esc(L(a.text))}</li>`).join("")}</ul>
@@ -458,6 +459,8 @@
     $("#hpShare").onclick = () => waShare(`🪔 *${t("haripath")}* — ${L(CONFIG.villageName)}\n📿 ${t("every_thu")}\n📅 ${nd.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" })}, ${fmtTime(nd)}\n📍 ${L(H.place)}\n\n🙏 राम कृष्ण हरि 🙏\n🔗 ${siteUrl()}`);
     $("#hpCal").onclick = () => downloadIcs(haripathEvent());
     $("#sainikSalute").onclick = () => waShare(`🇮🇳 *${L(J.name)}*\n🫡 ${lang === "mr" ? "देशासाठी सेवा करणाऱ्या आपल्या गावातील सर्व आजी-माजी सैनिकांना मानाचा सलाम!" : "A proud salute to all serving and retired soldiers of our village!"}\n${t("jai_hind")} 🇮🇳\n🔗 ${siteUrl()}#life`);
+    const cp = $(".life-card.cricket .life-photo img");
+    if (cp) cp.onclick = () => openModal(`<h3>🏏 ${esc(L(C.caption) || L(C.name))}</h3><img src="${esc(C.photo)}" alt="">`);
     $("#cricketCheer").onclick = () => waShare(`🏏 ${L(C.name)} — ${lang === "mr" ? "हार्दिक शुभेच्छा! 🏆 असेच यश मिळवत राहा!" : "Best wishes! 🏆 Keep winning!"}\n🔗 ${siteUrl()}#life`);
   }
 

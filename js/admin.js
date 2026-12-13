@@ -156,6 +156,7 @@
       { key: "LIFE", path: ["school"], title: "🏫 शाळा", f: [F.bi("name", "नाव"), F.strList("standards", "इयत्ता (एका ओळीत एक)"), F.biText("desc", "माहिती"),
         F.list("highlights", "वैशिष्ट्ये", [...iconText, F.bool("star", "ठळक")]), F.phone("phone")] },
       { key: "LIFE", path: ["cricket"], title: "🏏 क्रिकेट संघ", f: [F.bi("name", "नाव"), F.biText("desc", "माहिती"),
+        F.img("photo", "संघाचा फोटो (ऐच्छिक)"), F.bi("caption", "फोटो खालील ओळ"),
         F.list("achievements", "उपलब्धी", [F.text("year", "वर्ष"), F.bi("text", "उपलब्धी", { req: true })]), F.phone("phone")] },
       { key: "LIFE", path: ["navratra"], title: "🔱 काळभैरवनाथ नवरात्र उत्सव मंडळ",
         help: "दरवर्षी: पहिल्या दिवसाची तारीख टाका (९ दिवस आपोआप दिसतात) आणि उभे नवरात्र करणाऱ्या भाविकांची नावे जोडा. मागील वर्षीची नावे काढून टाका.",
