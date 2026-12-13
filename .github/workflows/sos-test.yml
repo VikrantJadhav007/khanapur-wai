@@ -1,0 +1,25 @@
+# "🧪 चाचणी" in Admin → 🚨 SOS: sends a test notification to the admin's own phone only
+# (commits data/sos-test.json). Never alerts the village.
+name: SOS test
+on:
+  push:
+    branches: [main]
+    paths: ["data/sos-test.json"]
+permissions:
+  contents: read
+concurrency: { group: sos-test, cancel-in-progress: true }
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            tools
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/send-sos.js test
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

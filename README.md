@@ -71,6 +71,23 @@ The rates table shows real daily APMC rates for **Wai** and **Satara**. Visitors
 - If `data/mandi.json` is missing, the sample rates in `MANDI` (`js/data.js`) are shown and labelled "नमुना दर".
 - When the site is opened straight from disk (file://), the browser blocks reading the JSON, so you will see the sample rates. Use a web server or the hosted site to see the real ones.
 
+## SOS emergency alerts (🚨 SOS)
+Only logged-in admins can send an SOS. Visitors can only turn alerts on or off for their own phone. Admin → 🚨 SOS:
+- **Send:** pick the type (fire, flood, leopard, missing person…), write what happened and the place, and press **🚨 SOS पाठवा**. This commits `data/sos.json`.
+- **Phones:** `.github/workflows/sos.yml` runs `tools/send-sos.js`, which sends a notification (sound + vibration, stays on screen) to every phone that pressed **🔔 सूचना चालू करा** on the website. It also writes the alert to Firebase `/sos`, so open pages show it at once. It takes about a minute. iPhones get alerts only from the installed app (iOS 16.4+).
+- **Website:** a full-screen red alert with a siren (phones play sound only after a tap, so the siren button pulses until pressed) and a red bar at the top until the alert ends or expires (6 hours by default).
+- **WhatsApp:** websites cannot send WhatsApp messages or start WhatsApp calls by themselves. The admin page gives a one-tap **send to WhatsApp groups** button, and for every person on the SOS contact list a 💬 button (message ready, just press Send) and a 📞 phone-call button.
+- **Contact list:** stored in `data/sos-contacts.json` encrypted with an SOS password (PBKDF2 + AES-256-GCM in the browser). Without the password the file is unreadable, so it is safe in the public repository. If the password is lost, the list cannot be recovered. Add only people who agreed; the website's **📲 WhatsApp SOS यादीत नाव नोंदवा** link lets villagers ask to join.
+- **End:** **✅ SOS बंद करा** sends an "all clear" notification and removes the alert from the website.
+
+One-time setup for phone notifications (free; steps also shown in Admin → 🚨 SOS → ⚙️ SOS सेटअप):
+1. In the Firebase project used for chat, add a **Web app** and paste its `firebaseConfig` into the admin page. Then generate a **Web Push certificate** (Cloud Messaging tab) and paste the key. Both are public by design.
+2. Project settings → Service accounts → **Generate new private key**. Add the whole JSON file as the GitHub repository secret `FIREBASE_SERVICE_ACCOUNT`, then delete the downloaded file. Keep it secret: never commit it or share it.
+3. Paste the updated `tools/firebase-chat-rules.json` into Realtime Database → Rules. `/sos` is read-only for visitors, and phones can register their own notification ID but cannot read anyone else's.
+4. Press **🧪 चाचणी सूचना पाठवा** in the admin page. It sends a test only to that admin's own phone (`data/sos-test.json`, `.github/workflows/sos-test.yml`).
+
+Without step 2 the website alert and WhatsApp tools still work; only the phone notifications are skipped (the workflow logs a warning).
+
 ## Visitor counter
 The 👁️ count in the top bar and footer shows unique visitors. Each browser or phone is counted once, and open pages refresh the number every minute. It uses the free abacus.jasoncameron.dev counter (`visitCounter` in `js/config.js`). Only visits to the live site count; local previews use a separate `visitors-test` counter. The counter resets if the site gets no visits for about 6 months.
 

@@ -51,6 +51,7 @@
 
 <!-- ===== Header / Nav ===== -->
 <header class="header" id="header">
+  <div class="sos-bar" id="sosBar" hidden role="alert"></div>
   <div class="container header-inner">
     <a href="#home" class="brand">
       <img src="images/icon.svg" alt="" class="brand-logo">
@@ -128,6 +129,9 @@
 
 <!-- ===== Water / power notices (shown only when there is a notice) ===== -->
 <section class="container notice-strip" id="noticeStrip" hidden></section>
+
+<!-- ===== SOS alerts: turn on for this phone (only admins can send an SOS) ===== -->
+<section class="container sos-optin" id="sosOptin" hidden></section>
 
 <!-- ===== Quick tiles ===== -->
 <section class="container quick">
@@ -456,6 +460,9 @@
     <div id="modalBody"></div>
   </div>
 </div>
+
+<!-- SOS emergency alert (full screen) -->
+<div class="sos-overlay" id="sosOverlay" hidden role="alertdialog" aria-modal="true" aria-label="SOS"></div>
 
 <div class="toast" id="toast"></div>
 

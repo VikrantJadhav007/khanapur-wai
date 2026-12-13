@@ -1,0 +1,26 @@
+# Sends the SOS alert as a phone notification when an admin presses "🚨 SOS पाठवा" (or ends it)
+# in Admin → 🚨 SOS, which commits data/sos.json. Needs the FIREBASE_SERVICE_ACCOUNT secret.
+name: SOS alert
+on:
+  push:
+    branches: [main]
+    paths: ["data/sos.json"]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency: { group: sos-alert, cancel-in-progress: false }
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            tools
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/send-sos.js
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

@@ -4,6 +4,6 @@ var CONTENT_KEYS = [
   "UPDATES", "TRIBUTES", "JOBS", "AGRI", "SCHEMES", "EDU", "STUDY", "LIBRARY",
   "HISTORY_INTRO", "HISTORY", "FACTS", "LIFE", "BIRTHDAYS", "TALENT", "FUN", "QUIZ",
   "EVENTS", "POLL", "GALLERY", "ADS", "BAZAR", "FUND", "NOTICES", "PANCHAYAT",
-  "EMERGENCY", "LINKS", "STATS", "ABOUT", "CHAT", "TECH"
+  "EMERGENCY", "LINKS", "STATS", "ABOUT", "CHAT", "TECH", "SOS"
 ];
 if (typeof module !== "undefined") module.exports = CONTENT_KEYS;

@@ -1237,12 +1237,13 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu(); renderTech();
     renderHistory(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
+    renderSosOptin(); renderSosBar();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
     $("#fact").textContent = L(FACTS[factIdx % FACTS.length]);
     observeReveal();
   }
-  $$(".lang-switch button").forEach(b => b.onclick = () => { lang = b.dataset.lang; store.set("lang", lang); applyLang(); });
+  $$(".lang-switch button").forEach(b => b.onclick = () => { lang = b.dataset.lang; store.set("lang", lang); applyLang(); refreshSosToken(); });
 
   /* ---------------- Theme & font size ---------------- */
   function setTheme(th) {
@@ -1341,11 +1342,223 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   }
 
+  /* ---------------- SOS emergency alerts ----------------
+     Only admins raise an SOS: Admin → 🚨 SOS commits data/sos.json, and a GitHub Action
+     (tools/send-sos.js) pushes it to every phone that turned alerts on and mirrors it to Firebase /sos.
+     Visitors can only switch alerts on or off for their own phone — nothing here can send one. */
+  const SOS_SEEN = "sos-seen", SOS_TOKEN = "sos-token", SOS_KEY = "sos-key", SOS_REFRESH = "sos-refresh", SOS_LANG = "sos-lang";
+  const FB_SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
+  let sosCur = null, sosChecked = 0, siren = null, fbMsg = null;
+  const sosOn = (s) => !!(s && s.active && (!s.until || s.until > Date.now()));
+  const sosType = (s) => (s && s.label) || SOS_TYPES[s && s.type] || SOS_TYPES.other;
+  const sosPhone = (s) => (s && s.phone) || SOS.phone || CONFIG.adminWhatsApp;
+  const sosTime = (ms) => new Date(ms).toLocaleString(locale(), { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  const sosDb = () => (CHAT.databaseURL || "").trim().replace(/\/+$/, "");
+  const sosPushReady = () => !!(SOS.web && SOS.web.apiKey && SOS.web.projectId && SOS.web.messagingSenderId && SOS.web.appId && SOS.vapidKey && sosDb());
+  const sosSupported = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window && location.protocol.startsWith("http");
+
+  function setSos(s) {
+    if (!s || !s.id) return;
+    if (sosCur && (sosCur.ts || 0) > (s.ts || 0)) return;     // keep the newer of data/sos.json and Firebase
+    const was = sosCur;
+    sosCur = s;
+    renderSosBar();
+    const ov = $("#sosOverlay");
+    if (sosOn(s)) { if (store.get(SOS_SEEN, "") !== s.id || location.hash === "#sos") openSos(); }
+    else {
+      if (!ov.hidden && ov.dataset.id !== "test") closeSos();
+      if (sosOn(was)) toast(t("sos_clear"));
+    }
+  }
+  async function loadSos() {
+    sosChecked = Date.now();
+    const get = (u) => fetch(u, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+    const found = await Promise.all([get("data/sos.json?t=" + Date.now()), sosDb() ? get(`${sosDb()}/sos.json`) : null]);
+    found.filter(x => x && x.id).sort((a, b) => (a.ts || 0) - (b.ts || 0)).forEach(setSos);
+  }
+  function sosShareText(s) {
+    const ty = sosType(s);
+    return `${t("sos_share_head")}\n\n${ty.icon} *${L(ty)}*\n${s.text || ""}${s.place ? `\n📍 ${s.place}` : ""}\n📞 ${t("sos_call")}: +${sosPhone(s)}\n🕐 ${sosTime(s.ts)}\n\n— ${L(CONFIG.villageName)}, ${t("sos_from")}\n🔗 ${siteUrl()}#sos`;
+  }
+  function cleanSosUrl() {
+    const u = new URL(location.href);
+    u.searchParams.delete("sostest");
+    if (u.hash === "#sos") u.hash = "";
+    history.replaceState(null, "", u.pathname + u.search + u.hash);
+  }
+  function openSos(test) {
+    const ov = $("#sosOverlay"), s = test ? null : sosCur;
+    if (!test && !sosOn(s)) return;
+    const id = test ? "test" : s.id;
+    if (!ov.hidden && ov.dataset.id === id) return;
+    const ty = s && sosType(s), ph = sosPhone(s);
+    ov.dataset.id = id;
+    ov.innerHTML = `
+      <div class="sos-panel${test ? " test" : ""}">
+        <div class="sos-beacon" aria-hidden="true">${test ? "🧪" : "🚨"}</div>
+        <small class="sos-kicker">${test ? "SOS • TEST" : `SOS • ${t("sos_alert")}`}</small>
+        ${test ? `<h2>${t("sos_test_title")}</h2><p class="sos-msg">${t("sos_test_msg")}</p>` : `
+        <h2>${esc(ty.icon)} ${esc(L(ty))}</h2>
+        <p class="sos-msg">${esc(s.text || "")}</p>
+        ${s.place ? `<p class="sos-place">📍 ${esc(s.place)}</p>` : ""}
+        <p class="sos-meta">🕐 ${sosTime(s.ts)} • ${t("sos_from")}</p>
+        <div class="sos-actions">
+          <a class="btn sos-call" href="tel:+${esc(ph)}">📞 ${t("sos_call")}</a>
+          <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${esc(ph)}?text=${encodeURIComponent(`🚨 SOS — ${ty.icon} ${L(ty)}\n`)}">🟢 WhatsApp</a>
+          <a class="btn sos-112" href="tel:112">🚓 112</a>
+        </div>`}
+        <div class="sos-actions2">
+          <button class="btn" id="sosSiren" type="button"></button>
+          ${test ? "" : `<button class="btn" id="sosShare" type="button">📢 ${t("sos_share")}</button>`}
+          <button class="btn sos-ok" id="sosOk" type="button">✔️ ${t("sos_ok")}</button>
+        </div>
+      </div>`;
+    ov.hidden = false;
+    document.body.classList.add("sos-open");
+    $("#sosOk").onclick = () => { if (!test) store.set(SOS_SEEN, s.id); closeSos(); cleanSosUrl(); };
+    $("#sosSiren").onclick = () => (siren && siren.ctx.state === "running") ? sirenStop() : sirenStart();
+    if (!test) $("#sosShare").onclick = () => waShare(sosShareText(s));
+    sirenStart();
+    if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([900, 300, 900, 300, 1500]);
+  }
+  function closeSos() {
+    const ov = $("#sosOverlay");
+    ov.hidden = true; ov.dataset.id = "";
+    document.body.classList.remove("sos-open");
+    sirenStop();
+  }
+  /* Siren: a wailing tone made in the browser (no sound file). Phones only allow sound after a tap,
+     so when the page was opened without one the button pulses until it is pressed. */
+  function sirenStart() {
+    if (siren) { siren.ctx.resume().catch(() => {}).then(sirenUI); return sirenUI(); }
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator(), lfo = ctx.createOscillator(), depth = ctx.createGain(), filt = ctx.createBiquadFilter(), vol = ctx.createGain();
+      osc.type = "sawtooth"; osc.frequency.value = 950;
+      lfo.type = "triangle"; lfo.frequency.value = 0.4; depth.gain.value = 420;        // wails between ~530 and ~1370 Hz
+      filt.type = "lowpass"; filt.frequency.value = 2600;
+      vol.gain.value = 0.25;
+      lfo.connect(depth).connect(osc.frequency);
+      osc.connect(filt).connect(vol).connect(ctx.destination);
+      osc.start(); lfo.start();
+      siren = { ctx, timer: setTimeout(sirenStop, 90e3) };
+      ctx.onstatechange = sirenUI;
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    } catch { siren = null; }
+    sirenUI();
+  }
+  function sirenStop() {
+    if (siren) { clearTimeout(siren.timer); siren.ctx.close().catch(() => {}); siren = null; }
+    sirenUI();
+  }
+  function sirenUI() {
+    const b = $("#sosSiren");
+    if (!b) return;
+    const on = !!siren && siren.ctx.state === "running";
+    b.textContent = on ? t("sos_siren_off") : t("sos_siren_on");
+    b.classList.toggle("pulse", !on);
+  }
+  function renderSosBar() {
+    const bar = $("#sosBar"), s = sosCur;
+    if (!sosOn(s)) { bar.hidden = true; return; }
+    const ty = sosType(s);
+    bar.innerHTML = `<span class="sos-dot"></span><b>SOS</b><span class="sos-bar-text">${esc(ty.icon)} ${esc(L(ty))} — ${esc(s.text || "")}</span><span class="sos-bar-btn">${t("sos_view")}</span>`;
+    bar.hidden = false;
+  }
+
+  /* Turning alerts on: browser permission → Firebase Cloud Messaging token → saved (write-only) in Firebase. */
+  async function sosMessaging() {
+    if (fbMsg) return fbMsg;
+    if (!window.firebase || !window.firebase.initializeApp) await loadScript(FB_SDK + "firebase-app-compat.js");
+    if (!window.firebase.messaging) await loadScript(FB_SDK + "firebase-messaging-compat.js");
+    const app = firebase.apps.find(a => a.name === "sos") || firebase.initializeApp(SOS.web, "sos");
+    fbMsg = app.messaging();
+    return fbMsg;
+  }
+  async function sosToken() {
+    await navigator.serviceWorker.register("sw.js");
+    const reg = await navigator.serviceWorker.ready;
+    return (await sosMessaging()).getToken({ vapidKey: SOS.vapidKey, serviceWorkerRegistration: reg });
+  }
+  async function sha32(s) {
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 32);
+  }
+  async function saveSosToken(tok) {
+    if (!tok) throw new Error("no token");
+    const key = await sha32(tok), old = store.get(SOS_KEY, "");
+    const r = await fetch(`${sosDb()}/sosTokens/${key}.json`, { method: "PUT", body: JSON.stringify({ t: tok, ts: { ".sv": "timestamp" }, lang }) });
+    if (!r.ok) throw new Error("database " + r.status);
+    if (old && old !== key) fetch(`${sosDb()}/sosTokens/${old}.json`, { method: "DELETE" }).catch(() => {});
+    store.set(SOS_TOKEN, tok); store.set(SOS_KEY, key); store.set(SOS_REFRESH, Date.now()); store.set(SOS_LANG, lang);
+  }
+  async function enableSos() {
+    const b = $("#sosEnable");
+    if (b) { b.disabled = true; b.textContent = t("sos_enabling"); }
+    try {
+      if (await Notification.requestPermission() !== "granted") { renderSosOptin(); return toast(t("sos_denied")); }
+      await saveSosToken(await sosToken());
+      toast(t("sos_enabled"));
+    } catch (e) { console.warn("SOS alerts:", e); toast(t("sos_fail")); }
+    renderSosOptin();
+  }
+  async function disableSos() {
+    const key = store.get(SOS_KEY, "");
+    if (key) await fetch(`${sosDb()}/sosTokens/${key}.json`, { method: "DELETE" }).catch(() => {});
+    try { await (await sosMessaging()).deleteToken(); } catch {}
+    [SOS_TOKEN, SOS_KEY, SOS_REFRESH].forEach(k => localStorage.removeItem(k));
+    toast(t("sos_turned_off"));
+    renderSosOptin();
+  }
+  function refreshSosToken() {          // tokens can change: re-save weekly, or when the language changes
+    if (!sosPushReady() || !store.get(SOS_TOKEN, "") || !sosSupported() || Notification.permission !== "granted") return;
+    if (Date.now() - store.get(SOS_REFRESH, 0) < 7 * 86400e3 && store.get(SOS_LANG, lang) === lang) return;
+    setTimeout(async () => { try { await saveSosToken(await sosToken()); } catch {} }, 8000);
+  }
+  function renderSosOptin() {
+    const el = $("#sosOptin");
+    const push = sosPushReady();
+    const on = push && store.get(SOS_TOKEN, "") && sosSupported() && Notification.permission === "granted";
+    const join = `<a class="sos-join" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(t("sos_wa_join_msg"))}">${t("sos_wa_join")}</a>`;
+    let action = "";
+    if (!push) action = "";
+    else if (on) action = `<p class="sos-state">${t("sos_on")} <button class="link-btn" id="sosOff" type="button">${t("sos_off_btn")}</button></p>`;
+    else if (isIOS && !isStandalone()) action = `<p class="sos-note">${t("sos_ios")}</p><button class="btn btn-primary btn-sm" id="sosIosInstall" type="button">📲 ${t("install_btn")}</button>`;
+    else if (!sosSupported()) action = `<p class="sos-note">${t("sos_unsupported")}</p>`;
+    else if (Notification.permission === "denied") action = `<p class="sos-note">${t("sos_denied")}</p>`;
+    else action = `<button class="btn sos-enable" id="sosEnable" type="button">${t("sos_enable")}</button>`;
+    el.innerHTML = `<div class="sos-card${on ? " on" : ""}"><span class="sos-ic" aria-hidden="true">🚨</span><div class="sos-card-body">
+      <b>${t("sos_optin_title")}</b>${on ? "" : `<small>${t(push ? "sos_optin_sub" : "sos_optin_sub_wa")}</small>`}${action}${join}</div></div>`;
+    el.hidden = false;
+    if ($("#sosEnable")) $("#sosEnable").onclick = enableSos;
+    if ($("#sosOff")) $("#sosOff").onclick = disableSos;
+    if ($("#sosIosInstall")) $("#sosIosInstall").onclick = installHelp;
+  }
+  function initSos() {
+    $("#sosBar").onclick = () => openSos();
+    if (new URLSearchParams(location.search).has("sostest")) openSos(true);
+    loadSos();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - sosChecked > 60e3) loadSos(); });
+    setInterval(() => { if (!document.hidden && !chat.live) loadSos(); }, 3 * 60e3);
+    setInterval(renderSosBar, 60e3);                     // hides the bar once the alert expires
+    if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", (e) => {
+      const m = e.data || {};
+      if (m.type === "sos-push") { if (m.kind === "test") openSos(true); else loadSos(); }
+      if (m.type === "sos-open") { if (/sostest=1/.test(m.url || "")) openSos(true); else if (sosOn(sosCur)) openSos(); else loadSos(); }
+    });
+    window.addEventListener("hashchange", () => { if (location.hash === "#sos") openSos(); });
+    refreshSosToken();
+  }
+  /* Pages with live chat also get the alert instantly over the same Firebase connection. */
+  function sosLive() {
+    if (chat.live) chat.db.ref("sos").on("value", (snap) => setSos(snap.val()), () => {});
+  }
+
   /* ---------------- Admin content (data/content.json) ----------------
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
   const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, FACTS, LIFE,
-    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH };
+    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {
       const src = data[k];
@@ -1368,10 +1581,11 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   $("#year").textContent = since < yr ? `${since}–${yr}` : yr;
   if ("speechSynthesis" in window) speechSynthesis.getVoices();
   loadContent().finally(() => {
-    chat.init();
+    chat.init().then(sosLive);
     applyLang();
     loadWeather();
     loadMandi(); loadTechNews();
     initVisits();
+    initSos();
   });
 })();

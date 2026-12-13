@@ -101,6 +101,19 @@ const I18N = {
     today_evening: "आज", tomorrow: "उद्या", in_days: "दिवसांनी", at: "वा.",
     remind: "आठवण शेअर करा", weekly_cal: "दर आठवड्याला कॅलेंडरमध्ये",
     invite_bhajan: "भजनासाठी निमंत्रण द्या", hp_enquiry: "हरिपाठ चौकशी / संपर्क", occasions: "प्रसंग",
+    sos_alert: "आपत्कालीन सूचना", sos_from: "ग्रामपंचायत / Admin कडून", sos_call: "संपर्क करा", sos_share: "इतरांना कळवा", sos_ok: "समजले",
+    sos_siren_on: "🔊 सायरन ऐका", sos_siren_off: "🔇 सायरन बंद", sos_view: "पहा", sos_until: "पर्यंत",
+    sos_test_title: "चाचणी यशस्वी!", sos_test_msg: "SOS सूचना या फोनवर व्यवस्थित येत आहेत. घाबरू नका — ही फक्त चाचणी होती.",
+    sos_clear: "✅ धोका टळला — SOS सूचना बंद झाली", sos_optin_title: "गावाची SOS आपत्कालीन सूचना",
+    sos_optin_sub: "आग, पूर, बिबट्या, अपघात, हरवलेली व्यक्ती अशा संकटात ग्रामपंचायत / Admin कडून तात्काळ सूचना — थेट तुमच्या फोनवर, आवाजासह. SOS फक्त Admin च पाठवू शकतात.",
+    sos_optin_sub_wa: "आग, पूर, बिबट्या, अपघात, हरवलेली व्यक्ती अशा संकटात ग्रामपंचायत / Admin कडून WhatsApp वर तात्काळ सूचना हवी असल्यास खालील बटणाने नाव नोंदवा.",
+    sos_enable: "🔔 सूचना चालू करा", sos_on: "✅ SOS सूचना या फोनवर चालू आहेत", sos_off_btn: "बंद करा",
+    sos_wa_join: "📲 WhatsApp SOS यादीत नाव नोंदवा", sos_wa_join_msg: "🚨 गावाच्या SOS WhatsApp यादीत माझा नंबर जोडा.\n👤 नाव: \n🏠 वस्ती / गल्ली: ",
+    sos_denied: "सूचना ब्लॉक आहेत. ब्राउझरमध्ये 🔒 → Notifications → Allow करा आणि पुन्हा प्रयत्न करा.",
+    sos_unsupported: "या ब्राउझरमध्ये सूचना चालू करता येत नाहीत — वेबसाइट Chrome मध्ये उघडा.",
+    sos_ios: "iPhone वर सूचना फक्त इंस्टॉल केलेल्या ॲपमध्ये मिळतात — आधी 📲 ॲप इंस्टॉल करा, मग ॲपमधून सूचना चालू करा.",
+    sos_enabling: "⏳ चालू करत आहे…", sos_enabled: "✅ SOS सूचना चालू झाल्या", sos_fail: "सूचना चालू झाल्या नाहीत — इंटरनेट तपासून पुन्हा प्रयत्न करा.",
+    sos_turned_off: "SOS सूचना बंद केल्या", sos_share_head: "🚨 *SOS — आपत्कालीन सूचना* 🚨",
     school: "शाळा", standards: "इयत्ता", std: "इ.", enquire: "प्रवेश चौकशी",
     sports: "क्रीडा", achievements: "कामगिरी", join_team: "संघात सामील व्हा", cheer: "शुभेच्छा द्या",
     nv_tag: "भक्ती • नवरात्र उत्सव", nv_jai: "जय काळभैरवनाथ!", nv_what: "उभे नवरात्र म्हणजे काय?", nv_devotees: "उभे नवरात्र करणारे भाविक",
@@ -202,6 +215,19 @@ const I18N = {
     today_evening: "Today", tomorrow: "Tomorrow", in_days: "days away", at: "",
     remind: "Share reminder", weekly_cal: "Add weekly to calendar",
     invite_bhajan: "Invite for Bhajan", hp_enquiry: "Haripath enquiry / contact", occasions: "Occasions",
+    sos_alert: "Emergency alert", sos_from: "from Gram Panchayat / Admin", sos_call: "Call", sos_share: "Alert others", sos_ok: "Got it",
+    sos_siren_on: "🔊 Play siren", sos_siren_off: "🔇 Stop siren", sos_view: "View", sos_until: "until",
+    sos_test_title: "Test successful!", sos_test_msg: "SOS alerts reach this phone correctly. Don't worry — this was only a test.",
+    sos_clear: "✅ All clear — the SOS alert has ended", sos_optin_title: "Village SOS emergency alerts",
+    sos_optin_sub: "Fire, flood, leopard, accident, missing person — instant alerts from the Gram Panchayat / Admin, straight to your phone with sound. Only admins can send an SOS.",
+    sos_optin_sub_wa: "Fire, flood, leopard, accident, missing person — to get instant WhatsApp alerts from the Gram Panchayat / Admin, add your name with the button below.",
+    sos_enable: "🔔 Turn on alerts", sos_on: "✅ SOS alerts are on for this phone", sos_off_btn: "Turn off",
+    sos_wa_join: "📲 Join the WhatsApp SOS list", sos_wa_join_msg: "🚨 Please add my number to the village SOS WhatsApp list.\n👤 Name: \n🏠 Area: ",
+    sos_denied: "Notifications are blocked. Tap 🔒 → Notifications → Allow in your browser and try again.",
+    sos_unsupported: "This browser can't show alerts — open the website in Chrome.",
+    sos_ios: "On iPhone, alerts work only in the installed app — install the app (📲) first, then turn alerts on from it.",
+    sos_enabling: "⏳ Turning on…", sos_enabled: "✅ SOS alerts turned on", sos_fail: "Couldn't turn on alerts — check the internet and try again.",
+    sos_turned_off: "SOS alerts turned off", sos_share_head: "🚨 *SOS — Emergency alert* 🚨",
     school: "School", standards: "Standards", std: "Std.", enquire: "Admission enquiry",
     sports: "Sports", achievements: "Achievements", join_team: "Join the team", cheer: "Send wishes",
     nv_tag: "Bhakti • Navratra Festival", nv_jai: "Jai Kalbhairavnath!", nv_what: "What is Ubhe Navratra?", nv_devotees: "Devotees observing Ubhe Navratra",
@@ -427,6 +453,28 @@ const QUIZ = [
    with the rules from tools/firebase-chat-rules.json. Messages are kept for 24 hours.
    hidden: message ids the admin has hidden. */
 const CHAT = { databaseURL: "", hidden: [] };
+
+/* ---------- SOS emergency alerts ----------
+   Only admins send an SOS (Admin → 🚨 SOS). These are the one-time push settings
+   (filled in the Admin panel); the alert itself lives in data/sos.json. */
+const SOS = {
+  phone: "",       // contact number shown on the alert; empty = admin number
+  hours: 6,        // an alert stays up this long unless an admin ends it sooner
+  web: null,       // Firebase web app config { apiKey, projectId, messagingSenderId, appId } — public by design
+  vapidKey: ""     // Firebase Cloud Messaging → Web Push certificate (public key)
+};
+const SOS_TYPES = {
+  fire:     { icon: "🔥", mr: "आग लागली", en: "Fire" },
+  flood:    { icon: "🌊", mr: "पूर / अतिवृष्टी", en: "Flood / heavy rain" },
+  medical:  { icon: "🚑", mr: "वैद्यकीय मदत हवी", en: "Medical emergency" },
+  blood:    { icon: "🩸", mr: "रक्ताची तातडीची गरज", en: "Blood needed urgently" },
+  accident: { icon: "🚗", mr: "अपघात", en: "Accident" },
+  missing:  { icon: "🧒", mr: "हरवलेली व्यक्ती", en: "Missing person" },
+  animal:   { icon: "🐆", mr: "बिबट्या / वन्य प्राणी", en: "Leopard / wild animal" },
+  theft:    { icon: "🚓", mr: "चोरी / संशयित व्यक्ती", en: "Theft / suspicious person" },
+  hazard:   { icon: "⚡", mr: "वीज / गॅस धोका", en: "Electric / gas hazard" },
+  other:    { icon: "⚠️", mr: "इतर आपत्कालीन", en: "Other emergency" }
+};
 
 /* ---------- Technology (तंत्रज्ञान) ----------
    Live headlines come from data/tech-news.json (tools/update-tech.js, GitHub Action 4 times a day).

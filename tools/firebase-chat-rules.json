@@ -19,6 +19,18 @@
       "$poll": {
         "$option": { ".write": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1" }
       }
+    },
+    "sos": { ".read": true },
+    "sosTest": { ".read": true },
+    "sosTokens": {
+      "$id": {
+        ".write": "$id.matches(/^[a-f0-9]{32}$/)",
+        ".validate": "newData.hasChildren(['t', 'ts'])",
+        "t": { ".validate": "newData.isString() && newData.val().length >= 20 && newData.val().length <= 500" },
+        "ts": { ".validate": "newData.val() === now" },
+        "lang": { ".validate": "newData.val() === 'mr' || newData.val() === 'en'" },
+        "$other": { ".validate": false }
+      }
     }
   }
 }

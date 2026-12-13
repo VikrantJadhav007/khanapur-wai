@@ -17,7 +17,7 @@
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
   const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, FACTS, LIFE,
-    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH };
+    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
   const pending = new Map();   // image path -> base64 JPEG, uploaded on the next save
@@ -78,6 +78,10 @@
   /* ---------------- tabs & sections ---------------- */
   const TABS = [
     { id: "home", icon: "🏠", name: "आज", help: "रोजची कामे एका क्लिकवर: बातमी, वीज/पाणी सूचना, श्रद्धांजली, बाजार जाहिरात, वाढदिवस, देणगी नोंद." },
+    { id: "sos", icon: "🚨", name: "SOS", help: "आपत्कालीन प्रसंगी (आग, पूर, बिबट्या, अपघात, हरवलेली व्यक्ती…) सर्व गावकऱ्यांना तात्काळ सूचना: फोनवर आवाजासह नोटिफिकेशन, वेबसाइटवर लाल पडदा व सायरन, आणि WhatsApp ग्रुप / यादीतील प्रत्येकाला संदेश व कॉल. SOS फक्त Admin च पाठवू शकतात.", sections: [
+      { key: "SOS", title: "⚙️ SOS सेटअप", extra: sosSetup,
+        f: [F.phone("phone", "SOS सूचनेवरील संपर्क नंबर (रिकामे = Admin नंबर)"), F.num("hours", "SOS किती तास दिसेल (रिकामे = ६ तास)")] }
+    ] },
     { id: "news", icon: "📰", name: "बातम्या", help: "गावातील ताज्या बातम्या (फोटोसह), मुख्य बातमी ठळक करणे, गुणवंत विद्यार्थी यादी, श्रद्धांजली (३० दिवस दिसते).", sections: [
       { key: "UPDATES", title: "गावातील बातम्या", addTop: true, sum: (x) => `${x.date || ""} • ${txt(x.title)}`,
         add: () => ({ date: today(), tag: "panchayat", title: bi(), desc: bi() }),
@@ -424,6 +428,7 @@
     const main = $("#main"); secEls.clear();
     main.replaceChildren(h("div", { class: "tab-help" }, h("b", {}, `${tb.icon} ${tb.name}: `), tb.help));
     if (id === "home") { main.append(dashboard()); }
+    if (id === "sos") { main.append(sosPanel()); }
     for (const sec of tb.sections || []) main.append(sectionEl(sec));
     window.scrollTo({ top: 0 });
     if (then) then();
@@ -469,6 +474,7 @@
     const q = (icon, label, fn) => h("button", { type: "button", class: "quick", onclick: fn }, h("span", { class: "qi" }, icon), label);
     return h("div", {},
       h("div", { class: "quick-grid" },
+        q("🚨", "SOS आपत्कालीन सूचना", () => showTab("sos")),
         q("📰", "नवीन बातमी", () => goAdd("news", "UPDATES")),
         q("⚡", "वीज / पाणी सूचना", () => goAdd("notices", "NOTICES", ["alerts"])),
         q("🙏", "श्रद्धांजली", () => goAdd("news", "TRIBUTES")),
@@ -570,6 +576,352 @@
           h("li", {}, "'🔄 संदेश दाखवा / कनेक्शन तपासा' दाबा → ✅ दिसल्यावर '💾 जतन करा'. झाले! वेबसाइटवर '🟢 लाइव्ह गप्पा' दिसेल.")),
         h("p", { class: "muted" }, "Rules मुळे: कोणीही संदेश बदलू/पुसू शकत नाही, नाव ३० व संदेश ५०० अक्षरांपर्यंत, आणि २४ तासांपेक्षा जुने संदेश आपोआप काढले जातात. Firebase चा मोफत प्लॅन गावासाठी पुरेसा आहे.")));
     if (base()) setTimeout(loadMsgs, 0);
+    return out;
+  }
+
+  /* ---------------- 🚨 SOS ----------------
+     "SOS पाठवा" commits data/sos.json straight away (not via the save bar). A GitHub Action
+     (.github/workflows/sos.yml → tools/send-sos.js) then notifies every phone that turned alerts on.
+     The WhatsApp contact list is stored encrypted (data/sos-contacts.json, AES-GCM with a key from the
+     SOS password) and is decrypted only in this page's memory. */
+  const SOS_FILE = "data/sos.json", SOS_TEST_FILE = "data/sos-test.json", SOS_CONTACTS_FILE = "data/sos-contacts.json";
+  const sosMem = { live: undefined, file: undefined, pass: "", list: null, dirty: false, draft: { type: "", text: "", place: "" } };
+  const sosDbUrl = () => (state.CHAT?.databaseURL || "").trim().replace(/\/+$/, "");
+  const sosLabel = (type) => { const x = SOS_TYPES[type] || SOS_TYPES.other; return { icon: x.icon, mr: x.mr, en: x.en }; };
+  const sosPhoneOf = (s) => (s && s.phone) || state.SOS.phone || CONFIG.adminWhatsApp;
+  const sosIsOn = (s) => !!(s && s.active && (!s.until || s.until > Date.now()));
+  const sosPushSet = () => !!(state.SOS.web && state.SOS.web.apiKey && state.SOS.vapidKey);
+  const fmtWhen = (ms) => new Date(ms).toLocaleString("mr-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  const siteBase = () => location.origin + location.pathname.replace(/admin\.html$/, "");
+
+  async function readRepoJson(path) {
+    if (DEMO) { const r = await fetch(`${path}?t=${Date.now()}`, { cache: "no-store" }); return r.ok ? r.json() : null; }
+    try {
+      const f = await gh(`/contents/${path}?ref=${REPO.branch}`);
+      return JSON.parse(f.content ? b64ToText(f.content) : b64ToText((await gh(`/git/blobs/${f.sha}`)).content));
+    } catch (e) { if (e.status === 404) return null; throw e; }
+  }
+  async function writeRepoJson(path, obj, message) {
+    if (DEMO) throw Object.assign(new Error("demo"), { demo: true });
+    return commitFiles([{ path, content: JSON.stringify(obj, null, 1) + "\n", encoding: "utf-8" }], message);
+  }
+  function sosErr(e) {
+    console.error(e);
+    alert(e.demo ? "डेमो मोड — येथून पाठवता / जतन करता येत नाही."
+      : e.status === 401 ? "लॉगिन टोकन चुकीचे / कालबाह्य आहे. पुन्हा लॉगिन करा."
+      : e.status === 403 || e.status === 404 ? "या टोकनला लिहिण्याची परवानगी नाही (Contents: Read and write हवे)."
+      : `झाले नाही: ${e.detail || e.message} — इंटरनेट तपासून पुन्हा प्रयत्न करा.`);
+  }
+  /* Polls Firebase until the GitHub Action reports back (it writes /sos or /sosTest). */
+  function sosWatch(path, done, el, txt) {
+    const base = sosDbUrl();
+    if (!base) { el.textContent = txt.noDb; return; }
+    const t0 = Date.now();
+    el.textContent = txt.wait;
+    const tick = async () => {
+      if (!el.isConnected) return;
+      try {
+        const r = await fetch(`${base}/${path}.json?t=${Date.now()}`, { cache: "no-store" });
+        const res = r.ok ? done(await r.json() || {}) : null;
+        if (res) { el.textContent = res; return; }
+      } catch {}
+      if (Date.now() - t0 > 180e3) return el.replaceChildren(txt.timeout, " ",
+        h("a", { href: `https://github.com/${REPO.owner}/${REPO.name}/actions`, target: "_blank", rel: "noopener" }, "GitHub Actions पहा"));
+      setTimeout(tick, 5000);
+    };
+    tick();
+  }
+
+  function sosPanel() {
+    const wrap = h("div", { class: "sos-admin" }, h("p", { class: "muted center" }, "⏳ SOS स्थिती आणत आहे…"));
+    const draw = () => wrap.replaceChildren(sosStatusCard(draw), sosSendCard(draw), sosWhatsAppCard(), sosContactsCard(draw), sosTestCard());
+    // always re-read: another admin may have sent or ended an SOS meanwhile
+    readRepoJson(SOS_FILE).then(s => { sosMem.live = s; }, () => { if (sosMem.live === undefined) sosMem.live = null; }).then(draw);
+    return wrap;
+  }
+  function sosStatusCard(draw) {
+    const s = sosMem.live;
+    if (!sosIsOn(s)) {
+      const lb = s && (s.label || sosLabel(s.type));
+      return h("div", { class: "card sos-st ok" }, h("h2", {}, "🟢 सध्या कोणतीही SOS सूचना चालू नाही"),
+        s && s.id && s.ts ? h("p", { class: "muted" }, `शेवटची SOS: ${lb.icon} ${lb.mr} — ${fmtWhen(s.startTs || s.ts)}${s.active ? " (वेळ संपली)" : " • बंद केली"}`) : null);
+    }
+    const lb = s.label || sosLabel(s.type);
+    const delivery = h("p", { class: "sos-delivery" });
+    if (sosPushSet()) sosWatch("sos", v => v.id === s.id && v.active && v.sent ? `📱 ${v.n || 0} फोनवर सूचना पोहोचवली ✅` : null, delivery,
+      { wait: "📡 फोनवर सूचना पाठवत आहे… (साधारण १ मिनिट)", timeout: "⚠️ फोनवर पाठवल्याची नोंद मिळाली नाही — खालील ⚙️ सेटअप तपासा.", noDb: "" });
+    else delivery.textContent = "ℹ️ फोन सूचना (push) सेटअप बाकी आहे — सध्या वेबसाइटवर लाल सूचना दिसेल; खालून WhatsApp वर कळवा.";
+    return h("div", { class: "card sos-st on" },
+      h("h2", {}, "🔴 SOS चालू आहे"),
+      h("p", { class: "sos-st-type" }, `${lb.icon} ${lb.mr}`),
+      h("p", { class: "sos-st-text" }, s.text), s.place ? h("p", {}, `📍 ${s.place}`) : null,
+      h("p", { class: "muted" }, `🕐 ${fmtWhen(s.ts)} पासून • ${fmtWhen(s.until)} पर्यंत आपोआप दिसेल`),
+      delivery,
+      h("button", { type: "button", class: "btn sos-clear", onclick: () => sosClear(draw) }, "✅ SOS बंद करा — धोका टळला"));
+  }
+  function sosSendCard(draw) {
+    const d = sosMem.draft;
+    const types = h("div", { class: "sos-types" }, Object.entries(SOS_TYPES).map(([k, x]) =>
+      h("button", { type: "button", class: "sos-type" + (d.type === k ? " on" : ""), onclick: (e) => {
+        d.type = k; types.querySelectorAll(".sos-type").forEach(b => b.classList.toggle("on", b === e.currentTarget));
+      } }, h("span", {}, x.icon), x.mr)));
+    const text = h("textarea", { class: "inp", rows: 3, maxLength: 300, value: d.text, oninput: (e) => { d.text = e.target.value; },
+      placeholder: "काय झाले? कोणती मदत हवी? (उदा. पाटील वस्तीजवळ उसाला आग — पाणी व माणसांची गरज)" });
+    const place = h("input", { class: "inp", maxLength: 80, value: d.place, oninput: (e) => { d.place = e.target.value; }, placeholder: "उदा. मारुती मंदिराजवळ" });
+    const btn = h("button", { type: "button", class: "btn sos-send", onclick: () => sosSend(draw, btn) }, sosIsOn(sosMem.live) ? "🚨 नवीन SOS पाठवा (आधीची बदलेल)" : "🚨 SOS पाठवा");
+    return h("div", { class: "card sos-form" }, h("h2", {}, "🚨 नवीन SOS सूचना"),
+      h("p", { class: "muted" }, "१) प्रकार निवडा  २) थोडक्यात माहिती लिहा  ३) लाल बटण दाबा. सूचना फोनवर आवाजासह आणि वेबसाइटवर लाल पडदा व सायरनसह दिसेल."),
+      types, h("label", { class: "lbl" }, "माहिती *"), text, h("label", { class: "lbl" }, "ठिकाण"), place,
+      h("p", { class: "muted" }, `📞 सूचनेवरील संपर्क नंबर: +${sosPhoneOf(null)} (खालील ⚙️ सेटअपमध्ये बदलता येतो)`), btn);
+  }
+  async function sosSend(draw, btn) {
+    const d = sosMem.draft, text = d.text.trim(), place = d.place.trim();
+    if (!d.type) return toast("आधी SOS चा प्रकार निवडा", true);
+    if (!text) return toast("माहिती लिहा", true);
+    const lb = sosLabel(d.type);
+    if (!confirm(`🚨 खात्री आहे?\n\n${lb.icon} ${lb.mr}\n${text}${place ? `\n📍 ${place}` : ""}\n\nही आपत्कालीन सूचना सर्व गावकऱ्यांच्या फोनवर आवाजासह जाईल.`)) return;
+    const now = Date.now(), hours = Number(state.SOS.hours) > 0 ? Number(state.SOS.hours) : 6;
+    const s = { id: `sos-${now.toString(36)}`, active: true, type: d.type, label: lb, text, place, phone: sosPhoneOf(null), ts: now, until: now + hours * 3600e3, by: user || "admin" };
+    btn.disabled = true; btn.textContent = "⏳ पाठवत आहे…";
+    try {
+      await writeRepoJson(SOS_FILE, s, `SOS: ${lb.en} — ${text.slice(0, 60)}`);
+      sosMem.live = s; sosMem.draft = { type: "", text: "", place: "" };
+      toast("✅ SOS पाठवली! आता खालून WhatsApp वर कळवा.");
+      draw();
+      setTimeout(() => $(".sos-wa")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+    } catch (e) { sosErr(e); btn.disabled = false; btn.textContent = "🚨 SOS पाठवा"; }
+  }
+  async function sosClear(draw) {
+    const s = sosMem.live;
+    const note = prompt("धोका टळला — गावकऱ्यांसाठी छोटा संदेश (ऐच्छिक):", "सर्व सुरक्षित आहेत. सहकार्याबद्दल धन्यवाद 🙏");
+    if (note === null) return;
+    const c = { ...s, active: false, startTs: s.ts, ts: Date.now(), note: note.trim(), by: user || "admin" };
+    try {
+      await writeRepoJson(SOS_FILE, c, `SOS ended: ${(s.label && s.label.en) || s.type}`);
+      sosMem.live = c;
+      toast("✅ SOS बंद केली — सर्वांना 'धोका टळला' सूचना जाईल");
+      draw();
+    } catch (e) { sosErr(e); }
+  }
+  function sosMsg(s) {
+    const lb = s.label || sosLabel(s.type), v = CONFIG.villageName.mr;
+    if (!s.active) return `✅ *धोका टळला — SOS बंद*\n\n${lb.icon} ${lb.mr}: ${s.text}\n\n${s.note || "सर्व सुरक्षित आहेत. सहकार्याबद्दल धन्यवाद 🙏"}\n\n— ${v} ग्रामपंचायत / Admin`;
+    return `🚨 *SOS — आपत्कालीन सूचना* 🚨\n\n${lb.icon} *${lb.mr}*\n${s.text}${s.place ? `\n📍 ${s.place}` : ""}\n📞 संपर्क: +${sosPhoneOf(s)}\n🕐 ${fmtWhen(s.ts)}\n\nकृपया तात्काळ मदतीला या / काळजी घ्या आणि हा संदेश इतरांना पाठवा.\n— ${v} ग्रामपंचायत / Admin\n🔗 ${siteBase()}#sos`;
+  }
+  function sosWhatsAppCard() {
+    const s = sosMem.live;
+    const recent = s && (sosIsOn(s) || (!s.active && Date.now() - s.ts < 24 * 3600e3));
+    if (!recent) return h("div", { class: "card sos-wa" }, h("h2", {}, "🟢 WhatsApp वर कळवा"),
+      h("p", { class: "muted" }, "SOS पाठवल्यावर येथे WhatsApp ग्रुपमध्ये पाठवण्याचे आणि यादीतील प्रत्येकाला संदेश / कॉल करण्याचे बटण दिसेल."));
+    const msg = sosMsg(s), enc = encodeURIComponent(msg);
+    const sentKey = `sos-sent-${s.id}-${s.active ? 1 : 0}`;
+    const sent = new Set(JSON.parse(sessionStorage.getItem(sentKey) || "[]"));
+    const out = h("div", { class: "card sos-wa" }, h("h2", {}, s.active ? "🟢 WhatsApp वर सर्वांना कळवा" : "🟢 WhatsApp वर 'धोका टळला' कळवा"),
+      h("textarea", { class: "inp", rows: 7, readOnly: true, value: msg }),
+      h("div", { class: "row-btns" },
+        h("a", { class: "btn btn-wa", href: `https://wa.me/?text=${enc}`, target: "_blank", rel: "noopener" }, "📢 WhatsApp ग्रुपमध्ये पाठवा"),
+        h("button", { type: "button", class: "btn", onclick: () => navigator.clipboard.writeText(msg).then(() => toast("संदेश कॉपी झाला")) }, "📋 कॉपी करा")),
+      h("p", { class: "muted" }, "WhatsApp उघडल्यावर गावाचे ग्रुप निवडा (एकावेळी ५ पर्यंत) → पाठवा. ग्रुपमधील सर्वांना एकदम कळते. ग्रुपमध्ये 📞 दाबून ग्रुप कॉलही करता येतो."));
+    const list = sosMem.list;
+    if (!list) { out.append(h("p", { class: "muted" }, "🔒 प्रत्येक व्यक्तीला संदेश / कॉल करण्यासाठी खालील '🔒 SOS संपर्क यादी' पासवर्डने उघडा.")); return out; }
+    if (!list.length) { out.append(h("p", { class: "muted" }, "संपर्क यादीत अजून कोणीही नाही — खाली नावे जोडा.")); return out; }
+    const prog = h("b", {});
+    const rows = new Map();
+    const refresh = () => {
+      prog.textContent = `${list.filter(c => sent.has(c.phone)).length}/${list.length} पाठवले`;
+      for (const [p, row] of rows) row.classList.toggle("done", sent.has(p));
+    };
+    const mark = (p) => { sent.add(p); sessionStorage.setItem(sentKey, JSON.stringify([...sent])); refresh(); };
+    for (const c of list) rows.set(c.phone, h("div", { class: "sos-row" },
+      h("div", { class: "sos-who" }, h("b", {}, c.name || "—"), h("small", {}, `+${c.phone}${c.note ? " • " + c.note : ""}`)),
+      h("a", { class: "btn btn-sm btn-wa", href: `https://wa.me/${c.phone}?text=${enc}`, target: "_blank", rel: "noopener", onclick: () => mark(c.phone) }, "💬 संदेश"),
+      h("a", { class: "btn btn-sm", href: `tel:+${c.phone}` }, "📞 कॉल")));
+    const next = h("button", { type: "button", class: "btn btn-primary", onclick: () => {
+      const c = list.find(x => !sent.has(x.phone));
+      if (!c) return toast("सर्वांना पाठवले ✅");
+      mark(c.phone);
+      window.open(`https://wa.me/${c.phone}?text=${enc}`, "_blank", "noopener");
+    } }, "➡️ पुढील व्यक्तीला WhatsApp");
+    refresh();
+    out.append(h("div", { class: "sec-head sos-list-head" }, h("h3", {}, "👥 यादीतील प्रत्येकाला"), prog), next,
+      h("div", { class: "sos-rows" }, [...rows.values()]),
+      h("p", { class: "muted" }, "💬 दाबल्यावर WhatsApp मध्ये संदेश तयार असतो — फक्त 'Send' दाबा आणि परत या. 📞 साधा फोन कॉल लावते. (WhatsApp स्वतः वेबसाइटवरून कॉल सुरू करू देत नाही.)"));
+    return out;
+  }
+
+  /* Encrypted contact list: PBKDF2-SHA256 → AES-256-GCM (browser Web Crypto). */
+  const u8b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(s); };
+  const b64u8 = (b) => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+  async function sosAesKey(pass, salt, iter) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+  async function sosEncrypt(list, pass) {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 310000;
+    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await sosAesKey(pass, salt, iter), new TextEncoder().encode(JSON.stringify(list)));
+    return { v: 1, note: "SOS contact list — encrypted (Admin → 🚨 SOS)", kdf: "PBKDF2-SHA256", iter, cipher: "AES-256-GCM", salt: u8b64(salt), iv: u8b64(iv), data: u8b64(new Uint8Array(ct)) };
+  }
+  async function sosDecrypt(f, pass) {
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64u8(f.iv) }, await sosAesKey(pass, b64u8(f.salt), f.iter), b64u8(f.data));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+  function sosContactsCard(draw) {
+    const card = h("div", { class: "card sos-contacts" }, h("h2", {}, "🔒 SOS संपर्क यादी (WhatsApp संदेश / कॉलसाठी)"));
+    if (sosMem.list) { card.append(sosContactsEditor(draw)); return card; }
+    const body = h("div", {}, h("p", { class: "muted" }, "⏳ …"));
+    card.append(body);
+    const load = sosMem.file !== undefined ? Promise.resolve(sosMem.file) : readRepoJson(SOS_CONTACTS_FILE).then(f => (sosMem.file = f));
+    load.then(f => {
+      const pass = h("input", { class: "inp", type: "password", autocomplete: "off", placeholder: "SOS पासवर्ड" });
+      if (!f) {
+        const pass2 = h("input", { class: "inp", type: "password", autocomplete: "new-password", placeholder: "पासवर्ड पुन्हा टाका" });
+        body.replaceChildren(
+          h("p", {}, "गावकऱ्यांचे नंबर सार्वजनिक दिसू नयेत म्हणून ही यादी पासवर्डने कुलूपबंद (encrypted) जतन होते. पासवर्ड माहीत असलेले Admin च ती उघडू शकतात."),
+          h("label", { class: "lbl" }, "नवीन SOS पासवर्ड बनवा (किमान ८ अक्षरे)"), pass, pass2,
+          h("p", { class: "muted" }, "⚠️ पासवर्ड विसरल्यास यादी परत मिळणार नाही — सुरक्षित ठिकाणी लिहून ठेवा. इतर Admin ना प्रत्यक्ष किंवा फोनवर सांगा (WhatsApp ग्रुपवर टाकू नका)."),
+          h("button", { type: "button", class: "btn btn-primary", onclick: () => {
+            if (pass.value.length < 8) return toast("पासवर्ड किमान ८ अक्षरांचा हवा", true);
+            if (pass.value !== pass2.value) return toast("दोन्ही पासवर्ड जुळत नाहीत", true);
+            sosMem.pass = pass.value; sosMem.list = []; draw();
+          } }, "🔓 यादी सुरू करा"));
+      } else {
+        const go = async () => {
+          try { sosMem.list = await sosDecrypt(f, pass.value); sosMem.pass = pass.value; sosMem.dirty = false; draw(); }
+          catch { toast("पासवर्ड चुकीचा आहे", true); }
+        };
+        pass.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } });
+        body.replaceChildren(h("label", { class: "lbl" }, "यादी उघडण्यासाठी SOS पासवर्ड टाका"), pass,
+          h("div", { class: "row-btns" }, h("button", { type: "button", class: "btn btn-primary", onclick: go }, "🔓 उघडा")));
+      }
+    }).catch(e => body.replaceChildren(h("p", { class: "err" }, `यादी आणता आली नाही (${e.detail || e.message}).`)));
+    return card;
+  }
+  function sosContactsEditor(draw) {
+    const list = sosMem.list;
+    const dirty = () => { sosMem.dirty = true; };
+    const rowsEl = h("div", { class: "sos-crows" });
+    const drawRows = () => rowsEl.replaceChildren(...list.map((c, i) => h("div", { class: "sos-crow" },
+      h("input", { class: "inp", placeholder: "नाव", value: c.name || "", oninput: (e) => { c.name = e.target.value; dirty(); } }),
+      h("input", { class: "inp", placeholder: "10 अंकी नंबर", inputMode: "tel", value: (c.phone || "").replace(/^91(?=\d{10}$)/, ""), oninput: (e) => { c.phone = phoneNorm(e.target.value); dirty(); } }),
+      h("input", { class: "inp", placeholder: "टीप (वस्ती / भूमिका)", value: c.note || "", oninput: (e) => { c.note = e.target.value; dirty(); } }),
+      h("button", { type: "button", class: "btn btn-sm btn-ghost", title: "काढा", onclick: () => {
+        if (!confirm(`${c.name || c.phone || "ही नोंद"} यादीतून काढायची?`)) return;
+        list.splice(i, 1); dirty(); drawRows();
+      } }, "🗑️"))));
+    drawRows();
+    const bulk = h("textarea", { class: "inp", rows: 4, placeholder: "एका ओळीत एक व्यक्ती: नाव, नंबर, टीप\nरमेश पाटील, 9876543210, पाटील वस्ती\nसुनील जाधव, 9123456780" });
+    const p1 = h("input", { class: "inp", type: "password", autocomplete: "new-password", placeholder: "नवीन पासवर्ड (किमान ८)" });
+    const p2 = h("input", { class: "inp", type: "password", autocomplete: "new-password", placeholder: "पुन्हा टाका" });
+    const save = h("button", { type: "button", class: "btn btn-primary", onclick: async () => {
+      const clean = [], seen = new Set();
+      for (const c of list) {
+        const p = phoneNorm(c.phone || "");
+        if (!c.name && !p) continue;
+        if (!/^\d{11,13}$/.test(p)) return toast(`"${c.name || c.phone}" चा नंबर चुकीचा आहे`, true);
+        if (seen.has(p)) continue;
+        seen.add(p); clean.push({ name: (c.name || "").trim(), phone: p, note: (c.note || "").trim() });
+      }
+      save.disabled = true; save.textContent = "⏳ जतन होत आहे…";
+      try {
+        const f = await sosEncrypt(clean, sosMem.pass);
+        await writeRepoJson(SOS_CONTACTS_FILE, f, `SOS contacts updated (${clean.length}, encrypted)`);
+        sosMem.file = f; sosMem.list = clean; sosMem.dirty = false;
+        toast(`✅ ${clean.length} जणांची यादी कुलूपबंद जतन झाली`);
+        draw();
+      } catch (e) { sosErr(e); save.disabled = false; save.textContent = "💾 यादी जतन करा (कुलूपबंद)"; }
+    } }, "💾 यादी जतन करा (कुलूपबंद)");
+    return h("div", {},
+      h("p", { class: "ok" }, `🔓 यादी उघडी आहे — ${list.length} व्यक्ती. (ही यादी फक्त या Admin पानावर दिसते, वेबसाइटवर नाही.)`),
+      rowsEl,
+      h("button", { type: "button", class: "btn btn-add", onclick: () => { list.push({ name: "", phone: "", note: "" }); drawRows(); rowsEl.lastChild?.querySelector("input")?.focus(); } }, "➕ व्यक्ती जोडा"),
+      h("details", { class: "setup" }, h("summary", {}, "📥 एकदम अनेक नावे जोडा"), bulk,
+        h("button", { type: "button", class: "btn btn-sm", onclick: () => {
+          let n = 0;
+          for (const line of bulk.value.split("\n")) {
+            const parts = line.split(/[,;\t]/).map(x => x.trim()).filter(Boolean);
+            const pi = parts.findIndex(x => x.replace(/\D/g, "").length >= 10);
+            if (pi < 0) continue;
+            const rest = parts.filter((_, i) => i !== pi);
+            list.push({ name: rest[0] || "", phone: phoneNorm(parts[pi]), note: rest.slice(1).join(", ") }); n++;
+          }
+          bulk.value = ""; dirty(); drawRows(); toast(`${n} जोडले — आता '💾 यादी जतन करा'`);
+        } }, "➕ जोडा")),
+      h("p", { class: "muted" }, "वेबसाइटवरील '📲 WhatsApp SOS यादीत नाव नोंदवा' बटणाने लोक तुम्हाला WhatsApp करतात — त्यांचे नाव व नंबर येथे जोडा. फक्त संमती दिलेल्यांचेच नंबर जोडा."),
+      h("div", { class: "row-btns" }, save,
+        h("button", { type: "button", class: "btn btn-ghost btn-sm", onclick: () => {
+          if (sosMem.dirty && !confirm("जतन न केलेले बदल जातील. कुलूप लावायचे?")) return;
+          sosMem.list = null; sosMem.pass = ""; sosMem.dirty = false; draw();
+        } }, "🔒 कुलूप लावा")),
+      h("details", { class: "setup" }, h("summary", {}, "🔑 पासवर्ड बदला"), p1, p2,
+        h("button", { type: "button", class: "btn btn-sm", onclick: () => {
+          if (p1.value.length < 8) return toast("किमान ८ अक्षरे", true);
+          if (p1.value !== p2.value) return toast("पासवर्ड जुळत नाहीत", true);
+          sosMem.pass = p1.value; dirty(); p1.value = p2.value = "";
+          toast("नवीन पासवर्ड ठरला — आता '💾 यादी जतन करा' दाबा");
+        } }, "✔️ नवीन पासवर्ड वापरा")));
+  }
+  function sosTestCard() {
+    let key = "";
+    try { key = JSON.parse(localStorage.getItem("sos-key") || '""'); } catch {}
+    const res = h("p", { class: "sos-delivery" });
+    const ready = sosPushSet();
+    const btn = h("button", { type: "button", class: "btn", disabled: !ready || !key, onclick: async () => {
+      btn.disabled = true;
+      const tst = { id: `test-${Date.now().toString(36)}`, ts: Date.now(), to: key, by: user || "admin" };
+      try {
+        await writeRepoJson(SOS_TEST_FILE, tst, "SOS test (admin's own phone only)");
+        sosWatch("sosTest", v => v.id !== tst.id ? null : v.ok ? "✅ चाचणी सूचना पाठवली — या फोनवर 🧪 सूचना आली का ते पहा."
+          : `❌ पाठवता आली नाही: ${v.err === "not-subscribed" ? "या फोनची नोंद सापडली नाही — वेबसाइटवर सूचना बंद करून पुन्हा चालू करा." : v.err}`, res,
+          { wait: "📡 चाचणी पाठवत आहे… (साधारण १ मिनिट)", timeout: "⚠️ उत्तर मिळाले नाही — FIREBASE_SERVICE_ACCOUNT secret व Rules तपासा.", noDb: "आधी 💬 गप्पा टॅबमध्ये Database URL भरा." });
+      } catch (e) { sosErr(e); } finally { btn.disabled = false; }
+    } }, "🧪 चाचणी सूचना पाठवा");
+    return h("div", { class: "card sos-test" }, h("h2", {}, "🧪 चाचणी — फक्त या फोनवर"),
+      h("p", { class: "muted" }, "गावाला त्रास न देता सेटअप तपासा: आधी याच फोनवर वेबसाइट उघडून '🔔 सूचना चालू करा' दाबा, मग येथे चाचणी पाठवा. साधारण १ मिनिटात या फोनवर 🧪 सूचना यायला हवी."),
+      !ready ? h("p", { class: "err" }, "आधी खालील '⚙️ SOS सेटअप' पूर्ण करून 💾 जतन करा.")
+        : !key ? h("p", { class: "err" }, "या फोनवर अजून सूचना चालू केलेल्या नाहीत — वेबसाइट उघडा → '🔔 सूचना चालू करा'.") : null,
+      btn, res);
+  }
+  function sosSetup(cfg) {
+    const out = h("div", { class: "chat-admin" });
+    const line = (ok, text) => h("li", { class: ok ? "ok" : "bad" }, `${ok ? "✅" : "❌"} ${text}`);
+    const status = h("ul", { class: "sos-check" });
+    const drawStatus = () => status.replaceChildren(
+      line(!!sosDbUrl(), "Firebase Database URL (💬 गप्पा टॅबमध्ये)"),
+      line(!!(cfg.web && cfg.web.apiKey && cfg.web.appId && cfg.web.messagingSenderId && cfg.web.projectId), `Firebase web config${cfg.web && cfg.web.projectId ? ` — ${cfg.web.projectId}` : ""} (पायरी १)`),
+      line(!!cfg.vapidKey, "Web Push key (पायरी २)"),
+      h("li", { class: "muted" }, "ℹ️ GitHub secret FIREBASE_SERVICE_ACCOUNT (पायरी ३–४) — '🧪 चाचणी' ने तपासा"));
+    drawStatus();
+    const webBox = h("textarea", { class: "inp", rows: 6, spellcheck: false, value: cfg.web ? JSON.stringify(cfg.web, null, 1) : "",
+      placeholder: "const firebaseConfig = {\n  apiKey: \"…\",\n  authDomain: \"…\",\n  projectId: \"…\",\n  messagingSenderId: \"…\",\n  appId: \"…\"\n};" });
+    webBox.addEventListener("input", () => {
+      const o = {};
+      for (const m of webBox.value.matchAll(/["']?(\w+)["']?\s*:\s*["']([^"']+)["']/g)) o[m[1]] = m[2];
+      const web = {};
+      for (const k of ["apiKey", "authDomain", "projectId", "messagingSenderId", "appId"]) if (o[k]) web[k] = o[k];
+      cfg.web = Object.keys(web).length ? web : null;
+      changed(); drawStatus();
+    });
+    const vapid = h("input", { class: "inp", value: cfg.vapidKey || "", spellcheck: false, placeholder: "B… (लांब ओळ)" });
+    vapid.addEventListener("input", () => { cfg.vapidKey = vapid.value.trim(); changed(); drawStatus(); });
+    const rulesBox = h("textarea", { class: "inp rules", rows: 8, readOnly: true });
+    fetch(CHAT_RULES_URL).then(r => r.text()).then(t => rulesBox.value = t).catch(() => {});
+    const secretUrl = `https://github.com/${REPO.owner}/${REPO.name}/settings/secrets/actions/new`;
+    out.append(
+      h("h3", {}, "📱 फोनवर आवाजासह सूचना (push) — एकदाच सेटअप, मोफत"), status,
+      h("label", { class: "lbl" }, "Firebase web config (पायरी १ — पूर्ण पेस्ट करा)"), webBox,
+      h("label", { class: "lbl" }, "Web Push certificate key (पायरी २)"), vapid,
+      h("details", { class: "setup", open: !(cfg.web && cfg.vapidKey) },
+        h("summary", {}, "⚙️ सेटअपच्या पायऱ्या"),
+        h("ol", {},
+          h("li", {}, "https://console.firebase.google.com → गप्पांसाठी बनवलेला प्रोजेक्ट उघडा (उदा. khanapur-chat) → ⚙️ Project settings → General → खाली 'Your apps' → '</>' (Web) → नाव: khanapur-web → Register app. दिसणारा firebaseConfig = { … } भाग पूर्ण कॉपी करून वरच्या 'Firebase web config' बॉक्समध्ये पेस्ट करा."),
+          h("li", {}, "Project settings → Cloud Messaging टॅब → खाली 'Web Push certificates' → 'Generate key pair' → दिसणारी लांब Key कॉपी करून 'Web Push certificate key' मध्ये पेस्ट करा."),
+          h("li", {}, "Project settings → Service accounts टॅब → 'Generate new private key' → एक JSON फाइल डाउनलोड होईल. ⚠️ ही गुप्त चावी आहे — कोणालाही पाठवू नका; WhatsApp, ईमेल किंवा या पानावर कुठेही पेस्ट करू नका."),
+          h("li", {}, "GitHub वर ", h("a", { href: secretUrl, target: "_blank", rel: "noopener" }, "repository → Settings → Secrets → Actions → New secret"),
+            " → Name: FIREBASE_SERVICE_ACCOUNT → Secret: त्या JSON फाइलमधील सर्व मजकूर पेस्ट करा → Add secret. नंतर डाउनलोड झालेली फाइल delete करा. (हे फक्त repository चे मालक करू शकतात.)"),
+          h("li", {}, "Firebase → Realtime Database → Rules → तिथले सर्व काढून खालील Rules पेस्ट करा → Publish. (गप्पांचे नियम यातच आहेत.)", h("br"), rulesBox,
+            h("button", { type: "button", class: "btn btn-sm", onclick: () => navigator.clipboard.writeText(rulesBox.value).then(() => toast("Rules कॉपी झाले")) }, "📋 Rules कॉपी करा")),
+          h("li", {}, "खालील '💾 जतन करा' दाबा. २ मिनिटांनी याच फोनवर वेबसाइट उघडा → '🔔 सूचना चालू करा' → परत येथे '🧪 चाचणी सूचना पाठवा'. सूचना आली की सर्व तयार! ✅")),
+        h("p", { class: "muted" }, "Firebase web config व Web Push key सार्वजनिक असतात (वेबसाइटसाठीच बनलेल्या) — त्या येथे जतन करणे सुरक्षित आहे. फक्त Service account ची JSON फाइल गुप्त ठेवा. SOS फक्त लॉगिन केलेले Admin च पाठवू शकतात; गावकरी फक्त स्वतःच्या फोनवर सूचना चालू/बंद करू शकतात.")));
     return out;
   }
 
