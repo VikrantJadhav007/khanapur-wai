@@ -1,0 +1,10 @@
+{
+ "v": 1,
+ "note": "SOS contact list — encrypted (Admin → 🚨 SOS)",
+ "kdf": "PBKDF2-SHA256",
+ "iter": 310000,
+ "cipher": "AES-256-GCM",
+ "salt": "8R8LgZhvs+TfTMvEgMnpjw==",
+ "iv": "meo4ltB/2SPj7a9C",
+ "data": "NZF3JQtppjBBUXc79ZBFSg2V6sdPwzdKQc3DXIL233Y4WSxDz0QuUSQ537SM8qoQyNAZTGgZWR+6YmV1iY0XdIlcOplttAxSCE/gl8HvS4PW2okHDg=="
+}
