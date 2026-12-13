@@ -1,18 +1,16 @@
 {
- "id": "sos-mxlp1whm",
- "active": false,
- "type": "theft",
+ "id": "sos-mxlpcnla",
+ "active": true,
+ "type": "fire",
  "label": {
-  "icon": "🚓",
-  "mr": "चोरी / संशयित व्यक्ती",
-  "en": "Theft / suspicious person"
+  "icon": "🔥",
+  "mr": "आग लागली",
+  "en": "Fire"
  },
- "text": "sashayit vyakti firtana disat ahe...Khalchi aali Khanapur madhe",
- "place": "Khalchi aali",
+ "text": "टेस्ट अलर्ट- आग लागली आहे",
+ "place": "मंदिरा जवळ",
  "phone": "919970541908",
- "ts": 1797157350849,
- "until": 1797178896058,
- "by": "VikrantJadhav007",
- "startTs": 1797157296058,
- "note": "सर्व सुरक्षित आहेत. सहकार्याबद्दल धन्यवाद 🙏"
+ "ts": 1797157797742,
+ "until": 1797179397742,
+ "by": "VikrantJadhav007"
 }
