@@ -1,6 +1,6 @@
 {
  "id": "sos-mxlq94oj",
- "active": true,
+ "active": false,
  "type": "animal",
  "label": {
   "icon": "🐆",
@@ -10,7 +10,9 @@
  "text": "Bibtya vanya prani...Khanapur awarat disala ahe",
  "place": "D mart javalil dongar",
  "phone": "919970541908",
- "ts": 1797159312883,
+ "ts": 1797159455100,
  "until": 1797180912883,
- "by": "VikrantJadhav007"
+ "by": "VikrantJadhav007",
+ "startTs": 1797159312883,
+ "note": "सर्व सुरक्षित आहेत. सहकार्याबद्दल धन्यवाद 🙏"
 }
