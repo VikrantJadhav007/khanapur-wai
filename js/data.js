@@ -768,10 +768,10 @@ const ADS = [
     ],
     address: { mr: "राणाप्रताप नगर, सैदापूर, सातारा - ४१५००२", en: "Ranapratap Nagar, Saidapur, Satara - 415002" },
     phone: "919975385497" },
+  { icon: "💻", image: "images/ads/prasad-csc-center.jpg", full: "images/ads/prasad-csc-center-full.jpg", name: { mr: "प्रसाद CSC सेंटर (नेट कॅफे)", en: "Prasad CSC Center (Net Cafe)" }, text: { mr: "डिजिटल इंडिया अंतर्गत सामायिक सेवा केंद्र (CSC) — आता आपल्या गावातच! सरकारी सेवांसाठी ऑनलाइन अर्ज, बँकिंग, विमा, रेल्वे तिकीट अशा अनेक सेवा एकाच ठिकाणी. शहरात जाण्याचा वेळ व खर्च वाचवा.", en: "Common Services Centre (CSC) under Digital India — right here in our village! Online applications for government services, banking, insurance, railway tickets and much more under one roof. Save the time and cost of travelling to town." }, services: [{ mr: "ऑनलाइन अर्ज व सरकारी सेवा (G2C)", en: "Online applications & govt services (G2C)" },{ mr: "आपले सरकार सेवा", en: "Aaple Sarkar services" },{ mr: "डिजीपे — आधारद्वारे पैसे काढणे", en: "DigiPay — Aadhaar cash withdrawal" },{ mr: "विमा", en: "Insurance" },{ mr: "रेल्वे तिकीट (IRCTC)", en: "Railway tickets (IRCTC)" },{ mr: "ई-हेल्थ", en: "eHealth" },{ mr: "ग्रामीण ई-स्टोअर", en: "Grameen eStore" }], address: { mr: "मु. पो. खानापूर, ता. वाई, जि. सातारा - ४१२८०३", en: "At Post Khanapur, Tal. Wai, Dist. Satara - 412803" }, phone: "917219092370" },
   { icon: "🏪", name: { mr: "श्री किराणा स्टोअर्स", en: "Shree Kirana Stores" }, text: { mr: "सर्व किराणा माल योग्य दरात. घरपोच सेवा.", en: "All groceries at fair prices. Home delivery." }, phone: "919999999991" },
   { icon: "🚜", name: { mr: "जय किसान ट्रॅक्टर सेवा", en: "Jai Kisan Tractor Service" }, text: { mr: "नांगरणी, रोटाव्हेटर, ट्रॉली भाड्याने.", en: "Ploughing, rotavator, trolley on rent." }, phone: "919999999992" },
-  { icon: "🌱", name: { mr: "कृषी सेवा केंद्र", en: "Krushi Seva Kendra" }, text: { mr: "बियाणे, खते, औषधे — तज्ज्ञ सल्ल्यासह.", en: "Seeds, fertilisers, pesticides — with expert advice." }, phone: "919999999993" },
-  { icon: "💻", name: { mr: "डिजिटल सेवा केंद्र", en: "Digital Seva Kendra" }, text: { mr: "ऑनलाइन फॉर्म, आधार, पॅन, प्रिंट, झेरॉक्स.", en: "Online forms, Aadhaar, PAN, print, xerox." }, phone: "919999999994" }
+  { icon: "🌱", name: { mr: "कृषी सेवा केंद्र", en: "Krushi Seva Kendra" }, text: { mr: "बियाणे, खते, औषधे — तज्ज्ञ सल्ल्यासह.", en: "Seeds, fertilisers, pesticides — with expert advice." }, phone: "919999999993" }
 ];
 
 /* ---------- Gallery (put photos in images/gallery/ and list them here) ---------- */
