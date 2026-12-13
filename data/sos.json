@@ -1,18 +1,16 @@
 {
- "id": "sos-mxlpsnah",
- "active": false,
- "type": "flood",
+ "id": "sos-mxlq94oj",
+ "active": true,
+ "type": "animal",
  "label": {
-  "icon": "🌊",
-  "mr": "पूर / अतिवृष्टी",
-  "en": "Flood / heavy rain"
+  "icon": "🐆",
+  "mr": "बिबट्या / वन्य प्राणी",
+  "en": "Leopard / wild animal"
  },
- "text": "test alert",
- "place": "test",
+ "text": "Bibtya vanya prani...Khanapur awarat disala ahe",
+ "place": "D mart javalil dongar",
  "phone": "919970541908",
- "ts": 1797158663596,
- "until": 1797180143849,
- "by": "VikrantJadhav007",
- "startTs": 1797158543849,
- "note": "सर्व सुरक्षित आहेत. सहकार्याबद्दल धन्यवाद 🙏"
+ "ts": 1797159312883,
+ "until": 1797180912883,
+ "by": "VikrantJadhav007"
 }
