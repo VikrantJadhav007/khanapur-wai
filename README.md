@@ -30,17 +30,14 @@ GitHub → Settings → Developer settings → Personal access tokens → Fine-g
 Repository access: *Only select repositories* → `khanapur-wai` → Repository permissions → **Contents: Read and write** (nothing else) → Generate → paste it on the admin login page.
 The token stays only in that browser (untick "remember" on shared phones and log out when done). Never share a token on WhatsApp or anywhere else.
 
-**Admins and audit history:** the repository owner is the **Super Admin**. Up to 5 more admins can be added under **👥 Admins**, a tab only the Super Admin sees. The list is in `data/admins.json`, which is public, so phone numbers there are optional. Anyone who is not on the list, or is switched off, sees "⛔ परवानगी नाही".
+**Admins and audit history:** the repository owner is the **Super Admin** and logs in with their own GitHub token (⭐ Super Admin लॉगिन). Up to 5 more admins log in with an **admin name and password** that the Super Admin creates in **👥 Admins**, a tab only the Super Admin sees. Those admins need no GitHub account.
 
-To add an admin:
-1. They create a free GitHub account.
-2. Invite them under repository Settings → Collaborators.
-3. They accept the invitation and create their own token.
-4. Add their name and GitHub username in 👥 Admins.
+- **How their saves work:** the Super Admin makes a separate fine-grained token with only *Contents: Read and write* on this repository. For each admin, that token is encrypted with their password (PBKDF2-SHA256, 310,000 rounds, AES-256-GCM) and stored in `data/admins.json`. Only the encrypted copy is stored, never the token or the password.
+- **Passwords** are 12 random characters made by the portal and shown once, with copy and WhatsApp buttons. A forgotten password gets a new one with 🔑.
+- **Removing or switching off an admin:** they still know their old password, and the old encrypted copy stays in git history. So make a new token, press **♻️ टोकन बदला** (this gives everyone new passwords), then delete the old token on GitHub.
+- **Attribution:** saves by these admins are commits under the Super Admin's account that end with `Admin: <name> (key:<admin name>)`.
 
-To remove an admin, switch them off there **and** remove them as a collaborator on GitHub. GitHub collaborator access is the real lock.
-
-Every save is a commit under the saver's own GitHub account. **📜 बदल इतिहास**, also Super Admin only, lists every change: who made it, when, and the before → after values. It can be filtered by admin.
+**📜 बदल इतिहास**, also Super Admin only, lists every change: who made it, when, and the before → after values. It can be filtered by admin.
 
 **For developers:** `js/data.js` holds the default content; `data/content.json` overrides the sections listed in `js/content-keys.js`. Because the Admin panel commits to `main`, always `git pull --rebase` before pushing code changes. `node tools/export-content.js --force` rebuilds content.json from data.js (this discards Admin edits). `admin.html?demo` opens the editor read-only with the local content for testing.
 

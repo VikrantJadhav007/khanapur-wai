@@ -221,3 +221,20 @@ a.btn { text-decoration: none; }
 .audit-changes ins { color: #067647; background: #DCFAE6; border-radius: 4px; padding: 0 .2rem; text-decoration: none; }
 .audit-file { font-size: .85rem; color: var(--muted); }
 .err { color: #B42318; }
+
+/* password admins */
+.super-login { margin-top: 1rem; }
+.super-login > summary { cursor: pointer; font-weight: 700; color: var(--maroon); }
+.super-login form { margin-top: .6rem; }
+.adm-card { border: 1px solid var(--border); border-radius: 12px; padding: .6rem .8rem; margin: .5rem 0; background: #fff; }
+.adm-card.super { background: #FFF7E6; }
+.adm-card.off { opacity: .65; }
+.adm-card code, .pw-row code { background: #F4EDE4; border-radius: 6px; padding: .05rem .35rem; font-size: .9rem; }
+.pw-act { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
+.adm-form { display: grid; gap: .1rem; max-width: 420px; }
+.pw-gen { display: flex; gap: .4rem; align-items: flex-start; }
+.pw-gen .inp { flex: 1; font-family: ui-monospace, Consolas, monospace; }
+.warn-box { background: #FFF4E5; border: 1px solid #F79009; border-radius: 10px; padding: .6rem .8rem; color: #93370D; }
+.pw-dlg { max-width: 460px; }
+.pw-row { border: 1px solid var(--border); border-radius: 10px; padding: .6rem .7rem; margin: .5rem 0; display: grid; gap: .2rem; }
+.pw-row code.pw { font-size: 1.05rem; font-weight: 700; letter-spacing: .03em; }

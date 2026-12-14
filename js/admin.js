@@ -1025,7 +1025,8 @@
     } catch (e) { if (e.status === 404) return { sha: null, data: {} }; throw e; }
   }
   async function commitFiles(files, message) {
-    if (user) message += `\n\nAdmin: ${nameOf(user)} (@${user})`;
+    if (pwAdmin) message += `\n\nAdmin: ${myName()} (key:${pwAdmin})`;
+    else if (user) message += `\n\nAdmin: ${nameOf(user)} (@${user})`;
     const blobs = [];
     for (const f of files) {
       const b = await gh("/git/blobs", { method: "POST", body: JSON.stringify({ content: f.content, encoding: f.encoding }) });
@@ -1101,63 +1102,193 @@
       else admins = (await fileAt(ADMINS_FILE, REPO.branch)) || { admins: [] };
     } catch (e) { console.error(e); admins = { admins: [] }; }
     admins.admins ||= [];
-    role = DEMO ? "super" : roleOf(user);
+    role = DEMO ? "super" : pwAdmin ? (pwEntry() && pwEntry().active !== false && pwEntry().key ? "admin" : "") : roleOf(user);
   }
   function blocked() {
     $("#tabs").replaceChildren(); $("#saveBtn").hidden = true;
     $("#main").replaceChildren(h("section", { class: "card center" },
       h("h2", {}, "⛔ परवानगी नाही"),
-      h("p", {}, user ? "तुमचे GitHub खाते (@" + user + ") Admin यादीत नाही किंवा बंद केले आहे." : "तुमचे GitHub खाते ओळखता आले नाही."),
+      h("p", {}, pwAdmin ? "तुमचे Admin खाते (" + pwAdmin + ") बंद केले आहे किंवा यादीत नाही." : user ? "तुमचे GitHub खाते (@" + user + ") Admin यादीत नाही किंवा बंद केले आहे." : "तुमचे GitHub खाते ओळखता आले नाही."),
       h("p", { class: "muted" }, "कृपया Super Admin (" + superName() + ") यांच्याशी संपर्क करा."),
       h("button", { type: "button", class: "btn", onclick: logout }, "लॉगआउट")));
   }
 
+  /* ---- password admins: the shared token, sealed per admin with their own password ---- */
+  let pwAdmin = "", shareTok = "";            // pwAdmin = username of a password admin who is logged in
+  const pwEntry = (u = pwAdmin) => (admins.admins || []).find(a => a.user && a.user === u);
+  const myName = () => pwAdmin ? (pwEntry()?.name || pwAdmin) : nameOf(user);
+  const te = new TextEncoder();
+  async function pwKey(pw, salt, it) {
+    const base = await crypto.subtle.importKey("raw", te.encode(pw), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: it, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+  async function sealToken(tok, pw, u) {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), it = 310000;
+    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: te.encode(u) }, await pwKey(pw, salt, it), te.encode(tok));
+    return { v: 1, it, salt: u8b64(salt), iv: u8b64(iv), ct: u8b64(new Uint8Array(ct)) };
+  }
+  async function openToken(box, pw, u) {
+    const k = await pwKey(pw, b64u8(box.salt), box.it || 310000);
+    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64u8(box.iv), additionalData: te.encode(u) }, k, b64u8(box.ct)));
+  }
+  function newPassword() {                    // 12 random letters/digits (no look-alikes), e.g. "k7mq-ra3x-p9tn" (~59 bits)
+    const A = "abcdefghjkmnpqrstuvwxyz23456789", r = crypto.getRandomValues(new Uint32Array(12));
+    return [0, 4, 8].map(i => Array.from(r.slice(i, i + 4), x => A[x % A.length]).join("")).join("-");
+  }
+  const strongEnough = (p) => p.replace(/-/g, "").length >= 12;
+  async function checkShareToken(tok) {
+    if (!/^github_pat_/.test(tok)) throw new Error("फक्त fine-grained token (github_pat_… ने सुरू होणारा) चालेल.");
+    const r = await fetch(API, { cache: "no-store", headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + tok } });
+    if (!r.ok) throw new Error(r.status === 401 ? "टोकन चुकीचे / कालबाह्य आहे." : "या टोकनला या repository ची परवानगी नाही.");
+    const j = await r.json();
+    if (j.permissions && !j.permissions.push) throw new Error("टोकनला Contents: Read and write परवानगी हवी.");
+  }
+  async function saveAdminsFile(msg) {
+    admins.updated = new Date().toISOString();
+    await commitFiles([{ path: ADMINS_FILE, content: JSON.stringify(admins, null, 1) + "\n", encoding: "utf-8" }], msg);
+  }
+  function showPasswords(rows) {              // rows: [{ name, user, pw, phone }] — shown once, never stored
+    const link = location.origin + location.pathname;
+    const dlg = h("dialog", { class: "card pw-dlg" },
+      h("h2", {}, "🔑 लॉगिन माहिती — फक्त आत्ताच दिसेल"),
+      h("p", { class: "muted" }, "ही माहिती त्या व्यक्तीलाच पाठवा. पासवर्ड कुठेही साठवला जात नाही; विसरल्यास 🔑 नवीन पासवर्ड तयार करा."),
+      ...rows.map(r => {
+        const msg = "🔐 खानापूर वेबसाइट Admin लॉगिन\n" + link + "\n\nAdmin नाव: " + r.user + "\nपासवर्ड: " + r.pw + "\n\n⚠️ हा पासवर्ड कोणालाही सांगू नका.";
+        return h("div", { class: "pw-row" },
+          h("b", {}, r.name), h("div", {}, "Admin नाव: ", h("code", {}, r.user)), h("div", {}, "पासवर्ड: ", h("code", { class: "pw" }, r.pw)),
+          h("div", { class: "pw-act" },
+            h("button", { type: "button", class: "btn btn-sm btn-ghost", onclick: async () => { try { await navigator.clipboard.writeText(msg); toast("कॉपी झाले"); } catch { prompt("कॉपी करा", msg); } } }, "📋 कॉपी"),
+            r.phone ? h("a", { class: "btn btn-sm", target: "_blank", rel: "noopener", href: "https://wa.me/" + r.phone + "?text=" + encodeURIComponent(msg) }, "🟢 WhatsApp वर पाठवा") : null));
+      }),
+      h("button", { type: "button", class: "btn", onclick: () => { dlg.close(); dlg.remove(); } }, "✔️ पाठवले — बंद करा"));
+    document.body.append(dlg); dlg.showModal();
+  }
+
   function adminsPanel() {
-    const list = admins.admins;
-    if (!list.some(a => isOwner(a.login))) list.unshift({ name: REPO.owner, login: REPO.owner, phone: "", active: true, added: today() });
-    const sec = {
-      f: [F.text("name", "नाव", { req: true }), F.text("login", "GitHub username (उदा. ramesh-patil)", { req: true }),
-        F.phone("phone", "मोबाइल (ऐच्छिक — ही यादी वेबसाइटच्या सार्वजनिक फाइलमध्ये असते)"),
-        F.bool("active", "चालू (Admin portal वापरू शकतात)"), F.date("added", "जोडल्याची तारीख")],
-      add: () => ({ name: "", login: "", phone: "", active: true, added: today() }),
-      sum: (a) => (isOwner(a.login) ? "⭐ " : a.active === false ? "⛔ " : "👤 ") + (a.name || "?") + (a.login ? " — @" + a.login : "") + (isOwner(a.login) ? " (Super Admin)" : a.active === false ? " (बंद)" : "")
-    };
-    const btn = h("button", { type: "button", class: "btn" }, "💾 Admin यादी जतन करा");
-    btn.onclick = async () => {
+    const list = admins.admins, people = () => list.filter(a => a.user);
+    const busy = (b, on, label) => { b.disabled = on; if (label) b.textContent = label; };
+    const tokIn = h("input", { class: "inp", type: "password", placeholder: "github_pat_…", autocomplete: "off", spellcheck: false });
+    const tokState = h("p", { class: "muted" });
+    const drawTokState = () => tokState.replaceChildren(shareTok ? "✅ सामायिक टोकन या सत्रासाठी तयार आहे." : people().length ? "🔒 Admin जोडण्यासाठी / पासवर्ड बदलण्यासाठी सामायिक टोकन पुन्हा टाका (ते कुठेही साठवले जात नाही)." : "सामायिक टोकन अजून टाकलेले नाही.");
+    drawTokState();
+    async function needToken() {
+      if (shareTok) return shareTok;
+      const t = tokIn.value.trim();
+      if (!t) { tokIn.focus(); throw new Error("आधी खाली 'सामायिक GitHub टोकन' टाका."); }
+      await checkShareToken(t); shareTok = t; tokIn.value = ""; drawTokState(); return t;
+    }
+    const fail = (e) => alert(e.message || e.detail || String(e));
+
+    // add form
+    const nIn = h("input", { class: "inp", placeholder: "नाव (उदा. रमेश पाटील)" });
+    const uIn = h("input", { class: "inp", placeholder: "Admin नाव / username (उदा. ramesh)", autocapitalize: "off", spellcheck: false });
+    const phIn = h("input", { class: "inp", type: "tel", placeholder: "मोबाइल (ऐच्छिक, १० अंकी)" });
+    const pIn = h("input", { class: "inp", value: newPassword(), spellcheck: false, autocapitalize: "off" });
+    const addBtn = h("button", { type: "button", class: "btn" }, "➕ Admin जोडा");
+    addBtn.onclick = async () => {
       if (DEMO) return toast("डेमो मोड — जतन बंद आहे", true);
-      const rows = list.filter(a => (a.name || "").trim() || (a.login || "").trim());
-      for (const a of rows) {
-        a.name = (a.name || "").trim();
-        a.login = (a.login || "").trim().replace(/^@/, "").replace(/^https?:\/\/(www\.)?github\.com\//i, "").replace(/[\/?#].*$/, "");
-        if (!a.name || !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(a.login)) return alert("प्रत्येक Admin साठी नाव व योग्य GitHub username हवे: " + (a.name || a.login || "?"));
-      }
-      const seen = new Set();
-      for (const a of rows) { const k = a.login.toLowerCase(); if (seen.has(k)) return alert("हा GitHub username दोनदा आहे: @" + a.login); seen.add(k); }
-      const n = rows.filter(a => !isOwner(a.login) && a.active !== false).length;
-      if (n > MAX_ADMINS) return alert("जास्तीत जास्त " + MAX_ADMINS + " Admin चालू ठेवता येतात (Super Admin शिवाय). सध्या " + n + " आहेत.");
-      for (const a of rows) if (isOwner(a.login)) a.active = true;
-      admins.admins = rows; admins.updated = new Date().toISOString();
-      btn.disabled = true; btn.textContent = "⏳ जतन होत आहे…";
+      const name = nIn.value.trim(), u = uIn.value.trim().toLowerCase(), pw = pIn.value.trim();
+      const ph = phIn.value.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+      if (!name) return alert("नाव भरा.");
+      if (!/^[a-z][a-z0-9._-]{2,23}$/.test(u)) return alert("Admin नाव इंग्रजी लहान अक्षरांत, ३–२४ अक्षरे (उदा. ramesh, ramesh.patil).");
+      if (pwEntry(u)) return alert("हे Admin नाव आधीच आहे.");
+      if (ph && !/^[6-9]\d{9}$/.test(ph)) return alert("मोबाइल नंबर १० अंकी हवा.");
+      if (!strongEnough(pw)) return alert("पासवर्ड किमान १२ अक्षरांचा हवा — 🎲 दाबून नवीन तयार करा.");
+      if (people().filter(a => a.active !== false).length >= MAX_ADMINS) return alert("जास्तीत जास्त " + MAX_ADMINS + " Admin चालू ठेवता येतात.");
+      busy(addBtn, true, "⏳ जोडत आहे…");
+      let saved = false;
       try {
-        await commitFiles([{ path: ADMINS_FILE, content: JSON.stringify(admins, null, 1) + "\n", encoding: "utf-8" }], "Admins: list updated (" + n + " admin" + (n === 1 ? "" : "s") + " + super admin)");
-        toast("✅ Admin यादी जतन झाली"); showTab("admins");
-      } catch (e) { alert("जतन झाले नाही: " + (e.detail || e.message)); }
-      finally { btn.disabled = false; btn.textContent = "💾 Admin यादी जतन करा"; }
+        const tok = await needToken();
+        list.push({ name, user: u, phone: ph ? "91" + ph : "", active: true, added: today(), key: await sealToken(tok, pw, u) });
+        await saveAdminsFile("Admins: added " + u); saved = true;
+        showPasswords([{ name, user: u, pw, phone: ph ? "91" + ph : "" }]);
+        showTab("admins");
+      } catch (e) { const i = list.findIndex(a => a.user === u); if (i >= 0 && !saved) list.splice(i, 1); fail(e); }
+      finally { busy(addBtn, false, "➕ Admin जोडा"); }
     };
-    const access = "https://github.com/" + REPO.owner + "/" + REPO.name + "/settings/access";
+
+    const card = (a) => {
+      const reset = h("button", { type: "button", class: "btn btn-sm btn-ghost" }, "🔑 नवीन पासवर्ड");
+      reset.onclick = async () => {
+        if (DEMO) return toast("डेमो मोड — जतन बंद आहे", true);
+        if (!confirm(a.name + " साठी नवीन पासवर्ड तयार करायचा? जुना पासवर्ड चालणार नाही.")) return;
+        busy(reset, true);
+        try {
+          const tok = await needToken(), pw = newPassword(), old = a.key;
+          a.key = await sealToken(tok, pw, a.user);
+          try { await saveAdminsFile("Admins: new password for " + a.user); } catch (e) { a.key = old; throw e; }
+          showPasswords([{ name: a.name, user: a.user, pw, phone: a.phone }]);
+        } catch (e) { fail(e); } finally { busy(reset, false); }
+      };
+      const toggle = h("button", { type: "button", class: "btn btn-sm btn-ghost" }, a.active === false ? "✅ चालू करा" : "⛔ बंद करा");
+      toggle.onclick = async () => {
+        if (DEMO) return toast("डेमो मोड — जतन बंद आहे", true);
+        const on = a.active === false;
+        if (on && people().filter(x => x.active !== false).length >= MAX_ADMINS) return alert("जास्तीत जास्त " + MAX_ADMINS + " Admin चालू ठेवता येतात.");
+        if (!on && !confirm(a.name + " यांना बंद करायचे?\n\nसुरक्षेसाठी नंतर '♻️ टोकन बदला' करा (त्यांना जुना पासवर्ड माहीत आहे).")) return;
+        a.active = on; if (!on) admins.rotate = true;
+        busy(toggle, true);
+        try { await saveAdminsFile("Admins: " + (on ? "enabled " : "disabled ") + a.user); showTab("admins"); }
+        catch (e) { a.active = !on; fail(e); } finally { busy(toggle, false); }
+      };
+      const del = h("button", { type: "button", class: "btn btn-sm btn-ghost del" }, "🗑 काढा");
+      del.onclick = async () => {
+        if (DEMO) return toast("डेमो मोड — जतन बंद आहे", true);
+        if (!confirm(a.name + " (" + a.user + ") यांना Admin यादीतून काढायचे?\n\nसुरक्षेसाठी नंतर '♻️ टोकन बदला' करा.")) return;
+        const i = list.indexOf(a); list.splice(i, 1); admins.rotate = true;
+        try { await saveAdminsFile("Admins: removed " + a.user); showTab("admins"); }
+        catch (e) { list.splice(i, 0, a); fail(e); }
+      };
+      return h("div", { class: "adm-card" + (a.active === false ? " off" : "") },
+        h("div", {}, h("b", {}, (a.active === false ? "⛔ " : "👤 ") + a.name), " ", h("code", {}, a.user),
+          h("small", { class: "muted" }, " • जोडले: " + (a.added || "—") + (a.phone ? " • 📞 " + a.phone.replace(/^91/, "") : "") + (a.active === false ? " • बंद" : ""))),
+        h("div", { class: "pw-act" }, reset, toggle, del));
+    };
+
+    // rotate: new shared token + new passwords for everyone
+    const rotBtn = h("button", { type: "button", class: "btn btn-sm" }, "♻️ टोकन बदला व सर्वांचे पासवर्ड नवीन करा");
+    rotBtn.onclick = async () => {
+      if (DEMO) return toast("डेमो मोड — जतन बंद आहे", true);
+      const t = tokIn.value.trim();
+      if (!t) { tokIn.focus(); return alert("आधी GitHub वर नवीन टोकन बनवा आणि खाली टाका. मग हे बटण दाबा."); }
+      if (t === shareTok) return alert("हे जुनेच टोकन आहे — नवीन टोकन बनवा.");
+      if (!confirm("नवीन टोकन वापरून सर्व चालू Admin चे पासवर्ड नवीन तयार होतील (जुने चालणार नाहीत). पुढे जायचे?")) return;
+      busy(rotBtn, true, "⏳ …");
+      const old = list.map(a => a.key), oldRot = admins.rotate;
+      try {
+        await checkShareToken(t);
+        const out = [];
+        for (const a of people()) { if (a.active === false) { delete a.key; continue; } const pw = newPassword(); a.key = await sealToken(t, pw, a.user); out.push({ name: a.name, user: a.user, pw, phone: a.phone }); }
+        delete admins.rotate;
+        await saveAdminsFile("Admins: shared token replaced, new passwords (" + out.length + ")");
+        shareTok = t; tokIn.value = "";
+        showPasswords(out); showTab("admins");
+        alert("✅ झाले. आता GitHub वर जुने टोकन Delete करा (Settings → Developer settings → Fine-grained tokens).");
+      } catch (e) { list.forEach((a, i) => { if (old[i]) a.key = old[i]; }); admins.rotate = oldRot; fail(e); }
+      finally { busy(rotBtn, false, "♻️ टोकन बदला व सर्वांचे पासवर्ड नवीन करा"); }
+    };
+    const useTok = h("button", { type: "button", class: "btn btn-sm btn-ghost" }, "✔️ हे टोकन वापरा");
+    useTok.onclick = async () => { try { busy(useTok, true); shareTok = ""; await needToken(); toast("✅ टोकन तयार"); } catch (e) { fail(e); } finally { busy(useTok, false); } };
+
+    const active = people().filter(a => a.active !== false).length;
     return h("section", { class: "sec card" },
-      h("div", { class: "sec-head" }, h("h2", {}, "👥 Admin यादी"), h("div", { class: "sec-act" }, btn)),
-      h("p", { class: "muted" }, "⭐ Super Admin (तुम्ही) + जास्तीत जास्त " + MAX_ADMINS + " Admin. यादीत नसलेले किंवा 'चालू' नसलेले लोक Admin portal उघडू शकत नाहीत."),
-      listEditor(list, sec),
-      h("h3", {}, "➕ नवीन Admin कसा जोडायचा"),
+      h("div", { class: "sec-head" }, h("h2", {}, "👥 Admin यादी (" + active + "/" + MAX_ADMINS + ")")),
+      admins.rotate ? h("p", { class: "warn-box" }, "⚠️ एखादा Admin काढला / बंद केला आहे. सुरक्षेसाठी GitHub वर नवीन टोकन बनवा आणि खाली '♻️ टोकन बदला' करा — मग जुने टोकन Delete करा.") : null,
+      h("div", { class: "adm-card super" }, h("b", {}, "⭐ " + superName()), " ", h("code", {}, "@" + REPO.owner), h("small", { class: "muted" }, " • Super Admin • स्वतःच्या GitHub टोकनने लॉगिन")),
+      ...people().map(card),
+      people().length ? null : h("p", { class: "muted" }, "अजून कोणी Admin नाहीत."),
+      h("h3", {}, "➕ नवीन Admin"),
+      h("div", { class: "adm-form" }, nIn, uIn, phIn,
+        h("div", { class: "pw-gen" }, pIn, h("button", { type: "button", class: "btn btn-sm btn-ghost", title: "नवीन पासवर्ड", onclick: () => { pIn.value = newPassword(); } }, "🎲")),
+        addBtn),
+      h("h3", {}, "🔑 सामायिक GitHub टोकन"),
+      h("p", { class: "muted" }, "Admin चे बदल तुमच्या GitHub खात्यातून जतन होतात. त्यासाठी एक वेगळे टोकन बनवा — ते प्रत्येक Admin च्या पासवर्डने कुलूपबंद करून ठेवले जाते (उघडे कुठेही नाही)."),
       h("ol", { class: "admin-steps" },
-        h("li", {}, "त्या व्यक्तीने github.com वर मोफत खाते उघडावे आणि आपला GitHub username तुम्हाला कळवावा."),
-        h("li", {}, "खालील बटणाने GitHub उघडा → Add people → त्यांचा username टाकून आमंत्रण पाठवा."),
-        h("li", {}, "त्यांनी आमंत्रण स्वीकारावे, स्वतःचे token बनवावे (पायऱ्या लॉगिन पानावर आहेत) आणि admin.html वर लॉगिन करावे."),
-        h("li", {}, "येथे त्यांचे नाव व GitHub username जोडून 💾 जतन करा.")),
-      h("p", {}, h("a", { class: "btn btn-sm", href: access, target: "_blank", rel: "noopener" }, "🔗 GitHub वर Collaborators उघडा")),
-      h("h3", {}, "➖ Admin काढायचा असल्यास"),
-      h("p", { class: "muted" }, "येथे 'चालू' काढून जतन करा, आणि GitHub वरूनही (वरील बटण) त्यांना Collaborator मधून काढा. GitHub वरून काढल्याशिवाय त्यांचे token पूर्णपणे बंद होत नाही."));
+        h("li", {}, "GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token."),
+        h("li", {}, "Name: khanapur-admins, Expiration: 1 वर्ष, Repository access: Only select repositories → " + REPO.name + "."),
+        h("li", {}, "Repository permissions → Contents: Read and write (बाकी काहीही नको) → Generate → कॉपी करून खाली टाका.")),
+      tokIn, h("div", { class: "pw-act" }, useTok, rotBtn), tokState,
+      h("p", { class: "muted" }, "⚠️ Admin काढल्यावर / बंद केल्यावर, किंवा पासवर्ड कोणाला कळला अशी शंका असल्यास: नवीन टोकन बनवा → '♻️ टोकन बदला' → GitHub वर जुने टोकन Delete करा."));
   }
 
   /* ---- audit: commit history with a readable before → after of each save ---- */
@@ -1253,9 +1384,12 @@
   }
   function auditPanel() {
     const loginOf = (c) => (c.author && c.author.login) || "";
+    const tr = (c) => { const m = /\n\nAdmin: (.+) \(key:([a-z0-9._-]+)\)\s*$/.exec(c.commit.message || ""); return m && isOwner(loginOf(c)) ? { name: m[1], user: m[2] } : null; };
+    const whoKey = (c) => isBot(c) ? "~bot" : tr(c) ? "key:" + tr(c).user : loginOf(c).toLowerCase();
     const isBot = (c) => !loginOf(c) || /\[bot\]$/.test(loginOf(c)) || /(^|[-_ ])bot$/i.test(c.commit.author.name || "");
     const who = h("select", {}, h("option", { value: "" }, "सर्व Admin"),
-      ...admins.admins.map(a => h("option", { value: a.login.toLowerCase() }, (isOwner(a.login) ? "⭐ " : "👤 ") + a.name + " (@" + a.login + ")")),
+      h("option", { value: REPO.owner.toLowerCase() }, "⭐ " + superName() + " (Super Admin)"),
+      ...admins.admins.filter(a => a.user).map(a => h("option", { value: "key:" + a.user }, "👤 " + a.name + " (" + a.user + ")" + (a.active === false ? " — बंद" : ""))),
       h("option", { value: "~bot" }, "🤖 स्वयंचलित (बाजारभाव, टेक बातम्या)"));
     const listEl = h("div", { class: "audit-list" }), more = h("button", { type: "button", class: "btn btn-sm btn-ghost" }, "⬇️ आणखी दाखवा");
     let page = 1, rows = [];
@@ -1264,17 +1398,17 @@
       const btn = h("button", { type: "button", class: "btn btn-sm btn-ghost" }, "🔍 बदल पहा");
       btn.onclick = () => { det.hidden = !det.hidden; if (!det.hidden && !det.childNodes.length) showDiff(c.sha, det); };
       const when = new Date(c.commit.author.date).toLocaleString("mr-IN", { dateStyle: "medium", timeStyle: "short" });
-      const known = !isBot(c) && (isOwner(l) || adminOf(l));
+      const t = tr(c), known = !isBot(c) && (t ? !!pwEntry(t.user) : isOwner(l) || adminOf(l));
       return h("div", { class: "audit-row" + (known || isBot(c) ? "" : " unknown") },
         h("div", { class: "audit-top" },
-          h("b", {}, isBot(c) ? "🤖 " + c.commit.author.name : (isOwner(l) ? "⭐ " : known ? "👤 " : "❓ ") + nameOf(l) + (l ? " (@" + l + ")" : "")),
+          h("b", {}, isBot(c) ? "🤖 " + c.commit.author.name : t ? (known ? "👤 " : "❓ ") + (pwEntry(t.user)?.name || t.name) + " (" + t.user + ")" : (isOwner(l) ? "⭐ " : known ? "👤 " : "❓ ") + nameOf(l) + (l ? " (@" + l + ")" : "")),
           h("small", { class: "muted" }, when)),
         h("div", { class: "audit-msg" }, c.commit.message.split("\n")[0]),
         h("div", { class: "audit-act" }, btn, h("a", { href: c.html_url, target: "_blank", rel: "noopener" }, "GitHub ↗")), det);
     };
     const draw = () => {
       const f = who.value;
-      const vis = rows.filter(c => f === "~bot" ? isBot(c) : f ? loginOf(c).toLowerCase() === f : !isBot(c));
+      const vis = rows.filter(c => f ? whoKey(c) === f : !isBot(c));
       listEl.replaceChildren(...vis.map(row));
       if (!vis.length) listEl.append(h("p", { class: "muted" }, "या यादीत नोंद नाही. ⬇️ आणखी दाखवा दाबून जुन्या नोंदी पहा."));
     };
@@ -1289,7 +1423,7 @@
     who.onchange = draw; more.onclick = load; load();
     return h("section", { class: "sec card" },
       h("div", { class: "sec-head" }, h("h2", {}, "📜 कोणी, कधी, काय बदलले")),
-      h("p", { class: "muted" }, "प्रत्येक 'जतन' ची नोंद त्या Admin च्या स्वतःच्या GitHub खात्याने होते — ती बदलता येत नाही. 🔍 दाबून आधी → नंतर बदल पहा. ❓ = यादीत नसलेले खाते."),
+      h("p", { class: "muted" }, "प्रत्येक 'जतन' ची नोंद होते: तुमचे बदल तुमच्या GitHub खात्याने, आणि Admin चे बदल सामायिक टोकनने त्यांच्या नावासह. 🔍 दाबून आधी → नंतर बदल पहा. ❓ = यादीत नसलेले नाव."),
       h("div", { class: "audit-filters" }, h("label", {}, "Admin: ", who)), listEl, more);
   }
   TABS.push(
@@ -1318,16 +1452,16 @@
       if (DEMO) { const r = await fetch(`${CONTENT_FILE}?t=${Date.now()}`, { cache: "no-store" }); loadState(r.ok ? await r.json() : {}); }
       else { const rc = await fetchRemoteContent(); loadedSha = rc.sha; loadState(rc.data); }
     } catch (e) {
-      if (e.status === 401) { logout(); return toast("टोकन चुकीचे आहे — पुन्हा लॉगिन करा", true); }
+      if (e.status === 401) { const was = pwAdmin; logout(); return toast(was ? "पासवर्ड बदलला आहे — Super Admin कडून नवीन पासवर्ड घ्या" : "टोकन चुकीचे आहे — पुन्हा लॉगिन करा", true); }
       $("#main").replaceChildren(h("p", { class: "center" }, `माहिती आणता आली नाही (${e.detail || e.message}). इंटरनेट तपासून पान रीलोड करा.`));
       return;
     }
-    if (!DEMO && !user) {
+    if (!DEMO && !user && !pwAdmin) {
       try { user = (await fetch("https://api.github.com/user", { headers: { Authorization: `Bearer ${token}` } }).then(r => r.ok ? r.json() : {})).login || ""; } catch {}
     }
     await loadAdmins();
     if (!role) return blocked();
-    if (!DEMO) $("#who").textContent = `${role === "super" ? "⭐ Super Admin" : "👤 Admin"}: ${nameOf(user)}`;
+    if (!DEMO) $("#who").textContent = `${role === "super" ? "⭐ Super Admin" : "👤 Admin"}: ${myName()}`;
     showTab(sosMem.report ? "sos" : "home"); changed();
   }
   async function login(e) {
@@ -1348,13 +1482,40 @@
       $("#loginErr").textContent = err.status === 401 ? "टोकन चुकीचे / कालबाह्य आहे." : err.status === 403 || err.status === 404 ? "या टोकनला या वेबसाइटच्या repository ची परवानगी नाही." : "लॉगिन झाले नाही — इंटरनेट तपासा.";
     } finally { btn.disabled = false; }
   }
+  async function pwLogin(e) {
+    e.preventDefault();
+    const u = $("#pwUser").value.trim().toLowerCase(), p = $("#pwPass").value, btn = $("#pwBtn"), err = $("#pwErr");
+    if (!u || !p) return;
+    err.textContent = ""; btn.disabled = true; btn.textContent = "⏳ तपासत आहे…";
+    try {
+      let list = null;
+      try { list = await fileAt(ADMINS_FILE, REPO.branch); } catch {}
+      if (!list) { const r = await fetch(ADMINS_FILE + "?t=" + Date.now(), { cache: "no-store" }); list = r.ok ? await r.json() : { admins: [] }; }
+      const a = (list.admins || []).find(x => x.user === u);
+      if (!a || !a.key || a.active === false) throw Object.assign(new Error("bad"), { bad: true });
+      let tok;
+      try { tok = await openToken(a.key, p, u); } catch { throw Object.assign(new Error("bad"), { bad: true }); }
+      token = tok; pwAdmin = u; user = "";
+      const repo = await gh("");
+      if (repo.permissions && !repo.permissions.push) throw Object.assign(new Error("no push"), { status: 403 });
+      (($("#pwRemember").checked) ? localStorage : sessionStorage).setItem(TOKEN_KEY, JSON.stringify({ token, admin: u }));
+      $("#pwPass").value = "";
+      start();
+    } catch (x) {
+      token = ""; pwAdmin = "";
+      err.textContent = x.bad ? "Admin नाव किंवा पासवर्ड चुकीचा आहे (किंवा खाते बंद आहे)."
+        : x.status === 401 || x.status === 403 || x.status === 404 ? "हा पासवर्ड आता चालत नाही — Super Admin कडून नवीन पासवर्ड घ्या."
+        : "लॉगिन झाले नाही — इंटरनेट तपासा.";
+    } finally { btn.disabled = false; btn.textContent = "लॉगिन"; }
+  }
   function logout() {
     localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);
-    token = ""; user = "";
+    token = ""; user = ""; pwAdmin = ""; $("#who").textContent = "";
     $("#app").hidden = true; $("#login").hidden = false;
   }
 
   $("#loginForm").addEventListener("submit", login);
+  $("#pwForm").addEventListener("submit", pwLogin);
   $("#logoutBtn").onclick = () => { if (dirtyKeys().length && !confirm("जतन न केलेले बदल जातील. लॉगआउट करायचे?")) return; logout(); };
   $("#saveBtn").onclick = save;
   $("#repoName").textContent = `${REPO.owner}/${REPO.name}`;
@@ -1362,5 +1523,5 @@
 
   const saved = (() => { try { return JSON.parse(localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || "null"); } catch { return null; } })();
   if (DEMO) start();
-  else if (saved?.token) { token = saved.token; user = saved.user || ""; start(); }
+  else if (saved?.token) { token = saved.token; user = saved.user || ""; pwAdmin = saved.admin || ""; start(); }
 })();

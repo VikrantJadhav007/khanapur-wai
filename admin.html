@@ -18,9 +18,22 @@
 
 <!-- ===== Login ===== -->
 <main id="login" class="login">
-  <form class="card" id="loginForm" autocomplete="off">
+  <form class="card" id="pwForm">
     <h1>🔐 Admin लॉगिन</h1>
-    <p>वेबसाइटवरील बातम्या, सूचना, फोटो, जाहिराती इ. येथून बदलता येतात. लॉगिनसाठी तुमचे स्वतःचे <b>GitHub टोकन</b> वापरा.</p>
+    <p>वेबसाइटवरील बातम्या, सूचना, फोटो, जाहिराती इ. येथून बदलता येतात. Super Admin ने दिलेले <b>Admin नाव व पासवर्ड</b> वापरा.</p>
+    <label class="lbl" for="pwUser">Admin नाव</label>
+    <input class="inp" id="pwUser" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="उदा. ramesh" required>
+    <label class="lbl" for="pwPass">पासवर्ड</label>
+    <input class="inp" id="pwPass" type="password" autocomplete="current-password" spellcheck="false" autocapitalize="off" required>
+    <label class="chk"><input type="checkbox" id="pwRemember" checked> या मोबाइल / कॉम्प्युटरवर लक्षात ठेवा</label>
+    <p class="err" id="pwErr" role="alert"></p>
+    <button class="btn btn-primary" id="pwBtn">लॉगिन</button>
+    <p class="muted">⚠️ पासवर्ड कोणालाही सांगू नका. दुसऱ्याच्या मोबाइलवर "लक्षात ठेवा" काढा आणि काम झाल्यावर लॉगआउट करा. पासवर्ड विसरल्यास Super Admin कडून नवीन घ्या.</p>
+  </form>
+  <details class="card super-login">
+  <summary>⭐ Super Admin लॉगिन (GitHub टोकन)</summary>
+  <form id="loginForm" autocomplete="off">
+    <p>Super Admin स्वतःच्या <b>GitHub टोकन</b>ने लॉगिन करतात.</p>
     <label class="lbl" for="tokenIn">GitHub टोकन</label>
     <input class="inp" id="tokenIn" type="password" placeholder="github_pat_…" spellcheck="false" autocapitalize="off" required>
     <label class="chk"><input type="checkbox" id="remember" checked> या मोबाइल / कॉम्प्युटरवर लक्षात ठेवा</label>
@@ -36,9 +49,9 @@
         <li>Generate token → टोकन कॉपी करून वर पेस्ट करा.</li>
       </ol>
       <p class="muted">⚠️ टोकन हा पासवर्डसारखा आहे — कोणालाही पाठवू नका, WhatsApp वर शेअर करू नका. दुसऱ्याच्या / सार्वजनिक मोबाइलवर "लक्षात ठेवा" काढा आणि काम झाल्यावर लॉगआउट करा. टोकन फक्त याच ब्राउझरमध्ये राहते.</p>
-      <p class="muted">दुसऱ्या admin ला परवानगी द्यायची असल्यास: GitHub repository → Settings → Collaborators मध्ये त्यांना जोडा; ते स्वतःचे टोकन बनवतील.</p>
     </details>
   </form>
+  </details>
 </main>
 
 <!-- ===== Editor ===== -->
