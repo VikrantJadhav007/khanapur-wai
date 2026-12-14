@@ -593,6 +593,16 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     // by coordinates, not by name: a name search can land on another Khanapur (e.g. near Vita) on some phones
     const f = $("#mapFrame"); const src = `https://maps.google.com/maps?q=${CONFIG.lat},${CONFIG.lon}&z=14&output=embed`;
     if (f.src !== src) f.src = src;
+    // Google's coordinate map shows a bare pin, so we add the village name ourselves
+    const ll = `${CONFIG.lat},${CONFIG.lon}`;
+    $("#mapTag").textContent = "📍 " + L(CONFIG.villageName);
+    $("#mapCard").innerHTML = `<span class="map-name"><b>📍 ${esc(L(CONFIG.villageName))}</b><small>${lang === "mr" ? `ता. ${esc(CONFIG.taluka.mr)}, जि. ${esc(CONFIG.district.mr)}` : `${esc(CONFIG.taluka.en)}, ${esc(CONFIG.district.en)}`}</small></span>
+      <span class="map-btns"><a href="https://www.google.com/maps/search/?api=1&query=${ll}" target="_blank" rel="noopener">🗺️ ${t("map_open")}</a>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener">🧭 ${t("map_dir")}</a></span>`;
+    if (!f.dataset.tagWatch) {    // once the visitor drags / zooms the map, the tag would no longer sit on the pin
+      f.dataset.tagWatch = "1";
+      window.addEventListener("blur", () => setTimeout(() => { if (document.activeElement === f) $("#mapTag").hidden = true; }, 0));
+    }
   }
 
   function renderTicker() {
