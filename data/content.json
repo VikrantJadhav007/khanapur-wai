@@ -319,6 +319,13 @@
   },
   {
    "name": {
+    "mr": "पीएम किसान — हप्ता / लाभार्थी स्थिती तपासा",
+    "en": "PM-KISAN — check installment / beneficiary status"
+   },
+   "link": "https://pmkisan.gov.in/BeneficiaryStatus_New.aspx"
+  },
+  {
+   "name": {
     "mr": "पीक विमा योजना (PMFBY)",
     "en": "Crop Insurance (PMFBY)"
    },

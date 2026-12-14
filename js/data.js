@@ -766,6 +766,7 @@ const MANDI = [
 
 const SCHEMES = [
   { name: { mr: "पीएम किसान सन्मान निधी", en: "PM-KISAN Samman Nidhi" }, link: "https://pmkisan.gov.in/" },
+  { name: { mr: "पीएम किसान — हप्ता / लाभार्थी स्थिती तपासा", en: "PM-KISAN — check installment / beneficiary status" }, link: "https://pmkisan.gov.in/BeneficiaryStatus_New.aspx" },
   { name: { mr: "पीक विमा योजना (PMFBY)", en: "Crop Insurance (PMFBY)" }, link: "https://pmfby.gov.in/" },
   { name: { mr: "महाडीबीटी शेतकरी योजना", en: "MahaDBT Farmer Schemes" }, link: "https://mahadbt.maharashtra.gov.in/" },
   { name: { mr: "मृदा आरोग्य पत्रिका", en: "Soil Health Card" }, link: "https://soilhealth.dac.gov.in/" },
