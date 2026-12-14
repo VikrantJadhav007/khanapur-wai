@@ -584,6 +584,28 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
       `<a class="em" href="tel:${e.num}"><span>${e.icon}</span><div><b>${e.num}</b><small>${esc(L(e.label))}</small></div></a>`).join("");
     $("#panchayat").innerHTML = PANCHAYAT.map(p => `<li><b>${esc(L(p.role))}</b><span>${esc(L(p.name))}</span></li>`).join("");
     $("#links").innerHTML = linkItems(LINKS);
+    $("#guides").innerHTML = GUIDES.length ? `<h3 class="guides-h">📋 ${t("guides_title")}</h3>` + GUIDES.map(g => `
+      <details class="card guide" id="guide-${esc(g.id || "")}">
+        <summary><span class="guide-ic">${esc(g.icon || "📋")}</span><span><b>${esc(L(g.title))}</b>${L(g.intro) ? `<small>${esc(L(g.intro))}</small>` : ""}</span></summary>
+        <div class="guide-body">
+          ${(g.parts || []).map(p => `<h4>${esc(L(p.title))}</h4><ol>${(p.steps || []).map(s => `<li>${esc(L(s))}</li>`).join("")}</ol>`).join("")}
+          ${(g.tips || []).length ? `<h4>${t("guide_tips")}</h4><ul class="guide-tips">${g.tips.map(s => `<li>${esc(L(s))}</li>`).join("")}</ul>` : ""}
+          <div class="guide-act">
+            ${(g.phones || []).filter(p => /^\d{3,12}$/.test(p.num || "")).map(p => `<a class="btn btn-sm btn-primary" href="tel:${p.num}">📞 ${esc(L(p.label))}: ${esc(p.num)}</a>`).join("")}
+            ${(g.links || []).filter(x => /^https:\/\//.test(x.link || "")).map(x => `<a class="btn btn-sm btn-outline" href="${esc(x.link)}" target="_blank" rel="noopener">🔗 ${esc(L(x.name))}</a>`).join("")}
+            <button class="btn btn-sm btn-wa" type="button" data-guide-share="${esc(g.id || "")}">🟢 ${t("guide_share")}</button>
+          </div>
+          ${L(g.note) ? `<p class="muted guide-note">ℹ️ ${esc(L(g.note))}</p>` : ""}
+        </div>
+      </details>`).join("") : "";
+    $$("[data-guide-share]").forEach(btn => btn.onclick = () => {
+      const g = GUIDES.find(x => (x.id || "") === btn.dataset.guideShare); if (!g) return;
+      const lines = [`${g.icon || "📋"} *${L(g.title)}*`, ""];
+      for (const p of g.parts || []) { lines.push(`*${L(p.title)}*`); (p.steps || []).forEach((s, i) => lines.push(`${i + 1}. ${L(s)}`)); lines.push(""); }
+      for (const p of g.phones || []) lines.push(`📞 ${L(p.label)}: ${p.num}`);
+      lines.push(`🔗 ${siteUrl()}#contact`);
+      waShare(lines.join("\n"));
+    });
     $("#waChannelsBox").hidden = !WA_CHANNELS.length;
     $("#waChannels").innerHTML = WA_CHANNELS.filter(c => /^https:\/\/(www\.)?whatsapp\.com\/channel\//.test(c.link || "")).map(c => `
       <li><a href="${esc(c.link)}" target="_blank" rel="noopener"><span class="wa-ch-ic">${esc(c.icon || "📢")}</span>
@@ -1240,6 +1262,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ...HISTORY.map(i => ({ i, sec: "history", lbl: "nav_history" })),
       ...HISTORY_ARTICLES.map(a => ({ i: { title: a.title, desc: a.text }, sec: "history", lbl: "nav_history" })),
       ...ADS.map(i => ({ i: { title: i.name, desc: i.text }, sec: "ads", lbl: "nav_ads" })),
+      ...GUIDES.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " आरोग्य योजना कार्ड आयुष्मान रुग्णालय उपचार", en: (g.intro?.en || "") + " health scheme card ayushman hospital treatment" } }, sec: "contact", lbl: "nav_contact" })),
       ...EVENTS.map(i => ({ i: { title: i.title, desc: i.place }, sec: "events", lbl: "nav_events" })),
       { i: { title: { mr: "हरिपाठ — दर गुरुवारी", en: "Haripath — every Thursday" }, desc: LIFE.haripath.desc }, sec: "life", lbl: "nav_life" },
       { i: { title: LIFE.bhajani.name, desc: LIFE.bhajani.desc }, sec: "life", lbl: "nav_life" },
@@ -1688,7 +1711,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Admin content (data/content.json) ----------------
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
-  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS,
+  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {

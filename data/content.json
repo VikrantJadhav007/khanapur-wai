@@ -1999,6 +1999,117 @@
    "num": "18001801551"
   }
  ],
+ "GUIDES": [
+  {
+   "id": "arogya-card",
+   "icon": "🏥",
+   "title": {
+    "mr": "सरकारी आरोग्य योजना — आयुष्मान / जन आरोग्य कार्ड कसे वापरावे",
+    "en": "Government health scheme — how to use the Ayushman / Jan Arogya card"
+   },
+   "intro": {
+    "mr": "आयुष्मान भारत (PM-JAY) व महात्मा ज्योतिराव फुले जन आरोग्य योजनेत, योजनेत समाविष्ट उपचार नोंदणीकृत (नेटवर्क) रुग्णालयात कॅशलेस मिळतात. कार्ड कसे काढायचे व रुग्णालयात कसे वापरायचे ते येथे थोडक्यात.",
+    "en": "Under Ayushman Bharat (PM-JAY) and the Mahatma Jyotirao Phule Jan Arogya Yojana, treatments covered by the scheme are cashless at registered (network) hospitals. Here is, in short, how to get the card and use it at a hospital."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "१. कार्ड काढणे / आपले नाव तपासणे",
+      "en": "1. Get the card / check your name"
+     },
+     "steps": [
+      {
+       "mr": "मोबाइलवर Ayushman App किंवा beneficiary.nha.gov.in उघडा. आधार क्रमांक व OTP ने आपले नाव तपासा.",
+       "en": "Open the Ayushman App or beneficiary.nha.gov.in on your phone. Check your name with your Aadhaar number and OTP."
+      },
+      {
+       "mr": "नाव असल्यास e-KYC पूर्ण करून आयुष्मान कार्ड डाउनलोड करा.",
+       "en": "If your name is there, complete e-KYC and download the Ayushman card."
+      },
+      {
+       "mr": "स्वतः जमत नसल्यास: जवळचे CSC / आपले सरकार केंद्र, आशा सेविका किंवा नेटवर्क रुग्णालयातील आरोग्यमित्र मदत करतात. सोबत आधार कार्ड, रेशन कार्ड व आधारशी जोडलेला मोबाइल न्या.",
+       "en": "If you can't do it yourself: the nearest CSC / Aaple Sarkar centre, the ASHA worker, or the Aarogyamitra at a network hospital can help. Take your Aadhaar card, ration card and the mobile linked to Aadhaar."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "२. रुग्णालयात कार्ड वापरणे",
+      "en": "2. Using the card at the hospital"
+     },
+     "steps": [
+      {
+       "mr": "आधी खात्री करा की रुग्णालय योजनेत नोंदणीकृत (नेटवर्क हॉस्पिटल) आहे — Ayushman App मध्ये किंवा 14555 वर विचारा.",
+       "en": "First make sure the hospital is registered under the scheme (a network hospital): check in the Ayushman App or ask on 14555."
+      },
+      {
+       "mr": "रुग्णालयातील ‘आरोग्यमित्र’ काउंटरवर जा.",
+       "en": "Go to the ‘Aarogyamitra’ desk at the hospital."
+      },
+      {
+       "mr": "आयुष्मान कार्ड, आधार कार्ड व रेशन कार्ड दाखवा.",
+       "en": "Show the Ayushman card, Aadhaar card and ration card."
+      },
+      {
+       "mr": "आरोग्यमित्र नोंदणी करतात आणि रुग्णालय योजनेकडून उपचारासाठी मंजुरी घेते.",
+       "en": "The Aarogyamitra registers you, and the hospital gets approval for the treatment from the scheme."
+      },
+      {
+       "mr": "मंजूर झालेल्या, योजनेत समाविष्ट उपचारासाठी पैसे भरायचे नसतात (कॅशलेस).",
+       "en": "For approved treatment covered by the scheme you do not pay (cashless)."
+      },
+      {
+       "mr": "डिस्चार्जवेळी डिस्चार्ज सारांश व कागदपत्रे घ्या आणि पुढील तपासणीची तारीख विचारा.",
+       "en": "At discharge, take the discharge summary and papers, and ask for the follow-up date."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "🚑 आपत्कालीन स्थितीत आधी उपचार — 108 रुग्णवाहिकेला फोन करा. कार्डची प्रक्रिया नंतरही करता येते का ते आरोग्यमित्राला विचारा.",
+     "en": "🚑 In an emergency, treatment comes first: call the 108 ambulance. Ask the Aarogyamitra whether the card process can be done afterwards."
+    },
+    {
+     "mr": "❓ कोणते उपचार व किती रकमेपर्यंत योजनेत समाविष्ट आहेत, ते आरोग्यमित्र किंवा 14555 कडून खात्री करून घ्या.",
+     "en": "❓ Check with the Aarogyamitra or 14555 which treatments, and up to what amount, the scheme covers."
+    },
+    {
+     "mr": "⚠️ योजनेत समाविष्ट उपचारासाठी कोणी पैसे मागितल्यास 14555 वर तक्रार करा.",
+     "en": "⚠️ If anyone asks you to pay for treatment covered by the scheme, complain on 14555."
+    }
+   ],
+   "phones": [
+    {
+     "label": {
+      "mr": "आयुष्मान भारत हेल्पलाइन",
+      "en": "Ayushman Bharat helpline"
+     },
+     "num": "14555"
+    },
+    {
+     "label": {
+      "mr": "रुग्णवाहिका",
+      "en": "Ambulance"
+     },
+     "num": "108"
+    }
+   ],
+   "links": [
+    {
+     "name": {
+      "mr": "आयुष्मान कार्ड — लाभार्थी पोर्टल",
+      "en": "Ayushman card — beneficiary portal"
+     },
+     "link": "https://beneficiary.nha.gov.in/"
+    }
+   ],
+   "note": {
+    "mr": "ही माहिती सर्वसाधारण मार्गदर्शनासाठी आहे. पात्रता, उपचार व रक्कम याबाबत अधिकृत माहिती 14555 किंवा रुग्णालयातील आरोग्यमित्राकडून घ्या.",
+    "en": "This is general guidance. For official details on eligibility, treatments and amounts, ask 14555 or the hospital's Aarogyamitra."
+   }
+  }
+ ],
  "LINKS": [
   {
    "name": {
