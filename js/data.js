@@ -38,6 +38,7 @@ const I18N = {
     net_off: "तुम्ही ऑफलाइन आहात", net_off_short: "ऑफलाइन", net_off_sub: "इंटरनेट नाही — फोनवर जतन केलेली माहिती दाखवत आहे", net_saved: "शेवटचे अद्ययावत",
     net_on: "🟢 पुन्हा ऑनलाइन — नवीन माहिती आणत आहे…", net_fresh: "✅ माहिती अद्ययावत झाली", net_retry: "पुन्हा तपासा", net_still: "अजून इंटरनेट नाही",
     net_weather_old: "ऑफलाइन — शेवटची माहिती",
+    msedcl_bill: "वीज बिल पहा / भरा", msedcl_portal: "महावितरण पोर्टल",
     map_open: "नकाशात उघडा", map_dir: "मार्ग", guides_title: "उपयोगी मार्गदर्शन", guide_call: "फोन",
     guide_share: "शेअर करा", guide_tips: "लक्षात ठेवा",
     wa_ch_title: "उपयोगी WhatsApp चॅनेल", wa_ch_sub: "नोकरी, शेती व शासनाच्या ताज्या सूचना थेट आपल्या WhatsApp वर — एकदा Follow करा.", wa_follow: "Follow करा",
@@ -174,6 +175,7 @@ const I18N = {
     net_off: "You are offline", net_off_short: "Offline", net_off_sub: "No internet — showing the information saved on this phone", net_saved: "Last updated",
     net_on: "🟢 Back online — getting the latest information…", net_fresh: "✅ Information updated", net_retry: "Check again", net_still: "Still no internet",
     net_weather_old: "Offline — last known",
+    msedcl_bill: "View / pay electricity bill", msedcl_portal: "MSEDCL (Mahavitaran) portal",
     map_open: "Open in Maps", map_dir: "Directions", guides_title: "Useful guides", guide_call: "Call",
     guide_share: "Share", guide_tips: "Keep in mind",
     wa_ch_title: "Useful WhatsApp channels", wa_ch_sub: "Jobs, farming and government updates straight to your WhatsApp — just follow once.", wa_follow: "Follow",
@@ -1171,6 +1173,7 @@ const LINKS = [
   { name: { mr: "मुख्यमंत्री सहायता निधी", en: "Chief Minister's Relief Fund" }, link: "https://cmrf.maharashtra.gov.in/" },
   { name: { mr: "धर्मादाय रुग्णालय मदत कक्ष (गरीब रुग्णांसाठी)", en: "Charitable Hospital Helpdesk (for needy patients)" }, link: "https://charitymedicalhelpdesk.maharashtra.gov.in/Home/Index" },
   { name: { mr: "७/१२ उतारा — महाभूमी", en: "7/12 Extract — Mahabhumi" }, link: "https://bhulekh.mahabhumi.gov.in/" },
+  { name: { mr: "महावितरण (MSEB) — वीज बिल व सेवा", en: "MSEDCL / Mahavitaran (MSEB) — power bill & services" }, link: "https://www.mahadiscom.in/" },
   { name: { mr: "सातारा जिल्हा संकेतस्थळ", en: "Satara District Website" }, link: "https://satara.gov.in/" },
   { name: { mr: "भारतीय हवामान विभाग", en: "IMD Weather" }, link: "https://mausam.imd.gov.in/" },
   { name: { mr: "राष्ट्रीय करिअर सेवा", en: "National Career Service" }, link: "https://www.ncs.gov.in/" }

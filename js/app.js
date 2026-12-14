@@ -814,6 +814,8 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
       </div>
       <div class="actions">
         <a class="btn btn-outline btn-sm" href="tel:1912">⚡ ${t("msedcl_complaint")}: 1912</a>
+        <a class="btn btn-outline btn-sm" href="https://wss.mahadiscom.in/wss/wss?uiActionName=getViewPayBill" target="_blank" rel="noopener">💡 ${t("msedcl_bill")}</a>
+        <a class="btn btn-outline btn-sm" href="https://www.mahadiscom.in/" target="_blank" rel="noopener">🔗 ${t("msedcl_portal")}</a>
         <button class="btn btn-primary btn-sm" id="noticeSend">📝 ${t("notice_send")}</button>
       </div>`;
     $("#noticeSend").onclick = () => window.open(`https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(t("notice_form"))}`, "_blank", "noopener");
