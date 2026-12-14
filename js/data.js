@@ -1041,6 +1041,10 @@ const GUIDES = [
         "en": "❓ Check with the Aarogyamitra or 14555 which treatments, and up to what amount, the scheme covers."
       },
       {
+        "mr": "🏨 निर्धन व दुर्बल घटकातील रुग्णांना धर्मादाय (Charitable) रुग्णालयांत वैद्यकीय मदत मिळू शकते — माहितीसाठी धर्मादाय रुग्णालय मदत कक्ष: 1800 123 2211 (टोल फ्री).",
+        "en": "🏨 Patients from indigent and weaker sections can get medical help at charitable hospitals. For details, call the Charitable Hospital Helpdesk: 1800 123 2211 (toll-free)."
+      },
+      {
         "mr": "⚠️ योजनेत समाविष्ट उपचारासाठी कोणी पैसे मागितल्यास 14555 वर तक्रार करा.",
         "en": "⚠️ If anyone asks you to pay for treatment covered by the scheme, complain on 14555."
       }
@@ -1052,6 +1056,13 @@ const GUIDES = [
           "en": "Ayushman Bharat helpline"
         },
         "num": "14555"
+      },
+      {
+        "label": {
+          "mr": "धर्मादाय रुग्णालय मदत कक्ष",
+          "en": "Charitable Hospital Helpdesk"
+        },
+        "num": "18001232211"
       },
       {
         "label": {
@@ -1075,6 +1086,13 @@ const GUIDES = [
           "en": "Chief Minister's Relief Fund — apply for help with treatment costs"
         },
         "link": "https://cmrf.maharashtra.gov.in/"
+      },
+      {
+        "name": {
+          "mr": "धर्मादाय रुग्णालय मदत कक्ष — गरीब रुग्णांसाठी उपचार मदत",
+          "en": "Charitable Hospital Helpdesk — treatment help for needy patients"
+        },
+        "link": "https://charitymedicalhelpdesk.maharashtra.gov.in/Home/Index"
       }
     ],
     "note": {
@@ -1151,6 +1169,7 @@ const WA_CHANNELS = [
 const LINKS = [
   { name: { mr: "आपले सरकार सेवा", en: "Aaple Sarkar Services" }, link: "https://aaplesarkar.mahaonline.gov.in/" },
   { name: { mr: "मुख्यमंत्री सहायता निधी", en: "Chief Minister's Relief Fund" }, link: "https://cmrf.maharashtra.gov.in/" },
+  { name: { mr: "धर्मादाय रुग्णालय मदत कक्ष (गरीब रुग्णांसाठी)", en: "Charitable Hospital Helpdesk (for needy patients)" }, link: "https://charitymedicalhelpdesk.maharashtra.gov.in/Home/Index" },
   { name: { mr: "७/१२ उतारा — महाभूमी", en: "7/12 Extract — Mahabhumi" }, link: "https://bhulekh.mahabhumi.gov.in/" },
   { name: { mr: "सातारा जिल्हा संकेतस्थळ", en: "Satara District Website" }, link: "https://satara.gov.in/" },
   { name: { mr: "भारतीय हवामान विभाग", en: "IMD Weather" }, link: "https://mausam.imd.gov.in/" },
