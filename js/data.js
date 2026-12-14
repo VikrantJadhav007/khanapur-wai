@@ -89,6 +89,7 @@ const I18N = {
     quiz_title: "प्रश्नमंजुषा", quiz_intro: "सातारा, वाई व महाराष्ट्राविषयी ५ प्रश्न. पाहूया तुम्हाला किती माहिती आहे!", quiz_start: "सुरू करा", quiz_share: "गुण शेअर करा", quiz_again: "पुन्हा खेळा", quiz_scored: "मला मिळाले गुण", quiz_challenge: "तुम्ही यापेक्षा जास्त मिळवू शकता का? 😉", quiz_result: "निकाल", about_sub: "ही वेबसाइट का आणि कोणासाठी?", about_mission: "या वेबसाइटचे उद्दिष्ट", about_contact: "सूचना / संपर्क", about_exp: "सॉफ्टवेअर क्षेत्रातील अनुभव", about_years: "१५+ वर्षे", about_by: "संकल्पना व निर्मिती",
     nav_fund: "आपत्कालीन निधी", fund_title: "ग्राम आपत्कालीन निधी", fund_sub: "संकटात गावकऱ्यांना तात्काळ मदत — आपला खारीचा वाटा द्या",
     fund_collected: "आतापर्यंत जमा निधी", fund_goal: "उद्दिष्ट", fund_donors: "देणगीदार", fund_updated: "शेवटचे अद्ययावत",
+    fund_soon: "गाव ट्रस्टचा QR कोड लवकरच दिसेल", fund_soon_sub: "गाव ट्रस्टचे अधिकृत खाते तयार झाल्यावर त्याचा QR कोड व UPI आयडी येथे दिसेल. त्यानंतर येथूनच देणगी देता येईल. 🙏",
     fund_uses: "निधीचा उपयोग", fund_scan: "स्कॅन करा व देणगी द्या", fund_payee: "खातेदार", fund_upi: "UPI आयडी",
     fund_pay: "UPI ॲपने देणगी द्या", fund_copy: "UPI आयडी कॉपी", copied: "कॉपी झाले!", fund_donated: "देणगी दिली? कळवा",
     fund_donated_msg: "मी ग्राम आपत्कालीन निधीसाठी देणगी दिली आहे", fund_share: "आवाहन शेअर करा", fund_recent: "अलीकडील देणगीदार",
@@ -219,6 +220,7 @@ const I18N = {
     quiz_title: "Quiz", quiz_intro: "5 questions about Satara, Wai and Maharashtra. Let's see how much you know!", quiz_start: "Start", quiz_share: "Share score", quiz_again: "Play again", quiz_scored: "My score", quiz_challenge: "Can you beat it? 😉", quiz_result: "Result", about_sub: "Why this website, and who is it for?", about_mission: "What this website aims to do", about_contact: "Suggestions / Contact", about_exp: "Experience in the software industry", about_years: "15+ years", about_by: "Concept & development",
     nav_fund: "Emergency Fund", fund_title: "Village Emergency Fund", fund_sub: "Immediate help for villagers in crisis — every contribution counts",
     fund_collected: "Collected so far", fund_goal: "Goal", fund_donors: "Donors", fund_updated: "Last updated",
+    fund_soon: "The village trust's QR code will be shown here soon", fund_soon_sub: "Once the village trust's official account is ready, its QR code and UPI ID will appear here, and you can donate from here. 🙏",
     fund_uses: "How the fund is used", fund_scan: "Scan & donate", fund_payee: "Account holder", fund_upi: "UPI ID",
     fund_pay: "Donate with a UPI app", fund_copy: "Copy UPI ID", copied: "Copied!", fund_donated: "Donated? Let us know",
     fund_donated_msg: "I have donated to the Village Emergency Fund", fund_share: "Share appeal", fund_recent: "Recent donors",
@@ -634,9 +636,9 @@ const ABOUT = {
 
 /* ---------- Village Emergency Fund (admin updates the amounts after verifying payments) ---------- */
 const FUND = {
-  qr: "images/VillageEmergencyFund_QR.jpeg",
-  upi: "9970541908@slc",
-  payee: { mr: "श्री. विक्रांत कल्याण जाधव", en: "Mr Vikrant Kalyan Jadhav" },
+  qr: "",                       // village trust UPI QR image; empty = "coming soon"
+  upi: "",                      // village trust UPI ID; empty = "coming soon"
+  payee: { mr: "", en: "" },
   collected: 0,                // ₹ total verified so far — UPDATE after each verified donation
   donors: 0,                   // number of donations
   goal: 0,                     // ₹ target; 0 = hide progress bar

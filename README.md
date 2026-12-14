@@ -99,7 +99,7 @@ UPI payments cannot be read automatically, so the amount on the site is updated 
 2. In `js/data.js` → `FUND`, increase `collected` by the amount, add 1 to `donors`, and set `updated` to today's date.
 3. Optional: add the donor to `recent` (only with their permission), or set a `goal` to show a progress bar.
 4. Commit and push (see Hosting). The site updates in 1–2 minutes.
-The QR code is `images/VillageEmergencyFund_QR.jpeg`. To move the fund to a committee bank account, replace that image and change `upi` and `payee` in `FUND`.
+Until the village trust's account is ready, `qr` and `upi` in `FUND` are empty and the site shows "गाव ट्रस्टचा QR कोड लवकरच दिसेल". To go live, upload the trust's QR and fill in `qr`, `upi` and `payee` (Admin → गाव आपत्कालीन निधी).
 
 ## Entertainment & Talent (मनोरंजन व कलागुण)
 - **Publishing villagers' work:** people send it with the "तुमची कला पाठवा" button, which opens WhatsApp to the admin. After checking it, add an entry to `TALENT` in `js/data.js`. The comment above `TALENT` lists the fields: poem, blog, art, video or activity. Put pictures in `images/talent/`. For a video, give only its YouTube ID.

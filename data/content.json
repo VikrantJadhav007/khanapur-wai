@@ -1814,11 +1814,11 @@
  ],
  "BAZAR": [],
  "FUND": {
-  "qr": "images/VillageEmergencyFund_QR.jpeg",
-  "upi": "9970541908@slc",
+  "qr": "",
+  "upi": "",
   "payee": {
-   "mr": "श्री. विक्रांत कल्याण जाधव",
-   "en": "Mr Vikrant Kalyan Jadhav"
+   "mr": "",
+   "en": ""
   },
   "collected": 0,
   "donors": 0,

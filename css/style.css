@@ -968,3 +968,7 @@ body.sos-open { overflow: hidden; }
 .nv-rules { list-style: none; display: grid; gap: .35rem; margin-top: .6rem; }
 .nv-rules li { display: flex; gap: .5rem; align-items: flex-start; font-size: .88rem; line-height: 1.4; }
 .nv-rules li span { flex: none; width: 1.4rem; text-align: center; }
+
+.fund-soon { text-align: center; justify-content: center; }
+.fund-soon-ic { font-size: 2.6rem; margin-bottom: .3rem; }
+.fund-soon p { margin-top: .5rem; font-size: .9rem; }

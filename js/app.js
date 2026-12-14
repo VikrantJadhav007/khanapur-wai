@@ -1103,7 +1103,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
 
   /* ---------------- Village Emergency Fund ---------------- */
   function renderFund() {
-    const F = FUND, pct = F.goal ? Math.min(100, Math.round(F.collected / F.goal * 100)) : 0;
+    const F = FUND, ready = !!(F.upi && F.qr), pct = F.goal ? Math.min(100, Math.round(F.collected / F.goal * 100)) : 0;
     const upiLink = `upi://pay?pa=${encodeURIComponent(F.upi)}&pn=${encodeURIComponent(F.payee.en)}&cu=INR&tn=${encodeURIComponent("Khanapur Emergency Fund")}`;
     $("#fundBox").innerHTML = `
       <div class="fund-card reveal">
@@ -1120,12 +1120,16 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
         <div class="hl-grid">${F.uses.map(u => `<div><span>${u.icon}</span>${esc(L(u.text))}</div>`).join("")}</div>
         ${F.recent.length ? `<h4>${t("fund_recent")}</h4><ul class="fund-recent">${F.recent.map(r => `<li><span>🙏 ${esc(L(r.name))}</span><b>₹${num(r.amount)}</b></li>`).join("")}</ul>` : ""}
         <div class="actions">
-          <a class="btn btn-wa btn-sm" target="_blank" rel="noopener"
-             href="https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(`🆘 ${t("fund_title")}\n${t("fund_donated_msg")}.\n👤 \n💰 ₹\n📅 ${fmtDate(new Date().toISOString().slice(0, 10))}\n(📎 screenshot)`)}">✅ ${t("fund_donated")}</a>
+          ${ready ? `<a class="btn btn-wa btn-sm" target="_blank" rel="noopener"
+             href="https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(`🆘 ${t("fund_title")}\n${t("fund_donated_msg")}.\n👤 \n💰 ₹\n📅 ${fmtDate(new Date().toISOString().slice(0, 10))}\n(📎 screenshot)`)}">✅ ${t("fund_donated")}</a>` : ""}
           <button class="btn btn-outline btn-sm" id="fundShare">📢 ${t("fund_share")}</button>
         </div>
       </div>
-      <div class="fund-qr reveal">
+      ${!ready ? `<div class="fund-qr fund-soon reveal">
+        <div class="fund-soon-ic">⏳</div>
+        <h3>${t("fund_soon")}</h3>
+        <p class="muted">${t("fund_soon_sub")}</p>
+      </div>` : `<div class="fund-qr reveal">
         <h3>📲 ${t("fund_scan")}</h3>
         <button class="qr-img" id="fundQr" aria-label="QR"><img src="${esc(F.qr)}" alt="UPI QR — ${esc(F.upi)}" loading="lazy"></button>
         <div class="qr-meta">
@@ -1137,10 +1141,11 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
           <button class="btn btn-outline btn-sm" id="fundCopy">📋 ${t("fund_copy")}</button>
         </div>
         <p class="muted fund-note">ℹ️ ${t("fund_note")}</p>
-      </div>`;
+      </div>`}`;
+    $("#fundShare").onclick = () => waShare(`🆘 *${t("fund_title")}* — ${L(CONFIG.villageName)}\n${L(F.desc)}\n\n💰 ${t("fund_collected")}: ₹${num(F.collected)}\n${ready ? `📲 ${t("fund_upi")}: ${F.upi}` : `⏳ ${t("fund_soon")}`}\n🔗 ${siteUrl()}#fund`);
+    if (!ready) return;
     $("#fundCopy").onclick = async () => { try { await navigator.clipboard.writeText(F.upi); toast(t("copied") + " " + F.upi); } catch { prompt(t("fund_upi"), F.upi); } };
     $("#fundQr").onclick = () => openModal(`<h3>${t("fund_title")}</h3><img src="${esc(F.qr)}" alt=""><p class="muted" style="text-align:center">${esc(L(F.payee))} • ${esc(F.upi)}</p>`);
-    $("#fundShare").onclick = () => waShare(`🆘 *${t("fund_title")}* — ${L(CONFIG.villageName)}\n${L(F.desc)}\n\n💰 ${t("fund_collected")}: ₹${num(F.collected)}\n📲 ${t("fund_upi")}: ${F.upi}\n🔗 ${siteUrl()}#fund`);
   }
 
   /* ---------------- Chat ---------------- */
