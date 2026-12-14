@@ -16,7 +16,7 @@
   const DEMO = new URLSearchParams(location.search).has("demo");
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
-  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE,
+  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
@@ -235,6 +235,9 @@
         f: [F.bi("role", "पद", { req: true }), F.bi("name", "नाव", { req: true })] },
       { key: "EMERGENCY", title: "आपत्कालीन नंबर", sum: (x) => `${x.icon || ""} ${txt(x.label)} — ${x.num || ""}`, add: () => ({ icon: "📞", label: bi(), num: "" }),
         f: [F.emoji("icon"), F.bi("label", "नाव", { req: true }), F.text("num", "नंबर", { req: true })] },
+      { key: "WA_CHANNELS", title: "📢 उपयोगी WhatsApp चॅनेल", sum: (x) => `${x.icon || "📢"} ${txt(x.name)}`, add: () => ({ icon: "📢", name: bi(), desc: bi(), link: "" }),
+        f: [F.bi("name", "चॅनेलचे नाव", { req: true }), F.emoji("icon"), F.bi("desc", "थोडक्यात माहिती"),
+          F.text("link", "चॅनेल लिंक (https://whatsapp.com/channel/...)", { req: true })] },
       { key: "LINKS", title: "उपयोगी लिंक", sum: (x) => txt(x.name), add: () => ({ name: bi(), link: "" }),
         f: [F.bi("name", "नाव", { req: true }), F.url("link", undefined, { req: true })] }
     ] },

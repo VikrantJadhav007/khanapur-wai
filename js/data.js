@@ -35,6 +35,7 @@ const I18N = {
     career_title: "नोकरी व करिअर", career_sub: "तरुणांसाठी सरकारी व खाजगी नोकरीच्या संधी",
     agri_title: "शेती व शेतकरी", agri_sub: "शेतकऱ्यांसाठी बातम्या, बाजारभाव व योजना",
     edu_title: "शिक्षण व ज्ञान", edu_sub: "विद्यार्थ्यांसाठी माहिती, शिष्यवृत्ती व अभ्यास साहित्य",
+    wa_ch_title: "उपयोगी WhatsApp चॅनेल", wa_ch_sub: "नोकरी, शेती व शासनाच्या ताज्या सूचना थेट आपल्या WhatsApp वर — एकदा Follow करा.", wa_follow: "Follow करा",
     history_title: "गावाचा इतिहास", history_sub: "आपल्या गावाची गौरवशाली परंपरा", ha_kicker: "इतिहास लेख", ha_read: "पूर्ण लेख वाचा",
     events_title: "आगामी कार्यक्रम", gallery_title: "फोटो गॅलरी",
     ads_title: "जाहिरात विभाग", ads_sub: "स्थानिक व्यवसायांना प्रोत्साहन द्या",
@@ -164,6 +165,7 @@ const I18N = {
     career_title: "Jobs & Career", career_sub: "Government and private job opportunities for youth",
     agri_title: "Agriculture & Farmers", agri_sub: "News, market rates and schemes for farmers",
     edu_title: "Education & Knowledge", edu_sub: "Information, scholarships and study material for students",
+    wa_ch_title: "Useful WhatsApp channels", wa_ch_sub: "Jobs, farming and government updates straight to your WhatsApp — just follow once.", wa_follow: "Follow",
     history_title: "Village History", history_sub: "The proud heritage of our village", ha_kicker: "History article", ha_read: "Read the full article",
     events_title: "Upcoming Events", gallery_title: "Photo Gallery",
     ads_title: "Advertisements", ads_sub: "Support local businesses",
@@ -936,6 +938,70 @@ const EMERGENCY = [
   { icon: "🧒", label: { mr: "बाल हेल्पलाइन", en: "Child Helpline" }, num: "1098" },
   { icon: "⚡", label: { mr: "महावितरण", en: "MSEDCL Power" }, num: "1912" },
   { icon: "🌾", label: { mr: "किसान कॉल सेंटर", en: "Kisan Call Centre" }, num: "18001801551" }
+];
+
+/* ---------- Useful WhatsApp channels (contact section) ---------- */
+const WA_CHANNELS = [
+  {
+    "icon": "💼",
+    "name": {
+      "mr": "महाभरती — मराठी नोकरी बातम्या",
+      "en": "MahaBharti — Marathi Job News"
+    },
+    "desc": {
+      "mr": "सरकारी व खासगी नोकरी भरतीच्या ताज्या जाहिराती",
+      "en": "Latest government and private job openings"
+    },
+    "link": "https://whatsapp.com/channel/0029Va8qayEAInPpjqOZY62d"
+  },
+  {
+    "icon": "🌾",
+    "name": {
+      "mr": "तालुका कृषी अधिकारी, वाई",
+      "en": "Taluka Agriculture Officer, Wai"
+    },
+    "desc": {
+      "mr": "वाई तालुक्यातील कृषी योजना, सूचना व मार्गदर्शन",
+      "en": "Farm schemes, notices and guidance for Wai taluka"
+    },
+    "link": "https://whatsapp.com/channel/0029VbAFC4yHAdNWaUSAJh1S"
+  },
+  {
+    "icon": "🏛️",
+    "name": {
+      "mr": "महसूल विभाग, महाराष्ट्र शासन",
+      "en": "Revenue Department, Government of Maharashtra"
+    },
+    "desc": {
+      "mr": "महसूल विभागाच्या अधिकृत सूचना व माहिती",
+      "en": "Official updates from the Revenue Department"
+    },
+    "link": "https://whatsapp.com/channel/0029VbCRlcdFSAsvfhcSqD1O"
+  },
+  {
+    "icon": "🎓",
+    "name": {
+      "mr": "(कृषी विभाग) शैक्षणिक तसेच कृषी क्षेत्रातील जॉब माहिती",
+      "en": "(Agriculture) Education & agriculture job info"
+    },
+    "desc": {
+      "mr": "शिक्षण व कृषी क्षेत्रातील नोकरीच्या संधी",
+      "en": "Job openings in education and agriculture"
+    },
+    "link": "https://whatsapp.com/channel/0029VaAZ7nrAe5VqDxHtaR3S"
+  },
+  {
+    "icon": "📰",
+    "name": {
+      "mr": "ॲग्रोवन",
+      "en": "Agrowon"
+    },
+    "desc": {
+      "mr": "शेती बातम्या, बाजारभाव व शेती तंत्रज्ञान",
+      "en": "Farm news, market rates and farming technology"
+    },
+    "link": "https://whatsapp.com/channel/0029Va6bBAMI1rckFSh9s61r"
+  }
 ];
 
 const LINKS = [

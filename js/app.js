@@ -584,6 +584,11 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
       `<a class="em" href="tel:${e.num}"><span>${e.icon}</span><div><b>${e.num}</b><small>${esc(L(e.label))}</small></div></a>`).join("");
     $("#panchayat").innerHTML = PANCHAYAT.map(p => `<li><b>${esc(L(p.role))}</b><span>${esc(L(p.name))}</span></li>`).join("");
     $("#links").innerHTML = linkItems(LINKS);
+    $("#waChannelsBox").hidden = !WA_CHANNELS.length;
+    $("#waChannels").innerHTML = WA_CHANNELS.filter(c => /^https:\/\/(www\.)?whatsapp\.com\/channel\//.test(c.link || "")).map(c => `
+      <li><a href="${esc(c.link)}" target="_blank" rel="noopener"><span class="wa-ch-ic">${esc(c.icon || "📢")}</span>
+        <span class="wa-ch-txt"><b>${esc(L(c.name))}</b>${L(c.desc) ? `<small>${esc(L(c.desc))}</small>` : ""}</span>
+        <span class="wa-ch-btn">${t("wa_follow")}</span></a></li>`).join("");
     $("#complaintText").placeholder = t("complaint_ph");
     const q = encodeURIComponent(`${CONFIG.villageName.en}, ${CONFIG.taluka.en}, ${CONFIG.district.en}, ${CONFIG.state.en}`);
     const f = $("#mapFrame"); const src = `https://maps.google.com/maps?q=${q}&z=13&output=embed`;
@@ -1668,7 +1673,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Admin content (data/content.json) ----------------
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
-  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE,
+  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {

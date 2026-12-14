@@ -953,3 +953,14 @@ body.sos-open { overflow: hidden; }
 .ha-text h4 { color: var(--maroon-2); font-size: 1.1rem; margin: 1.2rem 0 .45rem; padding-left: .6rem; border-left: 4px solid var(--saffron); }
 .ha-note { font-size: .82rem; font-style: italic; color: var(--muted); border-top: 1px dashed var(--border); padding-top: .6rem; margin: .4rem 0 .9rem; }
 [data-theme="dark"] .ha-text h4 { color: var(--gold); }
+
+/* Useful WhatsApp channels */
+.wa-ch { margin-top: 1rem; }
+.wa-ch > p { margin: .2rem 0 .7rem; font-size: .9rem; }
+.wa-ch-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .5rem; }
+.wa-ch-list a { display: flex; align-items: center; gap: .7rem; padding: .6rem .7rem; border-radius: 12px; background: var(--bg-alt); color: var(--text); border: 1px solid var(--border); height: 100%; }
+.wa-ch-ic { font-size: 1.5rem; flex: none; }
+.wa-ch-txt { flex: 1; display: grid; gap: .1rem; min-width: 0; }
+.wa-ch-txt b { font-size: .93rem; line-height: 1.25; }
+.wa-ch-txt small { color: var(--muted); font-size: .78rem; line-height: 1.25; }
+.wa-ch-btn { flex: none; background: var(--wa); color: #fff; font-weight: 700; font-size: .8rem; padding: .35rem .7rem; border-radius: 999px; }

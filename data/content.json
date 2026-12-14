@@ -1971,6 +1971,68 @@
    "link": "https://www.ncs.gov.in/"
   }
  ],
+ "WA_CHANNELS": [
+  {
+   "icon": "💼",
+   "name": {
+    "mr": "महाभरती — मराठी नोकरी बातम्या",
+    "en": "MahaBharti — Marathi Job News"
+   },
+   "desc": {
+    "mr": "सरकारी व खासगी नोकरी भरतीच्या ताज्या जाहिराती",
+    "en": "Latest government and private job openings"
+   },
+   "link": "https://whatsapp.com/channel/0029Va8qayEAInPpjqOZY62d"
+  },
+  {
+   "icon": "🌾",
+   "name": {
+    "mr": "तालुका कृषी अधिकारी, वाई",
+    "en": "Taluka Agriculture Officer, Wai"
+   },
+   "desc": {
+    "mr": "वाई तालुक्यातील कृषी योजना, सूचना व मार्गदर्शन",
+    "en": "Farm schemes, notices and guidance for Wai taluka"
+   },
+   "link": "https://whatsapp.com/channel/0029VbAFC4yHAdNWaUSAJh1S"
+  },
+  {
+   "icon": "🏛️",
+   "name": {
+    "mr": "महसूल विभाग, महाराष्ट्र शासन",
+    "en": "Revenue Department, Government of Maharashtra"
+   },
+   "desc": {
+    "mr": "महसूल विभागाच्या अधिकृत सूचना व माहिती",
+    "en": "Official updates from the Revenue Department"
+   },
+   "link": "https://whatsapp.com/channel/0029VbCRlcdFSAsvfhcSqD1O"
+  },
+  {
+   "icon": "🎓",
+   "name": {
+    "mr": "(कृषी विभाग) शैक्षणिक तसेच कृषी क्षेत्रातील जॉब माहिती",
+    "en": "(Agriculture) Education & agriculture job info"
+   },
+   "desc": {
+    "mr": "शिक्षण व कृषी क्षेत्रातील नोकरीच्या संधी",
+    "en": "Job openings in education and agriculture"
+   },
+   "link": "https://whatsapp.com/channel/0029VaAZ7nrAe5VqDxHtaR3S"
+  },
+  {
+   "icon": "📰",
+   "name": {
+    "mr": "ॲग्रोवन",
+    "en": "Agrowon"
+   },
+   "desc": {
+    "mr": "शेती बातम्या, बाजारभाव व शेती तंत्रज्ञान",
+    "en": "Farm news, market rates and farming technology"
+   },
+   "link": "https://whatsapp.com/channel/0029Va6bBAMI1rckFSh9s61r"
+  }
+ ],
  "STATS": {
   "population": 3500,
   "households": 720,
