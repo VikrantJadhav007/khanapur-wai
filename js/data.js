@@ -1068,6 +1068,13 @@ const GUIDES = [
           "en": "Ayushman card — beneficiary portal"
         },
         "link": "https://beneficiary.nha.gov.in/"
+      },
+      {
+        "name": {
+          "mr": "मुख्यमंत्री सहायता निधी — उपचारासाठी आर्थिक मदत अर्ज",
+          "en": "Chief Minister's Relief Fund — apply for help with treatment costs"
+        },
+        "link": "https://cmrf.maharashtra.gov.in/"
       }
     ],
     "note": {
@@ -1143,6 +1150,7 @@ const WA_CHANNELS = [
 
 const LINKS = [
   { name: { mr: "आपले सरकार सेवा", en: "Aaple Sarkar Services" }, link: "https://aaplesarkar.mahaonline.gov.in/" },
+  { name: { mr: "मुख्यमंत्री सहायता निधी", en: "Chief Minister's Relief Fund" }, link: "https://cmrf.maharashtra.gov.in/" },
   { name: { mr: "७/१२ उतारा — महाभूमी", en: "7/12 Extract — Mahabhumi" }, link: "https://bhulekh.mahabhumi.gov.in/" },
   { name: { mr: "सातारा जिल्हा संकेतस्थळ", en: "Satara District Website" }, link: "https://satara.gov.in/" },
   { name: { mr: "भारतीय हवामान विभाग", en: "IMD Weather" }, link: "https://mausam.imd.gov.in/" },
