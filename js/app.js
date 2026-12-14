@@ -666,7 +666,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
   setInterval(() => { factIdx++; showFact(); }, 9000);
 
   /* ---------------- Weather (Open-Meteo, free, no key) ---------------- */
-  let weatherData = null;
+  let weatherData = null, weatherOld = false;
   const WMO = (c) => c === 0 ? ["☀️", "निरभ्र", "Clear"] : c <= 2 ? ["🌤️", "अंशतः ढगाळ", "Partly cloudy"] :
     c === 3 ? ["☁️", "ढगाळ", "Cloudy"] : c <= 48 ? ["🌫️", "धुके", "Fog"] : c <= 57 ? ["🌦️", "रिमझिम", "Drizzle"] :
     c <= 67 ? ["🌧️", "पाऊस", "Rain"] : c <= 77 ? ["❄️", "हिम", "Snow"] : c <= 82 ? ["🌧️", "सरी", "Showers"] : ["⛈️", "वादळी पाऊस", "Thunderstorm"];
@@ -676,9 +676,12 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
         `&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code` +
         `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=5`;
       const r = await fetch(url); if (!r.ok) throw 0;
-      weatherData = await r.json(); renderWeather();
+      weatherData = await r.json(); weatherOld = false; renderWeather();
+      try { localStorage.setItem("weather-saved", JSON.stringify({ at: new Date().toISOString(), data: weatherData })); } catch {}
     } catch {
-      $("#weather .weather-body").innerHTML = `<p class="muted">⚠️ Weather unavailable offline</p>`;
+      let w = null; try { w = JSON.parse(localStorage.getItem("weather-saved") || "null"); } catch {}
+      if (w && w.data && Date.now() - Date.parse(w.at) < 3 * 864e5) { weatherData = w.data; weatherOld = w.at; renderWeather(); }
+      else $("#weather .weather-body").innerHTML = `<p class="muted">⚠️ ${t("net_off")}</p>`;
     }
   }
   function renderWeather() {
@@ -696,6 +699,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
       <div class="w-meta">💧 ${t("humidity")} ${num(c.relative_humidity_2m)}%<br>🌬️ ${t("wind")} ${num(Math.round(c.wind_speed_10m))} km/h<br>☔ ${t("rain")} ${num(d.precipitation_probability_max[0] ?? 0)}%</div>
       <div class="w-days">${d.time.map((day, i) => `<div>${new Date(day).toLocaleDateString(locale(), { weekday: "short" })}<br>${WMO(d.weather_code[i])[0]}<br>${Math.round(d.temperature_2m_max[i])}°/${Math.round(d.temperature_2m_min[i])}°</div>`).join("")}</div>
       <div class="w-tip">🌱 <b>${t("farm_tip")}:</b> ${L(tip)}</div>`;
+    if (weatherOld) $("#weather .weather-body").insertAdjacentHTML("beforeend", `<p class="muted weather-old">📴 ${t("net_weather_old")} • ${esc(new Date(weatherOld).toLocaleString(locale(), { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }))}</p>`);
   }
 
   /* ---------------- Live date/time ---------------- */
@@ -1300,6 +1304,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Language ---------------- */
   function applyLang() {
     document.documentElement.lang = lang;
+    try { drawNet(); } catch { /* before the connection watcher starts */ }
     $$("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
     $$("[data-cfg]").forEach(el => el.textContent = L(CONFIG[el.dataset.cfg]));
     $$(".lang-switch button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
@@ -1728,9 +1733,10 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     const req = window.CONTENT_REQ ||
       fetch("data/content.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : null).catch(() => null);
     let saved = null; try { saved = localStorage.getItem(CONTENT_SAVED); } catch {}
-    const use = (txt) => { try { applyContent(JSON.parse(txt)); } catch { return false; } try { localStorage.setItem(CONTENT_SAVED, txt); } catch {} return true; };
+    const use = (txt) => { try { applyContent(JSON.parse(txt)); } catch { return false; } try { localStorage.setItem(CONTENT_SAVED, txt); localStorage.setItem(CONTENT_SAVED + "-at", new Date().toISOString()); } catch {} return true; };
     const fresh = await Promise.race([req, new Promise(r => setTimeout(() => r(undefined), saved ? 1500 : 5000))]);
     if (fresh && use(fresh)) return;
+    if (fresh === null) net.failed = true;                   // the download failed: most likely no internet
     if (saved) { try { applyContent(JSON.parse(saved)); } catch { saved = null; } }   // offline or slow: last visit's copy
     if (fresh === undefined) req.then(txt => { if (txt && txt !== saved && use(txt)) applyLang(); });  // still coming: redraw when it lands
   }
@@ -1739,7 +1745,44 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   const yr = new Date().getFullYear(), since = CONFIG.copyrightSince || yr;
   $("#year").textContent = since < yr ? `${since}–${yr}` : yr;
   if ("speechSynthesis" in window) speechSynthesis.getVoices();
+  /* ---------------- Offline / online ----------------
+     Offline: a strip under the top bar says so and shows when the saved information was last fresh.
+     Back online: say so, then fetch the latest content, weather, market rates and tech news. */
+  const net = { off: false, failed: false };
+  function savedAt() { try { const at = localStorage.getItem(CONTENT_SAVED + "-at"); return at ? new Date(at) : null; } catch { return null; } }
+  function drawNet() {
+    const bar = $("#netBar");
+    document.documentElement.classList.toggle("is-offline", net.off);
+    if (net.off) $("#header").dataset.off = "📴 " + t("net_off_short"); else delete $("#header").dataset.off;
+    if (!net.off) { bar.hidden = true; return; }
+    const at = savedAt();
+    bar.innerHTML = `<span>📴 <b>${t("net_off")}</b> — ${t("net_off_sub")}${at ? ` • ${t("net_saved")}: ${esc(at.toLocaleString(locale(), { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }))}` : ""}</span>
+      <button type="button" id="netRetry">🔄 ${t("net_retry")}</button>`;
+    bar.hidden = false;
+    $("#netRetry").onclick = () => goOnline(true);
+  }
+  async function goOnline(manual) {
+    // navigator.onLine can say "online" while there is no real internet, so check with a tiny request
+    let ok = false;
+    try { ok = (await fetch("data/content.json?t=" + Date.now(), { cache: "no-store", method: "HEAD" })).ok; } catch {}
+    if (!ok) { if (manual) toast("📴 " + t("net_still")); return; }
+    const wasOff = net.off || net.failed;
+    net.off = false; net.failed = false; drawNet();
+    if (!wasOff) return;
+    toast(t("net_on"));
+    try {
+      const txt = await fetch("data/content.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : null);
+      if (txt) { applyContent(JSON.parse(txt)); try { localStorage.setItem(CONTENT_SAVED, txt); localStorage.setItem(CONTENT_SAVED + "-at", new Date().toISOString()); } catch {} applyLang(); }
+    } catch {}
+    loadWeather(); loadMandi(); loadTechNews();
+    setTimeout(() => toast(t("net_fresh")), 1500);
+  }
+  window.addEventListener("offline", () => { net.off = true; drawNet(); });
+  window.addEventListener("online", () => goOnline(false));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && net.off) goOnline(false); });
+
   loadContent().finally(() => {
+    net.off = !navigator.onLine || net.failed; drawNet();
     chat.init().then(sosLive);
     applyLang();
     loadWeather();
