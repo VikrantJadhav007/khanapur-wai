@@ -382,7 +382,7 @@
             ${acts.length ? `<h4>${t("activities")}</h4><ul class="sainik-list nv-acts">${acts.map(x => `<li><span>${esc(x.icon || "🚩")}</span>${esc(L(x.text))}</li>`).join("")}</ul>` : ""}
           </div>
           <div class="nv-side">
-            ${L(N.about) ? `<div class="nv-about"><h4>🙏 ${t("nv_what")}</h4><p>${esc(L(N.about))}</p></div>` : ""}
+            ${L(N.about) || (N.rules || []).length ? `<div class="nv-about"><h4>🙏 ${t("nv_what")}</h4>${L(N.about) ? `<p>${esc(L(N.about))}</p>` : ""}${(N.rules || []).length ? `<ul class="nv-rules">${N.rules.map(x => `<li><span>${esc(x.icon || "🚩")}</span>${esc(L(x.text))}</li>`).join("")}</ul>` : ""}</div>` : ""}
             <h4>🚩 ${t("nv_devotees")}${year}</h4>
             <p class="muted nv-sub">${t("nv_devotees_sub")}</p>
             ${people}

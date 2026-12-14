@@ -760,9 +760,74 @@
     "en": "Every year the Shri Kalbhairavnath Navratra Utsav Mandal celebrates a nine-day Navratra festival in the village with deep devotion. From Ghatasthapana, nine days of puja, aarti, bhajan and kirtan at the temple fill the whole village with devotion. All villagers are welcome to take part."
    },
    "about": {
-    "mr": "उभे नवरात्र ही कठोर व्रताची परंपरा आहे. व्रत करणारे भाविक नऊ दिवस उपवास करतात आणि दिवस-रात्र न बसता, न झोपता उभ्यानेच देवाची सेवा करतात — थकवा आल्यास दोरीचा आधार घेतात. श्रद्धा, संयम आणि भक्तीचे हे दर्शन संपूर्ण गावासाठी अभिमानाची गोष्ट आहे.",
-    "en": "Ubhe Navratra (standing Navratra) is a tradition of a very strict vow. The devotees fast for nine days and serve the deity standing day and night, without sitting or lying down, leaning on a rope when tired. This display of faith, discipline and devotion is a matter of pride for the whole village."
+    "mr": "सुमारे ३५० वर्षांची अनोखी परंपरा. घटस्थापनेपासून विजयादशमीपर्यंत नवस केलेले उपासकारी सलग नऊ दिवस न बसता, उभे राहूनच सर्व नियम व व्रत पाळतात — ही देहाला कष्ट देऊन केलेली कठोर साधना आहे. काही ज्येष्ठ उपासकारी ३०–४० वर्षांपासून हे व्रत करत आहेत आणि आता तरुण पिढीही हे व्रत धरू लागली आहे.",
+    "en": "A unique tradition about 350 years old. From Ghatasthapana to Vijayadashami, devotees who have taken the vow do not sit down for nine days. They keep every rule of the vow standing, as a hard physical penance. Some elders have kept the vow for 30–40 years, and now the young generation has started keeping it too."
    },
+   "rules": [
+    {
+     "icon": "🧍",
+     "text": {
+      "mr": "नऊ दिवस बसायचे नाही — सर्व दैनंदिन व्यवहार उभे राहूनच",
+      "en": "No sitting for nine days; all daily work is done standing"
+     }
+    },
+    {
+     "icon": "🛏️",
+     "text": {
+      "mr": "जमिनीवर झोप नाही — मंदिरातील झोपाळ्यावर छाती टेकवून, एक पाय जमिनीवर ठेवून उभ्यानेच विश्रांती",
+      "en": "No sleeping on the floor; devotees rest standing, chest on a swing in the temple, one foot on the ground"
+     }
+    },
+    {
+     "icon": "🪵",
+     "text": {
+      "mr": "हातात सतत काठीचा आधार — झोपतानाही",
+      "en": "A stick is always in hand for support, even while sleeping"
+     }
+    },
+    {
+     "icon": "🚿",
+     "text": {
+      "mr": "अंघोळही उभ्यानेच — खाली वाकायचे नाही",
+      "en": "Bathing is done standing too, without bending down"
+     }
+    },
+    {
+     "icon": "🚫",
+     "text": {
+      "mr": "पळायचे, उडी मारायची नाही; दुचाकी-बसने प्रवास नाही; ९ दिवस गावाच्या वेशीबाहेर जायचे नाही",
+      "en": "No running or jumping, no travel by bike or bus, and no leaving the village boundary for nine days"
+     }
+    },
+    {
+     "icon": "🥥",
+     "text": {
+      "mr": "नऊ दिवस गावात नारळ फोडला जात नाही",
+      "en": "No coconut is broken in the village for nine days"
+     }
+    },
+    {
+     "icon": "🍎",
+     "text": {
+      "mr": "तेल, मीठ, तिखट वर्ज्य — फळे, दूध व साधा फराळ",
+      "en": "No oil, salt or chilli; only fruit, milk and plain fasting food"
+     }
+    },
+    {
+     "icon": "🎲",
+     "text": {
+      "mr": "रोज मंदिरात पूजा-अभिषेक; रात्री पहाटे ५ पर्यंत खंडेराया-म्हाळसाचा पारंपरिक सोंगट्यांचा खेळ",
+      "en": "Daily puja and abhishek at the temple; at night the traditional Khanderaya–Mhalsa board game goes on till 5 am"
+     }
+    },
+    {
+     "icon": "🚩",
+     "text": {
+      "mr": "दसऱ्याला देवापुढे कौल लावून सीमोल्लंघनाची दिशा ठरते आणि व्रताची सांगता होते",
+      "en": "On Dussehra the deity's kaul decides the direction of seemollanghan, and the vow ends"
+     }
+    }
+   ],
    "place": {
     "mr": "श्री भैरवनाथ मंदिर, खानापूर",
     "en": "Shri Bhairavnath Mandir, Khanapur"

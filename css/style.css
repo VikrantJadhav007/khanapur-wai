@@ -964,3 +964,7 @@ body.sos-open { overflow: hidden; }
 .wa-ch-txt b { font-size: .93rem; line-height: 1.25; }
 .wa-ch-txt small { color: var(--muted); font-size: .78rem; line-height: 1.25; }
 .wa-ch-btn { flex: none; background: var(--wa); color: #fff; font-weight: 700; font-size: .8rem; padding: .35rem .7rem; border-radius: 999px; }
+
+.nv-rules { list-style: none; display: grid; gap: .35rem; margin-top: .6rem; }
+.nv-rules li { display: flex; gap: .5rem; align-items: flex-start; font-size: .88rem; line-height: 1.4; }
+.nv-rules li span { flex: none; width: 1.4rem; text-align: center; }
