@@ -201,3 +201,23 @@ a.btn { text-decoration: none; }
 /* Villager's emergency report waiting for the Admin to check */
 .sos-report { display: grid; gap: .35rem; margin: .4rem 0 .9rem; padding: .7rem .8rem; background: #fff8e1; border: 1px solid #f0c36d; border-left: 5px solid #e09b00; border-radius: 10px; }
 .sos-report p { margin: 0; }
+
+/* Admins & audit history (super admin) */
+.admin-steps { padding-left: 1.3rem; display: grid; gap: .3rem; font-size: .92rem; margin: .4rem 0 .8rem; }
+.sec h3 { margin: 1rem 0 .3rem; font-size: 1rem; }
+.audit-filters { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .5rem 0 .8rem; }
+.audit-filters select { font: inherit; padding: .35rem .5rem; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+.audit-list { display: grid; gap: .5rem; margin-bottom: .6rem; }
+.audit-row { border: 1px solid var(--border); border-radius: 12px; padding: .6rem .8rem; background: #fff; }
+.audit-row.unknown { border-color: #F04438; background: #FFF6F5; }
+.audit-top { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+.audit-msg { margin-top: .15rem; font-size: .92rem; overflow-wrap: anywhere; }
+.audit-act { display: flex; gap: .8rem; align-items: center; margin-top: .35rem; font-size: .85rem; }
+.audit-diff { margin-top: .5rem; border-top: 1px dashed var(--border); padding-top: .5rem; font-size: .88rem; overflow-wrap: anywhere; }
+.audit-diff h4 { margin: .5rem 0 .25rem; font-size: .9rem; }
+.audit-changes { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+.audit-path { display: block; color: var(--muted); font-size: .78rem; }
+.audit-changes del { color: #B42318; background: #FEE4E2; border-radius: 4px; padding: 0 .2rem; }
+.audit-changes ins { color: #067647; background: #DCFAE6; border-radius: 4px; padding: 0 .2rem; text-decoration: none; }
+.audit-file { font-size: .85rem; color: var(--muted); }
+.err { color: #B42318; }

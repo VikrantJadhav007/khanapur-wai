@@ -28,7 +28,19 @@ Content is edited **without code** at **https://apalekhanapur.in/admin.html** (a
 **Login (one time per device):** each admin uses their own GitHub **fine-grained token**:
 GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token →
 Repository access: *Only select repositories* → `khanapur-wai` → Repository permissions → **Contents: Read and write** (nothing else) → Generate → paste it on the admin login page.
-The token stays only in that browser (untick "remember" on shared phones and log out when done). Never share a token on WhatsApp or anywhere else. To add another admin, invite them under repository Settings → Collaborators; they create their own token. To revoke access, delete the token on GitHub.
+The token stays only in that browser (untick "remember" on shared phones and log out when done). Never share a token on WhatsApp or anywhere else.
+
+**Admins and audit history:** the repository owner is the **Super Admin**. Up to 5 more admins can be added under **👥 Admins**, a tab only the Super Admin sees. The list is in `data/admins.json`, which is public, so phone numbers there are optional. Anyone who is not on the list, or is switched off, sees "⛔ परवानगी नाही".
+
+To add an admin:
+1. They create a free GitHub account.
+2. Invite them under repository Settings → Collaborators.
+3. They accept the invitation and create their own token.
+4. Add their name and GitHub username in 👥 Admins.
+
+To remove an admin, switch them off there **and** remove them as a collaborator on GitHub. GitHub collaborator access is the real lock.
+
+Every save is a commit under the saver's own GitHub account. **📜 बदल इतिहास**, also Super Admin only, lists every change: who made it, when, and the before → after values. It can be filtered by admin.
 
 **For developers:** `js/data.js` holds the default content; `data/content.json` overrides the sections listed in `js/content-keys.js`. Because the Admin panel commits to `main`, always `git pull --rebase` before pushing code changes. `node tools/export-content.js --force` rebuilds content.json from data.js (this discards Admin edits). `admin.html?demo` opens the editor read-only with the local content for testing.
 

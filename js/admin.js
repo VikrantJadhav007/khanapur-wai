@@ -428,16 +428,18 @@
   let curTab = "home";
   const secEls = new Map();
   function renderTabs() {
-    $("#tabs").replaceChildren(...TABS.map(tb => h("button", { type: "button", class: "tab" + (tb.id === curTab ? " on" : ""), onclick: () => showTab(tb.id) },
+    $("#tabs").replaceChildren(...TABS.filter(tb => !tb.super || role === "super").map(tb => h("button", { type: "button", class: "tab" + (tb.id === curTab ? " on" : ""), onclick: () => showTab(tb.id) },
       h("span", { class: "ti" }, tb.icon), h("span", {}, tb.name), h("span", { class: "dot", hidden: !tabDirty(tb) }))));
   }
   function showTab(id, then) {
+    if (TABS.find(x => x.id === id)?.super && role !== "super") id = "home";
     curTab = id; renderTabs();
     const tb = TABS.find(x => x.id === id);
     const main = $("#main"); secEls.clear();
     main.replaceChildren(h("div", { class: "tab-help" }, h("b", {}, `${tb.icon} ${tb.name}: `), tb.help));
     if (id === "home") { main.append(dashboard()); }
     if (id === "sos") { main.append(sosPanel()); }
+    if (tb.panel) main.append(tb.panel());
     for (const sec of tb.sections || []) main.append(sectionEl(sec));
     window.scrollTo({ top: 0 });
     if (then) then();
@@ -507,7 +509,7 @@
           h("li", {}, `📰 बातम्या: ${state.UPDATES.length} • 📷 फोटो: ${state.GALLERY.length} • 📢 जाहिराती: ${state.ADS.length}`)),
         h("p", { class: "muted" }, meta.updated ? `शेवटचे जतन: ${new Date(meta.updated).toLocaleString("mr-IN")}${meta.by ? ` — ${meta.by}` : ""}` : "")),
       h("div", { class: "card guide" }, h("h2", {}, "प्रत्येक टॅबमध्ये काय करता येते"),
-        h("ul", {}, TABS.filter(x => x.id !== "home").map(x => h("li", {}, h("a", { href: "#", onclick: (e) => { e.preventDefault(); showTab(x.id); } }, `${x.icon} ${x.name}`), " — ", x.help)))),
+        h("ul", {}, TABS.filter(x => x.id !== "home" && (!x.super || role === "super")).map(x => h("li", {}, h("a", { href: "#", onclick: (e) => { e.preventDefault(); showTab(x.id); } }, `${x.icon} ${x.name}`), " — ", x.help)))),
       h("div", { class: "card guide" }, h("h2", {}, "कसे वापरायचे"),
         h("ol", {},
           h("li", {}, "टॅब निवडा → '➕ नवीन जोडा' किंवा नोंदीवर टॅप करून बदल करा."),
@@ -1010,7 +1012,7 @@
 
   /* ---------------- GitHub API ---------------- */
   async function gh(path, opts = {}) {
-    const r = await fetch(API + path, { ...opts, cache: "no-store", headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token}`, "X-GitHub-Api-Version": "2022-11-28", ...(opts.body ? { "Content-Type": "application/json" } : {}) } });
+    const r = await fetch(API + path, { ...opts, cache: "no-store", headers: { Accept: "application/vnd.github+json", ...(token ? { Authorization: `Bearer ${token}` } : {}), "X-GitHub-Api-Version": "2022-11-28", ...(opts.body ? { "Content-Type": "application/json" } : {}) } });
     if (!r.ok) { const e = new Error(`GitHub ${r.status}`); e.status = r.status; try { e.detail = (await r.json()).message; } catch {} throw e; }
     return r.status === 204 ? null : r.json();
   }
@@ -1023,6 +1025,7 @@
     } catch (e) { if (e.status === 404) return { sha: null, data: {} }; throw e; }
   }
   async function commitFiles(files, message) {
+    if (user) message += `\n\nAdmin: ${nameOf(user)} (@${user})`;
     const blobs = [];
     for (const f of files) {
       const b = await gh("/git/blobs", { method: "POST", body: JSON.stringify({ content: f.content, encoding: f.encoding }) });
@@ -1074,6 +1077,227 @@
     } finally { btn.disabled = false; btn.textContent = "💾 जतन करा"; changed(); }
   }
 
+  /* ---------------- Admins (super admin + up to 5 admins) & audit history ----------------
+     The real lock is GitHub: only repository collaborators can save. data/admins.json is the
+     list of who may use this portal; the repository owner is always the Super Admin. Every save
+     is a commit under the saver's own GitHub account, so the commit history is the audit log. */
+  const ADMINS_FILE = "data/admins.json", MAX_ADMINS = 5;
+  let admins = { admins: [] }, role = "";
+  const isOwner = (l) => !!l && l.toLowerCase() === REPO.owner.toLowerCase();
+  const adminOf = (l) => (admins.admins || []).find(a => a.login && l && a.login.toLowerCase() === l.toLowerCase());
+  const nameOf = (l) => adminOf(l)?.name || l || "?";
+  const superName = () => adminOf(REPO.owner)?.name || REPO.owner;
+  const roleOf = (l) => isOwner(l) ? "super" : (adminOf(l) && adminOf(l).active !== false ? "admin" : "");
+  const short = (s, n = 140) => (s = String(s)).length > n ? s.slice(0, n) + "…" : s;
+  async function fileAt(path, ref) {
+    try {
+      const f = await gh("/contents/" + path + "?ref=" + ref);
+      return JSON.parse(f.content ? b64ToText(f.content) : b64ToText((await gh("/git/blobs/" + f.sha)).content));
+    } catch (e) { if (e.status === 404) return null; throw e; }
+  }
+  async function loadAdmins() {
+    try {
+      if (DEMO) { const r = await fetch(ADMINS_FILE + "?t=" + Date.now(), { cache: "no-store" }); admins = r.ok ? await r.json() : { admins: [] }; }
+      else admins = (await fileAt(ADMINS_FILE, REPO.branch)) || { admins: [] };
+    } catch (e) { console.error(e); admins = { admins: [] }; }
+    admins.admins ||= [];
+    role = DEMO ? "super" : roleOf(user);
+  }
+  function blocked() {
+    $("#tabs").replaceChildren(); $("#saveBtn").hidden = true;
+    $("#main").replaceChildren(h("section", { class: "card center" },
+      h("h2", {}, "⛔ परवानगी नाही"),
+      h("p", {}, user ? "तुमचे GitHub खाते (@" + user + ") Admin यादीत नाही किंवा बंद केले आहे." : "तुमचे GitHub खाते ओळखता आले नाही."),
+      h("p", { class: "muted" }, "कृपया Super Admin (" + superName() + ") यांच्याशी संपर्क करा."),
+      h("button", { type: "button", class: "btn", onclick: logout }, "लॉगआउट")));
+  }
+
+  function adminsPanel() {
+    const list = admins.admins;
+    if (!list.some(a => isOwner(a.login))) list.unshift({ name: REPO.owner, login: REPO.owner, phone: "", active: true, added: today() });
+    const sec = {
+      f: [F.text("name", "नाव", { req: true }), F.text("login", "GitHub username (उदा. ramesh-patil)", { req: true }),
+        F.phone("phone", "मोबाइल (ऐच्छिक — ही यादी वेबसाइटच्या सार्वजनिक फाइलमध्ये असते)"),
+        F.bool("active", "चालू (Admin portal वापरू शकतात)"), F.date("added", "जोडल्याची तारीख")],
+      add: () => ({ name: "", login: "", phone: "", active: true, added: today() }),
+      sum: (a) => (isOwner(a.login) ? "⭐ " : a.active === false ? "⛔ " : "👤 ") + (a.name || "?") + (a.login ? " — @" + a.login : "") + (isOwner(a.login) ? " (Super Admin)" : a.active === false ? " (बंद)" : "")
+    };
+    const btn = h("button", { type: "button", class: "btn" }, "💾 Admin यादी जतन करा");
+    btn.onclick = async () => {
+      if (DEMO) return toast("डेमो मोड — जतन बंद आहे", true);
+      const rows = list.filter(a => (a.name || "").trim() || (a.login || "").trim());
+      for (const a of rows) {
+        a.name = (a.name || "").trim();
+        a.login = (a.login || "").trim().replace(/^@/, "").replace(/^https?:\/\/(www\.)?github\.com\//i, "").replace(/[\/?#].*$/, "");
+        if (!a.name || !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(a.login)) return alert("प्रत्येक Admin साठी नाव व योग्य GitHub username हवे: " + (a.name || a.login || "?"));
+      }
+      const seen = new Set();
+      for (const a of rows) { const k = a.login.toLowerCase(); if (seen.has(k)) return alert("हा GitHub username दोनदा आहे: @" + a.login); seen.add(k); }
+      const n = rows.filter(a => !isOwner(a.login) && a.active !== false).length;
+      if (n > MAX_ADMINS) return alert("जास्तीत जास्त " + MAX_ADMINS + " Admin चालू ठेवता येतात (Super Admin शिवाय). सध्या " + n + " आहेत.");
+      for (const a of rows) if (isOwner(a.login)) a.active = true;
+      admins.admins = rows; admins.updated = new Date().toISOString();
+      btn.disabled = true; btn.textContent = "⏳ जतन होत आहे…";
+      try {
+        await commitFiles([{ path: ADMINS_FILE, content: JSON.stringify(admins, null, 1) + "\n", encoding: "utf-8" }], "Admins: list updated (" + n + " admin" + (n === 1 ? "" : "s") + " + super admin)");
+        toast("✅ Admin यादी जतन झाली"); showTab("admins");
+      } catch (e) { alert("जतन झाले नाही: " + (e.detail || e.message)); }
+      finally { btn.disabled = false; btn.textContent = "💾 Admin यादी जतन करा"; }
+    };
+    const access = "https://github.com/" + REPO.owner + "/" + REPO.name + "/settings/access";
+    return h("section", { class: "sec card" },
+      h("div", { class: "sec-head" }, h("h2", {}, "👥 Admin यादी"), h("div", { class: "sec-act" }, btn)),
+      h("p", { class: "muted" }, "⭐ Super Admin (तुम्ही) + जास्तीत जास्त " + MAX_ADMINS + " Admin. यादीत नसलेले किंवा 'चालू' नसलेले लोक Admin portal उघडू शकत नाहीत."),
+      listEditor(list, sec),
+      h("h3", {}, "➕ नवीन Admin कसा जोडायचा"),
+      h("ol", { class: "admin-steps" },
+        h("li", {}, "त्या व्यक्तीने github.com वर मोफत खाते उघडावे आणि आपला GitHub username तुम्हाला कळवावा."),
+        h("li", {}, "खालील बटणाने GitHub उघडा → Add people → त्यांचा username टाकून आमंत्रण पाठवा."),
+        h("li", {}, "त्यांनी आमंत्रण स्वीकारावे, स्वतःचे token बनवावे (पायऱ्या लॉगिन पानावर आहेत) आणि admin.html वर लॉगिन करावे."),
+        h("li", {}, "येथे त्यांचे नाव व GitHub username जोडून 💾 जतन करा.")),
+      h("p", {}, h("a", { class: "btn btn-sm", href: access, target: "_blank", rel: "noopener" }, "🔗 GitHub वर Collaborators उघडा")),
+      h("h3", {}, "➖ Admin काढायचा असल्यास"),
+      h("p", { class: "muted" }, "येथे 'चालू' काढून जतन करा, आणि GitHub वरूनही (वरील बटण) त्यांना Collaborator मधून काढा. GitHub वरून काढल्याशिवाय त्यांचे token पूर्णपणे बंद होत नाही."));
+  }
+
+  /* ---- audit: commit history with a readable before → after of each save ---- */
+  const isBi = (o) => o && typeof o === "object" && !Array.isArray(o) && Object.keys(o).length > 0 && Object.keys(o).every(k => k === "mr" || k === "en");
+  const labelOf = (x) => x && typeof x === "object" && !Array.isArray(x) ? (txt(x.title) || txt(x.name) || txt(x.text) || txt(x.label) || txt(x.q) || x.id || "") : "";
+  const itemLabel = (x, i) => { const s = labelOf(x); return "#" + (i + 1) + (s ? " " + short(s, 40) : ""); };
+  const show = (v) => v == null || v === "" ? "—" : isBi(v) ? short([v.mr, v.en].filter(Boolean).join(" / ") || "—")
+    : typeof v === "object" ? (Array.isArray(v) ? v.length + " नोंदी" : short(labelOf(v) || JSON.stringify(v))) : short(v);
+  function jsonDiff(a, b, p, out) {
+    if (out.length > 80 || JSON.stringify(a) === JSON.stringify(b)) return out;
+    if (a == null || b == null || typeof a !== "object" || typeof b !== "object" || Array.isArray(a) !== Array.isArray(b) || isBi(a) || isBi(b)) {
+      out.push({ p, t: a == null || a === "" ? "add" : b == null || b === "" ? "del" : "chg", a, b }); return out;
+    }
+    if (Array.isArray(a)) {
+      const ids = a.concat(b).every(x => x && typeof x === "object" && x.id);
+      if (ids) {
+        const am = new Map(a.map((x, i) => [x.id, x])), bm = new Map(b.map((x, i) => [x.id, x]));
+        b.forEach((x, i) => am.has(x.id) ? jsonDiff(am.get(x.id), x, [...p, itemLabel(x, i)], out) : out.push({ p: [...p, itemLabel(x, i)], t: "add", b: x }));
+        a.forEach((x, i) => { if (!bm.has(x.id)) out.push({ p: [...p, itemLabel(x, i)], t: "del", a: x }); });
+      } else if (a.length === b.length) {
+        a.forEach((x, i) => jsonDiff(x, b[i], [...p, itemLabel(b[i], i)], out));
+      } else {             // items added / removed: match equal items, report the rest
+        const left = a.map(x => JSON.stringify(x));
+        const added = [];
+        b.forEach((x, i) => { const j = left.indexOf(JSON.stringify(x)); if (j >= 0) left[j] = null; else added.push([x, i]); });
+        const removed = a.map((x, i) => [x, i]).filter((_, i) => left[i] !== null);
+        if (added.length === 1 && removed.length === 1) jsonDiff(removed[0][0], added[0][0], [...p, itemLabel(added[0][0], added[0][1])], out);
+        else {
+          added.forEach(([x, i]) => out.push({ p: [...p, itemLabel(x, i)], t: "add", b: x }));
+          removed.forEach(([x, i]) => out.push({ p: [...p, itemLabel(x, i)], t: "del", a: x }));
+        }
+      }
+      return out;
+    }
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) jsonDiff(a[k], b[k], [...p, k], out);
+    return out;
+  }
+  function around(a, b) {                     // two long strings → just the changed part, with a little context
+    a = String(a); b = String(b);
+    if (a.length + b.length < 200) return [short(a), short(b)];
+    let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    let j = 0; while (j < a.length - i && j < b.length - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++;
+    const cut = (x) => { const from = Math.max(0, i - 40), to = Math.min(x.length, x.length - j + 40);
+      return (from > 0 ? "…" : "") + short(x.slice(from, to), 220) + (to < x.length ? "…" : ""); };
+    return [cut(a), cut(b)];
+  }
+  const showChg = (a, b) => {
+    if (typeof a === "string" && typeof b === "string") return around(a, b);
+    if (isBi(a) && isBi(b)) { const k = ["mr", "en"].find(k => a[k] !== b[k]) || "mr"; const [x, y] = around(a[k] || "", b[k] || ""); return [(k === "en" ? "EN: " : "") + (x || "—"), (k === "en" ? "EN: " : "") + (y || "—")]; }
+    return [show(a), show(b)];
+  };
+  const changeList = (d) => h("ul", { class: "audit-changes" }, ...d.slice(0, 80).map(e => h("li", {},
+    h("span", { class: "audit-path" }, e.p.join(" › ") || "—"),
+    e.t === "add" ? h("ins", {}, "➕ " + show(e.b)) : e.t === "del" ? h("del", {}, "➖ " + show(e.a)) : h("span", {}, ...(([x, y]) => [h("del", {}, x), " → ", h("ins", {}, y)])(showChg(e.a, e.b))))),
+    d.length > 80 ? h("li", { class: "muted" }, "… आणखी बदल (GitHub वर पहा)") : null);
+  function contentDiff(a, b) {
+    const out = [], secs = TABS.flatMap(t => (t.sections || []).map(s => ({ ...s, tab: t })));
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      if (k === "_meta") continue;
+      const d = jsonDiff(a[k], b[k], [], []);
+      if (!d.length) continue;
+      const groups = new Map();
+      for (const e of d) {
+        const ss = secs.filter(s => s.key === k);
+        const s = ss.find(s => s.path && s.path[0] === e.p[0]) || ss[0];
+        const title = s ? s.tab.icon + " " + s.tab.name + " › " + s.title : k;
+        if (s && s.path && s.path[0] === e.p[0]) e.p = e.p.slice(s.path.length);
+        if (!groups.has(title)) groups.set(title, []);
+        groups.get(title).push(e);
+      }
+      for (const [title, list] of groups) out.push(h("h4", {}, title), changeList(list));
+    }
+    return out;
+  }
+  async function showDiff(sha, el) {
+    el.replaceChildren(h("p", { class: "muted" }, "⏳ बदल आणत आहे…"));
+    try {
+      const c = await gh("/commits/" + sha), parent = c.parents[0] && c.parents[0].sha, out = [];
+      for (const f of c.files || []) {
+        const st = f.status === "added" ? "➕" : f.status === "removed" ? "➖" : "✏️";
+        if (f.filename === CONTENT_FILE && parent) {
+          const [a, b] = await Promise.all([fileAt(CONTENT_FILE, parent), fileAt(CONTENT_FILE, sha)]);
+          out.push(...contentDiff(a || {}, b || {}));
+        } else if (/^data\/.*\.json$/.test(f.filename) && parent && f.changes < 400) {
+          const [a, b] = await Promise.all([fileAt(f.filename, parent), fileAt(f.filename, sha)]);
+          const d = jsonDiff(a, b, [], []);
+          out.push(h("h4", {}, "📄 " + f.filename), d.length ? changeList(d) : h("p", { class: "muted" }, st));
+        } else out.push(h("div", { class: "audit-file" }, st + " " + f.filename + " ",
+          /\.(jpe?g|png|webp|gif)$/i.test(f.filename) && f.status !== "removed" ? h("a", { href: f.raw_url, target: "_blank", rel: "noopener" }, "(फोटो पहा)") : null));
+      }
+      el.replaceChildren(...(out.length ? out : [h("p", { class: "muted" }, "बदल सापडले नाहीत")]));
+    } catch (e) { el.replaceChildren(h("p", { class: "err" }, "बदल आणता आले नाहीत (" + (e.detail || e.message) + ")")); }
+  }
+  function auditPanel() {
+    const loginOf = (c) => (c.author && c.author.login) || "";
+    const isBot = (c) => !loginOf(c) || /\[bot\]$/.test(loginOf(c)) || /(^|[-_ ])bot$/i.test(c.commit.author.name || "");
+    const who = h("select", {}, h("option", { value: "" }, "सर्व Admin"),
+      ...admins.admins.map(a => h("option", { value: a.login.toLowerCase() }, (isOwner(a.login) ? "⭐ " : "👤 ") + a.name + " (@" + a.login + ")")),
+      h("option", { value: "~bot" }, "🤖 स्वयंचलित (बाजारभाव, टेक बातम्या)"));
+    const listEl = h("div", { class: "audit-list" }), more = h("button", { type: "button", class: "btn btn-sm btn-ghost" }, "⬇️ आणखी दाखवा");
+    let page = 1, rows = [];
+    const row = (c) => {
+      const l = loginOf(c), det = h("div", { class: "audit-diff", hidden: true });
+      const btn = h("button", { type: "button", class: "btn btn-sm btn-ghost" }, "🔍 बदल पहा");
+      btn.onclick = () => { det.hidden = !det.hidden; if (!det.hidden && !det.childNodes.length) showDiff(c.sha, det); };
+      const when = new Date(c.commit.author.date).toLocaleString("mr-IN", { dateStyle: "medium", timeStyle: "short" });
+      const known = !isBot(c) && (isOwner(l) || adminOf(l));
+      return h("div", { class: "audit-row" + (known || isBot(c) ? "" : " unknown") },
+        h("div", { class: "audit-top" },
+          h("b", {}, isBot(c) ? "🤖 " + c.commit.author.name : (isOwner(l) ? "⭐ " : known ? "👤 " : "❓ ") + nameOf(l) + (l ? " (@" + l + ")" : "")),
+          h("small", { class: "muted" }, when)),
+        h("div", { class: "audit-msg" }, c.commit.message.split("\n")[0]),
+        h("div", { class: "audit-act" }, btn, h("a", { href: c.html_url, target: "_blank", rel: "noopener" }, "GitHub ↗")), det);
+    };
+    const draw = () => {
+      const f = who.value;
+      const vis = rows.filter(c => f === "~bot" ? isBot(c) : f ? loginOf(c).toLowerCase() === f : !isBot(c));
+      listEl.replaceChildren(...vis.map(row));
+      if (!vis.length) listEl.append(h("p", { class: "muted" }, "या यादीत नोंद नाही. ⬇️ आणखी दाखवा दाबून जुन्या नोंदी पहा."));
+    };
+    const load = async () => {
+      more.disabled = true; more.textContent = "⏳ आणत आहे…";
+      try {
+        const r = await gh("/commits?sha=" + REPO.branch + "&per_page=50&page=" + page);
+        page++; rows.push(...r); more.hidden = r.length < 50; draw();
+      } catch (e) { listEl.append(h("p", { class: "err" }, "इतिहास आणता आला नाही (" + (e.detail || e.message) + ")")); }
+      more.disabled = false; more.textContent = "⬇️ आणखी दाखवा";
+    };
+    who.onchange = draw; more.onclick = load; load();
+    return h("section", { class: "sec card" },
+      h("div", { class: "sec-head" }, h("h2", {}, "📜 कोणी, कधी, काय बदलले")),
+      h("p", { class: "muted" }, "प्रत्येक 'जतन' ची नोंद त्या Admin च्या स्वतःच्या GitHub खात्याने होते — ती बदलता येत नाही. 🔍 दाबून आधी → नंतर बदल पहा. ❓ = यादीत नसलेले खाते."),
+      h("div", { class: "audit-filters" }, h("label", {}, "Admin: ", who)), listEl, more);
+  }
+  TABS.push(
+    { id: "admins", icon: "👥", name: "Admins", super: true, panel: adminsPanel,
+      help: "फक्त Super Admin साठी: Admin portal कोण वापरू शकेल ते ठरवा (जास्तीत जास्त " + MAX_ADMINS + " Admin), नवीन Admin जोडा किंवा बंद करा." },
+    { id: "audit", icon: "📜", name: "बदल इतिहास", super: true, panel: auditPanel,
+      help: "फक्त Super Admin साठी: प्रत्येक Admin ने वेबसाइटवर कोणते बदल केले, कधी केले याचा संपूर्ण इतिहास." });
+
   /* ---------------- login / boot ---------------- */
   function loadState(data) {
     state = {};
@@ -1087,7 +1311,8 @@
   }
   async function start() {
     $("#login").hidden = true; $("#app").hidden = false;
-    $("#who").textContent = DEMO ? "डेमो (जतन बंद)" : (user ? `👤 ${user}` : "");
+    $("#who").textContent = DEMO ? "डेमो (जतन बंद)" : "";
+    $("#saveBtn").hidden = false;
     $("#main").replaceChildren(h("p", { class: "muted center" }, "⏳ माहिती आणत आहे…"));
     try {
       if (DEMO) { const r = await fetch(`${CONTENT_FILE}?t=${Date.now()}`, { cache: "no-store" }); loadState(r.ok ? await r.json() : {}); }
@@ -1097,6 +1322,12 @@
       $("#main").replaceChildren(h("p", { class: "center" }, `माहिती आणता आली नाही (${e.detail || e.message}). इंटरनेट तपासून पान रीलोड करा.`));
       return;
     }
+    if (!DEMO && !user) {
+      try { user = (await fetch("https://api.github.com/user", { headers: { Authorization: `Bearer ${token}` } }).then(r => r.ok ? r.json() : {})).login || ""; } catch {}
+    }
+    await loadAdmins();
+    if (!role) return blocked();
+    if (!DEMO) $("#who").textContent = `${role === "super" ? "⭐ Super Admin" : "👤 Admin"}: ${nameOf(user)}`;
     showTab(sosMem.report ? "sos" : "home"); changed();
   }
   async function login(e) {
