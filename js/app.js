@@ -590,8 +590,8 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
         <span class="wa-ch-txt"><b>${esc(L(c.name))}</b>${L(c.desc) ? `<small>${esc(L(c.desc))}</small>` : ""}</span>
         <span class="wa-ch-btn">${t("wa_follow")}</span></a></li>`).join("");
     $("#complaintText").placeholder = t("complaint_ph");
-    const q = encodeURIComponent(`${CONFIG.villageName.en}, ${CONFIG.taluka.en}, ${CONFIG.district.en}, ${CONFIG.state.en}`);
-    const f = $("#mapFrame"); const src = `https://maps.google.com/maps?q=${q}&z=13&output=embed`;
+    // by coordinates, not by name: a name search can land on another Khanapur (e.g. near Vita) on some phones
+    const f = $("#mapFrame"); const src = `https://maps.google.com/maps?q=${CONFIG.lat},${CONFIG.lon}&z=14&output=embed`;
     if (f.src !== src) f.src = src;
   }
 

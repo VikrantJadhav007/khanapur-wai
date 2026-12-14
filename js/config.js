@@ -20,9 +20,10 @@ const CONFIG = {
   adminWhatsApp: "919970541908",   // TODO: replace with real number
   adminEmail:    "vikrant.jadhav20@gmail.com", // TODO: replace
 
-  // Coordinates for live weather (approx. Wai area). Adjust for exact village.
-  lat: 17.95,
-  lon: 73.89,
+  // Exact village location (from Google Maps): used for the map and the live weather.
+  // The map uses these numbers, not the name, because several villages are called Khanapur.
+  lat: 17.936797,
+  lon: 73.941415,
 
   // Visitor counter (free, no sign-up): abacus.jasoncameron.dev. Each browser is counted once.
   // Counts only on the live site; local previews use a separate test counter.
