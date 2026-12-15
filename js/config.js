@@ -22,8 +22,8 @@ const CONFIG = {
 
   // Exact village location (from Google Maps): used for the map and the live weather.
   // The map uses these numbers, not the name, because several villages are called Khanapur.
-  lat: 17.93666416205922,
-  lon: 73.94139331394173,
+  lat: 17.9365672,
+  lon: 73.9414255,
 
   // Visitor counter (free, no sign-up): abacus.jasoncameron.dev. Each browser is counted once.
   // Counts only on the live site; local previews use a separate test counter.
