@@ -259,7 +259,7 @@
       { key: "LINKS", title: "उपयोगी लिंक", sum: (x) => txt(x.name), add: () => ({ name: bi(), link: "" }),
         f: [F.bi("name", "नाव", { req: true }), F.url("link", undefined, { req: true })] }
     ] },
-    { id: "about", icon: "👤", name: "माझ्याबद्दल", help: "वेबसाइट बनवणाऱ्यांचा फोटो, पद, परिचय व उद्देश.", sections: [
+    { id: "about", icon: "👤", name: "माझ्याबद्दल", super: true, help: "वेबसाइट बनवणाऱ्यांचा फोटो, पद, परिचय व उद्देश.", sections: [
       { key: "ABOUT", title: "वेबसाइटबद्दल", f: [F.img("photo"), F.bi("name", "नाव"), F.bi("role", "पद"), F.biText("quote", "विचार"), F.biList("bio", "परिचय (परिच्छेद)", { long: true }), F.list("mission", "उद्देश", iconText)] }
     ] }
   ];
@@ -1076,6 +1076,7 @@
       // Merge: start from the latest remote file, overwrite only the sections changed here
       const out = { ...remote.data };
       for (const k of CONTENT_KEYS) if (keys.includes(k) || !(k in out)) out[k] = state[k];
+      if (!isSuper()) for (const k of SUPER_KEYS) { if (k in (remote.data || {})) out[k] = remote.data[k]; }
       if (!isSuper()) for (const [k, fields] of SUPER_ONLY) {
         if (!out[k] || typeof out[k] !== "object") continue;
         const was = (remote.data || {})[k] || {}; out[k] = { ...out[k] };
@@ -1111,6 +1112,7 @@
   const isSuper = () => role === "super";
   // settings only the Super Admin may change (Firebase database, web config, push key)
   const SUPER_ONLY = [["CHAT", ["databaseURL"]], ["SOS", ["web", "vapidKey"]]];
+  const SUPER_KEYS = ["ABOUT"];            // whole sections only the Super Admin may change
   const isOwner = (l) => !!l && l.toLowerCase() === REPO.owner.toLowerCase();
   const adminOf = (l) => (admins.admins || []).find(a => a.login && l && a.login.toLowerCase() === l.toLowerCase());
   const nameOf = (l) => adminOf(l)?.name || l || "?";
