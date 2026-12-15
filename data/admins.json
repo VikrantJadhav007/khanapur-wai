@@ -20,7 +20,21 @@
     "iv": "f5BORZmC6WFpnIPH",
     "ct": "hZE3EpPtHm340InGbRzNNkr+tqqV9Qs9wWtY5rsSiaDYii5s0N8YWHFkNbzC616UgKomNCPOjS+Qef8NMSrdT5xhTsckDtJMx9cENcnPUF8i220zGUQJWc66V/R9eMGuCQLxYvDkyWjqCu7JMA=="
    }
+  },
+  {
+   "name": "Deepak",
+   "user": "deepak",
+   "phone": "919975385497",
+   "active": true,
+   "added": "2026-12-15",
+   "key": {
+    "v": 1,
+    "it": 310000,
+    "salt": "8xjAAb1gM+9kYqLeteSdkw==",
+    "iv": "/9uEjA0KilwSCOZB",
+    "ct": "VQuy/lprmkf5BYuWFLuOoR5AWKcXqjuou6dlZFi09TE/0TdnhlssflH0/PYNGNiESkPS8okj7AZlp/mxt0ZvrTIFyAERr4bAKp7O3h/U6ZQOlK0I6IThiHIurRfnFx+zz7MhUAyinBW3w83mkQ=="
+   }
   }
  ],
- "updated": "2026-12-14T16:15:05.557Z"
+ "updated": "2026-12-15T16:42:18.675Z"
 }
