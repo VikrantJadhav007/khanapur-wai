@@ -90,14 +90,6 @@
 <section class="hero" id="home">
   <div class="hero-bg"></div>
   <div class="container hero-inner">
-    <figure class="portrait portrait-left">
-      <div class="portrait-frame">
-        <img src="images/shivaji-maharaj.jpg" alt="Chhatrapati Shivaji Maharaj"
-             onerror="this.onerror=null;this.src='images/placeholder-shivaji.svg'">
-      </div>
-      <figcaption data-i18n="shivaji"></figcaption>
-    </figure>
-
     <div class="hero-center">
       <div class="jai" data-i18n="jai"></div>
       <p class="welcome" data-i18n="welcome"></p>
@@ -107,6 +99,7 @@
         <span data-i18n="district"></span> <span data-cfg="district"></span> &nbsp;•&nbsp;
         <span data-cfg="state"></span>
       </p>
+      <p><a class="geo-chip" id="geoChip" target="_blank" rel="noopener"></a></p>
       <p class="tagline" data-i18n="tagline"></p>
       <div class="hero-cta">
         <a href="#updates" class="btn btn-primary" data-i18n="nav_updates"></a>
@@ -115,13 +108,30 @@
       </div>
     </div>
 
-    <figure class="portrait portrait-right">
-      <div class="portrait-frame">
-        <img src="images/village-god.jpg" alt="Village deity"
-             onerror="this.onerror=null;this.src='images/placeholder-god.svg'">
-      </div>
-      <figcaption data-cfg="villageGod"></figcaption>
-    </figure>
+    <div class="hero-portraits">
+      <figure class="portrait portrait-left">
+        <div class="portrait-frame">
+          <img src="images/shivaji-maharaj.jpg" alt="Chhatrapati Shivaji Maharaj"
+               onerror="this.onerror=null;this.src='images/placeholder-shivaji.svg'">
+        </div>
+        <figcaption data-i18n="shivaji"></figcaption>
+      </figure>
+      <figure class="portrait portrait-center">
+        <div class="portrait-frame">
+          <img src="images/village-god.jpg" alt="Village deity"
+               onerror="this.onerror=null;this.src='images/placeholder-god.svg'">
+        </div>
+        <figcaption data-cfg="villageGod"></figcaption>
+      </figure>
+      <figure class="portrait portrait-right">
+        <div class="portrait-frame">
+          <!-- public domain: late-17th-century painting, British Library (Wikimedia Commons) -->
+          <img src="images/sambhaji-maharaj.jpg" alt="Chhatrapati Sambhaji Maharaj"
+               onerror="this.onerror=null;this.src='images/placeholder-shivaji.svg'">
+        </div>
+        <figcaption data-i18n="sambhaji"></figcaption>
+      </figure>
+    </div>
   </div>
   <div class="toran" aria-hidden="true"></div>
 </section>
