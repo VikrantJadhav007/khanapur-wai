@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-15T07:13:57.171Z",
+  "updated": "2026-12-15T08:08:47.872Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -2270,16 +2270,16 @@
  ],
  "WA_CHANNELS": [
   {
-   "icon": "💼",
+   "icon": "🏛️",
    "name": {
-    "mr": "महाभरती — मराठी नोकरी बातम्या",
-    "en": "MahaBharti — Marathi Job News"
+    "mr": "महसूल विभाग, महाराष्ट्र शासन",
+    "en": "Revenue Department, Government of Maharashtra"
    },
    "desc": {
-    "mr": "सरकारी व खासगी नोकरी भरतीच्या ताज्या जाहिराती",
-    "en": "Latest government and private job openings"
+    "mr": "महसूल विभागाच्या अधिकृत सूचना व माहिती",
+    "en": "Official updates from the Revenue Department"
    },
-   "link": "https://whatsapp.com/channel/0029Va8qayEAInPpjqOZY62d"
+   "link": "https://whatsapp.com/channel/0029VbCRlcdFSAsvfhcSqD1O"
   },
   {
    "icon": "🌾",
@@ -2292,18 +2292,6 @@
     "en": "Farm schemes, notices and guidance for Wai taluka"
    },
    "link": "https://whatsapp.com/channel/0029VbAFC4yHAdNWaUSAJh1S"
-  },
-  {
-   "icon": "🏛️",
-   "name": {
-    "mr": "महसूल विभाग, महाराष्ट्र शासन",
-    "en": "Revenue Department, Government of Maharashtra"
-   },
-   "desc": {
-    "mr": "महसूल विभागाच्या अधिकृत सूचना व माहिती",
-    "en": "Official updates from the Revenue Department"
-   },
-   "link": "https://whatsapp.com/channel/0029VbCRlcdFSAsvfhcSqD1O"
   },
   {
    "icon": "🎓",
@@ -2328,6 +2316,18 @@
     "en": "Farm news, market rates and farming technology"
    },
    "link": "https://whatsapp.com/channel/0029Va6bBAMI1rckFSh9s61r"
+  },
+  {
+   "icon": "💼",
+   "name": {
+    "mr": "महाभरती — मराठी नोकरी बातम्या",
+    "en": "MahaBharti — Marathi Job News"
+   },
+   "desc": {
+    "mr": "सरकारी व खासगी नोकरी भरतीच्या ताज्या जाहिराती",
+    "en": "Latest government and private job openings"
+   },
+   "link": "https://whatsapp.com/channel/0029Va8qayEAInPpjqOZY62d"
   }
  ],
  "STATS": {
