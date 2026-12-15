@@ -493,18 +493,48 @@
     $("#cricketCheer").onclick = () => waShare(`🏏 ${L(C.name)} — ${lang === "mr" ? "हार्दिक शुभेच्छा! 🏆 असेच यश मिळवत राहा!" : "Best wishes! 🏆 Keep winning!"}\n🔗 ${siteUrl()}#life`);
   }
 
+  /* YouTube LIVE for events: EVENTS[i].live = a youtube.com / youtu.be link (live/…, watch?v=…, @channel/live) */
+  const liveUrl = (u) => /^https:\/\/((www|m)\.)?(youtube\.com|youtu\.be)\//i.test(u || "") ? u.trim() : "";
+  const liveId = (u) => { const m = (u || "").match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/); return m ? m[1] : ""; };
+  const liveState = (ev) => { if (!liveUrl(ev.live)) return ""; const d = daysUntil(ev.date); return d === 0 ? "now" : d > 0 ? "soon" : d >= -7 ? "rec" : ""; };
+  function openLive(ev) {
+    const url = liveUrl(ev.live), id = liveId(url); if (!url) return;
+    if (!id) { window.open(url, "_blank", "noopener"); return; }      // e.g. a channel's /live page: YouTube picks the stream
+    const st = liveState(ev);
+    openModal(`<h3>${st === "rec" ? "▶️" : "🔴"} ${esc(L(ev.title))}</h3>
+      <div class="live-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1" title="YouTube"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <div class="actions"><a class="btn btn-sm btn-outline" href="${esc(url)}" target="_blank" rel="noopener">▶️ ${t("live_open_yt")}</a>
+        <button class="btn btn-sm btn-wa" type="button" id="liveShare">🟢 ${t("live_share")}</button></div>`);
+    $("#liveShare").onclick = () => shareLive(ev);
+  }
+  const shareLive = (ev) => waShare(`🔴 *${L(ev.title)}* — ${L(CONFIG.villageName)}\n📍 ${L(ev.place)}${ev.time ? ` • 🕒 ${ev.time}` : ""}\n📺 ${liveUrl(ev.live)}\n🔗 ${siteUrl()}#events`);
   function renderEvents() {
     const nvEv = LIFE.navratra && navratraState(LIFE.navratra).start ? [navratraEvent(LIFE.navratra)] : [];
-    const upcoming = [...EVENTS, ...nvEv, haripathEvent()].filter(e => daysUntil(e.date) >= 0).sort((a, b) => a.date.localeCompare(b.date));
-    $("#eventList").innerHTML = upcoming.map((ev, i) => {
-      const d = new Date(ev.date + "T00:00:00");
-      return `<div class="event reveal">
+    const all = [...EVENTS, ...nvEv, haripathEvent()];
+    const upcoming = all.filter(e => daysUntil(e.date) >= 0).sort((a, b) => a.date.localeCompare(b.date));
+    const recent = all.filter(e => daysUntil(e.date) < 0 && liveState(e) === "rec").sort((a, b) => b.date.localeCompare(a.date));
+    const list = [...upcoming, ...recent];
+    $("#eventList").innerHTML = list.map((ev, i) => {
+      const d = new Date(ev.date + "T00:00:00"), st = liveState(ev);
+      const live = st === "now" ? `<button class="btn btn-sm live-btn" type="button" data-live="${i}">🔴 ${t("live_now")}</button>`
+        : st === "soon" ? `<button class="live-soon" type="button" data-live="${i}">📺 ${t("live_soon")}</button>`
+        : st === "rec" ? `<button class="btn btn-sm btn-outline" type="button" data-live="${i}">▶️ ${t("live_rec")}</button>` : "";
+      return `<div class="event reveal${st === "now" ? " is-live" : ""}">
         <div class="event-date"><b>${d.toLocaleDateString(locale(), { day: "numeric" })}</b><small>${d.toLocaleDateString(locale(), { month: "short" })}</small></div>
-        <div><h4>${esc(L(ev.title))}</h4><p>📍 ${esc(L(ev.place))}</p></div>
-        <button class="act" data-ics="${i}" title="Add to calendar">📆 +</button>
+        <div><h4>${st === "now" ? '<span class="yt-live">LIVE</span> ' : ""}${esc(L(ev.title))}</h4><p>📍 ${esc(L(ev.place))}${ev.time ? ` • 🕒 ${esc(ev.time)}` : ""}</p>${live}</div>
+        ${daysUntil(ev.date) >= 0 ? `<button class="act" data-ics="${i}" title="Add to calendar">📆 +</button>` : ""}
       </div>`;
     }).join("");
-    $$("#eventList [data-ics]").forEach(b => b.onclick = () => downloadIcs(upcoming[b.dataset.ics]));
+    $$("#eventList [data-ics]").forEach(b => b.onclick = () => downloadIcs(list[b.dataset.ics]));
+    $$("#eventList [data-live]").forEach(b => b.onclick = () => openLive(list[b.dataset.live]));
+    // red strip near the top of the home page on the day of a streamed event
+    const today = EVENTS.filter(e => liveState(e) === "now"), bar = $("#liveBar");
+    bar.hidden = !today.length;
+    bar.innerHTML = today.map((ev, i) => `<div class="live-item"><span class="yt-live">LIVE</span>
+      <span class="live-txt"><b>${t("live_today")}:</b> ${esc(L(ev.title))}${ev.time ? ` • 🕒 ${esc(ev.time)}` : ""}</span>
+      <button class="btn btn-sm live-btn" type="button" data-livebar="${i}">▶ ${t("live_watch")}</button></div>`).join("");
+    $$("#liveBar [data-livebar]").forEach(b => b.onclick = () => openLive(today[b.dataset.livebar]));
   }
   function downloadIcs(ev) {
     const d = ev.date.replace(/-/g, "");

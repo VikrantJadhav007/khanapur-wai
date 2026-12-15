@@ -1012,3 +1012,19 @@ body.sos-open { overflow: hidden; }
 .weather-old { grid-column: 1 / -1; font-size: .8rem; margin: .4rem 0 0; }
 .header[data-off]::after { content: attr(data-off); position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 4px;
   background: #3A3A3A; color: #fff; font-size: .75rem; font-weight: 600; padding: .15rem .6rem; border-radius: 999px; white-space: nowrap; pointer-events: none; }
+
+/* YouTube LIVE for events */
+.live-bar { margin-top: 1rem; display: grid; gap: .5rem; }
+.live-item { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; background: #B42318; color: #fff; border-radius: 14px; padding: .6rem .8rem; box-shadow: 0 4px 14px rgba(180,35,24,.3); }
+.live-item .live-txt { flex: 1; min-width: 12rem; }
+.live-item .live-btn { background: #fff; color: #B42318; }
+.yt-live { display: inline-flex; align-items: center; gap: .3rem; background: #E11D48; color: #fff; font-weight: 800; font-size: .72rem; letter-spacing: .05em; padding: .1rem .45rem; border-radius: 6px; vertical-align: middle; }
+.yt-live::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: #fff; animation: ytLivePulse 1.2s infinite; }
+.live-item .yt-live { background: #fff; color: #B42318; }
+.live-item .yt-live::before { background: #E11D48; }
+@keyframes ytLivePulse { 50% { opacity: .25; } }
+.live-btn { background: #E11D48; color: #fff; margin-top: .4rem; }
+.event.is-live { border-color: #E11D48; box-shadow: 0 0 0 2px rgba(225,29,72,.25); }
+.live-soon { margin-top: .4rem; background: none; border: 1px dashed var(--border); border-radius: 999px; padding: .2rem .7rem; font: inherit; font-size: .82rem; color: var(--muted); cursor: pointer; }
+.live-frame { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; margin: .6rem 0; }
+.live-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
