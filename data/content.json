@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-13T14:13:02.245Z",
+  "updated": "2026-12-15T06:44:00.402Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -1864,39 +1864,94 @@
   "water": [
    {
     "area": {
-     "mr": "",
-     "en": "Weekly water time table"
+     "mr": "खालची आळी",
+     "en": "Khalchi Ali"
+    },
+    "from": "05:00",
+    "to": "06:00"
+   },
+   {
+    "area": {
+     "mr": "मोरे आळी",
+     "en": "More Ali"
+    },
+    "from": "05:00",
+    "to": "06:00"
+   },
+   {
+    "area": {
+     "mr": "देऊळ आळी",
+     "en": "Deool Ali"
+    },
+    "from": "06:00",
+    "to": "07:00"
+   },
+   {
+    "area": {
+     "mr": "अंबाबाई माळ",
+     "en": "Ambabai Mal"
+    },
+    "from": "08:00",
+    "to": "09:00"
+   },
+   {
+    "area": {
+     "mr": "साईनाथनगर",
+     "en": "Sainath Nagar"
+    },
+    "from": "06:00",
+    "to": "07:00"
+   },
+   {
+    "area": {
+     "mr": "संघर्ष आळी",
+     "en": "Sangharsh Ali"
     },
     "from": "07:00",
-    "to": "08:00",
-    "days": [
-     0,
-     1,
-     2,
-     3,
-     4,
-     5,
-     6
-    ]
+    "to": "08:00"
+   },
+   {
+    "area": {
+     "mr": "धुमाळवाडी",
+     "en": "Dhumalwadi"
+    },
+    "from": "08:00",
+    "to": "09:00"
+   },
+   {
+    "area": {
+     "mr": "लक्ष्मीनगर",
+     "en": "Laxminagar"
+    },
+    "from": "05:00",
+    "to": "06:00"
+   },
+   {
+    "area": {
+     "mr": "बहादूरवाडी",
+     "en": "Bahadurwadi"
+    },
+    "from": "07:00",
+    "to": "08:00"
+   },
+   {
+    "area": {
+     "mr": "जयगुडेवाडी, उषानगर",
+     "en": "Jaygudewadi, Ushanagar"
+    },
+    "from": "08:00",
+    "to": "09:00"
+   },
+   {
+    "area": {
+     "mr": "हायस्कूल शाळा",
+     "en": "Highschool"
+    },
+    "from": "09:00",
+    "to": "10:00"
    }
   ],
-  "alerts": [
-   {
-    "type": "power",
-    "date": "2026-12-11",
-    "text": {
-     "mr": "Electricity nasnar ahe.",
-     "en": "Electricity will not be there"
-    },
-    "until": "2026-12-11",
-    "from": "03:12",
-    "to": "04:15",
-    "by": {
-     "mr": "Mahavitaran",
-     "en": "Electricity Board Wai"
-    }
-   }
-  ]
+  "alerts": []
  },
  "PANCHAYAT": [
   {
