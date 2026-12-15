@@ -1,18 +1,16 @@
 {
- "id": "sos-mxlwcs6j",
- "active": false,
- "type": "theft",
+ "id": "sos-mxoxcuka",
+ "active": true,
+ "type": "fire",
  "label": {
-  "icon": "🚓",
-  "mr": "चोरी / संशयित व्यक्ती",
-  "en": "Theft / suspicious person"
+  "icon": "🔥",
+  "mr": "आग लागली",
+  "en": "Fire"
  },
- "text": "test Alert - Chori / Sanshayit vyakti",
- "place": "Near Dhumal wadi",
+ "text": "test fire alert",
+ "place": "near Khanapur temple",
  "phone": "919970541908",
- "ts": 1797169814410,
- "until": 1797191161003,
- "by": "VikrantJadhav007",
- "startTs": 1797169561003,
- "note": "सर्व सुरक्षित आहेत. सहकार्याबद्दल धन्यवाद 🙏"
+ "ts": 1797352642234,
+ "until": 1797374242234,
+ "by": "VikrantJadhav007"
 }
