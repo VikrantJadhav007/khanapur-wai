@@ -12,7 +12,7 @@
 /* ---------- UI labels ---------- */
 const I18N = {
   mr: {
-    jai: "॥ जय शिवराय ॥",
+    jai: "॥ जय शिवराय • जय शंभुराजे ॥",
     welcome: "आपले हार्दिक स्वागत आहे",
     tagline: "आपले गाव, आपली ओळख, आपला अभिमान",
     taluka: "ता.", district: "जि.",
@@ -151,7 +151,7 @@ const I18N = {
     lib_founded: "स्थापना", lib_books: "पुस्तके", lib_fee: "मासिक सदस्यत्व", librarian: "ग्रंथपाल"
   },
   en: {
-    jai: "॥ Jai Shivray ॥",
+    jai: "॥ Jai Shivray • Jai Shambhuraje ॥",
     welcome: "A Warm Welcome To",
     tagline: "Our Village, Our Identity, Our Pride",
     taluka: "Tal.", district: "Dist.",
