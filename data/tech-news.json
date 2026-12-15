@@ -1,26 +1,215 @@
 {
- "updated": "2026-12-14T15:36:11.262Z",
+ "updated": "2026-12-15T20:18:14.899Z",
  "items": [
   {
-   "t": "Russia to start fining Russian Telegram, YouTube advertisers in January",
-   "l": "https://economictimes.indiatimes.com/tech/technology/russia-to-start-fining-russian-telegram-youtube-advertisers-in-january/articleshow/136732270.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-14T14:46:34.000Z"
-  },
-  {
-   "t": "Bajaj Finance invests $1 mn in Vaani AI to scale multilingual voice tech",
-   "l": "https://www.business-standard.com/companies/news/bajaj-finance-invests-1-mn-in-vaani-ai-to-scale-multilingual-voice-tech-126121401136_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-14T13:32:44.000Z"
-  },
-  {
-   "t": "AI needs public trust to make a profit, Bank of Englands Bailey says",
-   "l": "https://www.livemint.com/technology/ai-needs-public-trust-to-make-a-profit-bank-of-englands-bailey-says-11797254279333.html",
+   "t": "iOS 28 tipped to bring multitasking changes to iPhone Duo and future iPhone Pro models: What could Apple change next?",
+   "l": "https://www.livemint.com/technology/ios-28-tipped-to-bring-multitasking-changes-to-iphone-duo-and-future-iphone-pro-models-what-could-apple-change-next-11797355566377.html",
    "s": "Mint",
    "c": "biz",
-   "d": "2026-12-14T13:17:58.000Z"
+   "d": "2026-12-15T18:00:23.000Z"
+  },
+  {
+   "t": "Apple Watch’s planned listening features paused: What are Siri Recap and Live Rewind, and why are they delayed?",
+   "l": "https://www.livemint.com/technology/apple-watch-s-planned-listening-features-paused-what-are-siri-recap-and-live-rewind-and-why-are-they-delayed-11797350589414.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-15T16:11:06.000Z"
+  },
+  {
+   "t": "UK orders Meta to let rival AI agents on WhatsApp",
+   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/uk-orders-meta-to-let-rival-ai-agents-on-whatsapp/articleshow/136764161.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-15T15:28:11.000Z"
+  },
+  {
+   "t": "New York Times signs expanded AI content deal with Google",
+   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/new-york-times-signs-expanded-ai-content-deal-with-google/articleshow/136764069.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-15T15:24:12.000Z"
+  },
+  {
+   "t": "Oracle rises as cloud growth eases funding worries, but AI fears linger",
+   "l": "https://economictimes.indiatimes.com/tech/technology/oracle-rises-as-cloud-growth-eases-funding-worries-but-ai-fears-linger/articleshow/136764026.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-15T15:21:37.000Z"
+  },
+  {
+   "t": "Karnataka HC pauses probe of Myntra after potential $535 million penalty warning",
+   "l": "https://economictimes.indiatimes.com/tech/startups/karnataka-hc-pauses-probe-of-myntra-after-potential-535-million-penalty-warning/articleshow/136760754.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-15T13:28:39.000Z"
+  },
+  {
+   "t": "Google launches new Gemini Agent to manage emails, plan trips and handle daily tasks: How the new AI assistant works",
+   "l": "https://www.livemint.com/technology/google-launches-new-gemini-agent-to-manage-emails-plan-trips-and-handle-daily-tasks-how-the-new-ai-assistant-works-11797336555004.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-15T12:59:10.000Z"
+  },
+  {
+   "t": "Safety-essential infra for scaling AI, not a barrier: Googles India VP Preeti Lobana",
+   "l": "https://www.livemint.com/technology/safetyessential-infra-for-scaling-ai-not-a-barrier-googles-india-vp-preeti-lobana-11797335876167.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-15T11:57:55.000Z"
+  },
+  {
+   "t": "Noise launches NOMA IntelliFlow air purifiers with AI features, PM2.5 sensors and four-stage filtration",
+   "l": "https://www.livemint.com/technology/tech-news/noise-launches-noma-intelliflow-air-purifiers-with-ai-features-pm2-5-sensors-and-four-stage-filtration-11797333536963.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-15T11:23:32.000Z"
+  },
+  {
+   "t": "Apple redesigns Health app with AI insights and Health Age: What's new",
+   "l": "https://www.business-standard.com/technology/tech-news/apple-redesigns-health-app-with-ai-insights-and-health-age-what-s-new-126121500824_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-15T10:33:47.000Z"
+  },
+  {
+   "t": "Beyond a single cloud: Why businesses need to rethink provider dependence",
+   "l": "https://www.business-standard.com/technology/tech-news/beyond-a-single-cloud-why-businesses-need-to-rethink-provider-dependence-126121500815_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-15T10:28:38.000Z"
+  },
+  {
+   "t": "Tackling EdTech’s engagement problem",
+   "l": "https://www.thehindu.com/opinion/op-ed/tackling-edtechs-engagement-problem/article71815332.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-15T09:27:49.000Z"
+  },
+  {
+   "t": "TRAI New Rules 2027 : मोबाईल नेटवर्क बंद पडल्यास ग्राहकांना भरपाई मिळणार? 2027 पासून नवा नियम लागू होणार; ट्रायचा नवा नेमका नियम काय?",
+   "l": "https://marathi.abplive.com/technology/trai-new-rules-over-network-outage-compensation-from-jan-1-2027-impact-domestic-calling-and-international-call-marathi-news-1448072",
+   "s": "ABP माझा",
+   "c": "mr",
+   "d": "2026-12-15T09:04:20.000Z"
+  },
+  {
+   "t": "Voice AI in education needs to move beyond chatbots, focus on authentication and infrastructure: Report",
+   "l": "https://www.livemint.com/technology/voice-ai-in-education-needs-to-move-beyond-chatbots-focus-on-authentication-and-infrastructure-report-11797324753578.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-15T08:52:33.000Z"
+  },
+  {
+   "t": "Apple's Siri AI can now cleanup inbox, organise photos, more: What's new",
+   "l": "https://www.business-standard.com/technology/tech-news/apple-s-siri-ai-can-now-cleanup-inbox-organise-photos-more-what-s-new-126121500635_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-15T08:51:26.000Z"
+  },
+  {
+   "t": "Memory chip prices set to slide from 2028 as supply outpaces demand",
+   "l": "https://economictimes.indiatimes.com/tech/technology/memory-chip-prices-set-to-slide-from-2028-as-supply-outpaces-demand/articleshow/136751695.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-15T08:34:41.000Z"
+  },
+  {
+   "t": "Apple iOS 27.3 update adds new Siri AI features but introduces daily usage limits: All you need to know",
+   "l": "https://www.livemint.com/technology/apps/apple-ios-27-3-update-adds-new-siri-ai-features-but-introduces-daily-usage-limits-all-you-need-to-know-11797321751582.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-15T08:08:07.000Z"
+  },
+  {
+   "t": "AI’s immense promise is matched by its growing perils",
+   "l": "https://www.thehindu.com/opinion/lead/ais-immense-promise-is-matched-by-its-growing-perils/article71814993.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-15T08:03:25.000Z"
+  },
+  {
+   "t": "Motorola Signature 27 Review | Premium lineup takes a strong step forward",
+   "l": "https://www.thehindu.com/sci-tech/technology/gadgets/motorola-signature-27-review-premium-lineup-takes-a-strong-step-forward/article71816933.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-15T07:05:44.000Z"
+  },
+  {
+   "t": "U.S. space, energy and patent agencies hit by new AI hacking wave, data shows",
+   "l": "https://www.thehindu.com/news/international/us-space-energy-and-patent-agencies-hit-by-new-ai-hacking-wave-data-shows/article71816815.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-15T06:40:38.000Z"
+  },
+  {
+   "t": "New York becomes second U.S. city to ban personalised pricing",
+   "l": "https://www.thehindu.com/sci-tech/technology/new-york-becomes-second-us-city-to-ban-personalised-pricing/article71816434.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-15T06:05:53.000Z"
+  },
+  {
+   "t": "Decoding the kitchen with data: How an IIIT-Delhi scientist is teaching AI to decode Indian flavours and invent healthier recipes",
+   "l": "https://www.thehindu.com/life-and-style/decoding-the-kitchen-with-data-how-an-iiit-delhi-scientist-is-teaching-ai-to-decode-indian-flavours-and-invent-healthier-recipes/article71794163.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-15T05:39:05.000Z"
+  },
+  {
+   "t": "Nvidia is turning into an AI landlord. Will its customers pay the price?",
+   "l": "https://www.thehindu.com/sci-tech/technology/nvidia-is-turning-into-an-ai-landlord-will-its-customers-pay-the-price/article71816553.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-15T04:35:59.000Z"
+  },
+  {
+   "t": "Apple indefinitely delays launch of some AI-powered smartwatch features: Report",
+   "l": "https://www.thehindu.com/sci-tech/technology/apple-indefinitely-delays-launch-of-some-ai-powered-smartwatch-features-report/article71816436.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-15T04:20:29.000Z"
+  },
+  {
+   "t": "Florida joins U.S. states investigating Meta's Muse AI agent over privacy concerns",
+   "l": "https://www.thehindu.com/sci-tech/technology/florida-joins-states-investigating-metas-muse-ai-agent-over-privacy-concerns/article71816445.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-15T03:59:06.000Z"
+  },
+  {
+   "t": "Google launches Gemini AI assistant to handle emails and errands",
+   "l": "https://www.thehindu.com/sci-tech/technology/google-launches-gemini-ai-assistant-to-handle-emails-and-errands/article71816431.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-15T03:46:50.000Z"
+  },
+  {
+   "t": "Hackers exploited Microsoft flaw to target federal, state and local agencies, security firms say",
+   "l": "https://www.thehindu.com/sci-tech/technology/hackers-exploited-microsoft-flaw-to-target-federal-state-and-local-agencies-security-firms-say/article71816362.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-15T02:47:27.000Z"
+  },
+  {
+   "t": "Musk’s SpaceX faces mass litigation over AI-generated child sexual abuse images",
+   "l": "https://www.thehindu.com/news/international/musks-spacex-faces-mass-litigation-over-ai-generated-child-sexual-abuse-images/article71816346.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-15T01:39:52.000Z"
+  },
+  {
+   "t": "Microsoft says network-level issue identified in West Europe impacting Microsoft 365 services",
+   "l": "https://www.thehindu.com/sci-tech/technology/microsoft-says-network-level-issue-identified-in-west-europe-impacting-microsoft-365-services/article71815209.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-14T16:13:02.000Z"
+  },
+  {
+   "t": "French supermarket cyber attack: EU adopts sanctions against Iran",
+   "l": "https://www.thehindu.com/news/international/french-supermarket-cyber-attack-eu-adopts-sanctions-against-iran/article71813958.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-14T12:44:37.000Z"
   },
   {
    "t": "Microsoft outages in 2026: A timeline",
@@ -30,111 +219,6 @@
    "d": "2026-12-14T12:44:02.000Z"
   },
   {
-   "t": "Prolonged global outages raise cyber terror concerns, India needs dedicated cyber laws: Expert",
-   "l": "https://www.livemint.com/technology/prolonged-global-outages-raise-cyber-terror-concerns-india-needs-dedicated-cyber-laws-expert-11797252005940.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-14T12:40:05.000Z"
-  },
-  {
-   "t": "Can AI-led cyberattacks be stopped by tricking agents into playing games?",
-   "l": "https://www.business-standard.com/technology/artificial-intelligence/can-ai-led-cyberattacks-be-stopped-by-tricking-agents-into-playing-games-126121400930_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-14T11:49:13.000Z"
-  },
-  {
-   "t": "AI PCs and smartphones in 2026: What delivered and what fell short",
-   "l": "https://www.business-standard.com/technology/tech-news/ai-pcs-and-smartphones-in-2026-what-delivered-and-what-fell-short-126121400925_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-14T11:46:02.000Z"
-  },
-  {
-   "t": "Apple’s 2027 bonanza: iPhone 20, AI smart glasses and camera-equipped AirPods: What else is coming?",
-   "l": "https://www.livemint.com/technology/apples-2027-bonanza-iphone-20-ai-smart-glasses-and-camera-equipped-airpods-what-else-is-coming-11797244782886.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-14T11:07:21.000Z"
-  },
-  {
-   "t": "Microsoft Azure disruption updates: IndiGo flight cancellations due to Microsoft storage outage impacted 51,000 passengers, says Civil Aviation Ministry",
-   "l": "https://www.thehindu.com/news/national/microsoft-azure-outage-indigo-flights-disrupted-live-updates-december-14-2026/article71812653.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-14T10:54:10.000Z"
-  },
-  {
-   "t": "‘In 42 Hours, the Internet Will Shut Down’: What we know about the viral warning after back-to-back outages",
-   "l": "https://www.livemint.com/technology/tech-news/in-42-hours-the-internet-will-shut-down-what-we-know-about-the-viral-warning-after-back-to-back-outages-11797243824749.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-14T10:32:06.000Z"
-  },
-  {
-   "t": "ElevenLabs opens first India office in Bengaluru to deepen AI presence",
-   "l": "https://www.business-standard.com/companies/news/elevenlabs-opens-first-india-office-in-bengaluru-to-deepen-ai-presence-126121400756_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-14T10:18:18.000Z"
-  },
-  {
-   "t": "Easing memory chip prices may bring relief to smartphone buyers amid rising device costs: Report",
-   "l": "https://www.livemint.com/technology/easing-memory-chip-prices-may-bring-relief-to-smartphone-buyers-amid-rising-device-costs-report-11797240861751.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-14T09:34:21.000Z"
-  },
-  {
-   "t": "WhatsApp, Facebook, Instagram, and Threads down amidst global Meta outage",
-   "l": "https://www.thehindu.com/sci-tech/technology/whatsapp-facebook-instagram-and-threads-down-amidst-global-meta-outage/article71812868.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-14T09:32:36.000Z"
-  },
-  {
-   "t": "‘Twitter is still standing’: Users flood X with memes as WhatsApp, Instagram and Facebook go down",
-   "l": "https://www.livemint.com/technology/tech-news/twitter-is-still-standing-users-flood-x-with-memes-as-whatsapp-instagram-and-facebook-go-down-11797239369170.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-14T09:23:39.000Z"
-  },
-  {
-   "t": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
-   "l": "https://www.thehindu.com/sci-tech/technology/openai-unveils-gpt-63-astra-as-it-seeks-to-keep-pace-with-anthropic/article71812680.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-14T09:17:31.000Z"
-  },
-  {
-   "t": "What is Microsoft Azure and how its outage disrupted IndiGo flights?",
-   "l": "https://www.business-standard.com/world-news/what-is-microsoft-azure-and-how-its-outage-disrupted-indigo-flights-126121400627_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-14T09:13:43.000Z"
-  },
-  {
-   "t": "Quick commerce players retreat from price wars, shift focus to profitability: Report",
-   "l": "https://economictimes.indiatimes.com/tech/technology/quick-commerce-players-retreat-from-price-wars-shift-focus-to-profitability-report/articleshow/136722019.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-14T09:05:18.000Z"
-  },
-  {
-   "t": "Modi checks on Google data centre in Vizag during Miami meeting with Sundar Pichai",
-   "l": "https://www.thehindu.com/news/national/andhra-pradesh/modi-checks-on-google-data-centre-in-vizag-during-miami-meeting-with-sundar-pichai/article71813055.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-14T08:59:38.000Z"
-  },
-  {
-   "t": "Alice Huang ran a Megaspeed-linked Chinese firm for months after her official departure",
-   "l": "https://www.thehindu.com/sci-tech/technology/alice-huang-ran-amegaspeed-linked-chinese-firm-for-months-after-her-official-departure/article71812677.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-14T08:55:32.000Z"
-  },
-  {
    "t": "WhatsApp Facebook Instagram Down Reason : संपूर्ण जगाचं स्क्रोलिंग थांबलं, मायक्रोसॉफ्ट अज्यूर काय आहे?",
    "l": "https://marathi.abplive.com/technology/whatsapp-facebook-instagram-down-reason-what-is-microsoft-azure-marathi-news-abp-majha-1447971",
    "s": "ABP माझा",
@@ -142,88 +226,11 @@
    "d": "2026-12-14T08:52:51.000Z"
   },
   {
-   "t": "Microsoft restores services after Azure outage that grounded over 250 IndiGo flights",
-   "l": "https://www.thehindu.com/sci-tech/technology/microsoft-restores-services-after-azure-outage-that-grounded-over-250-indigo-flights/article71813079.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-14T08:25:21.000Z"
-  },
-  {
-   "t": "Microsoft Azure outage affects hundreds of IndiGo flights in India | Explained",
-   "l": "https://www.thehindu.com/sci-tech/technology/microsoft-azure-outage-affects-hundreds-of-indigo-flights-in-india-explained/article71812890.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-14T08:23:14.000Z"
-  },
-  {
-   "t": "AI-driven cyberattacks could trigger global digital outages, experts warn",
-   "l": "https://www.thehindu.com/news/national/kerala/ai-driven-cyberattacks-could-trigger-global-digital-outages-experts-warn/article71803501.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-14T07:38:33.000Z"
-  },
-  {
-   "t": "Microsoft restores Azure services after global outage cancels 297 IndiGo flights, rules out cyberattack",
-   "l": "https://www.livemint.com/technology/microsoft-restores-azure-services-after-global-outage-cancels-297-indigo-flights-rules-out-cyberattack-11797233151878.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-14T07:32:12.000Z"
-  },
-  {
-   "t": "India tightens SIM-binding rules for messaging apps like WhatsApp in new setback",
-   "l": "https://www.thehindu.com/sci-tech/technology/india-tightens-sim-binding-rules-for-messaging-apps-like-whatsapp-in-new-setback/article71812684.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-14T07:32:03.000Z"
-  },
-  {
-   "t": "IndiGo flight disruption due to Microsoft outage impacts air travellers across the world",
-   "l": "https://www.thehindu.com/news/national/telangana/indigo-flight-disruption-due-to-microsoft-outage-impacts-air-travellers-across-the-world/article71812632.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-14T07:25:32.000Z"
-  },
-  {
-   "t": "Airline data breach affects 5.75 lakh customers, exposes payment details: Why it matters for air travellers",
-   "l": "https://www.livemint.com/technology/tech-news/airline-data-breach-affects-5-75-lakh-customers-exposes-payment-details-why-it-matters-for-air-travellers-11797231859333.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-14T07:15:01.000Z"
-  },
-  {
    "t": "WhatsApp Facebook Instagram Down Reason Marathi News: फक्त 1 कारण आणि जगभरात एका झटक्यात व्हॉट्सॲप, इंस्टाग्राम आणि फेसबुक ठप्प; सगळे वैतागले, नेमकं काय घडलं?",
    "l": "https://marathi.abplive.com/technology/whatsapp-facebook-instagram-down-reason-why-fb-insta-whatsapp-down-marathi-news-1447944",
    "s": "ABP माझा",
    "c": "mr",
    "d": "2026-12-14T05:46:19.000Z"
-  },
-  {
-   "t": "IndiGo flight services rescheduled or cancelled due to Microsoft Azure disruption",
-   "l": "https://www.thehindu.com/sci-tech/technology/indigo-flights-microsoft-azure-disruptions-updates/article71812634.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-14T04:41:56.000Z"
-  },
-  {
-   "t": "Why the world needs a treaty on autonomous weapons, even without a consensus",
-   "l": "https://www.thehindu.com/news/international/why-the-world-needs-a-treaty-on-autonomous-weapons-even-without-a-consensus/article71810726.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-13T19:41:17.000Z"
-  },
-  {
-   "t": "Delhi’s busiest traffic corridors categorised to cut waiting time by up to 20% under ITMS",
-   "l": "https://www.thehindu.com/news/cities/Delhi/delhis-busiest-traffic-corridors-categorised-to-cut-waiting-time-by-up-to-20-under-itms/article71807812.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-13T02:02:37.000Z"
-  },
-  {
-   "t": "External Affairs Minister Jaishankar highlights potential of responsible AI at Canada-India hackathon",
-   "l": "https://www.thehindu.com/news/national/external-affairs-minister-jaishankar-highlights-potential-of-responsible-ai-at-canada-india-hackathon/article71808070.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-12T15:26:09.000Z"
   },
   {
    "t": "WhatsApp News: आता मोबाईलमध्ये सिमकार्ड नसले तरी WhatsApp-Telegram चालणार; नेमकं काय करायचं?, A टू Z माहिती",
