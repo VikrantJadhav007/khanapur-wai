@@ -16,7 +16,7 @@
   const DEMO = new URLSearchParams(location.search).has("demo");
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
-  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY,
+  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, VET, PRIDE, SOLDIERS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
@@ -1442,6 +1442,49 @@
       h("div", { class: "sec-head" }, h("h2", {}, "📜 कोणी, कधी, काय बदलले")),
       h("p", { class: "muted" }, "प्रत्येक 'जतन' ची नोंद होते: तुमचे बदल तुमच्या GitHub खात्याने, आणि Admin चे बदल सामायिक टोकनने त्यांच्या नावासह. 🔍 दाबून आधी → नंतर बदल पहा. ❓ = यादीत नसलेले नाव."),
       h("div", { class: "audit-filters" }, h("label", {}, "Admin: ", who)), listEl, more);
+  }
+  /* ---- Phase 2 sections: 🧰 services tab, 🎖️ pride tab; panchang + survey in events; vet in agri ---- */
+  {
+    const MED_T = [["doctor", "दवाखाना / डॉक्टर"], ["hospital", "रुग्णालय"], ["phc", "प्राथमिक आरोग्य केंद्र"], ["medical", "मेडिकल"], ["lab", "लॅब"], ["ambulance", "रुग्णवाहिका"]];
+    const SVC_T = [["plumber", "प्लंबर"], ["electrician", "इलेक्ट्रिशियन"], ["mason", "गवंडी"], ["carpenter", "सुतार"], ["painter", "रंगारी"], ["tractor", "ट्रॅक्टर"], ["jcb", "JCB"],
+      ["tempo", "टेम्पो / वाहतूक"], ["cook", "आचारी"], ["mandap", "मंडप / डेकोरेशन"], ["tailor", "शिंपी"], ["mechanic", "मेकॅनिक"], ["other", "इतर"]];
+    const BG = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map(g => [g, g]);
+    const PAN_T = [["festival", "सण-उत्सव"], ["ekadashi", "एकादशी"], ["sankashti", "संकष्टी"], ["purnima", "पौर्णिमा"], ["amavasya", "अमावास्या"], ["village", "गावातील यात्रा"]];
+    const PR_T = [["govt", "सरकारी सेवा"], ["army", "संरक्षण दल"], ["police", "पोलीस"], ["doctor", "डॉक्टर"], ["engineer", "इंजिनिअर"], ["teacher", "शिक्षण"], ["sports", "क्रीडा"], ["business", "उद्योग"], ["other", "इतर"]];
+    const SO_T = [["serving", "सध्या सेवेत"], ["ex", "माजी सैनिक"], ["martyr", "शहीद"]];
+    const servicesTab = { id: "services", icon: "🧰", name: "सेवा", help: "एसटी बस वेळा, डॉक्टर / मेडिकल, गावातील कारागीर व सेवा आणि रक्तदाते. फोन नंबर फक्त संबंधित व्यक्तीच्या संमतीने जोडा.", sections: [
+      { key: "BUSES", title: "🚌 एसटी बस वेळापत्रक", sum: (x) => `${x.time || ""} → ${txt(x.to)}`, add: () => ({ time: "", to: bi(), via: bi(), kind: bi(), days: bi() }),
+        f: [F.time("time", "सुटण्याची वेळ", { req: true }), F.bi("to", "कुठे जाते (उदा. वाई)", { req: true }), F.bi("via", "मार्गे (ऐच्छिक)"), F.bi("kind", "प्रकार (उदा. साधी / शिवशाही)"), F.bi("days", "दिवस (उदा. रोज / रविवार सोडून)")] },
+      { key: "MEDICAL", title: "🩺 डॉक्टर, दवाखाने व मेडिकल", sum: (x) => txt(x.name), add: () => ({ type: "doctor", name: bi(), place: bi(), hours: bi(), phone: "" }),
+        f: [F.sel("type", "प्रकार", MED_T), F.bi("name", "नाव", { req: true }), F.bi("place", "ठिकाण"), F.bi("hours", "वेळ (उदा. सकाळी ९–१, सायं ५–९)"), F.phone("phone", "फोन नंबर"), F.bool("night", "रात्रीही उपलब्ध")] },
+      { key: "SERVICES", title: "🧰 गावातील कारागीर व सेवा", sum: (x) => `${(SVC_T.find(s => s[0] === x.cat) || ["", "इतर"])[1]} • ${txt(x.name)}`, add: () => ({ cat: "plumber", name: bi(), phone: "", place: bi(), note: bi() }),
+        f: [F.sel("cat", "सेवा", SVC_T), F.bi("name", "नाव", { req: true }), F.phone("phone", "फोन / WhatsApp नंबर", { req: true }), F.bi("place", "ठिकाण / वाडी"), F.bi("note", "टीप (उदा. ट्रॅक्टर — नांगरणी, रोटाव्हेटर)")] },
+      { key: "DONORS", title: "🩸 रक्तदाते", help: "फक्त रक्तदात्याने स्वतः संमती दिली असेल तरच 'संमती' निवडा — त्याशिवाय वेबसाइटवर नाव दिसणार नाही.",
+        sum: (x) => `${x.group || "?"} • ${txt(x.name)}${x.consent ? "" : " (संमती नाही — लपवलेले)"}`, add: () => ({ name: bi(), group: "O+", phone: "", last: "", consent: false }),
+        f: [F.bi("name", "नाव", { req: true }), F.sel("group", "रक्तगट", BG), F.phone("phone", "फोन नंबर", { req: true }), F.date("last", "शेवटचे रक्तदान (ऐच्छिक)"), F.bool("consent", "✅ रक्तदात्याची संमती घेतली आहे")] }
+    ] };
+    const prideTab = { id: "pride", icon: "🎖️", name: "अभिमान", help: "गावाचे नाव उज्ज्वल करणारे (सरकारी सेवा, डॉक्टर, इंजिनिअर, खेळाडू…) आणि आमचे जवान / माजी सैनिक / शहीद. कुटुंबाच्या संमतीने जोडा.", sections: [
+      { key: "PRIDE", title: "🎖️ गावाचा अभिमान", sum: (x) => `${txt(x.name)} — ${txt(x.role)}`, add: () => ({ name: bi(), role: bi(), cat: "govt", year: "", note: bi() }),
+        f: [F.bi("name", "नाव", { req: true }), F.bi("role", "पद / यश (उदा. तहसीलदार, MBBS डॉक्टर)", { req: true }), F.sel("cat", "प्रकार", PR_T), F.text("year", "वर्ष"), F.img("photo", "फोटो (ऐच्छिक)"), F.bi("note", "थोडक्यात (ऐच्छिक)")] },
+      { key: "SOLDIERS", title: "🪖 आमचे जवान", sum: (x) => `${(SO_T.find(s => s[0] === x.status) || SO_T[0])[1]} • ${txt(x.name)}`, add: () => ({ name: bi(), status: "serving", force: bi(), years: bi(), note: bi() }),
+        f: [F.bi("name", "नाव (पदासह, उदा. हवालदार …)", { req: true }), F.sel("status", "स्थिती", SO_T), F.bi("force", "सेवा / रेजिमेंट (उदा. भारतीय सैन्य — मराठा लाइट इन्फंट्री)"), F.bi("years", "सेवा काळ (उदा. २००५–२०२२)"), F.img("photo", "फोटो (ऐच्छिक)"), F.bi("note", "थोडक्यात (ऐच्छिक)")] }
+    ] };
+    TABS.splice(Math.max(1, TABS.findIndex(x => x.id === "career")), 0, servicesTab);
+    TABS.splice(TABS.findIndex(x => x.id === "fund"), 0, prideTab);
+    const ev = TABS.find(x => x.id === "events");
+    if (ev) ev.sections.push(
+      { key: "PANCHANG", title: "🗓️ सण-उत्सव व पंचांग", sum: (x) => `${x.date || ""} • ${txt(x.name)}`, end: (x) => x.date,
+        help: "एकादशी, संकष्टी, पौर्णिमा, अमावास्या, सण आणि गावातील यात्रा. आधीच्या तारखा 'जुने काढा' ने काढता येतात.",
+        add: () => ({ date: today(), type: "festival", name: bi() }), f: [F.date("date", "दिनांक", { req: true }), F.sel("type", "प्रकार", PAN_T), F.bi("name", "नाव", { req: true })] },
+      { key: "SURVEY", title: "🗳️ गावकऱ्यांचे मत (सर्वेक्षण)", sum: (x) => `${x.open === false ? "⏸️ " : "🟢 "}${txt(x.q)}`,
+        help: "एकाच वेळी अनेक प्रश्न विचारता येतात. प्रश्न बंद करायचा असल्यास 'सुरू' काढा. नवीन प्रश्नासाठी नवीन ओळ जोडा (जुन्या प्रश्नाचे पर्याय बदलू नका — मते चुकीच्या पर्यायाला लागतील).",
+        add: () => ({ id: uid("sv"), open: true, q: bi(), options: [bi(), bi()] }), f: [F.bi("q", "प्रश्न", { req: true }), F.biList("options", "पर्याय"), F.bool("open", "सुरू (वेबसाइटवर दिसेल)")] });
+    const ag = TABS.find(x => x.id === "agri");
+    if (ag) ag.sections.push({ key: "VET", title: "🐄 पशुवैद्यकीय मदत", f: [
+      F.list("helplines", "हेल्पलाइन", [F.bi("label", "नाव", { req: true }), F.text("num", "नंबर (उदा. 1962)", { req: true })]),
+      F.list("places", "पशुवैद्यकीय दवाखाने / डॉक्टर", [F.bi("name", "नाव", { req: true }), F.bi("place", "ठिकाण"), F.bi("hours", "वेळ"), F.phone("phone", "फोन")]),
+      F.list("camps", "लसीकरण शिबिरे", [F.date("date", "दिनांक", { req: true }), F.bi("title", "शिबिर (उदा. लाळ्या-खुरकूत लसीकरण)", { req: true }), F.bi("place", "ठिकाण")]),
+      F.biText("note", "टीप")] });
   }
   TABS.push(
     { id: "admins", icon: "👥", name: "Admins", super: true, panel: adminsPanel,

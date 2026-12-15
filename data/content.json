@@ -3263,5 +3263,802 @@
    },
    "link": "https://www.jeevansathi.com/"
   }
+ ],
+ "BUSES": [],
+ "MEDICAL": [],
+ "SERVICES": [],
+ "DONORS": [],
+ "PANCHANG": [
+  {
+   "date": "2026-12-20",
+   "type": "ekadashi",
+   "name": {
+    "mr": "मोक्षदा एकादशी",
+    "en": "Mokshada Ekadashi"
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "type": "purnima",
+   "name": {
+    "mr": "मार्गशीर्ष पौर्णिमा",
+    "en": "Margashirsha Purnima"
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "type": "festival",
+   "name": {
+    "mr": "श्री दत्त जयंती",
+    "en": "Datta Jayanti"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "type": "sankashti",
+   "name": {
+    "mr": "संकष्टी चतुर्थी",
+    "en": "Sankashti Chaturthi"
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "type": "ekadashi",
+   "name": {
+    "mr": "सफला एकादशी",
+    "en": "Saphala Ekadashi"
+   }
+  },
+  {
+   "date": "2027-01-07",
+   "type": "amavasya",
+   "name": {
+    "mr": "पौष अमावास्या",
+    "en": "Pausha Amavasya"
+   }
+  },
+  {
+   "date": "2027-01-15",
+   "type": "festival",
+   "name": {
+    "mr": "मकर संक्रांत",
+    "en": "Makar Sankranti"
+   }
+  },
+  {
+   "date": "2027-01-18",
+   "type": "ekadashi",
+   "name": {
+    "mr": "पौष पुत्रदा एकादशी",
+    "en": "Pausha Putrada Ekadashi"
+   }
+  },
+  {
+   "date": "2027-01-22",
+   "type": "purnima",
+   "name": {
+    "mr": "पौष पौर्णिमा (शाकंभरी)",
+    "en": "Pausha Purnima"
+   }
+  },
+  {
+   "date": "2027-01-25",
+   "type": "sankashti",
+   "name": {
+    "mr": "संकष्टी चतुर्थी",
+    "en": "Sankashti Chaturthi"
+   }
+  },
+  {
+   "date": "2027-02-02",
+   "type": "ekadashi",
+   "name": {
+    "mr": "षट्तिला एकादशी",
+    "en": "Shattila Ekadashi"
+   }
+  },
+  {
+   "date": "2027-02-06",
+   "type": "amavasya",
+   "name": {
+    "mr": "माघ अमावास्या (मौनी)",
+    "en": "Magha Amavasya (Mauni)"
+   }
+  },
+  {
+   "date": "2027-02-17",
+   "type": "ekadashi",
+   "name": {
+    "mr": "जया एकादशी",
+    "en": "Jaya Ekadashi"
+   }
+  },
+  {
+   "date": "2027-02-19",
+   "type": "festival",
+   "name": {
+    "mr": "छत्रपती शिवाजी महाराज जयंती",
+    "en": "Chhatrapati Shivaji Maharaj Jayanti"
+   }
+  },
+  {
+   "date": "2027-02-20",
+   "type": "purnima",
+   "name": {
+    "mr": "माघ पौर्णिमा",
+    "en": "Magha Purnima"
+   }
+  },
+  {
+   "date": "2027-02-24",
+   "type": "sankashti",
+   "name": {
+    "mr": "संकष्टी चतुर्थी",
+    "en": "Sankashti Chaturthi"
+   }
+  },
+  {
+   "date": "2027-03-04",
+   "type": "ekadashi",
+   "name": {
+    "mr": "विजया एकादशी",
+    "en": "Vijaya Ekadashi"
+   }
+  },
+  {
+   "date": "2027-03-06",
+   "type": "festival",
+   "name": {
+    "mr": "महाशिवरात्री",
+    "en": "Maha Shivratri"
+   }
+  },
+  {
+   "date": "2027-03-08",
+   "type": "amavasya",
+   "name": {
+    "mr": "फाल्गुन अमावास्या (सोमवती)",
+    "en": "Phalguna Amavasya (Somavati)"
+   }
+  },
+  {
+   "date": "2027-03-18",
+   "type": "ekadashi",
+   "name": {
+    "mr": "आमलकी एकादशी",
+    "en": "Amalaki Ekadashi"
+   }
+  },
+  {
+   "date": "2027-03-21",
+   "type": "festival",
+   "name": {
+    "mr": "होळी (होलिका दहन)",
+    "en": "Holi (Holika Dahan)"
+   }
+  },
+  {
+   "date": "2027-03-22",
+   "type": "festival",
+   "name": {
+    "mr": "धुलिवंदन",
+    "en": "Dhulivandan"
+   }
+  },
+  {
+   "date": "2027-03-22",
+   "type": "purnima",
+   "name": {
+    "mr": "फाल्गुन पौर्णिमा",
+    "en": "Phalguna Purnima"
+   }
+  },
+  {
+   "date": "2027-03-25",
+   "type": "sankashti",
+   "name": {
+    "mr": "संकष्टी चतुर्थी",
+    "en": "Sankashti Chaturthi"
+   }
+  },
+  {
+   "date": "2027-04-02",
+   "type": "ekadashi",
+   "name": {
+    "mr": "पापमोचनी एकादशी",
+    "en": "Papamochani Ekadashi"
+   }
+  },
+  {
+   "date": "2027-04-06",
+   "type": "amavasya",
+   "name": {
+    "mr": "चैत्र अमावास्या",
+    "en": "Chaitra Amavasya"
+   }
+  },
+  {
+   "date": "2027-04-07",
+   "type": "festival",
+   "name": {
+    "mr": "गुढीपाडवा",
+    "en": "Gudhi Padwa"
+   }
+  },
+  {
+   "date": "2027-04-15",
+   "type": "festival",
+   "name": {
+    "mr": "श्रीराम नवमी",
+    "en": "Ram Navami"
+   }
+  },
+  {
+   "date": "2027-04-17",
+   "type": "ekadashi",
+   "name": {
+    "mr": "कामदा एकादशी",
+    "en": "Kamada Ekadashi"
+   }
+  },
+  {
+   "date": "2027-04-20",
+   "type": "festival",
+   "name": {
+    "mr": "हनुमान जयंती",
+    "en": "Hanuman Jayanti"
+   }
+  },
+  {
+   "date": "2027-04-20",
+   "type": "purnima",
+   "name": {
+    "mr": "चैत्र पौर्णिमा",
+    "en": "Chaitra Purnima"
+   }
+  },
+  {
+   "date": "2027-04-24",
+   "type": "sankashti",
+   "name": {
+    "mr": "संकष्टी चतुर्थी",
+    "en": "Sankashti Chaturthi"
+   }
+  },
+  {
+   "date": "2027-05-02",
+   "type": "ekadashi",
+   "name": {
+    "mr": "वरुथिनी एकादशी",
+    "en": "Varuthini Ekadashi"
+   }
+  },
+  {
+   "date": "2027-05-06",
+   "type": "amavasya",
+   "name": {
+    "mr": "वैशाख अमावास्या",
+    "en": "Vaishakha Amavasya"
+   }
+  },
+  {
+   "date": "2027-05-09",
+   "type": "festival",
+   "name": {
+    "mr": "अक्षय्य तृतीया",
+    "en": "Akshaya Tritiya"
+   }
+  },
+  {
+   "date": "2027-05-14",
+   "type": "festival",
+   "name": {
+    "mr": "छत्रपती संभाजी महाराज जयंती",
+    "en": "Chhatrapati Sambhaji Maharaj Jayanti"
+   }
+  },
+  {
+   "date": "2027-05-16",
+   "type": "ekadashi",
+   "name": {
+    "mr": "मोहिनी एकादशी",
+    "en": "Mohini Ekadashi"
+   }
+  },
+  {
+   "date": "2027-05-20",
+   "type": "purnima",
+   "name": {
+    "mr": "वैशाख (बुद्ध) पौर्णिमा",
+    "en": "Vaishakha (Buddha) Purnima"
+   }
+  },
+  {
+   "date": "2027-05-23",
+   "type": "sankashti",
+   "name": {
+    "mr": "संकष्टी चतुर्थी",
+    "en": "Sankashti Chaturthi"
+   }
+  },
+  {
+   "date": "2027-06-01",
+   "type": "ekadashi",
+   "name": {
+    "mr": "अपरा एकादशी",
+    "en": "Apara Ekadashi"
+   }
+  },
+  {
+   "date": "2027-06-04",
+   "type": "amavasya",
+   "name": {
+    "mr": "ज्येष्ठ अमावास्या",
+    "en": "Jyeshtha Amavasya"
+   }
+  },
+  {
+   "date": "2027-06-14",
+   "type": "ekadashi",
+   "name": {
+    "mr": "निर्जला एकादशी",
+    "en": "Nirjala Ekadashi"
+   }
+  },
+  {
+   "date": "2027-06-18",
+   "type": "festival",
+   "name": {
+    "mr": "वटपौर्णिमा",
+    "en": "Vat Purnima"
+   }
+  },
+  {
+   "date": "2027-06-18",
+   "type": "purnima",
+   "name": {
+    "mr": "ज्येष्ठ पौर्णिमा",
+    "en": "Jyeshtha Purnima"
+   }
+  },
+  {
+   "date": "2027-06-22",
+   "type": "sankashti",
+   "name": {
+    "mr": "अंगारकी संकष्टी चतुर्थी",
+    "en": "Angarki Sankashti Chaturthi"
+   }
+  },
+  {
+   "date": "2027-06-30",
+   "type": "ekadashi",
+   "name": {
+    "mr": "योगिनी एकादशी",
+    "en": "Yogini Ekadashi"
+   }
+  },
+  {
+   "date": "2027-07-04",
+   "type": "amavasya",
+   "name": {
+    "mr": "आषाढ अमावास्या",
+    "en": "Ashadha Amavasya"
+   }
+  },
+  {
+   "date": "2027-07-14",
+   "type": "ekadashi",
+   "name": {
+    "mr": "आषाढी (देवशयनी) एकादशी",
+    "en": "Ashadhi (Devshayani) Ekadashi"
+   }
+  },
+  {
+   "date": "2027-07-18",
+   "type": "festival",
+   "name": {
+    "mr": "गुरुपौर्णिमा",
+    "en": "Guru Purnima"
+   }
+  },
+  {
+   "date": "2027-07-18",
+   "type": "purnima",
+   "name": {
+    "mr": "आषाढ पौर्णिमा",
+    "en": "Ashadha Purnima"
+   }
+  },
+  {
+   "date": "2027-07-22",
+   "type": "sankashti",
+   "name": {
+    "mr": "संकष्टी चतुर्थी",
+    "en": "Sankashti Chaturthi"
+   }
+  },
+  {
+   "date": "2027-07-29",
+   "type": "ekadashi",
+   "name": {
+    "mr": "कामिका एकादशी",
+    "en": "Kamika Ekadashi"
+   }
+  },
+  {
+   "date": "2027-08-02",
+   "type": "amavasya",
+   "name": {
+    "mr": "श्रावण अमावास्या (सोमवती)",
+    "en": "Shravana Amavasya (Somavati)"
+   }
+  },
+  {
+   "date": "2027-08-06",
+   "type": "festival",
+   "name": {
+    "mr": "नागपंचमी",
+    "en": "Nag Panchami"
+   }
+  },
+  {
+   "date": "2027-08-12",
+   "type": "ekadashi",
+   "name": {
+    "mr": "श्रावण पुत्रदा एकादशी",
+    "en": "Shravana Putrada Ekadashi"
+   }
+  },
+  {
+   "date": "2027-08-16",
+   "type": "purnima",
+   "name": {
+    "mr": "श्रावण पौर्णिमा",
+    "en": "Shravana Purnima"
+   }
+  },
+  {
+   "date": "2027-08-17",
+   "type": "festival",
+   "name": {
+    "mr": "रक्षाबंधन",
+    "en": "Raksha Bandhan"
+   }
+  },
+  {
+   "date": "2027-08-20",
+   "type": "sankashti",
+   "name": {
+    "mr": "संकष्टी चतुर्थी",
+    "en": "Sankashti Chaturthi"
+   }
+  },
+  {
+   "date": "2027-08-25",
+   "type": "festival",
+   "name": {
+    "mr": "गोकुळाष्टमी",
+    "en": "Gokulashtami"
+   }
+  },
+  {
+   "date": "2027-08-28",
+   "type": "ekadashi",
+   "name": {
+    "mr": "अजा एकादशी",
+    "en": "Aja Ekadashi"
+   }
+  },
+  {
+   "date": "2027-08-31",
+   "type": "amavasya",
+   "name": {
+    "mr": "भाद्रपद अमावास्या",
+    "en": "Bhadrapada Amavasya"
+   }
+  },
+  {
+   "date": "2027-09-04",
+   "type": "festival",
+   "name": {
+    "mr": "श्री गणेश चतुर्थी",
+    "en": "Ganesh Chaturthi"
+   }
+  },
+  {
+   "date": "2027-09-11",
+   "type": "ekadashi",
+   "name": {
+    "mr": "परिवर्तिनी एकादशी",
+    "en": "Parivartini Ekadashi"
+   }
+  },
+  {
+   "date": "2027-09-14",
+   "type": "festival",
+   "name": {
+    "mr": "अनंत चतुर्दशी (गणेश विसर्जन)",
+    "en": "Anant Chaturdashi (Ganesh Visarjan)"
+   }
+  },
+  {
+   "date": "2027-09-15",
+   "type": "purnima",
+   "name": {
+    "mr": "भाद्रपद पौर्णिमा",
+    "en": "Bhadrapada Purnima"
+   }
+  },
+  {
+   "date": "2027-09-19",
+   "type": "sankashti",
+   "name": {
+    "mr": "संकष्टी चतुर्थी",
+    "en": "Sankashti Chaturthi"
+   }
+  },
+  {
+   "date": "2027-09-26",
+   "type": "ekadashi",
+   "name": {
+    "mr": "इंदिरा एकादशी",
+    "en": "Indira Ekadashi"
+   }
+  },
+  {
+   "date": "2027-09-29",
+   "type": "festival",
+   "name": {
+    "mr": "सर्वपित्री अमावास्या",
+    "en": "Sarva Pitru Amavasya"
+   }
+  },
+  {
+   "date": "2027-09-30",
+   "type": "amavasya",
+   "name": {
+    "mr": "आश्विन अमावास्या",
+    "en": "Ashwina Amavasya"
+   }
+  },
+  {
+   "date": "2027-09-30",
+   "type": "festival",
+   "name": {
+    "mr": "नवरात्र प्रारंभ (घटस्थापना)",
+    "en": "Navratri begins"
+   }
+  },
+  {
+   "date": "2027-10-09",
+   "type": "festival",
+   "name": {
+    "mr": "दसरा (विजयादशमी)",
+    "en": "Dasara (Vijayadashami)"
+   }
+  },
+  {
+   "date": "2027-10-11",
+   "type": "ekadashi",
+   "name": {
+    "mr": "पापांकुशा एकादशी",
+    "en": "Papankusha Ekadashi"
+   }
+  },
+  {
+   "date": "2027-10-15",
+   "type": "purnima",
+   "name": {
+    "mr": "आश्विन पौर्णिमा",
+    "en": "Ashwina Purnima"
+   }
+  },
+  {
+   "date": "2027-10-18",
+   "type": "sankashti",
+   "name": {
+    "mr": "संकष्टी चतुर्थी",
+    "en": "Sankashti Chaturthi"
+   }
+  },
+  {
+   "date": "2027-10-25",
+   "type": "ekadashi",
+   "name": {
+    "mr": "रमा एकादशी",
+    "en": "Rama Ekadashi"
+   }
+  },
+  {
+   "date": "2027-10-27",
+   "type": "festival",
+   "name": {
+    "mr": "धनत्रयोदशी",
+    "en": "Dhanteras"
+   }
+  },
+  {
+   "date": "2027-10-28",
+   "type": "festival",
+   "name": {
+    "mr": "नरक चतुर्दशी",
+    "en": "Narak Chaturdashi"
+   }
+  },
+  {
+   "date": "2027-10-29",
+   "type": "festival",
+   "name": {
+    "mr": "लक्ष्मीपूजन (दिवाळी)",
+    "en": "Lakshmi Pujan (Diwali)"
+   }
+  },
+  {
+   "date": "2027-10-29",
+   "type": "amavasya",
+   "name": {
+    "mr": "कार्तिक अमावास्या",
+    "en": "Kartika Amavasya"
+   }
+  },
+  {
+   "date": "2027-10-31",
+   "type": "festival",
+   "name": {
+    "mr": "भाऊबीज",
+    "en": "Bhaubeej"
+   }
+  },
+  {
+   "date": "2027-11-10",
+   "type": "ekadashi",
+   "name": {
+    "mr": "कार्तिकी (प्रबोधिनी) एकादशी",
+    "en": "Kartiki (Prabodhini) Ekadashi"
+   }
+  },
+  {
+   "date": "2027-11-11",
+   "type": "festival",
+   "name": {
+    "mr": "तुळशी विवाह प्रारंभ",
+    "en": "Tulsi Vivah"
+   }
+  },
+  {
+   "date": "2027-11-13",
+   "type": "purnima",
+   "name": {
+    "mr": "कार्तिक पौर्णिमा",
+    "en": "Kartika Purnima"
+   }
+  },
+  {
+   "date": "2027-11-17",
+   "type": "sankashti",
+   "name": {
+    "mr": "संकष्टी चतुर्थी",
+    "en": "Sankashti Chaturthi"
+   }
+  },
+  {
+   "date": "2027-11-24",
+   "type": "ekadashi",
+   "name": {
+    "mr": "उत्पत्ती एकादशी",
+    "en": "Utpanna Ekadashi"
+   }
+  },
+  {
+   "date": "2027-11-28",
+   "type": "amavasya",
+   "name": {
+    "mr": "मार्गशीर्ष अमावास्या",
+    "en": "Margashirsha Amavasya"
+   }
+  },
+  {
+   "date": "2027-12-09",
+   "type": "ekadashi",
+   "name": {
+    "mr": "मोक्षदा एकादशी",
+    "en": "Mokshada Ekadashi"
+   }
+  },
+  {
+   "date": "2027-12-13",
+   "type": "purnima",
+   "name": {
+    "mr": "मार्गशीर्ष पौर्णिमा",
+    "en": "Margashirsha Purnima"
+   }
+  },
+  {
+   "date": "2027-12-13",
+   "type": "festival",
+   "name": {
+    "mr": "श्री दत्त जयंती",
+    "en": "Datta Jayanti"
+   }
+  },
+  {
+   "date": "2027-12-16",
+   "type": "sankashti",
+   "name": {
+    "mr": "संकष्टी चतुर्थी",
+    "en": "Sankashti Chaturthi"
+   }
+  },
+  {
+   "date": "2027-12-23",
+   "type": "ekadashi",
+   "name": {
+    "mr": "सफला एकादशी",
+    "en": "Saphala Ekadashi"
+   }
+  },
+  {
+   "date": "2027-12-27",
+   "type": "amavasya",
+   "name": {
+    "mr": "पौष अमावास्या (सोमवती)",
+    "en": "Pausha Amavasya (Somavati)"
+   }
+  }
+ ],
+ "VET": {
+  "helplines": [
+   {
+    "label": {
+     "mr": "पशुवैद्यकीय हेल्पलाइन — फिरता पशुवैद्यकीय दवाखाना (टोल-फ्री)",
+     "en": "Veterinary helpline — mobile veterinary unit (toll-free)"
+    },
+    "num": "1962"
+   }
+  ],
+  "places": [],
+  "camps": [],
+  "note": {
+   "mr": "आजारी / जखमी जनावरासाठी १९६२ वर फोन करा. जवळचा पशुवैद्यकीय दवाखाना व लसीकरण शिबिरांची माहिती येथे जोडली जाईल.",
+   "en": "For a sick or injured animal, call 1962. The nearest veterinary clinic and vaccination camps will be listed here."
+  }
+ },
+ "PRIDE": [],
+ "SOLDIERS": [],
+ "SURVEY": [
+  {
+   "id": "sv-dev-2026-12",
+   "open": true,
+   "q": {
+    "mr": "गावात पुढचे विकासकाम कोणते व्हावे?",
+    "en": "Which development work should the village take up next?"
+   },
+   "options": [
+    {
+     "mr": "रस्ते दुरुस्ती",
+     "en": "Road repairs"
+    },
+    {
+     "mr": "पाणीपुरवठा",
+     "en": "Water supply"
+    },
+    {
+     "mr": "गटारे व स्वच्छता",
+     "en": "Drainage & cleanliness"
+    },
+    {
+     "mr": "शाळा सुधारणा",
+     "en": "School improvement"
+    },
+    {
+     "mr": "आरोग्य सुविधा",
+     "en": "Health facilities"
+    },
+    {
+     "mr": "पथदिवे",
+     "en": "Street lights"
+    }
+   ]
+  }
  ]
 }

@@ -70,6 +70,7 @@
     <nav class="nav" id="nav">
       <a href="#home" data-i18n="nav_home"></a>
       <a href="#updates" data-i18n="nav_updates"></a>
+      <a href="#services" data-i18n="nav_services"></a>
       <a href="#career" data-i18n="nav_career"></a>
       <a href="#agri" data-i18n="nav_agri"></a>
       <a href="#edu" data-i18n="nav_edu"></a>
@@ -78,6 +79,7 @@
       <a href="#tourism" data-i18n="nav_tour"></a>
       <a href="#life" data-i18n="nav_life"></a>
       <a href="#talent" data-i18n="nav_talent"></a>
+      <a href="#pride" data-i18n="nav_pride"></a>
       <a href="#gallery" data-i18n="nav_gallery"></a>
       <a href="#ads" data-i18n="nav_ads"></a>
       <a href="#chat" data-i18n="nav_chat"></a>
@@ -158,6 +160,9 @@
   <a href="#edu" class="tile t4"><span>🎓</span><b data-i18n="nav_edu"></b></a>
   <a href="#events" class="tile t5"><span>📅</span><b data-i18n="nav_events"></b></a>
   <a href="#chat" class="tile t6"><span>💬</span><b data-i18n="nav_chat"></b></a>
+  <a href="#services" class="tile t1"><span>🧰</span><b data-i18n="nav_services"></b></a>
+  <a href="#panchang" class="tile t3"><span>🗓️</span><b data-i18n="pan_title"></b></a>
+  <a href="#donorBox" class="tile t2"><span>🩸</span><b data-i18n="donor_title"></b></a>
 </section>
 
 <!-- ===== Weather + stats + fact ===== -->
@@ -196,6 +201,22 @@
   </div>
 </section>
 
+<!-- ===== Village services ===== -->
+<section class="section alt" id="services">
+  <div class="container">
+    <div class="section-head">
+      <h2>🧰 <span data-i18n="svc_section"></span></h2>
+      <p data-i18n="svc_section_sub"></p>
+    </div>
+    <div class="svc-grid">
+      <div class="card svc-card" id="busBox"></div>
+      <div class="card svc-card" id="medBox"></div>
+      <div class="card svc-card" id="svcBox"></div>
+      <div class="card svc-card" id="donorBox"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== Career ===== -->
 <section class="section alt" id="career">
   <div class="container">
@@ -217,6 +238,7 @@
     <div class="agri-layout">
       <div class="grid cards" id="agriList"></div>
       <aside class="agri-side">
+        <div class="card farm-weather" id="farmWeather"></div>
         <div class="card">
           <h3>📊 <span data-i18n="mandi"></span></h3>
           <div id="mandiTabs"></div>
@@ -226,6 +248,7 @@
           <h3>🏛️ <span data-i18n="schemes"></span></h3>
           <ul class="link-list" id="schemes"></ul>
         </div>
+        <div class="card svc-card" id="vetBox"></div>
       </aside>
     </div>
   </div>
@@ -337,6 +360,20 @@
   </div>
 </section>
 
+<!-- ===== Village pride & our soldiers ===== -->
+<section class="section pride" id="pride">
+  <div class="container">
+    <div class="section-head">
+      <h2>🎖️ <span data-i18n="pride_title"></span></h2>
+      <p data-i18n="pride_sub"></p>
+    </div>
+    <div class="pride-grid" id="prideList"></div>
+    <h3 class="sub-h">🪖 <span data-i18n="soldier_title"></span></h3>
+    <div class="pride-grid" id="soldierList"></div>
+    <p class="center pride-more" id="prideMore"></p>
+  </div>
+</section>
+
 <section class="section alt fund" id="fund">
   <div class="container">
     <div class="section-head">
@@ -356,6 +393,24 @@
     <div>
       <div class="section-head left"><h2>🗳️ <span data-i18n="poll_title"></span></h2></div>
       <div class="card poll" id="poll"></div>
+    </div>
+  </div>
+  <div class="container"><div class="card pan-card" id="panchang"></div></div>
+</section>
+
+<!-- ===== Village survey + idea box ===== -->
+<section class="section alt" id="survey" hidden>
+  <div class="container">
+    <div class="section-head">
+      <h2>🗳️ <span data-i18n="sv_title"></span></h2>
+      <p data-i18n="sv_sub"></p>
+    </div>
+    <div class="sv-grid" id="surveyList"></div>
+    <div class="card idea-card">
+      <h3>💡 <span data-i18n="idea_title"></span></h3>
+      <p class="muted" data-i18n="idea_sub"></p>
+      <textarea id="ideaText" rows="3" maxlength="800" data-i18n-ph="idea_ph"></textarea>
+      <button class="btn btn-wa" id="ideaSend" type="button">🟢 <span data-i18n="send_whatsapp"></span></button>
     </div>
   </div>
 </section>

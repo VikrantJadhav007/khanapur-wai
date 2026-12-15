@@ -302,6 +302,188 @@
     </article>`);
     $("#haShare").onclick = () => waShare(`📜 *${L(a.title)}*${L(a.author) ? `\n✍️ ${L(a.author)}` : ""}\n\n${L(a.summary)}\n\n📖 ${siteUrl()}#history`);
   }
+  /* ---------------- 🧰 Village services: bus timings, doctors & medical, local services, blood donors ---------------- */
+  const telOf = (p) => { const d = String(p || "").replace(/\D/g, ""); return d.length === 10 ? "91" + d : d; };
+  const telShow = (p) => { const d = telOf(p); return d.length === 12 && d.startsWith("91") ? `${d.slice(2, 7)} ${d.slice(7)}` : d; };
+  const callBtns = (p, wa = true) => telOf(p) ? `<span class="svc-acts"><a class="svc-call" href="tel:+${telOf(p)}" title="Call">📞 ${esc(telShow(p))}</a>${wa ? `<a class="svc-wa" href="https://wa.me/${telOf(p)}" target="_blank" rel="noopener" title="WhatsApp">🟢</a>` : ""}</span>` : "";
+  const emptyNote = (what) => `<div class="svc-empty">ℹ️ ${t("svc_soon")} <button class="link-btn" type="button" data-svc-send="${what}">🟢 ${t("svc_send")}</button></div>`;
+  const SVC_TEMPLATES = {
+    bus: { mr: "🚌 *बस वेळ — माहिती*\nकुठे जाते: \nसुटण्याची वेळ: \nमार्गे: \nरोज / ठराविक दिवस: ", en: "🚌 *Bus timing — info*\nTo: \nDeparts at: \nVia: \nDaily / which days: " },
+    med: { mr: "🩺 *डॉक्टर / मेडिकल — माहिती*\nनाव: \nप्रकार (दवाखाना / मेडिकल / लॅब): \nठिकाण: \nवेळ: \nफोन: ", en: "🩺 *Doctor / medical — info*\nName: \nType (clinic / medical store / lab): \nPlace: \nHours: \nPhone: " },
+    svc: { mr: "🧰 *गावातील सेवा — माहिती*\nसेवा (प्लंबर, इलेक्ट्रिशियन, ट्रॅक्टर…): \nनाव: \nफोन: \n✅ त्यांची संमती घेतली आहे", en: "🧰 *Village service — info*\nService (plumber, electrician, tractor…): \nName: \nPhone: \n✅ They have agreed to be listed" },
+    vet: { mr: "🐄 *पशुवैद्यकीय — माहिती*\nदवाखाना / डॉक्टर: \nठिकाण: \nफोन: \nलसीकरण शिबिर (असल्यास) दिनांक: ", en: "🐄 *Veterinary — info*\nClinic / doctor: \nPlace: \nPhone: \nVaccination camp date (if any): " },
+    pride: { mr: "🎖️ *गावाचा अभिमान — नाव सुचवा*\nनाव: \nपद / यश (उदा. सरकारी नोकरी, डॉक्टर): \nवर्ष: \n(फोटो सोबत पाठवा; कुटुंबाची संमती घ्या)", en: "🎖️ *Village pride — suggest a name*\nName: \nPost / achievement: \nYear: \n(Send a photo; take the family's consent)" },
+    soldier: { mr: "🪖 *आमचे जवान — माहिती*\nनाव: \nसेवा (सैन्य / नौदल / वायुदल / निमलष्करी): \nसध्या सेवेत / माजी सैनिक / शहीद: \nवर्षे: \n(फोटो सोबत पाठवा; कुटुंबाची संमती घ्या)", en: "🪖 *Our soldiers — info*\nName: \nService (Army / Navy / Air Force / CAPF): \nServing / ex-serviceman / martyr: \nYears: \n(Send a photo; take the family's consent)" }
+  };
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-svc-send]"); if (b) waAdmin(L(SVC_TEMPLATES[b.dataset.svcSend] || SVC_TEMPLATES.svc)); });
+
+  const BUS_MIN = (s) => { const m = String(s || "").match(/^(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : null; };
+  const busTime = (s) => { const m = BUS_MIN(s); if (m === null) return esc(s || ""); const d = new Date(2000, 0, 1, Math.floor(m / 60), m % 60); return d.toLocaleTimeString(locale(), { hour: "numeric", minute: "2-digit" }); };
+  const MED_TYPES = { doctor: ["👨‍⚕️", "दवाखाना / डॉक्टर", "Clinic / doctor"], hospital: ["🏥", "रुग्णालय", "Hospital"], phc: ["🏛️", "प्राथमिक आरोग्य केंद्र", "Primary health centre"],
+    medical: ["💊", "मेडिकल", "Medical store"], lab: ["🧪", "लॅब", "Lab"], ambulance: ["🚑", "रुग्णवाहिका", "Ambulance"] };
+  const SVC_CATS = { plumber: ["🔧", "प्लंबर", "Plumber"], electrician: ["💡", "इलेक्ट्रिशियन", "Electrician"], mason: ["🧱", "गवंडी", "Mason"], carpenter: ["🪚", "सुतार", "Carpenter"],
+    painter: ["🎨", "रंगारी", "Painter"], tractor: ["🚜", "ट्रॅक्टर", "Tractor"], jcb: ["🏗️", "JCB", "JCB"], tempo: ["🛻", "टेम्पो / वाहतूक", "Tempo / transport"],
+    cook: ["🍲", "आचारी", "Cook / caterer"], mandap: ["⛺", "मंडप / डेकोरेशन", "Mandap / decoration"], tailor: ["🧵", "शिंपी", "Tailor"], mechanic: ["🛠️", "मेकॅनिक", "Mechanic"], other: ["🧰", "इतर", "Other"] };
+  const lbl3 = (x) => x ? (lang === "mr" ? x[1] : x[2]) : "";
+  const BLOOD = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+  let donorFilter = "";
+  function renderServices() {
+    // bus
+    const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
+    const buses = BUSES.filter(b => BUS_MIN(b.time) !== null).sort((a, b) => BUS_MIN(a.time) - BUS_MIN(b.time));
+    const next = buses.find(b => BUS_MIN(b.time) >= nowMin);
+    $("#busBox").innerHTML = `<h3>🚌 ${t("bus_title")}</h3>` + (buses.length ? `
+      ${next ? `<div class="bus-next">⏭️ ${t("bus_next")}: <b>${busTime(next.time)}</b> → ${esc(L(next.to))}</div>` : `<div class="bus-next muted">🌙 ${t("bus_none_today")}</div>`}
+      <ul class="bus-list">${buses.map(b => `<li class="${b === next ? "is-next" : BUS_MIN(b.time) < nowMin ? "is-gone" : ""}">
+        <span class="bus-time">${busTime(b.time)}</span>
+        <span class="bus-to"><b>${esc(L(b.to))}</b>${L(b.via) ? `<small>${t("bus_via")} ${esc(L(b.via))}</small>` : ""}</span>
+        <span class="bus-kind">${esc([L(b.kind), L(b.days)].filter(Boolean).join(" • "))}</span></li>`).join("")}</ul>
+      <p class="svc-foot">${t("bus_note")} <button class="link-btn" type="button" data-svc-send="bus">${t("svc_fix")}</button></p>` : emptyNote("bus"));
+    // doctors & medical
+    $("#medBox").innerHTML = `<h3>🩺 ${t("med_title")}</h3>` + (MEDICAL.length ? `<ul class="svc-list">${MEDICAL.map(m => { const ty = MED_TYPES[m.type] || MED_TYPES.doctor; return `<li>
+        <span class="svc-ic">${ty[0]}</span><span class="svc-txt"><b>${esc(L(m.name))}</b><small>${esc(lbl3(ty))}${L(m.place) ? " • 📍 " + esc(L(m.place)) : ""}</small>
+        ${L(m.hours) ? `<small>🕒 ${esc(L(m.hours))}</small>` : ""}${m.night ? `<span class="svc-tag">🌙 ${t("med_night")}</span>` : ""}</span>${callBtns(m.phone, false)}</li>`; }).join("")}</ul>
+      <p class="svc-foot">🚑 ${t("med_108")} <button class="link-btn" type="button" data-svc-send="med">${t("svc_fix")}</button></p>` : emptyNote("med"));
+    // local services, grouped by category
+    const cats = Object.keys(SVC_CATS).filter(c => SERVICES.some(s => (SVC_CATS[s.cat] ? s.cat : "other") === c));
+    $("#svcBox").innerHTML = `<h3>🧰 ${t("svc_title")}</h3>` + (SERVICES.length ? cats.map(c => `<h4 class="svc-cat">${SVC_CATS[c][0]} ${lbl3(SVC_CATS[c])}</h4>
+      <ul class="svc-list">${SERVICES.filter(s => (SVC_CATS[s.cat] ? s.cat : "other") === c).map(s => `<li><span class="svc-txt"><b>${esc(L(s.name))}</b>${L(s.place) || L(s.note) ? `<small>${esc([L(s.place), L(s.note)].filter(Boolean).join(" • "))}</small>` : ""}</span>${callBtns(s.phone)}</li>`).join("")}</ul>`).join("")
+      + `<p class="svc-foot">${t("svc_add_note")} <button class="link-btn" type="button" data-svc-send="svc">${t("svc_send")}</button></p>` : emptyNote("svc"));
+    // blood donors: only those who agreed to be listed
+    const donors = DONORS.filter(d => d.consent && telOf(d.phone) && BLOOD.includes(d.group));
+    const shown = donors.filter(d => !donorFilter || d.group === donorFilter);
+    $("#donorBox").innerHTML = `<h3>🩸 ${t("donor_title")}</h3><p class="muted">${t("donor_sub")}</p>
+      <div class="blood-chips"><button type="button" class="${donorFilter ? "" : "on"}" data-bg="">${t("donor_all")} (${num(donors.length)})</button>${BLOOD.map(g => `<button type="button" class="${donorFilter === g ? "on" : ""}" data-bg="${g}">${g} (${num(donors.filter(d => d.group === g).length)})</button>`).join("")}</div>`
+      + (shown.length ? `<ul class="svc-list">${shown.map(d => `<li><span class="blood-g">${esc(d.group)}</span><span class="svc-txt"><b>${esc(L(d.name))}</b>${d.last ? `<small>${t("donor_last")}: ${esc(fmtDate(d.last))}</small>` : ""}</span>${callBtns(d.phone)}</li>`).join("")}</ul>`
+        : `<div class="svc-empty">ℹ️ ${donors.length ? t("donor_none_group") : t("donor_none")}</div>`)
+      + `<div class="donor-foot"><button class="btn btn-sm donor-join" type="button" id="donorJoin">🩸 ${t("donor_join")}</button><small>${t("donor_note")}</small></div>`;
+    $$("#donorBox [data-bg]").forEach(b => b.onclick = () => { donorFilter = b.dataset.bg; renderServices(); });
+    $("#donorJoin").onclick = donorForm;
+  }
+  function donorForm() {
+    openModal(`<h3>🩸 ${t("donor_join")}</h3>
+      <form id="donorF">
+        <label>${t("chat_name")}</label><input name="n" required maxlength="60">
+        <label>${t("donor_group")}</label><select name="g" required><option value="">—</option>${BLOOD.map(g => `<option>${g}</option>`).join("")}</select>
+        <label>${t("ad_phone")}</label><input name="p" type="tel" pattern="[0-9+ ]{10,15}" required>
+        <label>${t("donor_last")} (${t("optional")})</label><input name="d" type="date">
+        <label class="chk"><input type="checkbox" name="c" required> ${t("donor_consent")}</label>
+        <button class="btn btn-wa full">🟢 ${t("send_whatsapp")}</button>
+      </form>`);
+    $("#donorF").onsubmit = (ev) => {
+      ev.preventDefault(); const f = new FormData(ev.target);
+      waAdmin(`🩸 *रक्तदाता नोंदणी / Blood donor*\n\n👤 ${f.get("n")}\n🅰️ ${f.get("g")}\n📞 ${f.get("p")}${f.get("d") ? `\n📅 ${f.get("d")}` : ""}\n\n✅ ${t("donor_consent")}`);
+      closeModal();
+    };
+  }
+
+  /* ---------------- 🗓️ Festivals & panchang (dates entered in Admin; defaults from drikpanchang.com) ---------------- */
+  const PAN_TYPES = { festival: ["🎉", "सण-उत्सव", "Festivals"], ekadashi: ["🪔", "एकादशी", "Ekadashi"], sankashti: ["🌺", "संकष्टी", "Sankashti"],
+    purnima: ["🌕", "पौर्णिमा", "Purnima"], amavasya: ["🌑", "अमावास्या", "Amavasya"], village: ["🚩", "गावातील यात्रा", "Village yatra"] };
+  let panFilter = "";
+  function renderPanchang() {
+    const el = $("#panchang"); if (!el) return;
+    const all = PANCHANG.filter(p => /^\d{4}-\d{2}-\d{2}$/.test(p.date || "")).sort((a, b) => a.date.localeCompare(b.date));
+    const todays = all.filter(p => daysUntil(p.date) === 0);
+    const up = all.filter(p => daysUntil(p.date) > 0 && (!panFilter || p.type === panFilter)).slice(0, panFilter ? 8 : 10);
+    const types = Object.keys(PAN_TYPES).filter(k => all.some(p => p.type === k));
+    const row = (p) => { const d = new Date(p.date + "T00:00:00"), ty = PAN_TYPES[p.type] || PAN_TYPES.festival, n = daysUntil(p.date);
+      return `<li><span class="pan-date"><b>${d.toLocaleDateString(locale(), { day: "numeric" })}</b><small>${d.toLocaleDateString(locale(), { month: "short" })}</small></span>
+        <span class="pan-txt"><b>${ty[0]} ${esc(L(p.name))}</b><small>${d.toLocaleDateString(locale(), { weekday: "long" })} • ${esc(lbl3(ty))}</small></span>
+        <span class="pan-left">${n === 1 ? t("pan_tomorrow") : `${num(n)} ${t("pan_days")}`}</span></li>`; };
+    el.innerHTML = `<h3>🗓️ ${t("pan_title")}</h3>`
+      + (todays.length ? `<div class="pan-today">✨ <b>${t("pan_today")}:</b> ${todays.map(p => `${(PAN_TYPES[p.type] || PAN_TYPES.festival)[0]} ${esc(L(p.name))}`).join(" • ")}</div>` : "")
+      + `<div class="pan-chips"><button type="button" class="${panFilter ? "" : "on"}" data-pt="">${t("donor_all")}</button>${types.map(k => `<button type="button" class="${panFilter === k ? "on" : ""}" data-pt="${k}">${PAN_TYPES[k][0]} ${lbl3(PAN_TYPES[k])}</button>`).join("")}</div>`
+      + (up.length ? `<ul class="pan-list">${up.map(row).join("")}</ul>` : `<div class="svc-empty">ℹ️ ${t("pan_none")}</div>`)
+      + `<p class="svc-foot">${t("pan_note")}</p>`;
+    $$("#panchang [data-pt]").forEach(b => b.onclick = () => { panFilter = b.dataset.pt; renderPanchang(); });
+  }
+
+  /* ---------------- 🐄 Veterinary help ---------------- */
+  function renderVet() {
+    const v = VET || {}, helps = (v.helplines || []).filter(x => x.num), places = v.places || [];
+    const camps = (v.camps || []).filter(c => c.date && daysUntil(c.date) >= 0).sort((a, b) => a.date.localeCompare(b.date));
+    $("#vetBox").innerHTML = `<h3>🐄 ${t("vet_title")}</h3>`
+      + (helps.length ? `<div class="vet-help">${helps.map(x => `<a class="vet-call" href="tel:${esc(String(x.num).replace(/[^\d+]/g, ""))}">📞 <b>${esc(x.num)}</b><small>${esc(L(x.label))}</small></a>`).join("")}</div>` : "")
+      + (places.length ? `<ul class="svc-list">${places.map(p => `<li><span class="svc-ic">🏥</span><span class="svc-txt"><b>${esc(L(p.name))}</b>${L(p.place) || L(p.hours) ? `<small>${esc([L(p.place), L(p.hours)].filter(Boolean).join(" • "))}</small>` : ""}</span>${callBtns(p.phone, false)}</li>`).join("")}</ul>` : "")
+      + (camps.length ? `<h4 class="svc-cat">💉 ${t("vet_camps")}</h4><ul class="svc-list">${camps.map(c => `<li><span class="svc-ic">📅</span><span class="svc-txt"><b>${esc(L(c.title))}</b><small>${esc(fmtDate(c.date))}${L(c.place) ? " • 📍 " + esc(L(c.place)) : ""}</small></span></li>`).join("")}</ul>` : "")
+      + (L(v.note) ? `<p class="svc-foot">${esc(L(v.note))}</p>` : "")
+      + (!places.length ? emptyNote("vet") : `<p class="svc-foot"><button class="link-btn" type="button" data-svc-send="vet">${t("svc_fix")}</button></p>`);
+  }
+
+  /* ---------------- 🌧️ Farm weather: rain so far + 7-day outlook with a spraying hint ---------------- */
+  function renderFarmWeather(d, idx) {
+    const el = $("#farmWeather"); if (!el || !d || !d.time) return;
+    const has = (k) => Array.isArray(d[k]);
+    const past = has("precipitation_sum") && idx > 0 ? d.precipitation_sum.slice(0, idx).reduce((a, b) => a + (b || 0), 0) : null;
+    const days = d.time.slice(idx, idx + 7).map((day, j) => {
+      const i = idx + j, p = d.precipitation_probability_max?.[i] ?? 0, mm = has("precipitation_sum") ? (d.precipitation_sum[i] || 0) : null, wind = has("wind_speed_10m_max") ? d.wind_speed_10m_max[i] : null;
+      const ok = p < 40 && (mm === null || mm < 1) && (wind === null || wind < 15);
+      return `<tr><td>${j === 0 ? t("today") : new Date(day + "T00:00:00").toLocaleDateString(locale(), { weekday: "short", day: "numeric" })}</td>
+        <td>${WMO(d.weather_code[i])[0]}</td><td>${Math.round(d.temperature_2m_max[i])}°/${Math.round(d.temperature_2m_min[i])}°</td>
+        <td>☔ ${num(p)}%${mm !== null && mm >= 0.5 ? `<small> ${num(Math.round(mm * 10) / 10)} mm</small>` : ""}</td>
+        <td>${wind !== null ? `${num(Math.round(wind))}` : "—"}</td><td class="${ok ? "spray-ok" : "spray-no"}">${ok ? "✅" : "⚠️"}</td></tr>`;
+    }).join("");
+    const m = new Date().getMonth();   // sowing hint only around the kharif sowing season (May–July)
+    el.innerHTML = `<h3>🌧️ ${t("fw_title")}</h3>`
+      + (past !== null ? `<div class="fw-past">🌧️ ${t("fw_past")}: <b>${num(Math.round(past))} mm</b> <small>(${t("fw_est")})</small></div>` : "")
+      + `<table class="fw-table"><thead><tr><th>${t("fw_day")}</th><th></th><th>🌡️</th><th>${t("rain")}</th><th>🌬️ km/h</th><th>${t("fw_spray")}</th></tr></thead><tbody>${days}</tbody></table>
+      <p class="svc-foot">✅ = ${t("fw_spray_ok")} • ⚠️ = ${t("fw_spray_no")}</p>`
+      + (m >= 4 && m <= 6 ? `<p class="fw-sow">🌱 ${t("fw_sow")}</p>` : "")
+      + `<p class="svc-foot">${t("fw_note")}</p>`;
+  }
+
+  /* ---------------- 🎖️ Village pride & 🪖 our soldiers ---------------- */
+  const PRIDE_CATS = { govt: ["🏛️", "सरकारी सेवा", "Government service"], army: ["🪖", "संरक्षण दल", "Defence"], police: ["👮", "पोलीस", "Police"], doctor: ["🩺", "डॉक्टर", "Doctor"],
+    engineer: ["🛠️", "इंजिनिअर", "Engineer"], teacher: ["📚", "शिक्षण", "Education"], sports: ["🏅", "क्रीडा", "Sports"], business: ["💼", "उद्योग", "Business"], other: ["⭐", "इतर", "Other"] };
+  const SOLDIER_ST = { serving: ["🪖", "सध्या सेवेत", "Serving"], ex: ["🎖️", "माजी सैनिक", "Ex-serviceman"], martyr: ["🌹", "शहीद", "Martyr"] };
+  const personPic = (p, fallback) => p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${fallback}'}))">` : `<span>${fallback}</span>`;
+  function renderPride() {
+    const pr = PRIDE.slice().sort((a, b) => String(b.year || "").localeCompare(String(a.year || "")));
+    $("#prideList").innerHTML = pr.length ? pr.map(p => { const c = PRIDE_CATS[p.cat] || PRIDE_CATS.other; return `<div class="pride-card">
+        <div class="pride-pic">${personPic(p, c[0])}</div>
+        <div class="pride-txt"><b>${esc(L(p.name))}</b><small>${c[0]} ${esc(L(p.role) || lbl3(c))}${p.year ? " • " + esc(p.year) : ""}</small>${L(p.note) ? `<p>${esc(L(p.note))}</p>` : ""}</div></div>`; }).join("")
+      : emptyNote("pride");
+    const order = { martyr: 0, serving: 1, ex: 2 };
+    const so = SOLDIERS.slice().sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3));
+    $("#soldierList").innerHTML = so.length ? so.map(s => { const st = SOLDIER_ST[s.status] || SOLDIER_ST.serving; return `<div class="pride-card soldier ${s.status === "martyr" ? "martyr" : ""}">
+        <div class="pride-pic">${personPic(s, st[0])}</div>
+        <div class="pride-txt"><b>${s.status === "martyr" ? t("martyr_prefix") + " " : ""}${esc(L(s.name))}</b><small><span class="st-chip st-${esc(s.status || "serving")}">${st[0]} ${esc(lbl3(st))}</span>${L(s.force) ? " " + esc(L(s.force)) : ""}${L(s.years) ? " • " + esc(L(s.years)) : ""}</small>
+        ${L(s.note) ? `<p>${esc(L(s.note))}</p>` : ""}${s.status === "martyr" ? `<p class="martyr-line">🙏 ${t("martyr_line")}</p>` : ""}</div></div>`; }).join("")
+      : emptyNote("soldier");
+    $("#prideMore").innerHTML = PRIDE.length || SOLDIERS.length ? `<button class="link-btn" type="button" data-svc-send="pride">➕ ${t("pride_suggest")}</button> • <button class="link-btn" type="button" data-svc-send="soldier">🪖 ${t("soldier_suggest")}</button>` : "";
+  }
+
+  /* ---------------- 🗳️ Village survey (several questions) + idea box ---------------- */
+  const surveyShared = {};
+  function renderSurvey() {
+    const open = SURVEY.filter(s => s.open !== false && s.id && L(s.q) && (s.options || []).length);
+    $("#survey").hidden = false; $("#ideaText").placeholder = t("idea_ph");
+    $("#surveyList").innerHTML = open.length ? open.map(s => {
+      const v = store.get("sv-" + s.id, { counts: s.options.map(() => 0), mine: null });
+      const counts = surveyShared[s.id] || v.counts, total = counts.reduce((a, b) => a + (b || 0), 0), voted = v.mine !== null;
+      return `<div class="card poll sv-q" data-sv="${esc(s.id)}"><h4>${esc(L(s.q))}</h4>${s.options.map((o, i) => { const pct = total ? Math.round((counts[i] || 0) / total * 100) : 0;
+        return `<button class="poll-opt ${v.mine === i ? "voted" : ""}" data-i="${i}" type="button"><div class="bar" style="width:${voted ? pct : 0}%"></div>
+          <span><span>${v.mine === i ? "✔ " : ""}${esc(L(o))}</span>${voted ? `<b>${num(pct)}%</b>` : ""}</span></button>`; }).join("")}
+        <small class="muted">${num(total)} ${t("votes")}${voted ? "" : " • " + t("sv_tap")}</small></div>`; }).join("")
+      : `<div class="svc-empty">ℹ️ ${t("sv_none")}</div>`;
+    $$("#surveyList .sv-q").forEach(card => card.querySelectorAll(".poll-opt").forEach(b => b.onclick = () => {
+      const s = SURVEY.find(x => x.id === card.dataset.sv), key = "sv-" + s.id, v = store.get(key, { counts: s.options.map(() => 0), mine: null });
+      if (v.mine !== null) return;
+      const i = +b.dataset.i; v.mine = i;
+      if (chat.live) { store.set(key, { counts: [], mine: i }); chat.db.ref(`polls/${s.id}/${i}`).transaction(n => (n || 0) + 1); }
+      else { v.counts[i] = (v.counts[i] || 0) + 1; store.set(key, v); }
+      renderSurvey();
+    }));
+  }
+  function surveyLive(db) {
+    SURVEY.forEach(s => { if (s.id) db.ref("polls/" + s.id).on("value", snap => { const v = snap.val() || {}; surveyShared[s.id] = (s.options || []).map((_, i) => v[i] || 0); renderSurvey(); }); });
+  }
+  $("#ideaSend").onclick = () => {
+    const txt = $("#ideaText").value.trim(); if (!txt) return $("#ideaText").focus();
+    waAdmin(`💡 *गावासाठी सूचना / Idea for the village*\n\n${txt}`); $("#ideaText").value = "";
+  };
+
   /* e-papers, Satara tourism, matrimony bureaus */
   const httpsUrl = (u) => /^https:\/\/[^\s"'<>]+$/i.test((u || "").trim()) ? u.trim() : "";
   const mapUrl = (m) => httpsUrl(m) || (m ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m)}` : "");
@@ -728,7 +910,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     try {
       const url = `https://api.open-meteo.com/v1/forecast?latitude=${CONFIG.lat}&longitude=${CONFIG.lon}` +
         `&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code` +
-        `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=5`;
+        `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max&timezone=Asia%2FKolkata&forecast_days=7&past_days=7`;
       const r = await fetch(url); if (!r.ok) throw 0;
       weatherData = await r.json(); weatherOld = false; renderWeather();
       try { localStorage.setItem("weather-saved", JSON.stringify({ at: new Date().toISOString(), data: weatherData })); } catch {}
@@ -740,7 +922,10 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
   }
   function renderWeather() {
     if (!weatherData) return;
-    const c = weatherData.current, d = weatherData.daily, w = WMO(c.weather_code);
+    const c = weatherData.current, d0 = weatherData.daily, w = WMO(c.weather_code);
+    const idx = Math.max(0, d0.time.indexOf(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" })));
+    try { renderFarmWeather(d0, idx); } catch (e) { console.warn("farm weather", e); }
+    const d = Object.fromEntries(Object.entries(d0).map(([k, v]) => [k, Array.isArray(v) ? v.slice(idx, idx + 5) : v]));   // from today, 5 days
     const rainMax = Math.max(...d.precipitation_probability_max.slice(0, 2));
     const tMin = d.temperature_2m_min[0], tMax = d.temperature_2m_max[0];
     const tip = rainMax >= 60 ? { mr: "पावसाची शक्यता — फवारणी व खत टाकणे पुढे ढकला.", en: "Rain likely — postpone spraying and fertiliser application." }
@@ -1273,6 +1458,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
           ref.orderByChild("ts").endAt(cutoff).limitToFirst(100).once("value", s => s.forEach(c => { c.ref.remove().catch(() => {}); }));
           setInterval(() => this.render(), 5 * 60e3);
           this.db.ref("polls/" + POLL.id).on("value", s => { const v = s.val() || {}; pollShared = POLL.options.map((_, i) => v[i] || 0); renderPoll(); });
+          surveyLive(this.db);
         } catch (e) { console.warn("Firebase failed, using local chat", e); this.live = false; }
       }
       if (!this.live) {
@@ -1324,6 +1510,14 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ...ADS.map(i => ({ i: { title: i.name, desc: i.text }, sec: "ads", lbl: "nav_ads" })),
       ...GUIDES.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " आरोग्य योजना कार्ड आयुष्मान रुग्णालय उपचार", en: (g.intro?.en || "") + " health scheme card ayushman hospital treatment" } }, sec: "contact", lbl: "nav_contact" })),
       ...EVENTS.map(i => ({ i: { title: i.title, desc: i.place }, sec: "events", lbl: "nav_events" })),
+      ...MEDICAL.map(m => ({ i: { title: m.name, desc: { mr: "डॉक्टर दवाखाना मेडिकल " + (m.place?.mr || ""), en: "doctor clinic medical " + (m.place?.en || "") } }, sec: "services", lbl: "nav_services" })),
+      ...SERVICES.map(m => ({ i: { title: m.name, desc: { mr: (SVC_CATS[m.cat] || SVC_CATS.other)[1] + " सेवा", en: (SVC_CATS[m.cat] || SVC_CATS.other)[2] + " service" } }, sec: "services", lbl: "nav_services" })),
+      { i: { title: { mr: "एसटी बस वेळापत्रक", en: "ST bus timings" }, desc: { mr: "बस वेळ वाई सातारा पुणे", en: "bus time Wai Satara Pune" } }, sec: "services", lbl: "nav_services" },
+      { i: { title: { mr: "रक्तदाते", en: "Blood donors" }, desc: { mr: "रक्त रक्तगट रक्तदान", en: "blood group donor" } }, sec: "services", lbl: "nav_services" },
+      { i: { title: { mr: "सण-उत्सव व पंचांग", en: "Festivals & panchang" }, desc: { mr: "एकादशी संकष्टी पौर्णिमा अमावास्या सण", en: "ekadashi sankashti purnima amavasya festival" } }, sec: "events", lbl: "nav_events" },
+      { i: { title: { mr: "पशुवैद्यकीय मदत 1962", en: "Veterinary help 1962" }, desc: { mr: "जनावरे पशु डॉक्टर लसीकरण", en: "animal cattle vet vaccination" } }, sec: "agri", lbl: "nav_agri" },
+      ...PRIDE.map(p => ({ i: { title: p.name, desc: p.role }, sec: "pride", lbl: "nav_pride" })),
+      ...SOLDIERS.map(p => ({ i: { title: p.name, desc: p.force }, sec: "pride", lbl: "nav_pride" })),
       ...TOURISM.map(p => ({ i: { title: p.name, desc: { mr: `${L(p.place)} — ${p.info?.mr || ""} पर्यटन`, en: `${p.place?.en || ""} — ${p.info?.en || ""} tourism` } }, sec: "tourism", lbl: "nav_tour" })),
       ...EPAPERS.map(p => ({ i: { title: p.name, desc: { mr: "ई-पेपर वर्तमानपत्र " + (p.desc?.mr || ""), en: "e-paper newspaper " + (p.desc?.en || "") } }, sec: "updates", lbl: "nav_updates" })),
       ...MATRIMONY.map(p => ({ i: { title: p.name, desc: { mr: "वधू-वर सूचक मंडळ विवाह लग्न " + (p.desc?.mr || ""), en: "matrimony marriage bureau " + (p.desc?.en || "") } }, sec: "contact", lbl: "nav_contact" })),
@@ -1373,7 +1567,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     document.title = `${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`;
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu(); renderTech();
-    renderHistory(); renderMore(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
+    renderHistory(); renderMore(); renderServices(); renderPanchang(); renderVet(); renderPride(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
     renderSosOptin(); renderSosBar();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
@@ -1687,7 +1881,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     setInterval(renderSosBar, 60e3);                     // hides the bar once the alert expires
     if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", (e) => {
       const m = e.data || {};
-      if (m.type === "sos-push") { if (m.kind === "test") openSos(true); else loadSos(); }
+      if (m.type === "sos-push") { if (m.kind === "test") openSos(true); else if (m.kind !== "news") loadSos(); }
       if (m.type === "sos-open") { if (/sostest=1/.test(m.url || "")) openSos(true); else if (sosOn(sosCur)) openSos(); else loadSos(); }
     });
     window.addEventListener("hashchange", () => { if (location.hash === "#sos") openSos(); });
@@ -1775,7 +1969,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Admin content (data/content.json) ----------------
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
-  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY,
+  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, VET, PRIDE, SOLDIERS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {

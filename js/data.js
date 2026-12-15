@@ -43,6 +43,26 @@ const I18N = {
     live_today: "आज थेट प्रक्षेपण", live_share: "शेअर करा", live_watch: "पहा",
     map_pin: "श्री भैरवनाथ मंदिर, खानापूर", map_open: "नकाशात उघडा", map_dir: "मार्ग", guides_title: "उपयोगी मार्गदर्शन", guide_call: "फोन",
     guide_share: "शेअर करा", guide_tips: "लक्षात ठेवा",
+    nav_services: "सेवा", svc_section: "गाव सेवा", svc_section_sub: "बस, डॉक्टर, कारागीर व रक्तदाते — गरजेची माहिती एका ठिकाणी",
+    svc_soon: "माहिती लवकरच येथे दिसेल. आपल्याकडे असल्यास पाठवा —", svc_send: "WhatsApp वर पाठवा", svc_fix: "माहिती चुकीची / नवीन? कळवा",
+    svc_title: "गावातील कारागीर व सेवा", svc_add_note: "आपली सेवा यादीत हवी आहे?",
+    bus_title: "एसटी बस वेळापत्रक", bus_next: "पुढची बस", bus_none_today: "आजच्या बस संपल्या — उद्याच्या वेळा खाली", bus_via: "मार्गे", bus_note: "वेळा बदलू शकतात; प्रवासापूर्वी स्थानकावर खात्री करा.",
+    med_title: "डॉक्टर, दवाखाने व मेडिकल", med_night: "रात्रीही उपलब्ध", med_108: "आपत्कालीन रुग्णवाहिका: 108.",
+    donor_title: "रक्तदाते", donor_sub: "गरजेच्या वेळी थेट संपर्क — फक्त संमती दिलेल्या रक्तदात्यांची नावे.", donor_all: "सर्व", donor_last: "शेवटचे रक्तदान",
+    donor_none: "अजून नोंदणी नाही — पहिले रक्तदाते व्हा!", donor_none_group: "या रक्तगटाचे रक्तदाते अजून नाहीत.", donor_join: "रक्तदाता म्हणून नाव नोंदवा",
+    donor_group: "रक्तगट", donor_consent: "माझे नाव व नंबर वेबसाइटवर दाखवण्यास माझी संमती आहे", donor_note: "नाव काढायचे असल्यास कधीही WhatsApp करा.",
+    pan_title: "सण-उत्सव व पंचांग", pan_today: "आज", pan_tomorrow: "उद्या", pan_days: "दिवसांनी", pan_none: "पुढील तारखा लवकरच जोडल्या जातील.",
+    pan_note: "तारखा drikpanchang.com वरून (एकादशी, पौर्णिमा, अमावास्या — पुणे; संकष्टी व सण — नवी दिल्ली). स्थानिक पंचांगात एखाद्या दिवसाचा फरक असू शकतो.",
+    vet_title: "पशुवैद्यकीय मदत", vet_camps: "लसीकरण शिबिरे",
+    fw_title: "पाऊस व ७ दिवसांचा अंदाज", fw_past: "मागील ७ दिवसांत पाऊस", fw_est: "अंदाजे", fw_day: "दिवस", fw_spray: "फवारणी",
+    fw_spray_ok: "फवारणीस अनुकूल (पाऊस शक्यता ४०% पेक्षा कमी, वारा १५ km/h पेक्षा कमी)", fw_spray_no: "फवारणी टाळा",
+    fw_sow: "पेरणी: साधारण ७५–१०० मिमी पाऊस होऊन जमिनीत पुरेशी ओल आल्यावरच पेरणी करावी, असा सर्वसाधारण सल्ला असतो.",
+    fw_note: "हवामान: Open-Meteo अंदाज. हा सर्वसाधारण सल्ला आहे — पिकानुसार कृषी सहायक / कृषी विभागाचा सल्ला घ्या.",
+    nav_pride: "अभिमान", pride_title: "गावाचा अभिमान", pride_sub: "सरकारी सेवा, संरक्षण दल, डॉक्टर, इंजिनिअर — गावाचे नाव उज्ज्वल करणारे",
+    soldier_title: "आमचे जवान", martyr_prefix: "शहीद", martyr_line: "विनम्र अभिवादन — गाव आपले ऋणी आहे.",
+    pride_suggest: "नाव सुचवा", soldier_suggest: "जवानाची माहिती पाठवा",
+    sv_title: "गावकऱ्यांचे मत", sv_sub: "आपले मत द्या — गावाचे निर्णय सर्वांच्या सहभागाने", sv_tap: "पर्याय निवडा", sv_none: "सध्या कोणतेही सर्वेक्षण सुरू नाही.",
+    idea_title: "सूचना पेटी", idea_sub: "गावासाठी नवीन कल्पना? थेट ग्रामपंचायतीपर्यंत पोहोचवा.", idea_ph: "आपली कल्पना / सूचना लिहा…", optional: "ऐच्छिक",
     epaper_title: "ई-पेपर वाचा", epaper_sub: "आजचे वर्तमानपत्र मोबाइलवर — मोफत", epaper_read: "वाचा",
     nav_tour: "पर्यटन", tour_title: "सातारा जिल्ह्यातील पर्यटन स्थळे", tour_sub: "थोडक्यात माहिती व नकाशा — कुटुंबासोबत नक्की भेट द्या", tour_map: "नकाशा",
     vv_title: "वधू-वर सूचक मंडळे", vv_sub: "मराठी वधू-वर शोधासाठी प्रमुख संस्था व संकेतस्थळे", vv_open: "उघडा",
@@ -186,6 +206,26 @@ const I18N = {
     live_today: "Live today", live_share: "Share", live_watch: "Watch",
     map_pin: "Shri Bhairavnath Mandir, Khanapur", map_open: "Open in Maps", map_dir: "Directions", guides_title: "Useful guides", guide_call: "Call",
     guide_share: "Share", guide_tips: "Keep in mind",
+    nav_services: "Services", svc_section: "Village services", svc_section_sub: "Buses, doctors, local services and blood donors — in one place",
+    svc_soon: "Details will appear here soon. If you have them, send —", svc_send: "Send on WhatsApp", svc_fix: "Wrong or new info? Tell us",
+    svc_title: "Local tradespeople & services", svc_add_note: "Want your service listed?",
+    bus_title: "ST bus timings", bus_next: "Next bus", bus_none_today: "No more buses today — tomorrow's timings below", bus_via: "via", bus_note: "Timings can change; check at the stand before travelling.",
+    med_title: "Doctors, clinics & medical stores", med_night: "Open at night too", med_108: "Emergency ambulance: 108.",
+    donor_title: "Blood donors", donor_sub: "Direct contact in an emergency — only donors who agreed to be listed.", donor_all: "All", donor_last: "Last donated",
+    donor_none: "No donors registered yet — be the first!", donor_none_group: "No donors of this blood group yet.", donor_join: "Register as a blood donor",
+    donor_group: "Blood group", donor_consent: "I agree to show my name and number on the website", donor_note: "To be removed, WhatsApp us any time.",
+    pan_title: "Festivals & panchang", pan_today: "Today", pan_tomorrow: "Tomorrow", pan_days: "days", pan_none: "Upcoming dates will be added soon.",
+    pan_note: "Dates from drikpanchang.com (Ekadashi, Purnima, Amavasya — Pune; Sankashti & festivals — New Delhi). A local panchang may differ by a day.",
+    vet_title: "Veterinary help", vet_camps: "Vaccination camps",
+    fw_title: "Rain & 7-day outlook", fw_past: "Rain in the last 7 days", fw_est: "estimated", fw_day: "Day", fw_spray: "Spray",
+    fw_spray_ok: "Good for spraying (rain chance under 40%, wind under 15 km/h)", fw_spray_no: "Avoid spraying",
+    fw_sow: "Sowing: the usual advice is to sow only after about 75–100 mm of rain, once the soil has enough moisture.",
+    fw_note: "Weather: Open-Meteo forecast. General guidance only — ask your agriculture assistant for crop-specific advice.",
+    nav_pride: "Pride", pride_title: "Pride of the village", pride_sub: "Government service, defence, doctors, engineers — people who made the village proud",
+    soldier_title: "Our soldiers", martyr_prefix: "Martyr", martyr_line: "Our humble salute — the village is forever grateful.",
+    pride_suggest: "Suggest a name", soldier_suggest: "Send a soldier's details",
+    sv_title: "Villagers' opinion", sv_sub: "Have your say — village decisions with everyone's participation", sv_tap: "choose an option", sv_none: "No survey is open right now.",
+    idea_title: "Idea box", idea_sub: "A new idea for the village? Send it straight to the Gram Panchayat.", idea_ph: "Write your idea / suggestion…", optional: "optional",
     epaper_title: "Read the e-paper", epaper_sub: "Today's newspaper on your phone — free", epaper_read: "Read",
     nav_tour: "Tourism", tour_title: "Places to visit in Satara district", tour_sub: "One-line info and a map — worth a family visit", tour_map: "Map",
     vv_title: "Matrimony bureaus", vv_sub: "Well-known bureaus and sites for finding a Marathi match", vv_open: "Open",
@@ -1534,6 +1574,81 @@ const MATRIMONY = [
       "en": "Nationwide online matrimony — Marathi profiles too"
     },
     "link": "https://www.jeevansathi.com/"
+  }
+];
+
+/* Village services (Admin → 🧰 सेवा). Phones as "91XXXXXXXXXX".
+   BUSES: { time: "HH:MM", to, via, kind, days }  • MEDICAL: { type: doctor|hospital|phc|medical|lab|ambulance, name, place, hours, phone, night }
+   SERVICES: { cat: plumber|electrician|mason|carpenter|painter|tractor|jcb|tempo|cook|mandap|tailor|mechanic|other, name, phone, place, note }
+   DONORS: { name, group: "A+"…, phone, last: "YYYY-MM-DD", consent: true } — shown only with consent: true */
+const BUSES = [];
+const MEDICAL = [];
+const SERVICES = [];
+const DONORS = [];
+
+/* Festivals & panchang: { date, type: festival|ekadashi|sankashti|purnima|amavasya|village, name }.
+   Defaults from drikpanchang.com (Ekadashi/Purnima/Amavasya: Pune; Sankashti & festivals: New Delhi). */
+const PANCHANG = [{"date":"2026-12-20","type":"ekadashi","name":{"mr":"मोक्षदा एकादशी","en":"Mokshada Ekadashi"}},{"date":"2026-12-23","type":"purnima","name":{"mr":"मार्गशीर्ष पौर्णिमा","en":"Margashirsha Purnima"}},{"date":"2026-12-23","type":"festival","name":{"mr":"श्री दत्त जयंती","en":"Datta Jayanti"}},{"date":"2026-12-26","type":"sankashti","name":{"mr":"संकष्टी चतुर्थी","en":"Sankashti Chaturthi"}},{"date":"2027-01-03","type":"ekadashi","name":{"mr":"सफला एकादशी","en":"Saphala Ekadashi"}},{"date":"2027-01-07","type":"amavasya","name":{"mr":"पौष अमावास्या","en":"Pausha Amavasya"}},{"date":"2027-01-15","type":"festival","name":{"mr":"मकर संक्रांत","en":"Makar Sankranti"}},{"date":"2027-01-18","type":"ekadashi","name":{"mr":"पौष पुत्रदा एकादशी","en":"Pausha Putrada Ekadashi"}},{"date":"2027-01-22","type":"purnima","name":{"mr":"पौष पौर्णिमा (शाकंभरी)","en":"Pausha Purnima"}},{"date":"2027-01-25","type":"sankashti","name":{"mr":"संकष्टी चतुर्थी","en":"Sankashti Chaturthi"}},{"date":"2027-02-02","type":"ekadashi","name":{"mr":"षट्तिला एकादशी","en":"Shattila Ekadashi"}},{"date":"2027-02-06","type":"amavasya","name":{"mr":"माघ अमावास्या (मौनी)","en":"Magha Amavasya (Mauni)"}},{"date":"2027-02-17","type":"ekadashi","name":{"mr":"जया एकादशी","en":"Jaya Ekadashi"}},{"date":"2027-02-19","type":"festival","name":{"mr":"छत्रपती शिवाजी महाराज जयंती","en":"Chhatrapati Shivaji Maharaj Jayanti"}},{"date":"2027-02-20","type":"purnima","name":{"mr":"माघ पौर्णिमा","en":"Magha Purnima"}},{"date":"2027-02-24","type":"sankashti","name":{"mr":"संकष्टी चतुर्थी","en":"Sankashti Chaturthi"}},{"date":"2027-03-04","type":"ekadashi","name":{"mr":"विजया एकादशी","en":"Vijaya Ekadashi"}},{"date":"2027-03-06","type":"festival","name":{"mr":"महाशिवरात्री","en":"Maha Shivratri"}},{"date":"2027-03-08","type":"amavasya","name":{"mr":"फाल्गुन अमावास्या (सोमवती)","en":"Phalguna Amavasya (Somavati)"}},{"date":"2027-03-18","type":"ekadashi","name":{"mr":"आमलकी एकादशी","en":"Amalaki Ekadashi"}},{"date":"2027-03-21","type":"festival","name":{"mr":"होळी (होलिका दहन)","en":"Holi (Holika Dahan)"}},{"date":"2027-03-22","type":"festival","name":{"mr":"धुलिवंदन","en":"Dhulivandan"}},{"date":"2027-03-22","type":"purnima","name":{"mr":"फाल्गुन पौर्णिमा","en":"Phalguna Purnima"}},{"date":"2027-03-25","type":"sankashti","name":{"mr":"संकष्टी चतुर्थी","en":"Sankashti Chaturthi"}},{"date":"2027-04-02","type":"ekadashi","name":{"mr":"पापमोचनी एकादशी","en":"Papamochani Ekadashi"}},{"date":"2027-04-06","type":"amavasya","name":{"mr":"चैत्र अमावास्या","en":"Chaitra Amavasya"}},{"date":"2027-04-07","type":"festival","name":{"mr":"गुढीपाडवा","en":"Gudhi Padwa"}},{"date":"2027-04-15","type":"festival","name":{"mr":"श्रीराम नवमी","en":"Ram Navami"}},{"date":"2027-04-17","type":"ekadashi","name":{"mr":"कामदा एकादशी","en":"Kamada Ekadashi"}},{"date":"2027-04-20","type":"festival","name":{"mr":"हनुमान जयंती","en":"Hanuman Jayanti"}},{"date":"2027-04-20","type":"purnima","name":{"mr":"चैत्र पौर्णिमा","en":"Chaitra Purnima"}},{"date":"2027-04-24","type":"sankashti","name":{"mr":"संकष्टी चतुर्थी","en":"Sankashti Chaturthi"}},{"date":"2027-05-02","type":"ekadashi","name":{"mr":"वरुथिनी एकादशी","en":"Varuthini Ekadashi"}},{"date":"2027-05-06","type":"amavasya","name":{"mr":"वैशाख अमावास्या","en":"Vaishakha Amavasya"}},{"date":"2027-05-09","type":"festival","name":{"mr":"अक्षय्य तृतीया","en":"Akshaya Tritiya"}},{"date":"2027-05-14","type":"festival","name":{"mr":"छत्रपती संभाजी महाराज जयंती","en":"Chhatrapati Sambhaji Maharaj Jayanti"}},{"date":"2027-05-16","type":"ekadashi","name":{"mr":"मोहिनी एकादशी","en":"Mohini Ekadashi"}},{"date":"2027-05-20","type":"purnima","name":{"mr":"वैशाख (बुद्ध) पौर्णिमा","en":"Vaishakha (Buddha) Purnima"}},{"date":"2027-05-23","type":"sankashti","name":{"mr":"संकष्टी चतुर्थी","en":"Sankashti Chaturthi"}},{"date":"2027-06-01","type":"ekadashi","name":{"mr":"अपरा एकादशी","en":"Apara Ekadashi"}},{"date":"2027-06-04","type":"amavasya","name":{"mr":"ज्येष्ठ अमावास्या","en":"Jyeshtha Amavasya"}},{"date":"2027-06-14","type":"ekadashi","name":{"mr":"निर्जला एकादशी","en":"Nirjala Ekadashi"}},{"date":"2027-06-18","type":"festival","name":{"mr":"वटपौर्णिमा","en":"Vat Purnima"}},{"date":"2027-06-18","type":"purnima","name":{"mr":"ज्येष्ठ पौर्णिमा","en":"Jyeshtha Purnima"}},{"date":"2027-06-22","type":"sankashti","name":{"mr":"अंगारकी संकष्टी चतुर्थी","en":"Angarki Sankashti Chaturthi"}},{"date":"2027-06-30","type":"ekadashi","name":{"mr":"योगिनी एकादशी","en":"Yogini Ekadashi"}},{"date":"2027-07-04","type":"amavasya","name":{"mr":"आषाढ अमावास्या","en":"Ashadha Amavasya"}},{"date":"2027-07-14","type":"ekadashi","name":{"mr":"आषाढी (देवशयनी) एकादशी","en":"Ashadhi (Devshayani) Ekadashi"}},{"date":"2027-07-18","type":"festival","name":{"mr":"गुरुपौर्णिमा","en":"Guru Purnima"}},{"date":"2027-07-18","type":"purnima","name":{"mr":"आषाढ पौर्णिमा","en":"Ashadha Purnima"}},{"date":"2027-07-22","type":"sankashti","name":{"mr":"संकष्टी चतुर्थी","en":"Sankashti Chaturthi"}},{"date":"2027-07-29","type":"ekadashi","name":{"mr":"कामिका एकादशी","en":"Kamika Ekadashi"}},{"date":"2027-08-02","type":"amavasya","name":{"mr":"श्रावण अमावास्या (सोमवती)","en":"Shravana Amavasya (Somavati)"}},{"date":"2027-08-06","type":"festival","name":{"mr":"नागपंचमी","en":"Nag Panchami"}},{"date":"2027-08-12","type":"ekadashi","name":{"mr":"श्रावण पुत्रदा एकादशी","en":"Shravana Putrada Ekadashi"}},{"date":"2027-08-16","type":"purnima","name":{"mr":"श्रावण पौर्णिमा","en":"Shravana Purnima"}},{"date":"2027-08-17","type":"festival","name":{"mr":"रक्षाबंधन","en":"Raksha Bandhan"}},{"date":"2027-08-20","type":"sankashti","name":{"mr":"संकष्टी चतुर्थी","en":"Sankashti Chaturthi"}},{"date":"2027-08-25","type":"festival","name":{"mr":"गोकुळाष्टमी","en":"Gokulashtami"}},{"date":"2027-08-28","type":"ekadashi","name":{"mr":"अजा एकादशी","en":"Aja Ekadashi"}},{"date":"2027-08-31","type":"amavasya","name":{"mr":"भाद्रपद अमावास्या","en":"Bhadrapada Amavasya"}},{"date":"2027-09-04","type":"festival","name":{"mr":"श्री गणेश चतुर्थी","en":"Ganesh Chaturthi"}},{"date":"2027-09-11","type":"ekadashi","name":{"mr":"परिवर्तिनी एकादशी","en":"Parivartini Ekadashi"}},{"date":"2027-09-14","type":"festival","name":{"mr":"अनंत चतुर्दशी (गणेश विसर्जन)","en":"Anant Chaturdashi (Ganesh Visarjan)"}},{"date":"2027-09-15","type":"purnima","name":{"mr":"भाद्रपद पौर्णिमा","en":"Bhadrapada Purnima"}},{"date":"2027-09-19","type":"sankashti","name":{"mr":"संकष्टी चतुर्थी","en":"Sankashti Chaturthi"}},{"date":"2027-09-26","type":"ekadashi","name":{"mr":"इंदिरा एकादशी","en":"Indira Ekadashi"}},{"date":"2027-09-29","type":"festival","name":{"mr":"सर्वपित्री अमावास्या","en":"Sarva Pitru Amavasya"}},{"date":"2027-09-30","type":"amavasya","name":{"mr":"आश्विन अमावास्या","en":"Ashwina Amavasya"}},{"date":"2027-09-30","type":"festival","name":{"mr":"नवरात्र प्रारंभ (घटस्थापना)","en":"Navratri begins"}},{"date":"2027-10-09","type":"festival","name":{"mr":"दसरा (विजयादशमी)","en":"Dasara (Vijayadashami)"}},{"date":"2027-10-11","type":"ekadashi","name":{"mr":"पापांकुशा एकादशी","en":"Papankusha Ekadashi"}},{"date":"2027-10-15","type":"purnima","name":{"mr":"आश्विन पौर्णिमा","en":"Ashwina Purnima"}},{"date":"2027-10-18","type":"sankashti","name":{"mr":"संकष्टी चतुर्थी","en":"Sankashti Chaturthi"}},{"date":"2027-10-25","type":"ekadashi","name":{"mr":"रमा एकादशी","en":"Rama Ekadashi"}},{"date":"2027-10-27","type":"festival","name":{"mr":"धनत्रयोदशी","en":"Dhanteras"}},{"date":"2027-10-28","type":"festival","name":{"mr":"नरक चतुर्दशी","en":"Narak Chaturdashi"}},{"date":"2027-10-29","type":"festival","name":{"mr":"लक्ष्मीपूजन (दिवाळी)","en":"Lakshmi Pujan (Diwali)"}},{"date":"2027-10-29","type":"amavasya","name":{"mr":"कार्तिक अमावास्या","en":"Kartika Amavasya"}},{"date":"2027-10-31","type":"festival","name":{"mr":"भाऊबीज","en":"Bhaubeej"}},{"date":"2027-11-10","type":"ekadashi","name":{"mr":"कार्तिकी (प्रबोधिनी) एकादशी","en":"Kartiki (Prabodhini) Ekadashi"}},{"date":"2027-11-11","type":"festival","name":{"mr":"तुळशी विवाह प्रारंभ","en":"Tulsi Vivah"}},{"date":"2027-11-13","type":"purnima","name":{"mr":"कार्तिक पौर्णिमा","en":"Kartika Purnima"}},{"date":"2027-11-17","type":"sankashti","name":{"mr":"संकष्टी चतुर्थी","en":"Sankashti Chaturthi"}},{"date":"2027-11-24","type":"ekadashi","name":{"mr":"उत्पत्ती एकादशी","en":"Utpanna Ekadashi"}},{"date":"2027-11-28","type":"amavasya","name":{"mr":"मार्गशीर्ष अमावास्या","en":"Margashirsha Amavasya"}},{"date":"2027-12-09","type":"ekadashi","name":{"mr":"मोक्षदा एकादशी","en":"Mokshada Ekadashi"}},{"date":"2027-12-13","type":"purnima","name":{"mr":"मार्गशीर्ष पौर्णिमा","en":"Margashirsha Purnima"}},{"date":"2027-12-13","type":"festival","name":{"mr":"श्री दत्त जयंती","en":"Datta Jayanti"}},{"date":"2027-12-16","type":"sankashti","name":{"mr":"संकष्टी चतुर्थी","en":"Sankashti Chaturthi"}},{"date":"2027-12-23","type":"ekadashi","name":{"mr":"सफला एकादशी","en":"Saphala Ekadashi"}},{"date":"2027-12-27","type":"amavasya","name":{"mr":"पौष अमावास्या (सोमवती)","en":"Pausha Amavasya (Somavati)"}}];
+
+/* Veterinary help (agri section) */
+const VET = {
+  "helplines": [
+    {
+      "label": {
+        "mr": "पशुवैद्यकीय हेल्पलाइन — फिरता पशुवैद्यकीय दवाखाना (टोल-फ्री)",
+        "en": "Veterinary helpline — mobile veterinary unit (toll-free)"
+      },
+      "num": "1962"
+    }
+  ],
+  "places": [],
+  "camps": [],
+  "note": {
+    "mr": "आजारी / जखमी जनावरासाठी १९६२ वर फोन करा. जवळचा पशुवैद्यकीय दवाखाना व लसीकरण शिबिरांची माहिती येथे जोडली जाईल.",
+    "en": "For a sick or injured animal, call 1962. The nearest veterinary clinic and vaccination camps will be listed here."
+  }
+};
+
+/* Village pride: { name, role, cat: govt|army|police|doctor|engineer|teacher|sports|business|other, year, photo, note }
+   Our soldiers: { name, status: serving|ex|martyr, force, years, photo, note } — with the family's consent */
+const PRIDE = [];
+const SOLDIERS = [];
+
+/* Village survey: several questions; votes are counted like the poll (Firebase polls/<id>) */
+const SURVEY = [
+  {
+    "id": "sv-dev-2026-12",
+    "open": true,
+    "q": {
+      "mr": "गावात पुढचे विकासकाम कोणते व्हावे?",
+      "en": "Which development work should the village take up next?"
+    },
+    "options": [
+      {
+        "mr": "रस्ते दुरुस्ती",
+        "en": "Road repairs"
+      },
+      {
+        "mr": "पाणीपुरवठा",
+        "en": "Water supply"
+      },
+      {
+        "mr": "गटारे व स्वच्छता",
+        "en": "Drainage & cleanliness"
+      },
+      {
+        "mr": "शाळा सुधारणा",
+        "en": "School improvement"
+      },
+      {
+        "mr": "आरोग्य सुविधा",
+        "en": "Health facilities"
+      },
+      {
+        "mr": "पथदिवे",
+        "en": "Street lights"
+      }
+    ]
   }
 ];
 
