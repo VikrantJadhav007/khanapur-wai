@@ -235,7 +235,7 @@
     ] },
     { id: "chat", icon: "💬", name: "गप्पा", help: "गाव गप्पा सर्वांसाठी लाइव्ह सुरू करा (एकदाच), आणि आक्षेपार्ह संदेश लपवा. संदेश २४ तासांनी आपोआप जातात — रोज काहीही साफ करावे लागत नाही.", sections: [
       { key: "CHAT", title: "लाइव्ह गप्पा", extra: chatAdmin,
-        f: [F.url("databaseURL", "Firebase Realtime Database URL", { h: "उदा. https://khanapur-chat-default-rtdb.asia-southeast1.firebasedatabase.app — रिकामे = गप्पा फक्त त्या डिव्हाइसवर" })] }
+        f: [{ super: true, ...F.url("databaseURL", "Firebase Realtime Database URL", { h: "उदा. https://khanapur-chat-default-rtdb.asia-southeast1.firebasedatabase.app — रिकामे = गप्पा फक्त त्या डिव्हाइसवर" }) }] }
     ] },
     { id: "contact", icon: "☎️", name: "संपर्क", help: "ग्रामपंचायत पदाधिकारी, आपत्कालीन नंबर आणि उपयोगी सरकारी लिंक.", sections: [
       { key: "PANCHAYAT", title: "ग्रामपंचायत", sum: (x) => `${txt(x.role)} — ${txt(x.name)}`, add: () => ({ role: bi(), name: bi() }),
@@ -466,7 +466,7 @@
     let editor;
     if (sec.type === "biList") editor = listEditor(sec.path ? listOf(sec) : state[sec.key], { f: [F.biText("", "")], add: bi, addTop: false, sum: txt });
     else if (sec.add) editor = listEditor(listOf(sec), sec);
-    else editor = form(objOf(sec), sec.f);
+    else editor = form(objOf(sec), (sec.f || []).filter(x => !x.super || isSuper()));
     body.append(editor);
     if (sec.extra) body.append(sec.extra(objOf(sec)));
     const actions = [];
@@ -561,7 +561,7 @@
     const base = () => (cfg.databaseURL || "").trim().replace(/\/+$/, "");
     const hidden = () => (cfg.hidden ||= []);
     async function loadMsgs() {
-      if (!base()) return msgBox.replaceChildren(h("p", { class: "muted" }, "आधी वर Database URL भरा."));
+      if (!base()) return msgBox.replaceChildren(h("p", { class: "muted" }, isSuper() ? "आधी वर Database URL भरा." : "गप्पा अजून सुरू नाहीत — Super Admin ला कळवा."));
       msgBox.replaceChildren(h("p", { class: "muted" }, "⏳ संदेश आणत आहे…"));
       try {
         const cutoff = Date.now() - 24 * 3600e3;
@@ -582,7 +582,7 @@
           }));
       } catch (e) {
         const msg = String(e.message || e);
-        msgBox.replaceChildren(h("p", { class: "err" }, /index/i.test(msg) ? "❌ Database Rules अजून पेस्ट केलेले नाहीत (खालील पायरी ४)."
+        msgBox.replaceChildren(h("p", { class: "err" }, !isSuper() ? "❌ गप्पांशी जोडता आले नाही — Super Admin ला कळवा." : /index/i.test(msg) ? "❌ Database Rules अजून पेस्ट केलेले नाहीत (खालील पायरी ४)."
           : /permission/i.test(msg) ? "❌ Rules चुकीचे आहेत — खालील Rules पुन्हा पेस्ट करा (पायरी ४)."
           : "❌ जोडता आले नाही — URL तपासा. (" + msg + ")"));
       }
@@ -593,7 +593,7 @@
       h("div", { class: "sec-head" }, h("h2", {}, "🛡️ संदेश तपासा / लपवा"), h("button", { type: "button", class: "btn btn-sm", onclick: loadMsgs }, "🔄 संदेश दाखवा / कनेक्शन तपासा")),
       h("p", { class: "muted" }, "आक्षेपार्ह संदेशासमोर '🚫 लपवा' दाबा आणि नंतर '💾 जतन करा'. १–२ मिनिटांत तो वेबसाइटवर दिसणे बंद होईल. २४ तासांनंतर सर्व संदेश आपोआप कायमचे जातात."),
       msgBox,
-      h("details", { class: "setup", open: !base() },
+      !isSuper() ? null : h("details", { class: "setup", open: !base() },
         h("summary", {}, "⚙️ लाइव्ह गप्पा सुरू करण्याच्या पायऱ्या (एकदाच, मोफत)"),
         h("ol", {},
           h("li", {}, "https://console.firebase.google.com वर Google खात्याने लॉगिन करा → 'Create a project' → नाव उदा. khanapur-chat (Google Analytics बंद ठेवा)."),
@@ -703,7 +703,7 @@
     const lb = s.label || sosLabel(s.type);
     const delivery = h("p", { class: "sos-delivery" });
     if (sosPushSet()) sosWatch("sos", v => v.id === s.id && v.active && v.sent ? `📱 ${v.n || 0} फोनवर सूचना पोहोचवली ✅` : null, delivery,
-      { wait: "📡 फोनवर सूचना पाठवत आहे… (साधारण १ मिनिट)", timeout: "⚠️ फोनवर पाठवल्याची नोंद मिळाली नाही — खालील ⚙️ सेटअप तपासा.", noDb: "" });
+      { wait: "📡 फोनवर सूचना पाठवत आहे… (साधारण १ मिनिट)", timeout: isSuper() ? "⚠️ फोनवर पाठवल्याची नोंद मिळाली नाही — खालील ⚙️ सेटअप तपासा." : "⚠️ फोनवर पाठवल्याची नोंद मिळाली नाही — Super Admin ला कळवा.", noDb: "" });
     else delivery.textContent = "ℹ️ फोन सूचना (push) सेटअप बाकी आहे — सध्या वेबसाइटवर लाल सूचना दिसेल; खालून WhatsApp वर कळवा.";
     return h("div", { class: "card sos-st on" },
       h("h2", {}, "🔴 SOS चालू आहे"),
@@ -940,16 +940,18 @@
         await writeRepoJson(SOS_TEST_FILE, tst, "SOS test (admin's own phone only)");
         sosWatch("sosTest", v => v.id !== tst.id ? null : v.ok ? "✅ चाचणी सूचना पाठवली — या फोनवर 🧪 सूचना आली का ते पहा."
           : `❌ पाठवता आली नाही: ${v.err === "not-subscribed" ? "या फोनची नोंद सापडली नाही — वेबसाइटवर सूचना बंद करून पुन्हा चालू करा." : v.err}`, res,
-          { wait: "📡 चाचणी पाठवत आहे… (साधारण १ मिनिट)", timeout: "⚠️ उत्तर मिळाले नाही — FIREBASE_SERVICE_ACCOUNT secret व Rules तपासा.", noDb: "आधी 💬 गप्पा टॅबमध्ये Database URL भरा." });
+          { wait: "📡 चाचणी पाठवत आहे… (साधारण १ मिनिट)", timeout: isSuper() ? "⚠️ उत्तर मिळाले नाही — FIREBASE_SERVICE_ACCOUNT secret व Rules तपासा." : "⚠️ उत्तर मिळाले नाही — Super Admin ला कळवा.", noDb: isSuper() ? "आधी 💬 गप्पा टॅबमध्ये Database URL भरा." : "Firebase सेटअप नाही — Super Admin ला कळवा." });
       } catch (e) { sosErr(e); } finally { btn.disabled = false; }
     } }, "🧪 चाचणी सूचना पाठवा");
     return h("div", { class: "card sos-test" }, h("h2", {}, "🧪 चाचणी — फक्त या फोनवर"),
       h("p", { class: "muted" }, "गावाला त्रास न देता सेटअप तपासा: आधी याच फोनवर वेबसाइट उघडून '🔔 सूचना चालू करा' दाबा, मग येथे चाचणी पाठवा. साधारण १ मिनिटात या फोनवर 🧪 सूचना यायला हवी."),
-      !ready ? h("p", { class: "err" }, "आधी खालील '⚙️ SOS सेटअप' पूर्ण करून 💾 जतन करा.")
+      !ready ? h("p", { class: "err" }, isSuper() ? "आधी खालील '⚙️ SOS सेटअप' पूर्ण करून 💾 जतन करा." : "फोन-सूचना सेटअप अजून झालेला नाही — Super Admin ला कळवा.")
         : !key ? h("p", { class: "err" }, "या फोनवर अजून सूचना चालू केलेल्या नाहीत — वेबसाइट उघडा → '🔔 सूचना चालू करा'.") : null,
       btn, res);
   }
   function sosSetup(cfg) {
+    if (!isSuper()) return h("p", { class: "muted" }, sosPushSet() && sosDbUrl() ? "✅ फोन-सूचना सेवा तयार आहे. 🔒 Firebase / सूचना सेटअप फक्त Super Admin बदलू शकतात."
+      : "⚠️ फोन-सूचना सेवा अजून सुरू नाही — Super Admin ला कळवा. 🔒 Firebase / सूचना सेटअप फक्त Super Admin बदलू शकतात.");
     const out = h("div", { class: "chat-admin" });
     const line = (ok, text) => h("li", { class: ok ? "ok" : "bad" }, `${ok ? "✅" : "❌"} ${text}`);
     const status = h("ul", { class: "sos-check" });
@@ -1074,6 +1076,11 @@
       // Merge: start from the latest remote file, overwrite only the sections changed here
       const out = { ...remote.data };
       for (const k of CONTENT_KEYS) if (keys.includes(k) || !(k in out)) out[k] = state[k];
+      if (!isSuper()) for (const [k, fields] of SUPER_ONLY) {
+        if (!out[k] || typeof out[k] !== "object") continue;
+        const was = (remote.data || {})[k] || {}; out[k] = { ...out[k] };
+        for (const f of fields) { if (f in was) out[k][f] = was[f]; else delete out[k][f]; }
+      }
       out._meta = { updated: new Date().toISOString(), by: user || "admin" };
       const files = [...pending].map(([path, b64]) => ({ path, content: b64, encoding: "base64" }));
       files.push({ path: CONTENT_FILE, content: JSON.stringify(out, null, 1) + "\n", encoding: "utf-8" });
@@ -1101,6 +1108,9 @@
      is a commit under the saver's own GitHub account, so the commit history is the audit log. */
   const ADMINS_FILE = "data/admins.json", MAX_ADMINS = 5;
   let admins = { admins: [] }, role = "";
+  const isSuper = () => role === "super";
+  // settings only the Super Admin may change (Firebase database, web config, push key)
+  const SUPER_ONLY = [["CHAT", ["databaseURL"]], ["SOS", ["web", "vapidKey"]]];
   const isOwner = (l) => !!l && l.toLowerCase() === REPO.owner.toLowerCase();
   const adminOf = (l) => (admins.admins || []).find(a => a.login && l && a.login.toLowerCase() === l.toLowerCase());
   const nameOf = (l) => adminOf(l)?.name || l || "?";
@@ -1493,10 +1503,10 @@
   function notifyPanel() {
     const base = sosDbUrl();
     const status = h("p", { class: "muted" }, "⏳ सेवा तपासत आहे…");
-    if (!base || !sosPushSet()) status.textContent = "⚠️ आधी 🚨 SOS टॅबमधील फोन-सूचना सेटअप पूर्ण करा (Firebase).";
+    if (!base || !sosPushSet()) status.textContent = isSuper() ? "⚠️ आधी 🚨 SOS टॅबमधील फोन-सूचना सेटअप पूर्ण करा (Firebase)." : "⚠️ फोन-सूचना सेवा अजून सुरू नाही — Super Admin ला कळवा.";
     else fetch(`${base}/notify.json?t=${Date.now()}`, { cache: "no-store" }).then(r => {
       status.replaceChildren(r.ok ? "✅ सेवा तयार आहे — गावकरी वेबसाइटवर '🔔 सूचना चालू करा' दाबून सूचना घेऊ शकतात."
-        : "⚠️ सेवा अजून बंद आहे: Firebase Rules अपडेट करायचे आहेत. GitHub → Actions → 'Firebase rules' → Run workflow (एकदाच). त्यानंतर हे पान पुन्हा उघडा.");
+        : isSuper() ? "⚠️ सेवा अजून बंद आहे: Firebase Rules अपडेट करायचे आहेत. GitHub → Actions → 'Firebase rules' → Run workflow (एकदाच). त्यानंतर हे पान पुन्हा उघडा." : "⚠️ सूचना सेवा अजून बंद आहे — Super Admin ला कळवा.");
     }, () => { status.textContent = "⚠️ Firebase शी संपर्क झाला नाही — इंटरनेट तपासा."; });
     const title = h("input", { type: "text", maxlength: 80, value: "📢 खानापूर — महत्त्वाची सूचना" });
     const body = h("textarea", { rows: 4, maxlength: 300, placeholder: "उदा. उद्या सकाळी ९ ते ४ वीज बंद राहील." });
