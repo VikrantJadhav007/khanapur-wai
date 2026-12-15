@@ -21,10 +21,22 @@ const BASE = "https://www.msamb.com";
 const PAGE = `${BASE}/ApmcDetail/APMCPriceInformation`;
 const OUT = path.join(__dirname, "..", "data", "mandi.json");
 
+// MSAMB is sometimes slow or briefly down: try each request up to 4 times, waiting longer each time.
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+async function fetchRetry(url, opts = {}, tries = 4) {
+  for (let i = 1; ; i++) {
+    try {
+      const res = await fetch(url, { ...opts, signal: AbortSignal.timeout(45000) });
+      if (res.ok || i >= tries || res.status < 500) return res;
+      console.error(`HTTP ${res.status} from ${url} (try ${i}/${tries})`);
+    } catch (e) { if (i >= tries) throw e; console.error(`${e.message} for ${url} (try ${i}/${tries})`); }
+    await sleep(15000 * i);
+  }
+}
 const cookiesFrom = (res) => (res.headers.getSetCookie?.() || []).map(c => c.split(";")[0]).join("; ");
 
 async function grid(code, cookie) {
-  const res = await fetch(`${BASE}/ApmcDetail/DataGridBind?commodityCode=null&apmcCode=${code}`, {
+  const res = await fetchRetry(`${BASE}/ApmcDetail/DataGridBind?commodityCode=null&apmcCode=${code}`, {
     headers: { Referer: PAGE, "User-Agent": "Mozilla/5.0 (village-website rate updater)", ...(cookie ? { Cookie: cookie } : {}) }
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} for APMC ${code}`);
@@ -49,9 +61,9 @@ function parse(html) {
 
 async function main() {
   // Marathi is the site default; a second session switched to English gives English names (same row order).
-  const enRes = await fetch(PAGE, { headers: { "User-Agent": "Mozilla/5.0" } });
+  const enRes = await fetchRetry(PAGE, { headers: { "User-Agent": "Mozilla/5.0" } });
   let enCookie = cookiesFrom(enRes);
-  const sw = await fetch(`${BASE}/Home/ChangeLanguage`, { method: "POST", headers: { Referer: PAGE, Cookie: enCookie, "Content-Length": "0" } });
+  const sw = await fetchRetry(`${BASE}/Home/ChangeLanguage`, { method: "POST", headers: { Referer: PAGE, Cookie: enCookie, "Content-Length": "0" } });
   enCookie = [enCookie, cookiesFrom(sw)].filter(Boolean).join("; ");
 
   const markets = [];

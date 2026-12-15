@@ -1,11 +1,10 @@
 # Refreshes data/mandi.json (Wai & Satara APMC rates from MSAMB) so the site shows the same day's rates.
-# Markets upload the day's rates in the afternoon/evening, and GitHub often starts scheduled jobs late,
-# so this runs every hour through the evening (plus once in the morning for late uploads).
+# Markets upload the day's rates in the afternoon/evening, and GitHub often starts scheduled jobs late or skips them, so this asks every 30 minutes through the day.
 # A commit is made only when the rates actually change.
 name: Update market rates
 on:
   schedule:
-    - cron: "17 2,10-18 * * *"   # 7:47 AM, then hourly 3:47 PM – 11:47 PM IST
+    - cron: "7,37 2-18 * * *"     # every 30 min, 7:37 AM – 12:07 AM IST (GitHub skips many scheduled runs, so ask often)
   workflow_dispatch: {}          # also allows a manual "Run workflow" button
 permissions:
   contents: write
