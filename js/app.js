@@ -644,7 +644,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     $("#complaintText").placeholder = t("complaint_ph");
     { // village coordinates under the name in the hero
       const g = $("#geoChip"), la = +CONFIG.lat, lo = +CONFIG.lon;
-      g.textContent = `📍 ${Math.abs(la).toFixed(6)}° ${la >= 0 ? "N" : "S"}, ${Math.abs(lo).toFixed(6)}° ${lo >= 0 ? "E" : "W"}`;
+      g.textContent = `📍 ${Math.abs(la)}° ${la >= 0 ? "N" : "S"}, ${Math.abs(lo)}° ${lo >= 0 ? "E" : "W"}`;
       g.href = `https://www.google.com/maps/search/?api=1&query=${la},${lo}`; g.title = t("geo_title");
     }
     // by coordinates, not by name: a name search can land on another Khanapur (e.g. near Vita) on some phones
