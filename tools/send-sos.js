@@ -9,8 +9,8 @@
 const fs = require("fs");
 const crypto = require("crypto");
 
-const MODE = process.argv[2] === "test" ? "test" : "sos";
-const FILE = MODE === "test" ? "data/sos-test.json" : "data/sos.json";
+const MODE = ["test", "notify"].includes(process.argv[2]) ? process.argv[2] : "sos";
+const FILE = { test: "data/sos-test.json", notify: "data/notify.json", sos: "data/sos.json" }[MODE];
 const FRESH_MS = 30 * 60e3;          // never re-send alerts older than this (e.g. a manual re-run days later)
 
 const log = (...a) => console.log(...a);
@@ -32,6 +32,29 @@ async function main() {
   const db = (path, opts = {}) => fetch(`${DB}/${path}.json?access_token=${token}`, {
     ...opts, headers: { "Content-Type": "application/json" }
   }).then(async r => { if (!r.ok) throw new Error(`Database ${opts.method || "GET"} ${path}: ${r.status} ${await r.text()}`); return r.json(); });
+
+  /* ---- village news notification (Admin → 🔔 सूचना): every phone under /newsTokens ---- */
+  if (MODE === "notify") {
+    if (!s.id || !String(s.body || "").trim() || Date.now() - (s.ts || 0) > FRESH_MS) return log("Notification is old or empty — nothing to send.");
+    const prev = await db("notify").catch(() => null);
+    if (prev && prev.id === s.id && prev.sent) return log("Already sent — nothing to do.");
+    await db("notify", { method: "PUT", body: JSON.stringify({ id: s.id, sent: false, at: Date.now() }) });
+    const tokens = Object.entries(await db("newsTokens") || {}).filter(([, v]) => v && typeof v.t === "string");
+    const url = String(s.url || "").startsWith(site) ? String(s.url) : site;    // only ever open our own site
+    const data = { kind: "news", id: String(s.id), tag: "news-" + s.id, title: String(s.title || "📢").slice(0, 80), body: String(s.body).slice(0, 300), url };
+    log(`News → ${tokens.length} phone(s)`);
+    let ok = 0, gone = 0, failed = 0;
+    for (let i = 0; i < tokens.length; i += 25) {
+      await Promise.all(tokens.slice(i, i + 25).map(async ([key, rec]) => {
+        const res = await send(cred, token, rec.t, data, 24 * 3600);
+        if (res === "ok") ok++;
+        else if (res === "gone") { gone++; await db(`newsTokens/${key}`, { method: "DELETE" }).catch(() => {}); }
+        else { failed++; if (failed <= 3) log(`  ${res}`); }
+      }));
+    }
+    await db("notify", { method: "PATCH", body: JSON.stringify({ sent: true, n: ok }) });
+    return log(`Delivered to ${ok}, removed ${gone} old phone(s), ${failed} failed.`);
+  }
 
   /* ---- test: one phone only ---- */
   if (MODE === "test") {

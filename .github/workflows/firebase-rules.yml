@@ -1,0 +1,26 @@
+# Applies tools/firebase-chat-rules.json to the Firebase Realtime Database. Run it by hand only:
+# GitHub → Actions → "Firebase rules" → Run workflow. It stops (changes nothing) if the live rules have
+# sections that the file does not, unless "force" is ticked.
+name: Firebase rules
+on:
+  workflow_dispatch:
+    inputs:
+      force: { description: "Replace even if the live rules have extra sections", type: boolean, default: false }
+permissions:
+  contents: read
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            tools
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/apply-firebase-rules.js
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FORCE: ${{ inputs.force }}

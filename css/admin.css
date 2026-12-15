@@ -238,3 +238,11 @@ a.btn { text-decoration: none; }
 .pw-dlg { max-width: 460px; }
 .pw-row { border: 1px solid var(--border); border-radius: 10px; padding: .6rem .7rem; margin: .5rem 0; display: grid; gap: .2rem; }
 .pw-row code.pw { font-size: 1.05rem; font-weight: 700; letter-spacing: .03em; }
+
+/* 📈 section views */
+.stat-list { display: grid; gap: .35rem; margin-top: .8rem; }
+.stat-row { display: grid; grid-template-columns: 11rem 1fr 3.5rem; gap: .6rem; align-items: center; font-size: .9rem; }
+.stat-bar { height: .7rem; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+.stat-bar i { display: block; height: 100%; background: linear-gradient(90deg, #e85d04, #ffba08); border-radius: inherit; }
+.stat-row b { text-align: right; }
+@media (max-width: 560px) { .stat-row { grid-template-columns: 8.5rem 1fr 2.8rem; font-size: .82rem; } }

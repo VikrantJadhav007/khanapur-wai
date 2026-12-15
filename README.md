@@ -99,6 +99,14 @@ One-time setup for phone notifications (free; steps also shown in Admin → 🚨
 
 Without step 2 the website alert and WhatsApp tools still work; only the phone notifications are skipped (the workflow logs a warning).
 
+### Village news notifications (🔔, separate from SOS)
+Villagers can press **🔔 सूचना चालू करा** (under the SOS card on the home page) to get ordinary village updates on their phone. It uses the same Firebase set-up as SOS alerts, but the phone IDs are kept separately under `/newsTokens`, so turning one on or off does not affect the other.
+- **Send:** Admin → **🔔 सूचना**: write a title and message (or fill it from the latest news, power/water notice or next event) and press **🔔 सूचना पाठवा**. This commits `data/notify.json`; `.github/workflows/notify.yml` runs `node tools/send-sos.js notify`, which sends it and reports the number of phones in Firebase `/notify`. The link in a notification always opens this website.
+- **One-time setup:** the Firebase rules need two new sections (`newsTokens`, `notify`), already in `tools/firebase-chat-rules.json`. Either paste that file into Realtime Database → Rules, or run GitHub → Actions → **Firebase rules** → Run workflow (it uses the `FIREBASE_SERVICE_ACCOUNT` secret, logs the old rules as a backup, and stops without changing anything if the live rules have sections the file does not). Until then the 🔔 card stays hidden on the website.
+
+### Section views (📈)
+Each section of the home page is counted once per browser per day when it fills the screen for 1.5 seconds (anonymous, on the same free abacus counter as the visitor count: keys `s-YYYYMM-<section>`; local previews use `-test` keys). Admin → **📈 आकडेवारी** shows the counts for the last three months.
+
 ## Visitor counter
 The 👁️ count in the top bar and footer shows unique visitors. Each browser or phone is counted once, and open pages refresh the number every minute. It uses the free abacus.jasoncameron.dev counter (`visitCounter` in `js/config.js`). Only visits to the live site count; local previews use a separate `visitors-test` counter. The counter resets if the site gets no visits for about 6 months.
 

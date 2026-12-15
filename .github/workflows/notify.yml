@@ -1,0 +1,25 @@
+# Sends a village news notification when an admin presses "🔔 सूचना पाठवा" (Admin → 🔔 सूचना),
+# which commits data/notify.json. Uses the same FIREBASE_SERVICE_ACCOUNT secret as SOS alerts.
+name: News notification
+on:
+  push:
+    branches: [main]
+    paths: ["data/notify.json"]
+permissions:
+  contents: read
+concurrency: { group: news-notify, cancel-in-progress: false }
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            tools
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/send-sos.js notify
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

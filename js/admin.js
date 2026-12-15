@@ -1486,6 +1486,81 @@
       F.list("camps", "लसीकरण शिबिरे", [F.date("date", "दिनांक", { req: true }), F.bi("title", "शिबिर (उदा. लाळ्या-खुरकूत लसीकरण)", { req: true }), F.bi("place", "ठिकाण")]),
       F.biText("note", "टीप")] });
   }
+  /* ---------------- 🔔 News notifications ----------------
+     "सूचना पाठवा" commits data/notify.json; .github/workflows/notify.yml → tools/send-sos.js notify sends it
+     to every phone that turned on 🔔 notifications on the website, and reports back in Firebase /notify. */
+  const NOTIFY_FILE = "data/notify.json";
+  function notifyPanel() {
+    const base = sosDbUrl();
+    const status = h("p", { class: "muted" }, "⏳ सेवा तपासत आहे…");
+    if (!base || !sosPushSet()) status.textContent = "⚠️ आधी 🚨 SOS टॅबमधील फोन-सूचना सेटअप पूर्ण करा (Firebase).";
+    else fetch(`${base}/notify.json?t=${Date.now()}`, { cache: "no-store" }).then(r => {
+      status.replaceChildren(r.ok ? "✅ सेवा तयार आहे — गावकरी वेबसाइटवर '🔔 सूचना चालू करा' दाबून सूचना घेऊ शकतात."
+        : "⚠️ सेवा अजून बंद आहे: Firebase Rules अपडेट करायचे आहेत. GitHub → Actions → 'Firebase rules' → Run workflow (एकदाच). त्यानंतर हे पान पुन्हा उघडा.");
+    }, () => { status.textContent = "⚠️ Firebase शी संपर्क झाला नाही — इंटरनेट तपासा."; });
+    const title = h("input", { type: "text", maxlength: 80, value: "📢 खानापूर — महत्त्वाची सूचना" });
+    const body = h("textarea", { rows: 4, maxlength: 300, placeholder: "उदा. उद्या सकाळी ९ ते ४ वीज बंद राहील." });
+    const links = [["", "मुख्यपृष्ठ"], ["#updates", "गाव बातम्या"], ["#events", "कार्यक्रम"], ["#services", "गाव सेवा"], ["#contact", "संपर्क"]];
+    const link = h("select", {}, ...links.map(([v, l]) => h("option", { value: v }, l)));
+    const fill = (tt, bb, ln) => { title.value = tt; body.value = bb.slice(0, 300); link.value = ln; body.focus(); };
+    const up = (state.UPDATES || [])[0];
+    const al = ((state.NOTICES || {}).alerts || []).find(a => !a.until || a.until >= today()) || null;
+    const ev = (state.EVENTS || []).filter(e => e.date >= today()).sort((a, b) => a.date.localeCompare(b.date))[0];
+    const quick = h("div", { class: "row-btns" },
+      up ? h("button", { type: "button", class: "btn btn-sm btn-ghost", onclick: () => fill("📰 " + txt(up.title).slice(0, 70), txt(up.desc) || txt(up.title), "#updates") }, "📰 ताजी बातमी") : "",
+      al ? h("button", { type: "button", class: "btn btn-sm btn-ghost", onclick: () => fill(al.type === "water" ? "💧 पाणीपुरवठा सूचना" : al.type === "power" ? "⚡ वीज सूचना" : "📢 सूचना", `${al.date || ""}${al.from ? ` ${al.from}–${al.to || ""}` : ""} — ${txt(al.text)}`, "") }, "⚡ वीज/पाणी सूचना") : "",
+      ev ? h("button", { type: "button", class: "btn btn-sm btn-ghost", onclick: () => fill("📅 " + txt(ev.title).slice(0, 70), `${ev.date}${ev.time ? " • " + ev.time : ""}${txt(ev.place) ? " • 📍 " + txt(ev.place) : ""}${ev.live ? " • 🔴 YouTube LIVE" : ""}`, "#events") }, "📅 पुढील कार्यक्रम") : "");
+    const res = h("p", { class: "muted" });
+    const send = h("button", { type: "button", class: "btn", onclick: async () => {
+      const b = body.value.trim(), tt = title.value.trim();
+      if (!b) { body.focus(); return; }
+      if (!confirm(`ही सूचना सूचना चालू केलेल्या सर्व फोनवर जाईल:\n\n${tt}\n${b}\n\nपाठवायची?`)) return;
+      const n = { id: uid("nt"), ts: Date.now(), title: tt, body: b, url: siteBase() + link.value };
+      send.disabled = true;
+      try {
+        await writeRepoJson(NOTIFY_FILE, n, `Admin: 🔔 notify — ${tt.slice(0, 50)}`);
+        sosWatch("notify", (r) => r.id === n.id && r.sent ? `✅ पाठवली — ${r.n || 0} फोनवर पोहोचली.` : null, res,
+          { wait: "⏳ पाठवत आहे… (साधारण १–२ मिनिटे)", noDb: "Firebase नाही.", timeout: "⚠️ उशीर होत आहे —" });
+        body.value = "";
+      } catch (e) { sosErr(e); }
+      send.disabled = false;
+    } }, "🔔 सूचना पाठवा");
+    return h("div", { class: "sos-admin" },
+      h("section", { class: "sec card" }, h("div", { class: "sec-head" }, h("h2", {}, "🔔 फोनवर सूचना पाठवा")),
+        h("p", { class: "muted" }, "ज्या गावकऱ्यांनी वेबसाइटवर '🔔 सूचना चालू करा' दाबले आहे, त्यांच्या फोनवर ही सूचना जाते (SOS पेक्षा वेगळी — आवाज/सायरन नाही). फक्त महत्त्वाच्या गोष्टींसाठी वापरा: वीज/पाणी बंद, ग्रामसभा, तातडीची बातमी."),
+        status, h("label", { class: "lbl" }, "पटकन भरा"), quick,
+        h("label", { class: "lbl" }, "शीर्षक"), title, h("label", { class: "lbl" }, "संदेश (३०० अक्षरांपर्यंत)"), body,
+        h("label", { class: "lbl" }, "सूचनेवर टॅप केल्यावर उघडेल"), link, h("div", { class: "row-btns" }, send), res));
+  }
+
+  /* ---------------- 📈 Section views ---------------- */
+  const STAT_SECS = [["updates", "📰 गाव बातम्या"], ["services", "🧰 गाव सेवा"], ["career", "💼 नोकरी"], ["agri", "🌾 शेती"], ["edu", "🎓 शिक्षण"], ["tech", "💻 तंत्रज्ञान"],
+    ["history", "📜 इतिहास"], ["tourism", "🏞️ पर्यटन"], ["life", "🚩 उपक्रम"], ["talent", "🎭 कलागुण"], ["pride", "🎖️ अभिमान"], ["fund", "🆘 निधी"], ["events", "📅 कार्यक्रम"],
+    ["survey", "🗳️ सर्वेक्षण"], ["gallery", "📷 फोटो"], ["ads", "📢 जाहिरात / बाजार"], ["chat", "💬 गप्पा"], ["contact", "☎️ संपर्क"], ["about", "👤 वेबसाइटविषयी"]];
+  function statsPanel() {
+    const vc = CONFIG.visitCounter || {}, ns = vc.namespace || "khanapur-wai";
+    const months = [0, 1, 2].map(k => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - k); return [`${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}`, d.toLocaleDateString("mr-IN", { month: "long", year: "numeric" })]; });
+    const sel = h("select", {}, ...months.map(([v, l]) => h("option", { value: v }, l)));
+    const total = h("p", { class: "muted" });
+    const list = h("div", { class: "stat-list" });
+    const get = (key) => fetch(`https://abacus.jasoncameron.dev/get/${ns}/${key}`).then(r => r.ok ? r.json() : { value: 0 }).then(j => j.value || 0).catch(() => null);
+    const load = async () => {
+      list.replaceChildren(h("p", { class: "muted" }, "⏳ आणत आहे…"));
+      const vals = await Promise.all(STAT_SECS.map(([id]) => get(`s-${sel.value}-${id}`)));
+      const rows = STAT_SECS.map(([id, l], i) => [l, vals[i]]).sort((a, b) => (b[1] || 0) - (a[1] || 0));
+      const max = Math.max(1, ...rows.map(r => r[1] || 0));
+      list.replaceChildren(...rows.map(([l, v]) => h("div", { class: "stat-row" }, h("span", { class: "stat-l" }, l),
+        h("span", { class: "stat-bar" }, h("i", { style: `width:${Math.round((v || 0) / max * 100)}%` })), h("b", {}, v === null ? "—" : (v || 0).toLocaleString("mr-IN")))));
+    };
+    get(vc.key || "visitors").then(v => { total.textContent = v !== null ? `👁️ आतापर्यंत एकूण भेट देणारे (वेगवेगळे फोन/ब्राउझर): ${v.toLocaleString("mr-IN")}` : ""; });
+    sel.onchange = load; load();
+    return h("section", { class: "sec card" }, h("div", { class: "sec-head" }, h("h2", {}, "📈 कोणता विभाग किती पाहिला")),
+      h("p", { class: "muted" }, "दर महिन्याला, प्रत्येक विभाग किती लोकांनी पाहिला (एक फोन एका दिवशी एकदाच मोजला जातो; विभाग स्क्रीनवर दीड सेकंद दिसला तरच). कोणाचीही वैयक्तिक माहिती जमा होत नाही. ही मोजणी १५ डिसेंबर २०२६ पासून सुरू आहे."),
+      total, h("label", {}, "महिना: ", sel), list);
+  }
+  TABS.push(
+    { id: "notify", icon: "🔔", name: "सूचना", panel: notifyPanel, help: "वेबसाइटवर सूचना चालू केलेल्या गावकऱ्यांच्या फोनवर महत्त्वाची सूचना पाठवा." },
+    { id: "stats", icon: "📈", name: "आकडेवारी", panel: statsPanel, help: "कोणता विभाग किती पाहिला जातो — त्यावरून पुढे काय सुधारायचे ते ठरवा." });
   TABS.push(
     { id: "admins", icon: "👥", name: "Admins", super: true, panel: adminsPanel,
       help: "फक्त Super Admin साठी: Admin portal कोण वापरू शकेल ते ठरवा (जास्तीत जास्त " + MAX_ADMINS + " Admin), नवीन Admin जोडा किंवा बंद करा." },

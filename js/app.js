@@ -996,6 +996,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     requestAnimationFrame(step);
     setTimeout(() => { els.forEach(e => e.textContent = num(n)); $("#visitChip").classList.remove("bump"); }, dur + 200); // final value even if animation frames are paused
   }
+  setTimeout(() => { try { initSectionStats(); } catch (e) { console.warn("section stats", e); } }, 2500);
   async function initVisits() {
     const vc = CONFIG.visitCounter; if (!vc) return;
     const key = [].concat(vc.liveHost).includes(location.hostname) ? vc.key : vc.key + "-test";
@@ -1852,6 +1853,78 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     if (Date.now() - store.get(SOS_REFRESH, 0) < 7 * 86400e3 && store.get(SOS_LANG, lang) === lang) return;
     setTimeout(async () => { try { await saveSosToken(await sosToken()); } catch {} }, 8000);
   }
+  /* ---------------- 📈 Section views (anonymous): one count per browser, per section, per day ----------------
+     Counted on the free abacus counter (same as the visitor counter): key s-YYYYMM-<section id>.
+     A section counts once it fills a good part of the screen for 1.5 seconds. Nothing personal is sent. */
+  function initSectionStats() {
+    const vc = CONFIG.visitCounter; if (!vc || !("IntersectionObserver" in window)) return;
+    const live = [].concat(vc.liveHost).includes(location.hostname);
+    const d = new Date(), ym = d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }).slice(0, 7).replace("-", ""), day = d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+    const seen = store.get("secv", { day: "", ids: [] });
+    if (seen.day !== day) { seen.day = day; seen.ids = []; }
+    const timers = new Map();
+    const count = (id) => {
+      if (seen.ids.includes(id)) return;
+      seen.ids.push(id); store.set("secv", seen);
+      fetch(`https://abacus.jasoncameron.dev/hit/${vc.namespace}/s-${ym}-${id}${live ? "" : "-test"}`).catch(() => {});
+    };
+    const obs = new IntersectionObserver((es) => es.forEach(e => {
+      const id = e.target.id, vis = e.intersectionRect.height;
+      const enough = e.isIntersecting && vis >= Math.min(innerHeight * 0.45, e.boundingClientRect.height * 0.6);
+      if (enough && !timers.has(id)) timers.set(id, setTimeout(() => { timers.delete(id); count(id); obs.unobserve(e.target); }, 1500));
+      if (!enough && timers.has(id)) { clearTimeout(timers.get(id)); timers.delete(id); }
+    }), { threshold: [0, .1, .25, .4, .6, .8, 1] });
+    $$("section.section[id]").forEach(s => { if (!seen.ids.includes(s.id)) obs.observe(s); });
+  }
+
+  /* ---------------- 🔔 Village news notifications (opt-in, separate from SOS) ----------------
+     Same Firebase Cloud Messaging set-up as SOS alerts; the phone's token is saved (write-only) under
+     /newsTokens. Admin → 🔔 सूचना commits data/notify.json and tools/send-sos.js notify sends it.
+     Shown only once the Firebase rules allow it (the public /notify status can be read). */
+  const NEWS_KEY = "news-key", NEWS_REFRESH = "news-refresh";
+  let newsReady = null;
+  async function newsCheck() {
+    if (!sosPushReady() || !sosSupported()) return false;
+    if (newsReady === null) { try { newsReady = (await fetch(`${sosDb()}/notify.json?t=${Date.now()}`, { cache: "no-store" })).ok; } catch { newsReady = false; } }
+    return newsReady;
+  }
+  async function saveNewsToken() {
+    const tok = await sosToken(), key = await sha32(tok), old = store.get(NEWS_KEY, "");
+    const r = await fetch(`${sosDb()}/newsTokens/${key}.json`, { method: "PUT", body: JSON.stringify({ t: tok, ts: { ".sv": "timestamp" }, lang }) });
+    if (!r.ok) throw new Error("database " + r.status);
+    if (old && old !== key) fetch(`${sosDb()}/newsTokens/${old}.json`, { method: "DELETE" }).catch(() => {});
+    store.set(NEWS_KEY, key); store.set(NEWS_REFRESH, Date.now());
+  }
+  async function renderNewsOptin() {
+    const box = $("#newsOptin"); if (!box) return;
+    if (!(await newsCheck())) { box.hidden = true; return; }
+    const on = !!store.get(NEWS_KEY, "") && Notification.permission === "granted";
+    let action;
+    if (on) action = `<p class="sos-state">${t("news_on")} <button class="link-btn" id="newsOff" type="button">${t("sos_off_btn")}</button></p>`;
+    else if (isIOS && !isStandalone()) action = `<p class="sos-note">${t("sos_ios")}</p>`;
+    else if (Notification.permission === "denied") action = `<p class="sos-note">${t("sos_denied")}</p>`;
+    else action = `<button class="btn btn-primary btn-sm" id="newsEnable" type="button">🔔 ${t("news_enable")}</button>`;
+    box.className = "sos-card news-card" + (on ? " on" : "");
+    box.innerHTML = `<span class="sos-ic" aria-hidden="true">🔔</span><div class="sos-card-body"><b>${t("news_title")}</b>${on ? "" : `<small>${t("news_sub")}</small>`}${action}</div>`;
+    box.hidden = false;
+    if ($("#newsEnable")) $("#newsEnable").onclick = async () => {
+      const b = $("#newsEnable"); b.disabled = true; b.textContent = t("sos_enabling");
+      try {
+        if (await Notification.requestPermission() !== "granted") toast(t("sos_denied"));
+        else { await saveNewsToken(); toast(t("news_enabled")); }
+      } catch (e) { console.warn("news alerts:", e); toast(t("sos_fail")); }
+      renderNewsOptin();
+    };
+    if ($("#newsOff")) $("#newsOff").onclick = async () => {
+      const key = store.get(NEWS_KEY, "");
+      if (key) await fetch(`${sosDb()}/newsTokens/${key}.json`, { method: "DELETE" }).catch(() => {});
+      [NEWS_KEY, NEWS_REFRESH].forEach(k => localStorage.removeItem(k));
+      toast(t("news_turned_off")); renderNewsOptin();
+    };
+    // tokens can change: re-save weekly or when the language changes
+    if (on && (Date.now() - store.get(NEWS_REFRESH, 0) > 7 * 86400e3)) setTimeout(() => saveNewsToken().catch(() => {}), 9000);
+  }
+
   function renderSosOptin() {
     const el = $("#sosOptin");
     const push = sosPushReady();
@@ -1866,8 +1939,10 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     else action = `<button class="btn sos-enable" id="sosEnable" type="button">${t("sos_enable")}</button>`;
     el.innerHTML = `<div class="sos-card${on ? " on" : ""}"><span class="sos-ic" aria-hidden="true">🚨</span><div class="sos-card-body">
       <b>${t("sos_optin_title")}</b>${on ? "" : `<small>${t(push ? "sos_optin_sub" : "sos_optin_sub_wa")}</small>`}${action}${join}</div></div>
+      <div class="sos-card news-card" id="newsOptin" hidden></div>
       <div class="rep-card"><small>${t("rep_sub")}</small><button class="btn rep-btn" type="button" data-report>${t("rep_btn")}</button></div>`;
     el.hidden = false;
+    renderNewsOptin();
     if ($("#sosEnable")) $("#sosEnable").onclick = enableSos;
     if ($("#sosOff")) $("#sosOff").onclick = disableSos;
     if ($("#sosIosInstall")) $("#sosIosInstall").onclick = installHelp;

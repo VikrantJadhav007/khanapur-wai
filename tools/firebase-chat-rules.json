@@ -4,32 +4,77 @@
     ".write": false,
     "chat": {
       ".read": true,
-      ".indexOn": ["ts"],
+      ".indexOn": [
+        "ts"
+      ],
       "$id": {
         ".write": "(!data.exists() && newData.exists()) || (data.exists() && !newData.exists() && data.child('ts').val() < now - 86400000)",
         ".validate": "newData.hasChildren(['name', 'text', 'ts'])",
-        "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 30" },
-        "text": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 500" },
-        "ts": { ".validate": "newData.val() === now" },
-        "$other": { ".validate": false }
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 30"
+        },
+        "text": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 500"
+        },
+        "ts": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
       }
     },
     "polls": {
       ".read": true,
       "$poll": {
-        "$option": { ".write": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1" }
+        "$option": {
+          ".write": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+        }
       }
     },
-    "sos": { ".read": true },
-    "sosTest": { ".read": true },
+    "sos": {
+      ".read": true
+    },
+    "sosTest": {
+      ".read": true
+    },
     "sosTokens": {
       "$id": {
         ".write": "$id.matches(/^[a-f0-9]{32}$/)",
         ".validate": "newData.hasChildren(['t', 'ts'])",
-        "t": { ".validate": "newData.isString() && newData.val().length >= 20 && newData.val().length <= 500" },
-        "ts": { ".validate": "newData.val() === now" },
-        "lang": { ".validate": "newData.val() === 'mr' || newData.val() === 'en'" },
-        "$other": { ".validate": false }
+        "t": {
+          ".validate": "newData.isString() && newData.val().length >= 20 && newData.val().length <= 500"
+        },
+        "ts": {
+          ".validate": "newData.val() === now"
+        },
+        "lang": {
+          ".validate": "newData.val() === 'mr' || newData.val() === 'en'"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "notify": {
+      ".read": true
+    },
+    "newsTokens": {
+      "$id": {
+        ".write": "$id.matches(/^[a-f0-9]{32}$/)",
+        ".validate": "newData.hasChildren(['t', 'ts'])",
+        "t": {
+          ".validate": "newData.isString() && newData.val().length >= 20 && newData.val().length <= 500"
+        },
+        "ts": {
+          ".validate": "newData.val() === now"
+        },
+        "lang": {
+          ".validate": "newData.val() === 'mr' || newData.val() === 'en'"
+        },
+        "$other": {
+          ".validate": false
+        }
       }
     }
   }
