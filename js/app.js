@@ -302,6 +302,25 @@
     </article>`);
     $("#haShare").onclick = () => waShare(`📜 *${L(a.title)}*${L(a.author) ? `\n✍️ ${L(a.author)}` : ""}\n\n${L(a.summary)}\n\n📖 ${siteUrl()}#history`);
   }
+  /* e-papers, Satara tourism, matrimony bureaus */
+  const httpsUrl = (u) => /^https:\/\/[^\s"'<>]+$/i.test((u || "").trim()) ? u.trim() : "";
+  const mapUrl = (m) => httpsUrl(m) || (m ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m)}` : "");
+  const linkRows = (list, btn, cls) => list.filter(x => httpsUrl(x.link)).map(x => `
+      <li><a href="${esc(httpsUrl(x.link))}" target="_blank" rel="noopener"><span class="wa-ch-ic">${esc(x.icon || "🔗")}</span>
+        <span class="wa-ch-txt"><b>${esc(L(x.name))}</b>${L(x.desc) ? `<small>${esc(L(x.desc))}</small>` : ""}</span>
+        <span class="wa-ch-btn ${cls}">${btn}</span></a></li>`).join("");
+  function renderMore() {
+    $("#epaperBox").hidden = !EPAPERS.length;
+    $("#epapers").innerHTML = linkRows(EPAPERS, t("epaper_read"), "btn-read");
+    $("#vvBox").hidden = !MATRIMONY.length;
+    $("#vvList").innerHTML = linkRows(MATRIMONY, t("vv_open"), "btn-read");
+    $("#tourism").hidden = !TOURISM.length;
+    $("#tourList").innerHTML = TOURISM.map(p => `<div class="tour-card reveal">
+        <div class="tour-ic">${esc(p.icon || "📍")}</div>
+        <div class="tour-txt"><h4>${esc(L(p.name))}</h4>${L(p.place) ? `<small>${esc(L(p.place))}</small>` : ""}<p>${esc(L(p.info))}</p></div>
+        ${mapUrl(p.map) ? `<a class="tour-map" href="${esc(mapUrl(p.map))}" target="_blank" rel="noopener">🗺️ ${t("tour_map")}</a>` : ""}
+      </div>`).join("");
+  }
   function renderHistory() {
     $("#historyIntro").textContent = L(HISTORY_INTRO);
     $("#historyArticles").innerHTML = HISTORY_ARTICLES.map((a, i) => `
@@ -1305,6 +1324,9 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ...ADS.map(i => ({ i: { title: i.name, desc: i.text }, sec: "ads", lbl: "nav_ads" })),
       ...GUIDES.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " आरोग्य योजना कार्ड आयुष्मान रुग्णालय उपचार", en: (g.intro?.en || "") + " health scheme card ayushman hospital treatment" } }, sec: "contact", lbl: "nav_contact" })),
       ...EVENTS.map(i => ({ i: { title: i.title, desc: i.place }, sec: "events", lbl: "nav_events" })),
+      ...TOURISM.map(p => ({ i: { title: p.name, desc: { mr: `${L(p.place)} — ${p.info?.mr || ""} पर्यटन`, en: `${p.place?.en || ""} — ${p.info?.en || ""} tourism` } }, sec: "tourism", lbl: "nav_tour" })),
+      ...EPAPERS.map(p => ({ i: { title: p.name, desc: { mr: "ई-पेपर वर्तमानपत्र " + (p.desc?.mr || ""), en: "e-paper newspaper " + (p.desc?.en || "") } }, sec: "updates", lbl: "nav_updates" })),
+      ...MATRIMONY.map(p => ({ i: { title: p.name, desc: { mr: "वधू-वर सूचक मंडळ विवाह लग्न " + (p.desc?.mr || ""), en: "matrimony marriage bureau " + (p.desc?.en || "") } }, sec: "contact", lbl: "nav_contact" })),
       { i: { title: { mr: "हरिपाठ — दर गुरुवारी", en: "Haripath — every Thursday" }, desc: LIFE.haripath.desc }, sec: "life", lbl: "nav_life" },
       { i: { title: LIFE.bhajani.name, desc: LIFE.bhajani.desc }, sec: "life", lbl: "nav_life" },
       { i: { title: LIFE.school.name, desc: LIFE.school.desc }, sec: "life", lbl: "nav_life" },
@@ -1351,7 +1373,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     document.title = `${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`;
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu(); renderTech();
-    renderHistory(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
+    renderHistory(); renderMore(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
     renderSosOptin(); renderSosBar();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
@@ -1753,7 +1775,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Admin content (data/content.json) ----------------
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
-  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES,
+  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {

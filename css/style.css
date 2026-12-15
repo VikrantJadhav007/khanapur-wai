@@ -1055,3 +1055,18 @@ body.sos-open { overflow: hidden; }
   .hero-portraits figcaption { font-size: .68rem; padding: .15rem .5rem; line-height: 1.3; }
 }
 @media (prefers-reduced-motion: reduce) { .village-title { animation: none; background-position: 50% 0; } }
+
+/* e-papers / matrimony (reuse the WhatsApp-channel rows) */
+.link-card { margin-top: 1.4rem; }
+.wa-ch-btn.btn-read { background: var(--saffron); }
+.vv-warn { margin-top: .8rem; font-size: .8rem; line-height: 1.45; color: var(--muted); background: var(--bg-alt); border-left: 3px solid var(--saffron); padding: .5rem .7rem; border-radius: 8px; }
+/* Satara tourism */
+.tour-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .9rem; }
+.tour-card { display: flex; align-items: flex-start; gap: .8rem; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: .9rem; box-shadow: var(--shadow); }
+.tour-ic { font-size: 1.8rem; flex: none; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; background: var(--bg-alt); border-radius: 12px; }
+.tour-txt { flex: 1; min-width: 0; }
+.tour-txt h4 { font-size: 1.02rem; line-height: 1.25; }
+.tour-txt small { color: var(--saffron); font-weight: 600; font-size: .78rem; }
+.tour-txt p { margin-top: .25rem; font-size: .88rem; line-height: 1.45; color: var(--muted); }
+.tour-map { flex: none; align-self: center; font-size: .8rem; font-weight: 700; color: #fff; background: #1a73e8; padding: .35rem .65rem; border-radius: 999px; white-space: nowrap; }
+@media (max-width: 720px) { .tour-grid { grid-template-columns: 1fr; } }

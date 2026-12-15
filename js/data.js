@@ -43,6 +43,10 @@ const I18N = {
     live_today: "आज थेट प्रक्षेपण", live_share: "शेअर करा", live_watch: "पहा",
     map_pin: "श्री भैरवनाथ मंदिर, खानापूर", map_open: "नकाशात उघडा", map_dir: "मार्ग", guides_title: "उपयोगी मार्गदर्शन", guide_call: "फोन",
     guide_share: "शेअर करा", guide_tips: "लक्षात ठेवा",
+    epaper_title: "ई-पेपर वाचा", epaper_sub: "आजचे वर्तमानपत्र मोबाइलवर — मोफत", epaper_read: "वाचा",
+    nav_tour: "पर्यटन", tour_title: "सातारा जिल्ह्यातील पर्यटन स्थळे", tour_sub: "थोडक्यात माहिती व नकाशा — कुटुंबासोबत नक्की भेट द्या", tour_map: "नकाशा",
+    vv_title: "वधू-वर सूचक मंडळे", vv_sub: "मराठी वधू-वर शोधासाठी प्रमुख संस्था व संकेतस्थळे", vv_open: "उघडा",
+    vv_warn: "⚠️ नोंदणीपूर्वी संस्थेची खात्री करा. आगाऊ पैसे, OTP किंवा बँक तपशील कोणालाही देऊ नका; स्थळ पाहताना कुटुंबीयांना सोबत ठेवा. या लिंक फक्त माहितीसाठी आहेत — वेबसाइट कोणत्याही संस्थेची शिफारस किंवा हमी देत नाही.",
     wa_ch_title: "उपयोगी WhatsApp चॅनेल", wa_ch_sub: "नोकरी, शेती व शासनाच्या ताज्या सूचना थेट आपल्या WhatsApp वर — एकदा Follow करा.", wa_follow: "Follow करा",
     history_title: "गावाचा इतिहास", history_sub: "आपल्या गावाची गौरवशाली परंपरा", ha_kicker: "इतिहास लेख", ha_read: "पूर्ण लेख वाचा",
     events_title: "आगामी कार्यक्रम", gallery_title: "फोटो गॅलरी",
@@ -182,6 +186,10 @@ const I18N = {
     live_today: "Live today", live_share: "Share", live_watch: "Watch",
     map_pin: "Shri Bhairavnath Mandir, Khanapur", map_open: "Open in Maps", map_dir: "Directions", guides_title: "Useful guides", guide_call: "Call",
     guide_share: "Share", guide_tips: "Keep in mind",
+    epaper_title: "Read the e-paper", epaper_sub: "Today's newspaper on your phone — free", epaper_read: "Read",
+    nav_tour: "Tourism", tour_title: "Places to visit in Satara district", tour_sub: "One-line info and a map — worth a family visit", tour_map: "Map",
+    vv_title: "Matrimony bureaus", vv_sub: "Well-known bureaus and sites for finding a Marathi match", vv_open: "Open",
+    vv_warn: "⚠️ Check a bureau before registering. Never give advance money, OTPs or bank details to anyone, and keep family with you when meeting. These links are for information only — the website does not recommend or guarantee any of them.",
     wa_ch_title: "Useful WhatsApp channels", wa_ch_sub: "Jobs, farming and government updates straight to your WhatsApp — just follow once.", wa_follow: "Follow",
     history_title: "Village History", history_sub: "The proud heritage of our village", ha_kicker: "History article", ha_read: "Read the full article",
     events_title: "Upcoming Events", gallery_title: "Photo Gallery",
@@ -1170,6 +1178,362 @@ const WA_CHANNELS = [
       "en": "Farm news, market rates and farming technology"
     },
     "link": "https://whatsapp.com/channel/0029Va6bBAMI1rckFSh9s61r"
+  }
+];
+
+// E-papers (news section)
+const EPAPERS = [
+  {
+    "icon": "📰",
+    "name": {
+      "mr": "पुढारी",
+      "en": "Pudhari"
+    },
+    "desc": {
+      "mr": "पश्चिम महाराष्ट्रातील आघाडीचे मराठी दैनिक — आजचा अंक",
+      "en": "Leading Marathi daily of western Maharashtra — today's edition"
+    },
+    "link": "https://epaper.pudhari.news/"
+  },
+  {
+    "icon": "🗞️",
+    "name": {
+      "mr": "लोकमत",
+      "en": "Lokmat"
+    },
+    "desc": {
+      "mr": "मराठी दैनिक — जिल्हानिहाय आवृत्त्या",
+      "en": "Marathi daily — district editions"
+    },
+    "link": "https://epaper.lokmat.com/"
+  }
+];
+
+// Satara district tourism: map = Google Maps search text, or a full https Google Maps link
+const TOURISM = [
+  {
+    "icon": "🛕",
+    "name": {
+      "mr": "वाई",
+      "en": "Wai"
+    },
+    "place": {
+      "mr": "ता. वाई",
+      "en": "Wai taluka"
+    },
+    "info": {
+      "mr": "कृष्णा नदीकाठचे 'दक्षिण काशी' — घाट, ढोल्या गणपती व अनेक प्राचीन मंदिरे.",
+      "en": "'Dakshin Kashi' on the Krishna — ghats, Dholya Ganpati and many old temples."
+    },
+    "map": "Dholya Ganpati Temple, Wai, Satara"
+  },
+  {
+    "icon": "🔔",
+    "name": {
+      "mr": "मेणवली",
+      "en": "Menavali"
+    },
+    "place": {
+      "mr": "ता. वाई",
+      "en": "Wai taluka"
+    },
+    "info": {
+      "mr": "कृष्णा घाट, नाना फडणवीसांचा वाडा व घाटावरील मोठी घंटा; अनेक चित्रपटांचे चित्रीकरण येथे झाले.",
+      "en": "Krishna ghat, Nana Phadnavis's wada and the big bell; many films have been shot here."
+    },
+    "map": "Menavali Ghat, Wai, Satara"
+  },
+  {
+    "icon": "🛕",
+    "name": {
+      "mr": "धोम",
+      "en": "Dhom"
+    },
+    "place": {
+      "mr": "ता. वाई",
+      "en": "Wai taluka"
+    },
+    "info": {
+      "mr": "कृष्णा काठचे प्राचीन श्री नृसिंह मंदिर व धोम धरणाचा जलाशय.",
+      "en": "Old Shri Narasimha temple on the Krishna and the Dhom dam lake."
+    },
+    "map": "Narsinh Mandir, Dhom, Wai, Satara"
+  },
+  {
+    "icon": "🙏",
+    "name": {
+      "mr": "मांढरदेव",
+      "en": "Mandhardev"
+    },
+    "place": {
+      "mr": "ता. वाई",
+      "en": "Wai taluka"
+    },
+    "info": {
+      "mr": "डोंगरावरील श्री काळूबाई देवीचे प्रसिद्ध मंदिर; मोठी वार्षिक यात्रा.",
+      "en": "Famous hilltop temple of Shri Kalubai Devi; big annual yatra."
+    },
+    "map": "Kalubai Temple, Mandhardev, Wai, Satara"
+  },
+  {
+    "icon": "⛰️",
+    "name": {
+      "mr": "पाचगणी",
+      "en": "Panchgani"
+    },
+    "place": {
+      "mr": "ता. महाबळेश्वर",
+      "en": "Mahabaleshwar taluka"
+    },
+    "info": {
+      "mr": "पाच डोंगरांवरील थंड हवेचे ठिकाण; टेबल लँड पठार.",
+      "en": "Hill station on five hills; the Table Land plateau."
+    },
+    "map": "Table Land, Panchgani, Satara"
+  },
+  {
+    "icon": "🍓",
+    "name": {
+      "mr": "महाबळेश्वर",
+      "en": "Mahabaleshwar"
+    },
+    "place": {
+      "mr": "ता. महाबळेश्वर",
+      "en": "Mahabaleshwar taluka"
+    },
+    "info": {
+      "mr": "सह्याद्रीतील प्रसिद्ध थंड हवेचे ठिकाण; कृष्णा नदीचे उगमस्थान, वेण्णा तलाव व स्ट्रॉबेरी.",
+      "en": "Famous Sahyadri hill station; source of the Krishna, Venna lake and strawberries."
+    },
+    "map": "Mahabaleshwar, Satara"
+  },
+  {
+    "icon": "🏰",
+    "name": {
+      "mr": "प्रतापगड",
+      "en": "Pratapgad"
+    },
+    "place": {
+      "mr": "ता. महाबळेश्वर",
+      "en": "Mahabaleshwar taluka"
+    },
+    "info": {
+      "mr": "शिवकालीन किल्ला; याच्या पायथ्याशी १६५९ मध्ये अफझलखान वध झाला. श्री भवानी मातेचे मंदिर.",
+      "en": "Shivaji Maharaj's fort; Afzal Khan was killed at its foot in 1659. Shri Bhavani temple."
+    },
+    "map": "Pratapgad Fort, Satara"
+  },
+  {
+    "icon": "🚤",
+    "name": {
+      "mr": "तापोळा",
+      "en": "Tapola"
+    },
+    "place": {
+      "mr": "ता. महाबळेश्वर",
+      "en": "Mahabaleshwar taluka"
+    },
+    "info": {
+      "mr": "शिवसागर जलाशयावर नौकाविहार.",
+      "en": "Boating on the Shivsagar lake."
+    },
+    "map": "Tapola, Mahabaleshwar, Satara"
+  },
+  {
+    "icon": "🌸",
+    "name": {
+      "mr": "कास पठार",
+      "en": "Kaas Plateau"
+    },
+    "place": {
+      "mr": "ता. सातारा",
+      "en": "Satara taluka"
+    },
+    "info": {
+      "mr": "रंगीबेरंगी रानफुलांचे पठार (साधारण ऑगस्ट–ऑक्टोबर); जागतिक वारसा स्थळाचा भाग.",
+      "en": "Plateau of wild flowers (about Aug–Oct); part of a World Heritage Site."
+    },
+    "map": "Kaas Plateau, Satara"
+  },
+  {
+    "icon": "💧",
+    "name": {
+      "mr": "ठोसेघर धबधबा",
+      "en": "Thoseghar Waterfall"
+    },
+    "place": {
+      "mr": "ता. सातारा",
+      "en": "Satara taluka"
+    },
+    "info": {
+      "mr": "साताऱ्याजवळचा उंच धबधबा; पावसाळ्यात पाहण्याजोगा.",
+      "en": "Tall waterfall near Satara; best in the monsoon."
+    },
+    "map": "Thoseghar Waterfall, Satara"
+  },
+  {
+    "icon": "🚩",
+    "name": {
+      "mr": "सज्जनगड",
+      "en": "Sajjangad"
+    },
+    "place": {
+      "mr": "ता. सातारा",
+      "en": "Satara taluka"
+    },
+    "info": {
+      "mr": "समर्थ रामदास स्वामींची समाधी असलेला किल्ला.",
+      "en": "Fort with the samadhi of Samarth Ramdas Swami."
+    },
+    "map": "Sajjangad, Satara"
+  },
+  {
+    "icon": "🏰",
+    "name": {
+      "mr": "अजिंक्यतारा",
+      "en": "Ajinkyatara"
+    },
+    "place": {
+      "mr": "सातारा शहर",
+      "en": "Satara city"
+    },
+    "info": {
+      "mr": "सातारा शहरावरील ऐतिहासिक किल्ला.",
+      "en": "Historic fort above Satara city."
+    },
+    "map": "Ajinkyatara Fort, Satara"
+  },
+  {
+    "icon": "🌊",
+    "name": {
+      "mr": "कोयना धरण",
+      "en": "Koyna Dam"
+    },
+    "place": {
+      "mr": "ता. पाटण",
+      "en": "Patan taluka"
+    },
+    "info": {
+      "mr": "शिवसागर जलाशय असलेले महाराष्ट्रातील मोठे धरण.",
+      "en": "One of Maharashtra's big dams, with the Shivsagar lake."
+    },
+    "map": "Koyna Dam, Satara"
+  },
+  {
+    "icon": "🛕",
+    "name": {
+      "mr": "चाफळ",
+      "en": "Chaphal"
+    },
+    "place": {
+      "mr": "ता. पाटण",
+      "en": "Patan taluka"
+    },
+    "info": {
+      "mr": "समर्थ रामदास स्वामींनी स्थापन केलेले श्रीराम मंदिर.",
+      "en": "Shri Ram temple founded by Samarth Ramdas Swami."
+    },
+    "map": "Shri Ram Mandir, Chaphal, Satara"
+  },
+  {
+    "icon": "🌅",
+    "name": {
+      "mr": "प्रीतिसंगम, कराड",
+      "en": "Pritisangam, Karad"
+    },
+    "place": {
+      "mr": "ता. कराड",
+      "en": "Karad taluka"
+    },
+    "info": {
+      "mr": "कृष्णा–कोयना नद्यांचा संगम; यशवंतराव चव्हाण यांची समाधी.",
+      "en": "Meeting of the Krishna and Koyna; Yashwantrao Chavan's samadhi."
+    },
+    "map": "Pritisangam, Karad"
+  },
+  {
+    "icon": "🛕",
+    "name": {
+      "mr": "पाल (खंडोबा)",
+      "en": "Pal (Khandoba)"
+    },
+    "place": {
+      "mr": "ता. कराड",
+      "en": "Karad taluka"
+    },
+    "info": {
+      "mr": "श्री खंडोबाचे प्रसिद्ध देवस्थान.",
+      "en": "Famous temple of Shri Khandoba."
+    },
+    "map": "Khandoba Temple, Pal, Karad, Satara"
+  },
+  {
+    "icon": "🛕",
+    "name": {
+      "mr": "शिखर शिंगणापूर",
+      "en": "Shikhar Shingnapur"
+    },
+    "place": {
+      "mr": "ता. माण",
+      "en": "Man taluka"
+    },
+    "info": {
+      "mr": "डोंगरावरील श्री शंभू महादेवाचे प्राचीन मंदिर.",
+      "en": "Ancient hilltop temple of Shri Shambhu Mahadev."
+    },
+    "map": "Shikhar Shingnapur Temple, Satara"
+  }
+];
+
+// Matrimony bureaus / sites (contact section)
+const MATRIMONY = [
+  {
+    "icon": "💍",
+    "name": {
+      "mr": "अनुरूप विवाह संस्था",
+      "en": "Anuroop Wiwaha Sanstha"
+    },
+    "desc": {
+      "mr": "पुणेस्थित वधू-वर सूचक संस्था",
+      "en": "Pune-based marriage bureau"
+    },
+    "link": "https://anuroopwiwaha.com/"
+  },
+  {
+    "icon": "💑",
+    "name": {
+      "mr": "MarathiMatrimony",
+      "en": "MarathiMatrimony"
+    },
+    "desc": {
+      "mr": "मराठी समाजासाठी ऑनलाइन विवाह संकेतस्थळ (BharatMatrimony समूह)",
+      "en": "Online matrimony for Marathi families (BharatMatrimony group)"
+    },
+    "link": "https://www.marathimatrimony.com/"
+  },
+  {
+    "icon": "💞",
+    "name": {
+      "mr": "Marathi Shaadi",
+      "en": "Marathi Shaadi"
+    },
+    "desc": {
+      "mr": "Shaadi.com चे मराठी विवाह संकेतस्थळ",
+      "en": "Shaadi.com's Marathi matrimony site"
+    },
+    "link": "https://www.marathishaadi.com/"
+  },
+  {
+    "icon": "💌",
+    "name": {
+      "mr": "Jeevansathi",
+      "en": "Jeevansathi"
+    },
+    "desc": {
+      "mr": "देशभरातील ऑनलाइन विवाह संकेतस्थळ — मराठी स्थळेही",
+      "en": "Nationwide online matrimony — Marathi profiles too"
+    },
+    "link": "https://www.jeevansathi.com/"
   }
 ];
 

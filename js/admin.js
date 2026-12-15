@@ -16,7 +16,7 @@
   const DEMO = new URLSearchParams(location.search).has("demo");
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
-  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES,
+  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
@@ -93,7 +93,9 @@
         add: () => ({ id: uid("tr"), name: bi(), date: today(), rites: [] }),
         f: [F.bi("name", "नाव", { req: true }), F.date("date", "निधन दिनांक", { req: true }), F.img("photo"), F.biText("text", "छोटी नोंद (ऐच्छिक)"),
           F.bi("family", "शोकाकुल परिवार (ऐच्छिक)"), F.num("days", "किती दिवस दाखवायचे", { h: "रिकामे = ३० दिवस" }),
-          F.list("rites", "विधी (दशक्रिया, तेरावा इ.)", [F.bi("label", "विधी", { req: true }), F.date("date", "दिनांक", { req: true }), F.time("time", "वेळ"), F.bi("place", "ठिकाण")])] }
+          F.list("rites", "विधी (दशक्रिया, तेरावा इ.)", [F.bi("label", "विधी", { req: true }), F.date("date", "दिनांक", { req: true }), F.time("time", "वेळ"), F.bi("place", "ठिकाण")])] },
+      { key: "EPAPERS", title: "🗞️ ई-पेपर लिंक", sum: (x) => `${x.icon || "📰"} ${txt(x.name)}`, add: () => ({ icon: "📰", name: bi(), desc: bi(), link: "" }),
+        f: [F.bi("name", "वर्तमानपत्राचे नाव", { req: true }), F.emoji("icon"), F.bi("desc", "थोडक्यात माहिती"), F.url("link", "ई-पेपर लिंक (https://...)", { req: true })] }
     ] },
     { id: "notices", icon: "⚡", name: "वीज-पाणी", help: "वीज बंद / पाणी बंद अशा तातडीच्या सूचना (मुखपृष्ठावर दिसतात) आणि रोजचे पाणीपुरवठा वेळापत्रक.", sections: [
       { key: "NOTICES", path: ["alerts"], title: "तातडीच्या सूचना (वीज / पाणी)", addTop: true, help: "आदल्या दिवसापासून शेवटच्या दिनांकापर्यंत मुखपृष्ठावर दिसते.",
@@ -156,6 +158,9 @@
           F.biText("note", "टीप / लेखकाची सूचना (ऐच्छिक, लेखाच्या शेवटी लहान अक्षरात)")] },
       { key: "HISTORY", title: "इतिहासातील घटना", sum: (x) => `${x.year || ""} • ${txt(x.title)}`, add: () => ({ year: "", title: bi(), desc: bi() }),
         f: [F.text("year", "वर्ष / काळ", { req: true }), F.bi("title", "शीर्षक", { req: true }), F.biText("desc", "माहिती")] },
+      { key: "TOURISM", title: "🏞️ सातारा जिल्ह्यातील पर्यटन स्थळे", sum: (x) => `${x.icon || "📍"} ${txt(x.name)}`, add: () => ({ icon: "📍", name: bi(), place: bi(), info: bi(), map: "" }),
+        f: [F.bi("name", "ठिकाणाचे नाव", { req: true }), F.emoji("icon"), F.bi("place", "तालुका (उदा. ता. वाई)"), F.bi("info", "एका ओळीत माहिती", { req: true }),
+          F.text("map", "नकाशा: ठिकाणाचे नाव इंग्रजीत (उदा. Pratapgad Fort, Satara) किंवा Google Maps लिंक")] },
       { key: "FACTS", title: "तुम्हाला माहीत आहे का?", type: "biList" },
       { key: "STATS", title: "गावाची आकडेवारी", f: [F.num("population", "लोकसंख्या"), F.num("households", "घरे / कुटुंबे"), F.num("literacy", "साक्षरता (%)"), F.num("farmland", "शेती क्षेत्र (हेक्टर)")] }
     ] },
@@ -248,6 +253,9 @@
       { key: "WA_CHANNELS", title: "📢 उपयोगी WhatsApp चॅनेल", sum: (x) => `${x.icon || "📢"} ${txt(x.name)}`, add: () => ({ icon: "📢", name: bi(), desc: bi(), link: "" }),
         f: [F.bi("name", "चॅनेलचे नाव", { req: true }), F.emoji("icon"), F.bi("desc", "थोडक्यात माहिती"),
           F.text("link", "चॅनेल लिंक (https://whatsapp.com/channel/...)", { req: true })] },
+      { key: "MATRIMONY", title: "💍 वधू-वर सूचक मंडळे", help: "फक्त खात्रीशीर संस्था जोडा. वेबसाइटवर खाली सावधगिरीची सूचना आपोआप दिसते.",
+        sum: (x) => `${x.icon || "💍"} ${txt(x.name)}`, add: () => ({ icon: "💍", name: bi(), desc: bi(), link: "" }),
+        f: [F.bi("name", "मंडळ / संस्थेचे नाव", { req: true }), F.emoji("icon"), F.bi("desc", "थोडक्यात माहिती (ठिकाण इ.)"), F.url("link", "वेबसाइट लिंक (https://...)", { req: true })] },
       { key: "LINKS", title: "उपयोगी लिंक", sum: (x) => txt(x.name), add: () => ({ name: bi(), link: "" }),
         f: [F.bi("name", "नाव", { req: true }), F.url("link", undefined, { req: true })] }
     ] },
