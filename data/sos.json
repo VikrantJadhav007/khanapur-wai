@@ -1,6 +1,6 @@
 {
  "id": "sos-mxoxcuka",
- "active": true,
+ "active": false,
  "type": "fire",
  "label": {
   "icon": "🔥",
@@ -10,7 +10,9 @@
  "text": "test fire alert",
  "place": "near Khanapur temple",
  "phone": "919970541908",
- "ts": 1797352642234,
+ "ts": 1797352750981,
  "until": 1797374242234,
- "by": "VikrantJadhav007"
+ "by": "VikrantJadhav007",
+ "startTs": 1797352642234,
+ "note": "सर्व सुरक्षित आहेत. सहकार्याबद्दल धन्यवाद 🙏"
 }
