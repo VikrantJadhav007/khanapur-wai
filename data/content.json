@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-15T06:44:00.402Z",
+  "updated": "2026-12-15T07:13:57.171Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -1549,6 +1549,19 @@
     "mr": "गाव चौक",
     "en": "Village Square"
    }
+  },
+  {
+   "date": "2026-12-15",
+   "title": {
+    "mr": "test Youtube live",
+    "en": ""
+   },
+   "place": {
+    "mr": "Khanapur",
+    "en": ""
+   },
+   "time": "13:00",
+   "live": "https://m.youtube.com/shorts/Vf5iXC1M_-4?ra=m"
   }
  ],
  "POLL": {
