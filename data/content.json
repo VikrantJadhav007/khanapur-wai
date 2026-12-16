@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-16T15:23:14.083Z",
+  "updated": "2026-12-16T15:43:51.381Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -2197,6 +2197,13 @@
     "en": "Charitable Hospital Helpdesk (for needy patients)"
    },
    "link": "https://charitymedicalhelpdesk.maharashtra.gov.in/Home/Index"
+  },
+  {
+   "name": {
+    "mr": "दिव्यांग कल्याण विभाग — योजना, UDID कार्ड व दिव्यांग प्रमाणपत्र",
+    "en": "Dept. for Persons with Disabilities — schemes, UDID card & disability certificate"
+   },
+   "link": "https://depwd.maharashtra.gov.in/"
   },
   {
    "name": {
