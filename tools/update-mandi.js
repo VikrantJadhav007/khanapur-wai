@@ -94,6 +94,14 @@ async function main() {
     }
   }
 
+  // A market that failed this time keeps its last saved rates (instead of vanishing from the site).
+  let prev = null; try { prev = JSON.parse(fs.readFileSync(OUT, "utf8")); } catch {}
+  if (markets.length) MARKETS.forEach((m, i) => {
+    if (markets.some(x => x.code === m.code)) return;
+    const old = (prev && prev.markets || []).find(x => x.code === m.code);
+    if (old) { markets.splice(Math.min(i, markets.length), 0, old); console.log(`${m.name.en}: keeping the last saved rates (${old.date})`); }
+  });
+
   if (!markets.length) {
     console.error("No rates fetched, so data/mandi.json is left unchanged.");
     process.exitCode = 1;

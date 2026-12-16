@@ -1,28 +1,47 @@
 # Refreshes data/mandi.json (Wai & Satara APMC rates from MSAMB) so the site shows the same day's rates.
-# Markets upload the day's rates in the afternoon/evening, and GitHub often starts scheduled jobs late or skips them, so this asks every 30 minutes through the day.
+# GitHub skips most scheduled runs on this repo (often only one a day starts), so a run that does start
+# keeps checking MSAMB every 30 minutes itself, and before its time limit starts the next run.
+# This chain covers 7 AM – 11:30 PM IST; the schedule below only (re)starts it each morning/day.
 # A commit is made only when the rates actually change.
 name: Update market rates
 on:
   schedule:
-    - cron: "7,37 2-18 * * *"     # every 30 min, 7:37 AM – 12:07 AM IST (GitHub skips many scheduled runs, so ask often)
+    - cron: "7,37 1-17 * * *"     # 7:07 AM – 11:37 PM IST; any one of these that GitHub runs starts the chain
   workflow_dispatch: {}          # also allows a manual "Run workflow" button
 permissions:
   contents: write
-concurrency: { group: site-data-bots, cancel-in-progress: false }
+  actions: write                 # lets a run start the next one (gh workflow run)
+# Own group: the long run must not hold up the tech-news bot. At most one run waits; extra ones are dropped.
+concurrency: { group: mandi-bot, cancel-in-progress: false }
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: node tools/update-mandi.js
-      - name: Commit if changed
+      - name: Fetch rates every 30 minutes (for up to 5½ hours)
         run: |
           git config user.name "mandi-bot"
           git config user.email "mandi-bot@users.noreply.github.com"
-          git add data/mandi.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Update market rates"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done
-          exit 1
+          stop_at=$(( $(date +%s) + 330 * 60 ))
+          while :; do
+            git pull -q --rebase origin main || true
+            node tools/update-mandi.js || echo "MSAMB did not answer this time; trying again in 30 minutes"
+            git add data/mandi.json
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Update market rates"
+              for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 5; done
+            fi
+            hm=$(TZ=Asia/Kolkata date +%H%M)
+            if [ $((10#$hm)) -ge 2330 ] || [ $((10#$hm)) -lt 700 ]; then echo "Night (IST $hm): stopping until tomorrow's schedule."; exit 0; fi
+            if [ $(( $(date +%s) + 1800 )) -gt $stop_at ]; then echo "next=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep 1800
+          done
+        id: loop
+      - name: Start the next run (keeps the chain going through the day)
+        if: steps.loop.outputs.next == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run mandi.yml --ref main -R "$GITHUB_REPOSITORY"
