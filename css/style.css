@@ -1288,3 +1288,8 @@ label.chk input { width: auto; margin-top: .2rem; }
 .sf-saml { display: none; }
 .sf-btn.sf-sam .sf-shivl { display: none; }
 .sf-btn.sf-sam .sf-saml { display: inline; }
+
+.sf-yatral { display: none; }
+.sf-btn.sf-yatra { background: linear-gradient(135deg, #DB2777, #9D174D); }
+.sf-btn.sf-yatra .sf-shivl { display: none; }
+.sf-btn.sf-yatra .sf-yatral { display: inline; }

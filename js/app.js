@@ -1310,11 +1310,14 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
      Season = days around the date when the hero button and the frame default switch to that festival. */
   const SF_FEST = {
     shiv: { key: "sf_shiv", img: "images/shivaji-maharaj.jpg", side: "left", m: 1, from: 5, to: 28 },      // 19 February
-    sam: { key: "sf_sam", img: "images/sambhaji-maharaj.jpg", side: "right", m: 4, from: 1, to: 20 }       // 14 May
+    sam: { key: "sf_sam", img: "images/sambhaji-maharaj.jpg", side: "right", m: 4, from: 1, to: 20 },      // 14 May
+    // village yatra: gulal-pink theme; its date comes from Admin → पंचांग (type "गावातील यात्रा"), season = 10 days before to 2 days after
+    yatra: { key: "sf_yatra", img: "images/village-god.jpg", side: "left", gulal: true, top: ["rgba(157,23,77,.97)", "rgba(219,39,119,.78)", "rgba(219,39,119,0)"], rib: ["#9D174D", "#DB2777"], flag: "#F472B6" }
   };
+  const sfYatra = () => PANCHANG.filter(p => p.type === "village" && /^\d{4}-\d{2}-\d{2}$/.test(p.date || "") && daysUntil(p.date) >= -2).sort((a, b) => a.date.localeCompare(b.date))[0] || null;
   const sfImgs = {};
   const sfFestImg = (k) => { if (!sfImgs[k]) { sfImgs[k] = new Image(); sfImgs[k].src = SF_FEST[k].img; } return sfImgs[k]; };
-  const sfSeason = () => { const d = new Date(); return Object.keys(SF_FEST).find(k => { const f = SF_FEST[k]; return d.getMonth() === f.m && d.getDate() >= f.from && d.getDate() <= f.to; }) || ""; };
+  const sfSeason = () => { const d = new Date(); return Object.keys(SF_FEST).find(k => { const f = SF_FEST[k]; if (k === "yatra") { const y = sfYatra(); return !!y && daysUntil(y.date) <= 10; } return d.getMonth() === f.m && d.getDate() >= f.from && d.getDate() <= f.to; }) || ""; };
   const SF = { img: null, style: sfSeason() || "gold", size: "post", zoom: 1, ox: 0, oy: 0, name: "" };
   const SF_SIZES = { post: [1080, 1350], status: [1080, 1920] };
   const HEART = new Path2D("M16 28.5 13.7 26.4C5.6 19 .3 14.2.3 8.3.3 3.5 4 0 8.7 0c2.7 0 5.3 1.2 7.3 3.2C18 1.2 20.6 0 23.3 0 28 0 31.7 3.5 31.7 8.3c0 5.9-5.3 10.7-13.4 18.1z");
@@ -1383,6 +1386,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     c.fillStyle = "rgba(255,255,255,.8)"; c.font = `600 30px Mukta, sans-serif`; c.fillText("🌐 " + (/^(localhost|127\.)/.test(location.hostname) ? "apalekhanapur.in" : location.hostname.replace(/^www\./, "")), W / 2, yUrl);
     c.shadowBlur = 0;
   }
+  const sfYatraDate = () => { const y = sfYatra(); return y && daysUntil(y.date) <= 45 ? new Date(y.date + "T00:00:00").toLocaleDateString(locale(), { day: "numeric", month: "long", year: "numeric" }) : `${L(CONFIG.villageName)} • ${t("taluka")} ${L(CONFIG.taluka)}`; };
   /* 🚩 Jayanti frames (Shivaji / Sambhaji Maharaj): bhagwa top band, Maharaj's portrait in a golden medallion, greeting ribbon */
   function sfDrawFest(c, W, H, flower, fk) {
     const F = SF_FEST[fk], K = (x) => t(F.key + "_" + x), right = F.side === "right", d = right ? -1 : 1;
@@ -1390,8 +1394,15 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     const gold = c.createLinearGradient(0, 0, W, H); gold.addColorStop(0, "#FDE68A"); gold.addColorStop(0.5, "#D97706"); gold.addColorStop(1, "#FCD34D");
     // bhagwa glow at the top
     const top = st ? 470 : 400, g = c.createLinearGradient(0, 0, 0, top);
-    g.addColorStop(0, "rgba(194,65,12,.97)"); g.addColorStop(0.55, "rgba(234,88,12,.8)"); g.addColorStop(1, "rgba(234,88,12,0)");
+    const tc = F.top || ["rgba(194,65,12,.97)", "rgba(234,88,12,.8)", "rgba(234,88,12,0)"];
+    g.addColorStop(0, tc[0]); g.addColorStop(0.55, tc[1]); g.addColorStop(1, tc[2]);
     c.fillStyle = g; c.fillRect(0, 0, W, top);
+    if (F.gulal) {   // gulal and bhandara dust in the air
+      let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+      for (let i = 0; i < 160; i++) { c.globalAlpha = 0.25 + rnd() * 0.55; c.fillStyle = ["#F472B6", "#EC4899", "#FDE047", "#FBCFE8", "#FACC15"][i % 5];
+        c.beginPath(); c.arc(rnd() * W, rnd() * top * 1.1, 2 + rnd() * 7, 0, Math.PI * 2); c.fill(); }
+      c.globalAlpha = 1;
+    }
     // frame
     c.strokeStyle = gold; c.lineWidth = 22; c.strokeRect(11, 11, W - 22, H - 22);
     c.strokeStyle = "rgba(255,240,200,.85)"; c.lineWidth = 3; c.strokeRect(34, 34, W - 68, H - 68);
@@ -1406,7 +1417,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     for (let i = 0; i < 12; i++) { const a = -Math.PI * 0.95 + i * Math.PI * 0.9 / 11; flower(i % 2, mx + Math.cos(a) * (mr + 18), my + Math.sin(a) * (mr + 18), 17, i); }
     // bhagwa flag (other top corner)
     const fx = right ? 120 : W - 120, fy = 70; c.fillStyle = "#5B2408"; c.fillRect(fx - 5, fy, 10, 250);
-    c.fillStyle = "#F97316"; c.beginPath(); c.moveTo(fx, fy + 4); c.lineTo(fx - d * 175, fy + 52); c.lineTo(fx - d * 70, fy + 80); c.lineTo(fx - d * 175, fy + 125); c.lineTo(fx, fy + 140); c.closePath(); c.fill();
+    c.fillStyle = F.flag || "#F97316"; c.beginPath(); c.moveTo(fx, fy + 4); c.lineTo(fx - d * 175, fy + 52); c.lineTo(fx - d * 70, fy + 80); c.lineTo(fx - d * 175, fy + 125); c.lineTo(fx, fy + 140); c.closePath(); c.fill();
     c.fillStyle = "#FDE68A"; c.beginPath(); c.arc(fx, fy - 4, 10, 0, Math.PI * 2); c.fill();
     // title
     c.textAlign = "center"; c.textBaseline = "alphabetic"; c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = 10;
@@ -1414,12 +1425,12 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     c.fillStyle = "#FFF7D6"; fit(K("jai"), 40, 700, "Mukta, sans-serif", trr - tl + 40); c.fillText(K("jai"), tx, my - 62);
     const tg = c.createLinearGradient(0, my - 40, 0, my + 70); tg.addColorStop(0, "#FFFBEB"); tg.addColorStop(1, "#FBBF24");
     c.fillStyle = tg; fit(K("title"), 118, 700, "Eczar, Mukta, serif", trr - tl); c.fillText(K("title"), tx, my + 52);
-    c.fillStyle = "#FFE8A3"; c.font = `600 36px Mukta, sans-serif`; c.fillText(K("date"), tx, my + 108);
+    c.fillStyle = "#FFE8A3"; c.font = `600 36px Mukta, sans-serif`; c.fillText(fk === "yatra" ? sfYatraDate() : K("date"), tx, my + 108);
     c.shadowBlur = 0;
     // greeting ribbon at the bottom
     const yUrl = H - 58, ySub = yUrl - (st ? 70 : 60), yName = ySub - 64, msg = K("wish");
     const fs0 = fit(msg, 70, 800, "Mukta, sans-serif", W - 260), mw = c.measureText(msg).width + 110, rh = fs0 * 1.65, ry = (SF.name ? yName : ySub) - 62 - rh / 2;
-    const rx = (W - mw) / 2, rg = c.createLinearGradient(rx, 0, rx + mw, 0); rg.addColorStop(0, "#C2410C"); rg.addColorStop(0.5, "#F97316"); rg.addColorStop(1, "#C2410C");
+    const rx = (W - mw) / 2, rg = c.createLinearGradient(rx, 0, rx + mw, 0); const rc = F.rib || ["#C2410C", "#F97316"]; rg.addColorStop(0, rc[0]); rg.addColorStop(0.5, rc[1]); rg.addColorStop(1, rc[0]);
     c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 22; c.fillStyle = rg;
     c.beginPath(); c.moveTo(rx - 40, ry - rh / 2); c.lineTo(rx + mw + 40, ry - rh / 2); c.lineTo(rx + mw + 10, ry); c.lineTo(rx + mw + 40, ry + rh / 2); c.lineTo(rx - 40, ry + rh / 2); c.lineTo(rx - 10, ry); c.closePath(); c.fill();
     c.shadowBlur = 0; c.strokeStyle = "#FDE68A"; c.lineWidth = 4; c.stroke();
@@ -1440,7 +1451,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
         <label class="btn btn-primary sf-pick">📷 ${t("sf_pick")}<input type="file" id="sfFile" accept="image/*" hidden></label>
         <label class="sf-zoom">🔍 <input type="range" id="sfZoom" min="1" max="3" step="0.01" value="${SF.zoom}"></label>
       </div>
-      <div class="sf-opts" id="sfStyle">${[["shiv", "🚩 " + t("sf_shiv")], ["sam", "🚩 " + t("sf_sam")], ["gold", "🌼 " + t("sf_gold")], ["saffron", "🚩 " + t("sf_saffron")], ["simple", "✨ " + t("sf_simple")]].map(([k, l]) => `<button type="button" data-k="${k}" class="${SF.style === k ? "on" : ""}">${l}</button>`).join("")}</div>
+      <div class="sf-opts" id="sfStyle">${[["shiv", "🚩 " + t("sf_shiv")], ["sam", "🚩 " + t("sf_sam")], ["yatra", "🛕 " + t("sf_yatra")], ["gold", "🌼 " + t("sf_gold")], ["saffron", "🚩 " + t("sf_saffron")], ["simple", "✨ " + t("sf_simple")]].map(([k, l]) => `<button type="button" data-k="${k}" class="${SF.style === k ? "on" : ""}">${l}</button>`).join("")}</div>
       <div class="sf-opts" id="sfSize">${[["post", "🖼️ " + t("sf_post")], ["status", "📱 " + t("sf_status")]].map(([k, l]) => `<button type="button" data-k="${k}" class="${SF.size === k ? "on" : ""}">${l}</button>`).join("")}</div>
       <input id="sfName" maxlength="30" placeholder="${esc(t("sf_name"))}" value="${esc(SF.name)}">
       <div class="sf-row">
