@@ -1168,3 +1168,11 @@ label.chk input { width: auto; margin-top: .2rem; }
 .dv-pan { margin-top: .5rem; font-size: .95rem; }
 .dv-more { margin: .45rem 0 0; font-size: .88rem; color: var(--muted, #6b7280); }
 .dv-share { margin-top: .5rem; }
+
+/* 📨 Complaint / suggestion forms */
+.fb-cat, .fb-two input { width: 100%; padding: .6rem .7rem; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; font: inherit; background: var(--card, #fff); color: inherit; margin: .3rem 0; }
+.fb-two { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .4rem; }
+@media (max-width: 420px) { .fb-two { grid-template-columns: 1fr; gap: 0; } }
+.fb-done { margin: .6rem 0 .2rem; padding: .55rem .75rem; border-radius: 10px; background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; font-size: .95rem; }
+[data-theme="dark"] .fb-done { background: var(--card); color: inherit; }
+.fb-note { display: block; margin-top: .45rem; font-size: .8rem; }

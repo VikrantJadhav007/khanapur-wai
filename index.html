@@ -412,8 +412,12 @@
     <div class="card idea-card">
       <h3>💡 <span data-i18n="idea_title"></span></h3>
       <p class="muted" data-i18n="idea_sub"></p>
-      <textarea id="ideaText" rows="3" maxlength="800" data-i18n-ph="idea_ph"></textarea>
-      <button class="btn btn-wa" id="ideaSend" type="button">🟢 <span data-i18n="send_whatsapp"></span></button>
+      <select id="ideaCat" class="fb-cat" aria-label="विषय"></select>
+      <textarea id="ideaText" rows="3" maxlength="800"></textarea>
+      <div class="fb-two"><input id="ideaName" maxlength="60" autocomplete="name"><input id="ideaMobile" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel"></div>
+      <button class="btn btn-primary" id="ideaSend" type="button">📨 <span data-i18n="fb_send"></span></button>
+      <p class="fb-done" id="ideaDone" hidden></p>
+      <small class="muted fb-note" data-i18n="fb_note"></small>
     </div>
   </div>
 </section>
@@ -496,8 +500,12 @@
       </div>
       <div class="card">
         <h3>✉️ <span data-i18n="complaint"></span></h3>
-        <textarea id="complaintText" rows="4"></textarea>
-        <button class="btn btn-wa full" id="complaintSend">🟢 <span data-i18n="send_whatsapp"></span></button>
+        <select id="complaintCat" class="fb-cat" aria-label="विषय"></select>
+        <textarea id="complaintText" rows="4" maxlength="800"></textarea>
+        <div class="fb-two"><input id="complaintName" maxlength="60" autocomplete="name"><input id="complaintMobile" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel"></div>
+        <button class="btn btn-primary full" id="complaintSend" type="button">📨 <span data-i18n="fb_send"></span></button>
+        <p class="fb-done" id="complaintDone" hidden></p>
+        <small class="muted fb-note" data-i18n="fb_note"></small>
       </div>
     </div>
     <div class="map card">

@@ -1582,6 +1582,207 @@
     { id: "audit", icon: "📜", name: "बदल इतिहास", super: true, panel: auditPanel,
       help: "फक्त Super Admin साठी: प्रत्येक Admin ने वेबसाइटवर कोणते बदल केले, कधी केले याचा संपूर्ण इतिहास." });
 
+  /* ---------------- 📊 Monthly report: complaints & suggestions + village survey results ----------------
+     Villagers' entries are encrypted on their phone with the public key in data/report-key.json and saved
+     in Firebase (feedback/<YYYY-MM>). The private key is in the same file, sealed with the report password
+     (PBKDF2 → AES-GCM), so only someone who knows that password can read them. The Gram Panchayat contact is
+     sealed the same way. Status of each entry (new / in progress / done) is kept in data/feedback-status.json. */
+  const REPORT_KEY_FILE = "data/report-key.json", FB_STATUS_FILE = "data/feedback-status.json";
+  const FB_CATS = { road: ["🛣️", "रस्ते"], water: ["🚰", "पाणीपुरवठा"], power: ["💡", "वीज / पथदिवे"], clean: ["🧹", "स्वच्छता / गटार"], health: ["🏥", "आरोग्य"],
+    edu: ["🎓", "शिक्षण / अंगणवाडी"], farm: ["🌾", "शेती"], scheme: ["📋", "योजना / दाखले"], other: ["📌", "इतर"] };
+  const FB_ST = [["new", "🆕 नवीन"], ["work", "🔧 कार्यवाही सुरू"], ["done", "✅ निकाली"], ["reject", "🚫 रद्द / चुकीची"]];
+  const repMem = { key: null, priv: null, aes: null, cfg: { to: "", name: "" }, status: null, statusDirty: false };
+  const fbYm = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  const fbRef = (ym, id) => `KH-${ym.replace("-", "").slice(2)}-${id.slice(-5).toUpperCase()}`;
+  const ymLabel = (ym) => new Date(ym + "-01T00:00:00").toLocaleDateString("mr-IN", { month: "long", year: "numeric" });
+  const dbBase = () => String(state.CHAT?.databaseURL || "").trim().replace(/\/+$/, "");
+  async function repSealText(obj, pass, salt, it) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await pwKey(pass, salt, it), te.encode(JSON.stringify(obj)));
+    return { iv: u8b64(iv), ct: u8b64(new Uint8Array(ct)) };
+  }
+  async function repOpen(pass) {
+    const k = repMem.key, salt = b64u8(k.salt), aes = await pwKey(pass, salt, k.it);
+    const pk = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64u8(k.priv.iv) }, aes, b64u8(k.priv.ct));   // throws on a wrong password
+    repMem.priv = await crypto.subtle.importKey("pkcs8", pk, { name: "RSA-OAEP", hash: "SHA-256" }, false, ["decrypt"]);
+    repMem.aes = aes; repMem.pass = pass;
+    try { if (k.cfg) repMem.cfg = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64u8(k.cfg.iv) }, aes, b64u8(k.cfg.ct)))); } catch {}
+  }
+  async function repDecrypt(box) {
+    const raw = await crypto.subtle.decrypt({ name: "RSA-OAEP" }, repMem.priv, b64u8(box.k));
+    const aes = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+    return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64u8(box.iv) }, aes, b64u8(box.c))));
+  }
+  async function repMonth(ym) {
+    const r = await fetch(`${dbBase()}/feedback/${ym}.json`, { cache: "no-store" });
+    if (!r.ok) throw new Error("Firebase " + r.status);
+    const all = (await r.json()) || {}, out = [];
+    for (const [id, box] of Object.entries(all)) {
+      try { const x = await repDecrypt(box); const s = String;
+        out.push({ id, ym, ref: fbRef(ym, id), ts: Number(box.ts) || Number(x.t) || 0, kind: x.kind === "idea" ? "idea" : "complaint", cat: FB_CATS[x.cat] ? x.cat : "other",
+          text: s(x.text || "").slice(0, 800), name: s(x.name || "").slice(0, 60), mob: s(x.mob || "").replace(/\D/g, "").slice(-10) });
+      } catch { /* not readable with this key (e.g. junk): skip */ }
+    }
+    return out.sort((a, b) => a.ts - b.ts);
+  }
+  function reportPanel() {
+    const wrap = h("section", { class: "sec card rep-panel" }, h("p", { class: "muted" }, "⏳ आणत आहे…"));
+    (async () => {
+      try { repMem.key = await readRepoJson(REPORT_KEY_FILE); } catch (e) { wrap.replaceChildren(h("p", { class: "warn-box" }, "⚠️ माहिती आणता आली नाही: " + (e.message || e))); return; }
+      if (!dbBase()) { wrap.replaceChildren(h("p", { class: "warn-box" }, "⚠️ Firebase जोडलेले नाही (💬 गप्पा विभाग). " + (isSuper() ? "आधी Firebase Database URL भरा." : "Super Admin ला कळवा."))); return; }
+      if (!repMem.key?.pub) return wrap.replaceChildren(repSetup());
+      if (!repMem.priv) return wrap.replaceChildren(repUnlock(() => wrap.replaceChildren(repMain())));
+      wrap.replaceChildren(repMain());
+    })();
+    return wrap;
+  }
+  function repSetup() {
+    if (!isSuper()) return h("p", { class: "warn-box" }, "ℹ️ तक्रार / सूचना अहवाल अजून सुरू केलेला नाही. 🔒 तो फक्त Super Admin सुरू करू शकतात.");
+    const p1 = h("input", { type: "password", autocomplete: "new-password", placeholder: "अहवाल पासवर्ड (किमान १० अक्षरे)" });
+    const p2 = h("input", { type: "password", autocomplete: "new-password", placeholder: "पुन्हा तोच पासवर्ड" });
+    const btn = h("button", { class: "btn", type: "button", onclick: async () => {
+      if (p1.value.length < 10) return alert("पासवर्ड किमान १० अक्षरांचा ठेवा.");
+      if (p1.value !== p2.value) return alert("दोन्ही पासवर्ड सारखे नाहीत.");
+      if (DEMO) return toast("डेमो मोड — जतन बंद आहे", true);
+      btn.disabled = true; btn.textContent = "⏳ तयार करत आहे…";
+      try {
+        const kp = await crypto.subtle.generateKey({ name: "RSA-OAEP", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["encrypt", "decrypt"]);
+        const salt = crypto.getRandomValues(new Uint8Array(16)), it = 310000, aes = await pwKey(p1.value, salt, it);
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const priv = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aes, await crypto.subtle.exportKey("pkcs8", kp.privateKey));
+        const key = { v: 1, note: "Complaint/suggestion report key. Public key encrypts villagers' entries; the private key is sealed with the report password (Admin → 📊 अहवाल).",
+          pub: u8b64(new Uint8Array(await crypto.subtle.exportKey("spki", kp.publicKey))), it, salt: u8b64(salt), priv: { iv: u8b64(iv), ct: u8b64(new Uint8Array(priv)) },
+          cfg: await repSealText({ to: "", name: "" }, p1.value, salt, it), created: new Date().toISOString() };
+        await writeRepoJson(REPORT_KEY_FILE, key, "Report: set up encrypted complaints & suggestions");
+        repMem.key = key; await repOpen(p1.value);
+        alert("✅ अहवाल सुरू झाला. हा पासवर्ड सुरक्षित लिहून ठेवा — तो हरवला तर जुन्या तक्रारी उघडता येणार नाहीत. ज्या Admin ने अहवाल पाहायचा आहे त्यांना तो प्रत्यक्ष / फोनवर सांगा.");
+        showTab("report");
+      } catch (e) { btn.disabled = false; btn.textContent = "🔐 अहवाल सुरू करा"; sosErr(e); }
+    } }, "🔐 अहवाल सुरू करा");
+    return h("div", {}, h("h2", {}, "📊 तक्रार / सूचना अहवाल सुरू करा"),
+      h("p", {}, "वेबसाइटवरील 'तक्रार / सूचना' आणि 'सूचना पेटी' मधून आलेली प्रत्येक नोंद गावकऱ्याच्या फोनवरच कूटबद्ध (encrypt) होऊन जतन होईल. ती फक्त या पासवर्डने उघडता येईल — Firebase / GitHub वर कोणालाही वाचता येणार नाही."),
+      h("p", { class: "warn-box" }, "⚠️ पासवर्ड हरवला तर जुन्या नोंदी कधीच उघडता येणार नाहीत. तो सुरक्षित लिहून ठेवा."), p1, p2, btn);
+  }
+  function repUnlock(next) {
+    const p = h("input", { type: "password", autocomplete: "current-password", placeholder: "अहवाल पासवर्ड" });
+    const go = async () => { try { await repOpen(p.value); next(); } catch { alert("पासवर्ड चुकीचा आहे."); p.select(); } };
+    p.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+    return h("div", {}, h("h2", {}, "🔒 अहवाल उघडा"), h("p", { class: "muted" }, "गावकऱ्यांची नावे, मोबाईल व तक्रारी सुरक्षित (कूटबद्ध) आहेत. पाहण्यासाठी अहवाल पासवर्ड टाका (Super Admin कडून मिळेल)."),
+      p, h("button", { class: "btn", type: "button", onclick: go }, "🔓 उघडा"));
+  }
+  function repMain() {
+    const now = new Date(), def = new Date(now.getFullYear(), now.getMonth() - (now.getDate() <= 7 ? 1 : 0), 1);
+    const months = Array.from({ length: 12 }, (_, i) => fbYm(new Date(now.getFullYear(), now.getMonth() - i, 1)));
+    const sel = h("select", {}, ...months.map(m => h("option", { value: m, selected: m === fbYm(def) }, ymLabel(m))));
+    const withContact = h("input", { type: "checkbox", checked: true });
+    const toName = h("input", { placeholder: "उदा. ग्रामसेवक / सरपंच, ग्रामपंचायत खानापूर", value: repMem.cfg.name || "" });
+    const toNum = h("input", { type: "tel", inputmode: "numeric", maxlength: 14, placeholder: "WhatsApp नंबर (उदा. 98XXXXXXXX)", value: repMem.cfg.to || "" });
+    const body = h("div", {}, h("p", { class: "muted" }, "⏳ आणत आहे…"));
+    let cur = null;
+    const saveTo = h("button", { class: "btn btn-sm", type: "button", onclick: async () => {
+      let n = toNum.value.replace(/\D/g, ""); if (n.length === 10) n = "91" + n;
+      if (n && !/^91[6-9]\d{9}$/.test(n)) return alert("WhatsApp नंबर बरोबर नाही (१० अंकी मोबाईल).");
+      try {
+        const k = { ...repMem.key, cfg: await repSealText({ to: n, name: toName.value.trim().slice(0, 80) }, repMem.pass, b64u8(repMem.key.salt), repMem.key.it) };
+        await writeRepoJson(REPORT_KEY_FILE, k, "Report: Gram Panchayat contact updated");
+        repMem.key = k; repMem.cfg = { to: n, name: toName.value.trim() }; toast("✅ जतन झाले");
+      } catch (e) { sosErr(e); }
+    } }, "💾 जतन");
+    const load = async () => {
+      body.replaceChildren(h("p", { class: "muted" }, "⏳ आणत आहे व उघडत आहे…"));
+      try {
+        const ym = sel.value, i = months.indexOf(ym), prev = months.slice(i + 1, i + 4);
+        const [list, older, polls, st] = await Promise.all([repMonth(ym), Promise.all(prev.map(m => repMonth(m).catch(() => []))),
+          fetch(`${dbBase()}/polls.json`, { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({})), readRepoJson(FB_STATUS_FILE).catch(() => null)]);
+        repMem.status = st || { v: 1, items: {} }; repMem.status.items ||= {}; repMem.statusDirty = false;
+        const stOf = (x) => repMem.status.items[x.id]?.s || "new";
+        cur = { ym, list, pending: older.flat().filter(x => ["new", "work"].includes(stOf(x))), polls: polls || {}, stOf };
+        body.replaceChildren(repView(cur));
+      } catch (e) { body.replaceChildren(h("p", { class: "warn-box" }, "⚠️ " + (e.message || e))); }
+    };
+    sel.onchange = load; load();
+    const text = () => repText(cur, withContact.checked);
+    const sendWa = () => { if (!cur) return; const n = (repMem.cfg.to || "").replace(/\D/g, ""); window.open(`https://wa.me/${n}?text=${encodeURIComponent(text())}`, "_blank", "noopener"); };
+    const copy = async () => { if (!cur) return; try { await navigator.clipboard.writeText(text()); toast("📋 अहवाल कॉपी झाला"); } catch { alert(text()); } };
+    const print = () => { if (!cur) return; const w = window.open("", "_blank"); if (!w) return;
+      w.document.write(`<!doctype html><meta charset="utf-8"><title>अहवाल ${cur.ym}</title><style>body{font:15px/1.55 'Mukta','Noto Sans Devanagari',sans-serif;max-width:800px;margin:24px auto;padding:0 16px;white-space:pre-wrap}</style><body>${text().replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])).replace(/\*([^*\n]+)\*/g, "<b>$1</b>")}</body>`);
+      w.document.close(); setTimeout(() => w.print(), 300); };
+    return h("div", {},
+      h("div", { class: "sec-head" }, h("h2", {}, "📊 मासिक अहवाल — तक्रारी, सूचना व गावकऱ्यांचे मत")),
+      h("label", {}, "महिना: ", sel),
+      h("details", { class: "rep-to", open: !repMem.cfg.to }, h("summary", {}, "🏛️ अहवाल कोणाला पाठवायचा? " + (repMem.cfg.to ? `(${repMem.cfg.name || ""} +${repMem.cfg.to})` : "(अजून ठरवलेले नाही)")),
+        h("p", { class: "muted" }, "ग्रामपंचायतीतील संबंधित व्यक्तीचा WhatsApp नंबर. हा नंबरही अहवाल पासवर्डने सुरक्षित ठेवला जातो. रिकामा ठेवल्यास WhatsApp मध्ये व्यक्ती निवडता येईल."),
+        toName, toNum, saveTo),
+      h("div", { class: "rep-actions" },
+        h("button", { class: "btn btn-wa", type: "button", onclick: sendWa }, "📤 WhatsApp वर अहवाल पाठवा"),
+        h("button", { class: "btn btn-sm", type: "button", onclick: copy }, "📋 कॉपी"),
+        h("button", { class: "btn btn-sm", type: "button", onclick: print }, "🖨️ प्रिंट / PDF"),
+        h("label", { class: "rep-chk" }, withContact, " अहवालात तक्रारदाराचे नाव / मोबाईल द्या")),
+      body);
+  }
+  const fbDate = (ts) => ts ? new Date(ts).toLocaleDateString("mr-IN", { day: "numeric", month: "short" }) : "";
+  function repView(cur) {
+    const { list, pending, polls, stOf } = cur, live = list.filter(x => stOf(x) !== "reject");
+    const cnt = (f) => live.filter(f).length;
+    const saveBtn = h("button", { class: "btn", type: "button", hidden: true, onclick: async () => {
+      try { saveBtn.disabled = true; repMem.status.updated = new Date().toISOString();
+        await writeRepoJson(FB_STATUS_FILE, repMem.status, "Report: complaint status updated"); repMem.statusDirty = false; saveBtn.hidden = true; toast("✅ स्थिती जतन झाली");
+      } catch (e) { sosErr(e); } finally { saveBtn.disabled = false; }
+    } }, "💾 स्थिती जतन करा");
+    const card = (x, old) => {
+      const c = FB_CATS[x.cat], it = repMem.status.items[x.id] || {};
+      const s = h("select", { onchange: () => { repMem.status.items[x.id] = { ...it, s: s.value, at: new Date().toISOString(), by: myName() }; Object.assign(it, repMem.status.items[x.id]); repMem.statusDirty = true; saveBtn.hidden = false; } },
+        ...FB_ST.map(([v, l]) => h("option", { value: v, selected: stOf(x) === v }, l)));
+      const note = h("input", { placeholder: "कार्यवाहीची टीप (ऐच्छिक — वैयक्तिक माहिती लिहू नका)", value: it.n || "", maxlength: 150,
+        oninput: () => { repMem.status.items[x.id] = { ...(repMem.status.items[x.id] || { s: stOf(x) }), n: note.value.trim(), at: new Date().toISOString(), by: myName() }; repMem.statusDirty = true; saveBtn.hidden = false; } });
+      return h("div", { class: "rep-item" + (stOf(x) === "reject" ? " rep-rej" : "") },
+        h("div", { class: "rep-meta" }, h("b", {}, x.ref), ` • ${fbDate(x.ts)}${old ? " (" + ymLabel(x.ym) + ")" : ""} • ${x.kind === "idea" ? "💡 सूचना" : "✉️ तक्रार"} • ${c[0]} ${c[1]}`),
+        h("p", {}, x.text),
+        x.name || x.mob ? h("p", { class: "muted" }, x.name ? "👤 " + x.name + " " : "", x.mob ? h("a", { href: "tel:" + x.mob }, "📞 " + x.mob) : "") : null,
+        h("div", { class: "rep-st" }, s, note));
+    };
+    const cats = Object.entries(FB_CATS).map(([k, c]) => [c, cnt(x => x.cat === k)]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+    return h("div", {},
+      h("div", { class: "rep-sum" }, ...[["एकूण", live.length], ["✉️ तक्रारी", cnt(x => x.kind !== "idea")], ["💡 सूचना", cnt(x => x.kind === "idea")],
+        ["🆕 नवीन", cnt(x => stOf(x) === "new")], ["🔧 सुरू", cnt(x => stOf(x) === "work")], ["✅ निकाली", cnt(x => stOf(x) === "done")]].map(([l, n]) => h("div", {}, h("b", {}, String(n)), h("small", {}, l)))),
+      cats.length ? h("p", { class: "muted" }, "📂 " + cats.map(([c, n]) => `${c[0]} ${c[1]}: ${n}`).join(" • ")) : null,
+      saveBtn,
+      h("h3", {}, `📝 या महिन्यातील नोंदी (${list.length})`),
+      list.length ? h("div", {}, ...list.map(x => card(x, false))) : h("p", { class: "muted" }, "या महिन्यात वेबसाइटवरून तक्रार / सूचना आलेली नाही."),
+      pending.length ? h("h3", {}, `⏳ मागील ३ महिन्यांतील प्रलंबित (${pending.length})`) : null,
+      ...pending.map(x => card(x, true)),
+      h("h3", {}, "🗳️ गावकऱ्यांचे मत (आतापर्यंतची एकूण मते)"),
+      ...repPolls(polls).map(q => h("div", { class: "rep-poll" }, h("b", {}, q.q), ...q.opts.map(o => h("div", { class: "stat-row" }, h("span", { class: "stat-l" }, o.l),
+        h("span", { class: "stat-bar" }, h("i", { style: `width:${o.pct}%` })), h("b", {}, `${o.pct}% (${o.n})`))), h("small", { class: "muted" }, `एकूण ${q.total} मते`))));
+  }
+  function repPolls(polls) {
+    const qs = [...(state.SURVEY || []).filter(s => s.id && txt(s.q)), ...(state.POLL && state.POLL.id ? [state.POLL] : [])];
+    return qs.map(s => { const v = polls[s.id] || {}, opts = (s.options || []).map((o, i) => ({ l: txt(o), n: Number(v[i]) || 0 })), total = opts.reduce((a, o) => a + o.n, 0);
+      opts.forEach(o => o.pct = total ? Math.round(o.n / total * 100) : 0);
+      return { q: txt(s.q) + (s.open === false ? " (बंद)" : ""), opts, total, open: s.open !== false };
+    }).filter(q => q.total || q.open);
+  }
+  function repText(cur, contact) {
+    const { ym, list, pending, polls, stOf } = cur, live = list.filter(x => stOf(x) !== "reject"), pend = pending;
+    const vill = txt(CONFIG.villageName), stL = (x) => (FB_ST.find(s => s[0] === stOf(x)) || FB_ST[0])[1];
+    const item = (x, i) => { const c = FB_CATS[x.cat], it = repMem.status.items[x.id] || {};
+      return `${i + 1}. [${x.ref}] ${fbDate(x.ts)} • ${x.kind === "idea" ? "💡 सूचना" : "✉️ तक्रार"} • ${c[0]} ${c[1]} • ${stL(x)}\n   ${x.text.replace(/\s*\n\s*/g, " ")}`
+        + (contact && (x.name || x.mob) ? `\n   ${x.name ? "👤 " + x.name : ""}${x.mob ? " 📞 " + x.mob : ""}` : "") + (it.n ? `\n   📝 ${it.n}` : ""); };
+    const cats = Object.entries(FB_CATS).map(([k, c]) => [c, live.filter(x => x.cat === k).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+    const L = [`🏛️ *ग्रामपंचायत ${vill} — मासिक अहवाल*`, `📅 महिना: *${ymLabel(ym)}*`, `(आपले ${vill} वेबसाइटवरून आलेल्या तक्रारी, सूचना व गावकऱ्यांचे मत)`, "",
+      "📊 *सारांश*", `• एकूण नोंदी: ${live.length} (तक्रारी ${live.filter(x => x.kind !== "idea").length}, सूचना ${live.filter(x => x.kind === "idea").length})`,
+      `• 🆕 नवीन: ${live.filter(x => stOf(x) === "new").length} • 🔧 कार्यवाही सुरू: ${live.filter(x => stOf(x) === "work").length} • ✅ निकाली: ${live.filter(x => stOf(x) === "done").length}`];
+    if (cats.length) L.push("", "📂 *विषयानुसार*", ...cats.map(([c, n]) => `• ${c[0]} ${c[1]}: ${n}`));
+    L.push("", "📝 *तक्रारी / सूचना*", ...(live.length ? live.map(item) : ["या महिन्यात वेबसाइटवरून तक्रार / सूचना आलेली नाही."]));
+    if (pend.length) L.push("", "⏳ *मागील प्रलंबित (कार्यवाही बाकी)*", ...pend.map(item));
+    const pq = repPolls(polls).filter(q => q.total);
+    if (pq.length) L.push("", "🗳️ *गावकऱ्यांचे मत (आतापर्यंतची एकूण मते)*", ...pq.flatMap(q => [`❓ ${q.q} — ${q.total} मते`, ...q.opts.map(o => `   • ${o.l}: ${o.pct}% (${o.n})`)]));
+    L.push("", "🙏 कृपया वरील तक्रारी / सूचनांवर योग्य ती कार्यवाही करून स्थिती कळवावी.", `— Admin, आपले ${vill} (${siteBase()})`);
+    return L.join("\n");
+  }
+  TABS.push({ id: "report", icon: "📊", name: "अहवाल", panel: reportPanel,
+    help: "वेबसाइटवरून आलेल्या तक्रारी व सूचना (कूटबद्ध) आणि गावकऱ्यांच्या मतांचा मासिक अहवाल — प्रत्येक तक्रारीची स्थिती ठरवा आणि अहवाल ग्रामपंचायतीला WhatsApp / प्रिंटने पाठवा. महिन्याच्या सुरुवातीला मागील महिन्याचा अहवाल पाठवा." });
+
   /* ---------------- login / boot ---------------- */
   function loadState(data) {
     state = {};

@@ -504,10 +504,6 @@
   function surveyLive(db) {
     SURVEY.forEach(s => { if (s.id) db.ref("polls/" + s.id).on("value", snap => { const v = snap.val() || {}; surveyShared[s.id] = (s.options || []).map((_, i) => v[i] || 0); renderSurvey(); }); });
   }
-  $("#ideaSend").onclick = () => {
-    const txt = $("#ideaText").value.trim(); if (!txt) return $("#ideaText").focus();
-    waAdmin(`💡 *गावासाठी सूचना / Idea for the village*\n\n${txt}`); $("#ideaText").value = "";
-  };
 
   /* e-papers, Satara tourism, matrimony bureaus */
   const httpsUrl = (u) => /^https:\/\/[^\s"'<>]+$/i.test((u || "").trim()) ? u.trim() : "";
@@ -996,10 +992,6 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     };
   });
 
-  $("#complaintSend").onclick = () => {
-    const txt = $("#complaintText").value.trim(); if (!txt) return $("#complaintText").focus();
-    waAdmin(`✉️ *तक्रार / सूचना — Complaint*\n\n${txt}`); $("#complaintText").value = "";
-  };
   $("#shareSite").onclick = () => waShare(`🚩 ${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}\n${t("tagline")}\n\n📰 ${t("nav_updates")} • 💼 ${t("nav_career")} • 🌾 ${t("nav_agri")} • 🎓 ${t("nav_edu")}\n🔗 ${siteUrl()}`);
 
   /* ---------------- Visitor counter (unique browsers) ---------------- */
@@ -1594,7 +1586,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu(); renderTech();
     renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
-    renderSosOptin(); renderSosBar();
+    renderSosOptin(); renderSosBar(); fbFormLang();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
     $("#fact").textContent = L(FACTS[factIdx % FACTS.length]);
@@ -1991,6 +1983,64 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   function sosLive() {
     if (chat.live) chat.db.ref("sos").on("value", (snap) => setSos(snap.val()), () => {});
   }
+
+  /* ---------------- 📨 Complaints & suggestions → monthly report for the Gram Panchayat ----------------
+     Each entry is encrypted on the villager's phone (RSA-OAEP + AES-GCM with the public key in
+     data/report-key.json) and saved in Firebase under feedback/<YYYY-MM>. Only the Admin panel can open
+     it, with the report password. If saving is not possible (offline / not set up), it goes on WhatsApp as before. */
+  const FB_CATS = [["road", "🛣️", "रस्ते", "Roads"], ["water", "🚰", "पाणीपुरवठा", "Water supply"], ["power", "💡", "वीज / पथदिवे", "Electricity / street lights"],
+    ["clean", "🧹", "स्वच्छता / गटार", "Sanitation / drainage"], ["health", "🏥", "आरोग्य", "Health"], ["edu", "🎓", "शिक्षण / अंगणवाडी", "Education / Anganwadi"],
+    ["farm", "🌾", "शेती", "Farming"], ["scheme", "📋", "योजना / दाखले", "Schemes / certificates"], ["other", "📌", "इतर", "Other"]];
+  const fbU8b64 = (u8) => { u8 = new Uint8Array(u8); let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(s); };
+  const fbB64u8 = (b) => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+  let fbKey = null;
+  async function fbStore(rec) {
+    const db = String((chatFirebase() || {}).databaseURL || "").replace(/\/+$/, "");
+    if (!db || !window.crypto?.subtle) throw new Error("not set up");
+    if (!fbKey) fbKey = await fetch("data/report-key.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (!fbKey?.pub) throw new Error("no report key");
+    const pub = await crypto.subtle.importKey("spki", fbB64u8(fbKey.pub), { name: "RSA-OAEP", hash: "SHA-256" }, false, ["encrypt"]);
+    const aes = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt"]);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const c = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aes, new TextEncoder().encode(JSON.stringify(rec)));
+    const k = await crypto.subtle.encrypt({ name: "RSA-OAEP" }, pub, await crypto.subtle.exportKey("raw", aes));
+    const d = new Date(), ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    const r = await fetch(`${db}/feedback/${ym}.json`, { method: "POST", body: JSON.stringify({ c: fbU8b64(c), k: fbU8b64(k), iv: fbU8b64(iv), ts: { ".sv": "timestamp" } }) });
+    if (!r.ok) throw new Error("save " + r.status);
+    const id = (await r.json()).name;
+    return `KH-${ym.replace("-", "").slice(2)}-${id.slice(-5).toUpperCase()}`;
+  }
+  function fbFormLang() {
+    for (const p of ["complaint", "idea"]) {
+      const sel = $(`#${p}Cat`); if (!sel) continue;
+      const cur = sel.value;
+      sel.innerHTML = `<option value="">${t("fb_cat")}</option>` + FB_CATS.map(c => `<option value="${c[0]}">${c[1]} ${lang === "mr" ? c[2] : c[3]}</option>`).join("");
+      sel.value = cur;
+      $(`#${p}Name`).placeholder = t("fb_name"); $(`#${p}Mobile`).placeholder = t("fb_mobile");
+      if (!$(`#${p}Name`).value || !$(`#${p}Mobile`).value) { const me = store.get(REP_ME, {}) || {}; $(`#${p}Name`).value ||= me.n || ""; $(`#${p}Mobile`).value ||= me.m || ""; }
+    }
+  }
+  async function fbSubmit(kind, p) {
+    const box = $(`#${p}Text`), text = box.value.trim(); if (!text) return box.focus();
+    const name = $(`#${p}Name`).value.trim().slice(0, 60), cat = $(`#${p}Cat`).value || "other";
+    let mob = $(`#${p}Mobile`).value.replace(/\D/g, ""); if (mob.length === 12 && mob.startsWith("91")) mob = mob.slice(2);
+    if (mob && !/^[6-9]\d{9}$/.test(mob)) { toast(t("rep_bad_mobile")); return $(`#${p}Mobile`).focus(); }
+    if (name || mob) store.set(REP_ME, { ...(store.get(REP_ME, {}) || {}), n: name, m: mob });
+    const btn = $(`#${p}Send`), done = $(`#${p}Done`), c = FB_CATS.find(x => x[0] === cat);
+    const head = kind === "idea" ? "💡 *गावासाठी सूचना / Idea for the village*" : "✉️ *तक्रार / सूचना — Complaint*";
+    const wa = (ref) => `${head}${ref ? ` (${ref})` : ""}\n📂 ${c[1]} ${c[2]}\n\n${text}${name ? `\n\n👤 ${name}` : ""}${mob ? `\n📞 ${mob}` : ""}`;
+    btn.disabled = true; done.hidden = false; done.textContent = "⏳ " + t("fb_saving");
+    let ref = null;
+    try { ref = await fbStore({ v: 1, kind, cat, text: text.slice(0, 800), name, mob, lang, t: Date.now() }); } catch (e) { console.warn("feedback", e); }
+    btn.disabled = false;
+    if (ref) {
+      done.innerHTML = `✅ ${t("fb_saved")} <b>${esc(ref)}</b><br><small>${t("fb_saved2")}</small> <button type="button" class="link-btn">🟢 ${t("fb_wa_too")}</button>`;
+      done.querySelector("button").onclick = () => waAdmin(wa(ref));
+    } else { waAdmin(wa("")); done.textContent = "🟢 " + t("fb_wa_only"); }
+    box.value = ""; $(`#${p}Cat`).value = "";
+  }
+  $("#complaintSend").onclick = () => fbSubmit("complaint", "complaint");
+  $("#ideaSend").onclick = () => fbSubmit("idea", "idea");
 
   /* ---------------- Report an emergency (any villager → Admin) ----------------
      Only the Admin can alert the whole village. Anyone can tell the Admin: this form opens WhatsApp,
