@@ -1,6 +1,6 @@
 {
  "id": "sos-mxq271gj",
- "active": true,
+ "active": false,
  "type": "medical",
  "label": {
   "icon": "🚑",
@@ -10,7 +10,9 @@
  "text": "Test- Alert",
  "place": "Temple - Pune",
  "phone": "919970541908",
- "ts": 1797421235491,
+ "ts": 1797421307078,
  "until": 1797442835491,
- "by": "admin"
+ "by": "admin",
+ "startTs": 1797421235491,
+ "note": "सर्व सुरक्षित आहेत. सहकार्याबद्दल धन्यवाद 🙏"
 }
