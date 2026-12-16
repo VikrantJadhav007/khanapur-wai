@@ -1253,8 +1253,13 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   ];
   const FL_POOL = FLOWERS.flatMap((f, i) => Array(f[3]).fill(i));
   /* ---------- Shri Bhairavnath aarti: 🔔 on the deity photo. The audio file is set in Admin;
-     it plays at most 3 minutes (from AARTI.start), fading out over the last 5 seconds. ---------- */
-  const AARTI_MAX = 180, AARTI_FADE = 5;
+     it plays for AARTI.dur (mm:ss; default 03:15, at most 05:00) from AARTI.start, fading out over the last 5 seconds. ---------- */
+  const AARTI_DEFAULT = 195, AARTI_LIMIT = 300, AARTI_FADE = 5;
+  const aartiMax = () => {
+    const v = String(AARTI.dur ?? "").trim(), m = v.match(/^(\d{1,2}):([0-5]\d)$/);
+    const s = m ? +m[1] * 60 + +m[2] : +v > 0 ? +v : AARTI_DEFAULT;
+    return Math.max(10, Math.min(AARTI_LIMIT, s));
+  };
   const aarti = { el: null, timer: 0, start: 0 };
   const aartiOn = () => !!(aarti.el && !aarti.el.paused);
   function aartiShow() {
@@ -1266,11 +1271,11 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   function aartiLabel() {
     const b = $("#aartiBtn"); if (!b) return;
     const on = aartiOn(), pos = on ? Math.max(0, aarti.el.currentTime - aarti.start) : 0;
-    const left = Math.max(0, Math.min(AARTI_MAX, (aarti.el && isFinite(aarti.el.duration) ? aarti.el.duration - aarti.start : AARTI_MAX)) - pos);
+    const left = Math.max(0, Math.min(aartiMax(), (aarti.el && isFinite(aarti.el.duration) ? aarti.el.duration - aarti.start : aartiMax())) - pos);
     b.classList.toggle("on", on);
     b.querySelector(".aa-i").textContent = on ? "⏸" : "🔔";
     b.querySelector(".aa-t").textContent = on ? `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, "0")}` : t("aarti_play");
-    b.querySelector(".aa-bar").style.width = on ? Math.min(100, pos / AARTI_MAX * 100) + "%" : "0";
+    b.querySelector(".aa-bar").style.width = on ? Math.min(100, pos / aartiMax() * 100) + "%" : "0";
     b.title = on ? t("aarti_stop") : (L(AARTI.title) || t("aarti_play")) + (AARTI.credit ? " — " + AARTI.credit : "");
     b.setAttribute("aria-label", b.title);
   }
@@ -1281,7 +1286,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     if (done) toast(t("aarti_end"));
   }
   function aartiTick() {
-    const a = aarti.el, end = aarti.start + AARTI_MAX;
+    const a = aarti.el, end = aarti.start + aartiMax();
     if (!a) return;
     if (a.currentTime >= end) return aartiStop(true);
     a.volume = Math.max(0, Math.min(1, (end - a.currentTime) / AARTI_FADE));   // phones that ignore volume just stop at 3:00
@@ -1299,7 +1304,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     }
     const a = aarti.el;
     aarti.start = Math.max(0, +AARTI.start || 0);
-    if (a.ended || a.currentTime < aarti.start || a.currentTime >= aarti.start + AARTI_MAX - 1) a.currentTime = aarti.start;
+    if (a.ended || a.currentTime < aarti.start || a.currentTime >= aarti.start + aartiMax() - 1) a.currentTime = aarti.start;
     a.volume = 1;
     if ("mediaSession" in navigator && window.MediaMetadata) {
       try { navigator.mediaSession.metadata = new MediaMetadata({ title: L(AARTI.title) || t("aarti_play"), artist: L(CONFIG.villageGod), album: L(CONFIG.villageName), artwork: [{ src: "images/village-god.jpg", sizes: "512x512", type: "image/jpeg" }] }); } catch {}
