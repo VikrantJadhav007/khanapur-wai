@@ -18,9 +18,9 @@
     { "src": "images/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "shortcuts": [
+    { "name": "मदत हवी — महिला सुरक्षा (112, ठिकाण पाठवा, अलार्म)", "short_name": "🛡️ मदत हवी", "url": "./?madat=1", "icons": [{ "src": "images/icon-safety-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "गावातील बातम्या", "short_name": "बातम्या", "url": "./#updates", "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }] },
     { "name": "बाजारभाव व शेती", "short_name": "बाजारभाव", "url": "./#agri", "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }] },
-    { "name": "नोकरी व करिअर", "short_name": "नोकरी", "url": "./#career", "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }] },
-    { "name": "गाव गप्पा", "short_name": "गप्पा", "url": "./#chat", "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }] }
+    { "name": "नोकरी व करिअर", "short_name": "नोकरी", "url": "./#career", "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }] }
   ]
 }

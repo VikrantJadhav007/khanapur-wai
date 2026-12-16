@@ -1315,6 +1315,159 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   }
   $("#aartiBtn")?.addEventListener("click", (e) => { e.stopPropagation(); aartiOn() ? aartiStop() : aartiPlay(); });
 
+  /* ---------- 🛡️ Women's safety: one tap to call 112 / 1091 / 181, a help message with the phone's
+     location to trusted people by SMS (works without internet) or WhatsApp, and a loud alarm.
+     Trusted contacts stay only on this phone (localStorage) — nothing is sent to the site or to admins.
+     The site cannot send anything by itself: the person presses Send in their SMS / WhatsApp app. ---------- */
+  const wsH = (tag, attrs, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else if (k === "class") el.className = v;
+      else if (k in el && typeof v !== "string") el[k] = v;
+      else el.setAttribute(k, v === true ? "" : v);
+    }
+    for (const c of kids.flat()) if (c != null && c !== false) el.append(c);
+    return el;
+  };
+  const WS_KEY = "ws-contacts", WS_NAME = "ws-name";
+  const WS_TXT = {
+    mr: { title: "🛡️ महिला सुरक्षा — मदत", warn: "धोका असेल तर आधी 112 ला कॉल करा. ही वेबसाइट पोलिसांना आपोआप कळवत नाही.",
+      c112: "112 — पोलीस / आपत्कालीन", c1091: "1091 महिला पोलीस हेल्पलाइन", c181: "181 महिला हेल्पलाइन",
+      msgT: "📍 मदत संदेश + माझे ठिकाण", locWait: "⏳ ठिकाण शोधत आहे…", locOk: "✅ ठिकाण मिळाले", locNo: "⚠️ ठिकाण मिळाले नाही — संदेश ठिकाणाशिवाय जाईल. (Location / GPS चालू करा)",
+      locRetry: "🔄 पुन्हा ठिकाण घ्या", smsAll: "💬 SMS पाठवा — सर्व विश्वासू व्यक्तींना", smsPick: "💬 SMS पाठवा", waPick: "🟢 WhatsApp वर पाठवा", wa: "🟢 WhatsApp —",
+      smsNote: "SMS ला इंटरनेट लागत नाही. उघडलेल्या SMS / WhatsApp मध्ये 'Send' दाबा.",
+      alarm: "📢 मोठा अलार्म वाजवा", alarmOff: "⏹ अलार्म बंद करा", alarmNote: "फोनचा आवाज पूर्ण वाढवा",
+      people: "👥 विश्वासू व्यक्ती (३ पर्यंत)", peopleNote: "🔒 हे नंबर फक्त तुमच्या या फोनमध्ये साठवले जातात — वेबसाइटवर किंवा Admin कडे जात नाहीत.",
+      noPeople: "अजून विश्वासू व्यक्ती जोडल्या नाहीत — खाली आई / भाऊ / पती / मैत्रीण यांचे नंबर जोडा.",
+      pName: "नाव", pPhone: "मोबाइल नंबर", myName: "माझे नाव (संदेशात दिसेल — ऐच्छिक)", save: "💾 जतन करा", saved: "✅ विश्वासू व्यक्ती जतन झाल्या (फक्त या फोनमध्ये)", bad: "१० अंकी मोबाइल नंबर तपासा",
+      shortcut: "📱 ॲप install केले असेल तर ॲपच्या icon वर बोट दाबून ठेवा → '🛡️ मदत हवी' — थेट हा पडदा उघडतो.",
+      m1: "🆘 मदत हवी! मी अडचणीत आहे — कृपया लगेच फोन करा / या.", m2: "📍 माझे ठिकाण", mNo: "📍 ठिकाण मिळाले नाही — मला लगेच फोन करा.", m3: "🕒 वेळ", mAcc: "मी.", close: "बंद करा" },
+    en: { title: "🛡️ Women's safety — help", warn: "If you are in danger, call 112 first. This website does not alert the police by itself.",
+      c112: "112 — Police / Emergency", c1091: "1091 Women police helpline", c181: "181 Women helpline",
+      msgT: "📍 Help message + my location", locWait: "⏳ Finding your location…", locOk: "✅ Location found", locNo: "⚠️ Could not get the location — the message will go without it. (Turn on Location / GPS)",
+      locRetry: "🔄 Try location again", smsAll: "💬 Send SMS — all trusted people", smsPick: "💬 Send SMS", waPick: "🟢 Send on WhatsApp", wa: "🟢 WhatsApp —",
+      smsNote: "SMS works without internet. Press 'Send' in the SMS / WhatsApp app that opens.",
+      alarm: "📢 Sound a loud alarm", alarmOff: "⏹ Stop the alarm", alarmNote: "Turn the phone volume all the way up",
+      people: "👥 Trusted people (up to 3)", peopleNote: "🔒 These numbers are kept only on this phone — they never go to the website or to admins.",
+      noPeople: "No trusted people yet — add numbers of your mother / brother / husband / friend below.",
+      pName: "Name", pPhone: "Mobile number", myName: "My name (shown in the message — optional)", save: "💾 Save", saved: "✅ Trusted people saved (on this phone only)", bad: "Check the 10-digit mobile number",
+      shortcut: "📱 If the app is installed, press and hold its icon → '🛡️ मदत हवी' opens this screen directly.",
+      m1: "🆘 HELP! I am in trouble — please call me / come now.", m2: "📍 My location", mNo: "📍 Location not available — call me now.", m3: "🕒 Time", mAcc: "m", close: "Close" }
+  };
+  const wt = (k) => (WS_TXT[lang] || WS_TXT.mr)[k];
+  const wsPeople = () => { try { return (JSON.parse(localStorage.getItem(WS_KEY)) || []).filter(c => c && /^[6-9]\d{9}$/.test(c.p)).slice(0, 3); } catch { return []; } };
+  const wsIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const ws = { loc: null, locState: "", alarm: null, el: null };
+  function wsMessage() {
+    let name = ""; try { name = (localStorage.getItem(WS_NAME) || "").trim(); } catch {}
+    const L1 = (name ? name + " — " : "") + wt("m1");
+    const L2 = ws.loc ? `${wt("m2")}: https://maps.google.com/?q=${ws.loc.lat.toFixed(6)},${ws.loc.lng.toFixed(6)} (±${Math.round(ws.loc.acc)} ${wt("mAcc")})` : wt("mNo");
+    const L3 = `${wt("m3")}: ${new Date().toLocaleString(lang === "en" ? "en-IN" : "mr-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}`;
+    return [L1, L2, L3].join("\n");
+  }
+  const wsSms = (nums, body) => `sms:${nums.map(n => "+91" + n).join(",")}${wsIOS ? "&" : "?"}body=${encodeURIComponent(body)}`;
+  const wsWa = (num, body) => `https://wa.me/${num ? "91" + num : ""}?text=${encodeURIComponent(body)}`;
+  function wsLocate() {
+    if (!("geolocation" in navigator)) { ws.locState = "no"; return wsDraw(); }
+    ws.locState = "wait"; wsDraw();
+    navigator.geolocation.getCurrentPosition(
+      (p) => { ws.loc = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy || 0 }; ws.locState = "ok"; wsDraw(); },
+      () => { ws.locState = ws.loc ? "ok" : "no"; wsDraw(); },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+  }
+  function wsAlarmStart() {
+    if (ws.alarm) return;
+    try { aartiStop(); } catch {}
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator(), osc2 = ctx.createOscillator(), lfo = ctx.createOscillator(), depth = ctx.createGain(), vol = ctx.createGain(), comp = ctx.createDynamicsCompressor();
+      osc.type = "square"; osc.frequency.value = 1500; osc2.type = "sawtooth"; osc2.frequency.value = 1503;
+      lfo.type = "square"; lfo.frequency.value = 3; depth.gain.value = 600;            // fast two-tone whoop, hard to ignore
+      vol.gain.value = 0.9;
+      lfo.connect(depth); depth.connect(osc.frequency); depth.connect(osc2.frequency);
+      osc.connect(vol); osc2.connect(vol); vol.connect(comp).connect(ctx.destination);
+      osc.start(); osc2.start(); lfo.start();
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      ws.alarm = { ctx, timer: setTimeout(wsAlarmStop, 5 * 60e3) };
+    } catch { ws.alarm = null; }
+    try { navigator.vibrate && navigator.vibrate(Array(30).fill([700, 200]).flat()); } catch {}
+    const fl = wsH("div", { class: "ws-flash", role: "alertdialog" },
+      wsH("button", { type: "button", class: "ws-flash-stop", onclick: wsAlarmStop }, wt("alarmOff")));
+    document.body.append(fl); ws.flash = fl;
+  }
+  function wsAlarmStop() {
+    if (ws.alarm) { clearTimeout(ws.alarm.timer); ws.alarm.ctx.close().catch(() => {}); ws.alarm = null; }
+    try { navigator.vibrate && navigator.vibrate(0); } catch {}
+    if (ws.flash) { ws.flash.remove(); ws.flash = null; }
+  }
+  function wsDraw() {
+    const box = ws.el && ws.el.querySelector(".ws-msg"); if (!box) return;
+    const people = wsPeople(), body = wsMessage();
+    const st = ws.locState === "ok" ? `${wt("locOk")} (±${Math.round(ws.loc.acc)} ${wt("mAcc")})` : ws.locState === "wait" ? wt("locWait") : ws.locState === "no" ? wt("locNo") : "";
+    box.replaceChildren(
+      wsH("div", { class: "ws-st ws-st-" + ws.locState }, st, ws.locState === "no" || ws.locState === "ok" ? wsH("button", { type: "button", class: "ws-link", onclick: wsLocate }, wt("locRetry")) : null),
+      wsH("pre", { class: "ws-preview" }, body),
+      people.length
+        ? wsH("div", { class: "ws-acts" },
+            wsH("a", { class: "btn ws-sms", href: wsSms(people.map(p => p.p), body) }, wt("smsAll")),
+            ...people.map(p => wsH("a", { class: "btn ws-wa", href: wsWa(p.p, body), target: "_blank", rel: "noopener" }, `${wt("wa")} ${p.n || p.p}`)))
+        : wsH("div", { class: "ws-acts" },
+            wsH("p", { class: "ws-none" }, wt("noPeople")),
+            wsH("a", { class: "btn ws-sms", href: wsSms([], body) }, wt("smsPick")),
+            wsH("a", { class: "btn ws-wa", href: wsWa("", body), target: "_blank", rel: "noopener" }, wt("waPick"))),
+      wsH("small", { class: "muted" }, wt("smsNote")));
+  }
+  function wsPeopleForm() {
+    const ppl = wsPeople(); let me = ""; try { me = localStorage.getItem(WS_NAME) || ""; } catch {}
+    const rows = [0, 1, 2].map(i => ({
+      n: wsH("input", { class: "ws-in", type: "text", maxlength: 30, placeholder: wt("pName"), value: (ppl[i] && ppl[i].n) || "" }),
+      p: wsH("input", { class: "ws-in", type: "tel", inputmode: "numeric", maxlength: 14, placeholder: wt("pPhone"), value: (ppl[i] && ppl[i].p) || "" })
+    }));
+    const meIn = wsH("input", { class: "ws-in", type: "text", maxlength: 40, value: me, placeholder: wt("myName") });
+    const det = wsH("details", { class: "ws-people", open: !ppl.length },
+      wsH("summary", {}, wt("people")),
+      wsH("p", { class: "ws-priv" }, wt("peopleNote")),
+      ...rows.map((r, i) => wsH("div", { class: "ws-row" }, wsH("b", {}, i + 1 + "."), r.n, r.p)),
+      wsH("label", { class: "ws-me" }, wt("myName"), meIn),
+      wsH("button", { type: "button", class: "btn btn-primary", onclick: () => {
+        const out = [];
+        for (const r of rows) {
+          const p = r.p.value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
+          if (!p && !r.n.value.trim()) continue;
+          if (!/^[6-9]\d{9}$/.test(p)) { r.p.focus(); return toast(wt("bad")); }
+          out.push({ n: r.n.value.trim().slice(0, 30), p });
+        }
+        try { localStorage.setItem(WS_KEY, JSON.stringify(out)); localStorage.setItem(WS_NAME, meIn.value.trim().slice(0, 40)); } catch {}
+        toast(wt("saved")); det.open = false; wsDraw();
+      } }, wt("save")));
+    return det;
+  }
+  function wsOpen() {
+    if (ws.el) return;
+    const close = () => { ws.el.remove(); ws.el = null; document.removeEventListener("keydown", esc); };
+    const esc = (e) => { if (e.key === "Escape") close(); };
+    ws.el = wsH("div", { class: "ws-overlay", role: "dialog", "aria-modal": "true", "aria-label": wt("title"), onclick: (e) => { if (e.target === ws.el) close(); } },
+      wsH("div", { class: "ws-box" },
+        wsH("div", { class: "ws-head" }, wsH("h3", {}, wt("title")), wsH("button", { type: "button", class: "ws-x", "aria-label": wt("close"), onclick: close }, "✕")),
+        wsH("p", { class: "ws-warn" }, wt("warn")),
+        wsH("a", { class: "ws-call ws-112", href: "tel:112" }, "📞 ", wt("c112")),
+        wsH("div", { class: "ws-calls" }, wsH("a", { class: "ws-call", href: "tel:1091" }, "📞 ", wt("c1091")), wsH("a", { class: "ws-call", href: "tel:181" }, "📞 ", wt("c181"))),
+        wsH("div", { class: "ws-card" }, wsH("h4", {}, wt("msgT")), wsH("div", { class: "ws-msg" })),
+        wsH("button", { type: "button", class: "ws-alarm", onclick: wsAlarmStart }, wt("alarm"), wsH("small", {}, wt("alarmNote"))),
+        wsPeopleForm(),
+        wsH("p", { class: "ws-tip" }, wt("shortcut"))));
+    document.body.append(ws.el); document.addEventListener("keydown", esc);
+    wsDraw(); wsLocate();
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-ws-open]"); if (b) { e.preventDefault(); wsOpen(); } });
+  // app shortcut (manifest) and shared links: ./?madat=1 opens the help screen straight away
+  if (new URLSearchParams(location.search).has("madat")) {
+    history.replaceState(null, "", location.pathname + location.hash);
+    setTimeout(wsOpen, 300);
+  }
+
   function flowerRain(opts = {}) {
     const host = $(".hero"); if (!host || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const hr = host.getBoundingClientRect(), W = hr.width, H = host.offsetHeight;
