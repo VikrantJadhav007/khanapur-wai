@@ -1,18 +1,16 @@
 {
- "id": "sos-mxoxcuka",
- "active": false,
- "type": "fire",
+ "id": "sos-mxq271gj",
+ "active": true,
+ "type": "medical",
  "label": {
-  "icon": "🔥",
-  "mr": "आग लागली",
-  "en": "Fire"
+  "icon": "🚑",
+  "mr": "वैद्यकीय मदत हवी",
+  "en": "Medical emergency"
  },
- "text": "test fire alert",
- "place": "near Khanapur temple",
+ "text": "Test- Alert",
+ "place": "Temple - Pune",
  "phone": "919970541908",
- "ts": 1797352750981,
- "until": 1797374242234,
- "by": "VikrantJadhav007",
- "startTs": 1797352642234,
- "note": "सर्व सुरक्षित आहेत. सहकार्याबद्दल धन्यवाद 🙏"
+ "ts": 1797421235491,
+ "until": 1797442835491,
+ "by": "admin"
 }
