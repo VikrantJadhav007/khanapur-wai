@@ -1252,6 +1252,64 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     [svgUrl(ring(5, 5.2, 9, 10, "#FFFFFF") + "<circle cx='20' cy='20' r='3' fill='#FDE68A'/>"), 15, 20, 2]                                                          // jasmine (mogra)
   ];
   const FL_POOL = FLOWERS.flatMap((f, i) => Array(f[3]).fill(i));
+  /* ---------- Shri Bhairavnath aarti: 🔔 on the deity photo. The audio file is set in Admin;
+     it plays at most 3 minutes (from AARTI.start), fading out over the last 5 seconds. ---------- */
+  const AARTI_MAX = 180, AARTI_FADE = 5;
+  const aarti = { el: null, timer: 0, start: 0 };
+  const aartiOn = () => !!(aarti.el && !aarti.el.paused);
+  function aartiShow() {
+    const b = $("#aartiBtn"); if (!b) return;
+    b.hidden = !(AARTI && AARTI.src);
+    if (b.hidden && aartiOn()) aartiStop();
+    aartiLabel();
+  }
+  function aartiLabel() {
+    const b = $("#aartiBtn"); if (!b) return;
+    const on = aartiOn(), pos = on ? Math.max(0, aarti.el.currentTime - aarti.start) : 0;
+    const left = Math.max(0, Math.min(AARTI_MAX, (aarti.el && isFinite(aarti.el.duration) ? aarti.el.duration - aarti.start : AARTI_MAX)) - pos);
+    b.classList.toggle("on", on);
+    b.querySelector(".aa-i").textContent = on ? "⏸" : "🔔";
+    b.querySelector(".aa-t").textContent = on ? `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, "0")}` : t("aarti_play");
+    b.querySelector(".aa-bar").style.width = on ? Math.min(100, pos / AARTI_MAX * 100) + "%" : "0";
+    b.title = on ? t("aarti_stop") : (L(AARTI.title) || t("aarti_play")) + (AARTI.credit ? " — " + AARTI.credit : "");
+    b.setAttribute("aria-label", b.title);
+  }
+  function aartiStop(done) {
+    clearInterval(aarti.timer);
+    if (aarti.el) { aarti.el.pause(); aarti.el.volume = 1; if (done) aarti.el.currentTime = aarti.start; }
+    aartiLabel();
+    if (done) toast(t("aarti_end"));
+  }
+  function aartiTick() {
+    const a = aarti.el, end = aarti.start + AARTI_MAX;
+    if (!a) return;
+    if (a.currentTime >= end) return aartiStop(true);
+    a.volume = Math.max(0, Math.min(1, (end - a.currentTime) / AARTI_FADE));   // phones that ignore volume just stop at 3:00
+    aartiLabel();
+  }
+  async function aartiPlay() {
+    const src = AARTI.src;
+    if (!aarti.el || aarti.el.dataset.src !== src) {
+      if (aarti.el) aarti.el.pause();
+      const a = new Audio(src); a.dataset.src = src; a.preload = "auto";
+      a.addEventListener("ended", () => aartiStop(true));
+      a.addEventListener("pause", () => { clearInterval(aarti.timer); aartiLabel(); });
+      a.addEventListener("error", () => { aartiStop(); toast(t("aarti_err")); });
+      aarti.el = a;
+    }
+    const a = aarti.el;
+    aarti.start = Math.max(0, +AARTI.start || 0);
+    if (a.ended || a.currentTime < aarti.start || a.currentTime >= aarti.start + AARTI_MAX - 1) a.currentTime = aarti.start;
+    a.volume = 1;
+    if ("mediaSession" in navigator && window.MediaMetadata) {
+      try { navigator.mediaSession.metadata = new MediaMetadata({ title: L(AARTI.title) || t("aarti_play"), artist: L(CONFIG.villageGod), album: L(CONFIG.villageName), artwork: [{ src: "images/village-god.jpg", sizes: "512x512", type: "image/jpeg" }] }); } catch {}
+    }
+    try { await a.play(); } catch (e) { if (e && e.name !== "AbortError") { aartiStop(); toast(t("aarti_err")); } return; }
+    clearInterval(aarti.timer); aarti.timer = setInterval(aartiTick, 250); aartiLabel();
+    const f = $(".portrait-center .portrait-frame"); if (f) flowerRain({ frames: [f], n: 30, spread: 1.4 });
+  }
+  $("#aartiBtn")?.addEventListener("click", (e) => { e.stopPropagation(); aartiOn() ? aartiStop() : aartiPlay(); });
+
   function flowerRain(opts = {}) {
     const host = $(".hero"); if (!host || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const hr = host.getBoundingClientRect(), W = hr.width, H = host.offsetHeight;
@@ -1852,7 +1910,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu(); renderTech();
     renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
-    renderSosOptin(); renderSosBar(); fbFormLang(); showLove();
+    renderSosOptin(); renderSosBar(); fbFormLang(); showLove(); aartiShow();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
     $("#fact").textContent = L(FACTS[factIdx % FACTS.length]);
@@ -2063,6 +2121,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       osc.connect(filt).connect(vol).connect(ctx.destination);
       osc.start(); lfo.start();
       siren = { ctx, timer: setTimeout(sirenStop, 90e3) };
+      try { aartiStop(); } catch {}   // the SOS siren must be heard
       ctx.onstatechange = sirenUI;
       if (ctx.state === "suspended") ctx.resume().catch(() => {});
     } catch { siren = null; }
@@ -2385,7 +2444,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Admin content (data/content.json) ----------------
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
-  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, VET, PRIDE, SOLDIERS, SURVEY,
+  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {

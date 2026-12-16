@@ -16,7 +16,7 @@
   const DEMO = new URLSearchParams(location.search).has("demo");
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
-  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, VET, PRIDE, SOLDIERS, SURVEY,
+  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
@@ -66,6 +66,7 @@
     emoji: (k, l = "चिन्ह (emoji)", x) => ({ k, t: "emoji", l, ...x }),
     bool: (k, l, x) => ({ k, t: "bool", l, ...x }),
     img: (k, l = "फोटो", x) => ({ k, t: "image", l, ...x }),
+    audio: (k, l = "ऑडिओ", x) => ({ k, t: "audio", l, ...x }),
     sel: (k, l, o, x) => ({ k, t: "select", l, o, ...x }),
     list: (k, l, f, x) => ({ k, t: "list", l, f, ...x }),
     biList: (k, l, x) => ({ k, t: "biList", l, ...x }),
@@ -352,6 +353,7 @@
         input.addEventListener("input", () => setVal(obj, f, input.value.split("\n").map(s => s.trim()).filter(Boolean)));
         break;
       case "image": input = imageField(obj, f); break;
+      case "audio": input = audioField(obj, f); break;
       case "list":
       case "biList": {
         // the list is attached to the item only once it has entries, so just opening a card changes nothing
@@ -388,6 +390,36 @@
           } })),
           v ? h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => { if (pending.has(v)) pending.delete(v); setVal(obj, f, ""); draw(); } }, "✖ काढा") : null,
           h("input", { class: "inp path", type: "text", value: v || "", placeholder: "images/…jpg", title: "फोटोचा पत्ता", onchange: (e) => { setVal(obj, f, e.target.value.trim()); draw(); } })
+        ));
+    };
+    draw();
+    return wrap;
+  }
+  /* Audio upload (aarti): the file goes to audio/ when 'जतन करा' is pressed. */
+  const AUDIO_MAX_MB = 8;
+  function audioField(obj, f) {
+    const wrap = h("div", { class: "img-fld" });
+    const draw = () => {
+      const v = obj[f.k];
+      wrap.replaceChildren(
+        v ? h("audio", { controls: true, preload: "none", src: imgSrc(v), style: "max-width:100%;width:300px" }) : h("div", { class: "thumb empty" }, "🎵"),
+        h("div", { class: "img-side" },
+          h("label", { class: "btn btn-sm" }, "🎵 ऑडिओ निवडा", h("input", { type: "file", accept: "audio/*,.mp3,.m4a,.aac,.ogg", hidden: true, onchange: async (e) => {
+            const file = e.target.files[0]; if (!file) return;
+            if (!/^audio\//.test(file.type) && !/\.(mp3|m4a|aac|ogg|opus|wav)$/i.test(file.name)) return toast("ही ऑडिओ फाइल नाही. MP3 / M4A फाइल निवडा.", true);
+            if (file.size > AUDIO_MAX_MB * 1048576) return toast(`फाइल खूप मोठी आहे (${(file.size / 1048576).toFixed(1)} MB). ${AUDIO_MAX_MB} MB पेक्षा लहान MP3 निवडा — ३ मिनिटांची MP3 साधारण ३–४ MB असते.`, true);
+            try {
+              toast("ऑडिओ तयार करत आहे…");
+              const url = await new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = bad; r.readAsDataURL(file); });
+              const ext = ((file.name.match(/\.(mp3|m4a|aac|ogg|opus|wav)$/i) || [])[1] || (file.type.split("/")[1] || "mp3").replace("mpeg", "mp3")).toLowerCase();
+              const path = `audio/aarti-${today()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+              pending.set(path, url.split(",")[1]); previews.set(path, URL.createObjectURL(file));
+              const old = obj[f.k]; if (old && pending.has(old)) pending.delete(old);
+              setVal(obj, f, path); draw(); toast("ऑडिओ जोडला — 'जतन करा' दाबल्यावर अपलोड होईल");
+            } catch { toast("ही फाइल वापरता आली नाही. दुसरी फाइल निवडा.", true); }
+          } })),
+          v ? h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => { if (pending.has(v)) pending.delete(v); setVal(obj, f, ""); draw(); } }, "✖ काढा") : null,
+          h("input", { class: "inp path", type: "text", value: v || "", placeholder: "audio/…mp3", title: "ऑडिओचा पत्ता", onchange: (e) => { setVal(obj, f, e.target.value.trim()); draw(); } })
         ));
     };
     draw();
@@ -1485,6 +1517,10 @@
     TABS.splice(TABS.findIndex(x => x.id === "fund"), 0, prideTab);
     const ev = TABS.find(x => x.id === "events");
     if (ev) ev.sections.push(
+      { key: "AARTI", title: "🔔 श्री भैरवनाथ आरती (ऑडिओ)",
+        help: "मुखपृष्ठावर देवाच्या फोटोवर '🔔 आरती' बटण दिसेल; दाबल्यावर आरती वाजेल — जास्तीत जास्त ३ मिनिटे (शेवटी आवाज हळू कमी होऊन थांबते). ऑडिओ नसेल तर बटण दिसत नाही. फक्त गावात / मंदिरात स्वतः रेकॉर्ड केलेली किंवा वापरण्याची परवानगी असलेली आरती वापरा — कंपनीची (T-Series इ.) रेकॉर्डिंग परवानगीशिवाय टाकू नका.",
+        f: [F.audio("src", "आरतीचा ऑडिओ (MP3 / M4A, ८ MB पर्यंत)"), F.num("start", "सुरुवात — किती सेकंदांनंतर (ऐच्छिक)", { h: "रेकॉर्डिंगच्या सुरुवातीला शांतता / बोलणे असल्यास ते वगळण्यासाठी. रिकामे = सुरुवातीपासून." }),
+          F.bi("title", "नाव (उदा. श्री भैरवनाथ आरती)"), F.text("credit", "श्रेय (कोणी गायली / रेकॉर्ड केली — ऐच्छिक)")] },
       { key: "DINVISHESH", title: "📅 दिनविशेष (दरवर्षी त्याच तारखेला)", sum: (x) => `${x.d || ""} • ${x.icon || ""} ${txt(x.t)}`,
         help: "मुखपृष्ठावर 'आजचा दिनविशेष' मध्ये आजच्या तारखेच्या नोंदी आपोआप दिसतात (दररोज बदलतात). दिनांक MM-DD स्वरूपात लिहा — उदा. १९ फेब्रुवारीसाठी 02-19. जयंती/पुण्यतिथी व वर्ष खात्रीशीर असेल तरच जोडा. तिथीनुसार बदलणारे सण 'सण-उत्सव व पंचांग' मध्ये जोडा.",
         add: () => ({ d: today().slice(5), icon: "📌", t: bi() }), f: [F.text("d", "दिनांक (MM-DD, उदा. 02-19)", { req: true }), F.text("icon", "चिन्ह (emoji, उदा. 🚩)"), F.bi("t", "दिनविशेष", { req: true })] },

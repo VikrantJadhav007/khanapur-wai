@@ -1293,3 +1293,27 @@ label.chk input { width: auto; margin-top: .2rem; }
 .sf-btn.sf-yatra { background: linear-gradient(135deg, #DB2777, #9D174D); }
 .sf-btn.sf-yatra .sf-shivl { display: none; }
 .sf-btn.sf-yatra .sf-yatral { display: inline; }
+
+/* ===== Shri Bhairavnath aarti button (on the deity photo) ===== */
+.aarti-btn {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 2;
+  display: inline-flex; align-items: center; gap: .3rem; overflow: hidden; white-space: nowrap;
+  padding: .28rem .8rem .3rem .6rem; border-radius: 999px; cursor: pointer;
+  font: 700 .85rem/1.2 inherit; font-family: inherit; color: #FFE8A3;
+  background: linear-gradient(180deg, rgba(122,30,0,.88), rgba(70,15,0,.92));
+  border: 1.5px solid var(--gold, #FFBA08); box-shadow: 0 3px 12px rgba(0,0,0,.45), 0 0 14px rgba(255,186,8,.45);
+}
+.aarti-btn[hidden] { display: none; }
+.aarti-btn .aa-i { font-size: 1rem; display: inline-block; transform-origin: 50% 10%; animation: bellSwing 2.6s ease-in-out infinite; }
+.aarti-btn .aa-t { font-variant-numeric: tabular-nums; }
+.aarti-btn .aa-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--gold, #FFBA08); transition: width .25s linear; }
+.aarti-btn:hover, .aarti-btn:focus-visible { filter: brightness(1.15); outline: none; }
+.aarti-btn.on { animation: aartiGlow 1.6s ease-in-out infinite; }
+.aarti-btn.on .aa-i { animation: none; }
+@keyframes bellSwing { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(16deg); } 84% { transform: rotate(-13deg); } 92% { transform: rotate(7deg); } }
+@keyframes aartiGlow { 50% { box-shadow: 0 3px 12px rgba(0,0,0,.45), 0 0 26px rgba(255,186,8,.95); } }
+@media (max-width: 600px) {
+  .aarti-btn { bottom: 6px; padding: .18rem .55rem .2rem .45rem; font-size: .72rem; gap: .2rem; }
+  .aarti-btn .aa-i { font-size: .82rem; }
+}
+@media (prefers-reduced-motion: reduce) { .aarti-btn .aa-i, .aarti-btn.on { animation: none; } }

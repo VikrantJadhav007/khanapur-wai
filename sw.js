@@ -2,7 +2,7 @@
    The page, code, styles and photos come from the saved copy, so BUMP CACHE ON EVERY DEPLOY that
    changes index.html, css/, js/ or images/ — otherwise phones keep the old files.
    (Admin edits to data/*.json need no bump: those are always fetched fresh.) */
-const CACHE = "village-v85";
+const CACHE = "village-v86";
 const ASSETS = [
   "./", "./index.html", "./css/style.css",
   "./js/config.js", "./js/data.js", "./js/app.js",
@@ -22,6 +22,7 @@ const save = (key, res) => { if (res.ok && res.type === "basic") { const copy = 
 self.addEventListener("fetch", e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== location.origin) return;
+  if (/\/audio\//.test(url.pathname)) return;   // aarti audio: let the browser stream it (range requests)
   // Live data (news & content, SOS alert, market rates) and the admin panel: network first,
   // saved copy only when offline. data/*.json is fetched with ?t=…, so it is saved under one key.
   if (/\/data\/[^/]+\.json$/.test(url.pathname)) {
