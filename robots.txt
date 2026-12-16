@@ -1,0 +1,7 @@
+# apalekhanapur.in — the whole public site may be indexed; the admin panel and tools may not.
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /tools/
+
+Sitemap: https://apalekhanapur.in/sitemap.xml

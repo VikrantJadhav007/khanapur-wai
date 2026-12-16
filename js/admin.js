@@ -1037,7 +1037,7 @@
     chTimer = setTimeout(() => {
       const n = dirtyKeys().length;
       $("#saveBar").classList.toggle("dirty", n > 0 || pending.size > 0);
-      $("#saveInfo").textContent = n || pending.size ? `${n} विभागांत बदल${pending.size ? `, ${pending.size} नवीन फोटो` : ""} — जतन बाकी` : "सर्व बदल जतन झाले ✓";
+      $("#saveInfo").textContent = n || pending.size ? `${n} विभागांत बदल${pending.size ? `, ${pending.size} नवीन फोटो / फाइल` : ""} — जतन बाकी` : "सर्व बदल जतन झाले ✓";
       $$(".tab .dot").forEach((d, i) => d.hidden = !tabDirty(TABS[i]));
     }, 150);
   }
@@ -1119,7 +1119,7 @@
       const files = [...pending].map(([path, b64]) => ({ path, content: b64, encoding: "base64" }));
       files.push({ path: CONTENT_FILE, content: JSON.stringify(out, null, 1) + "\n", encoding: "utf-8" });
       const names = keys.map(k => TABS.flatMap(t => t.sections || []).find(s => s.key === k)?.title || k);
-      const { commit, blobs } = await commitFiles(files, `Admin: update ${names.join(", ") || "photos"}${pending.size ? ` (+${pending.size} photo${pending.size > 1 ? "s" : ""})` : ""}`);
+      const { commit, blobs } = await commitFiles(files, `Admin: update ${names.join(", ") || "files"}${pending.size ? ` (+${pending.size} file${pending.size > 1 ? "s" : ""})` : ""}`);
       loadedSha = blobs.at(-1).sha;
       for (const k of CONTENT_KEYS) state[k] = clone(out[k]);
       meta = out._meta; snapshot = JSON.stringify(Object.fromEntries(CONTENT_KEYS.map(k => [k, state[k]])));
@@ -1819,6 +1819,88 @@
     L.push("", "🙏 कृपया वरील तक्रारी / सूचनांवर योग्य ती कार्यवाही करून स्थिती कळवावी.", `— Admin, आपले ${vill} (${siteBase()})`);
     return L.join("\n");
   }
+  /* ---------------- 🕘 Versions: every save is a commit of data/content.json, so any earlier
+     version can be compared and chosen sections brought back (as unsaved changes to review). ---------------- */
+  const secTitle = (k) => TABS.flatMap(t => (t.sections || []).map(s => ({ s, t }))).filter(x => x.s.key === k)
+    .map(x => `${x.t.icon} ${x.t.name} › ${x.s.title}`)[0] || k;
+  const secSize = (v) => v == null ? "—" : Array.isArray(v) ? `${v.length} नोंदी` : typeof v === "object" ? `${Object.keys(v).length} माहिती` : String(v);
+  const isEmptyVal = (v) => v == null || (Array.isArray(v) ? !v.length : typeof v === "object" && !Object.keys(v).length);
+  const verWho = (msg) => { const m = /\nAdmin: ([^\n(]+)/.exec(msg || ""); return m ? m[1].trim() : ""; };
+  const fmtWhenFull = (iso) => new Date(iso).toLocaleString("mr-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+  function downloadJson(obj, name) {
+    const a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify(obj, null, 1) + "\n"], { type: "application/json" })), download: name });
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  async function contentAt(sha) {
+    const f = await gh(`/contents/${CONTENT_FILE}?ref=${sha}`);
+    return JSON.parse(f.content ? b64ToText(f.content) : b64ToText((await gh(`/git/blobs/${f.sha}`)).content));
+  }
+  function versionsPanel() {
+    const wrap = h("div", { class: "ver-panel" });
+    const list = h("div", { class: "ver-list" }, h("p", { class: "muted center" }, "⏳ मागील जतन आणत आहे…"));
+    const now = () => Object.fromEntries(CONTENT_KEYS.map(k => [k, state[k]]));
+    wrap.append(
+      h("div", { class: "card ver-top" },
+        h("p", {}, "प्रत्येक वेळी 'जतन करा' दाबल्यावर वेबसाइटची एक आवृत्ती GitHub वर कायम राहते. चुकून एखादी माहिती पुसली / बदलली गेली तर खालील यादीतून ती तारीख निवडा, कोणते विभाग वेगळे आहेत ते पहा आणि हवे ते विभाग परत आणा. परत आणलेले बदल लगेच वेबसाइटवर जात नाहीत — तपासून 'जतन करा' दाबल्यावरच जातात."),
+        h("div", { class: "rep-actions" },
+          h("button", { class: "btn btn-sm", type: "button", onclick: () => downloadJson({ ...now(), _meta: { backup: new Date().toISOString(), by: myName() } }, `khanapur-content-${today()}.json`) }, "📥 आत्ताचा backup डाउनलोड करा"),
+          h("small", { class: "muted" }, "(फाइल मोबाइल / Google Drive मध्ये जपून ठेवा)"))),
+      list);
+    (async () => {
+      let commits;
+      try { commits = await gh(`/commits?path=${CONTENT_FILE}&sha=${REPO.branch}&per_page=40`); }
+      catch (e) { list.replaceChildren(h("p", { class: "muted center" }, "यादी आणता आली नाही — इंटरनेट तपासा. (" + (e.detail || e.message) + ")")); return; }
+      if (!commits.length) { list.replaceChildren(h("p", { class: "muted center" }, "अजून कोणतीही जुनी आवृत्ती नाही.")); return; }
+      list.replaceChildren(h("h3", {}, `🕘 मागील ${commits.length} जतन`), ...commits.map((c, i) => verRow(c, i === 0)));
+    })();
+    return wrap;
+  }
+  function verRow(c, latest) {
+    const msg = c.commit.message || "", who = verWho(msg) || (c.author && c.author.login) || c.commit.author.name;
+    const title = msg.split("\n")[0].replace(/^Admin: /, "").replace(/^update /, "");
+    const body = h("div", { class: "ver-body", hidden: true });
+    const btn = h("button", { class: "btn btn-sm", type: "button", onclick: async () => {
+      if (!body.hidden) { body.hidden = true; btn.textContent = "🔍 तुलना करा"; return; }
+      btn.disabled = true; btn.textContent = "⏳…";
+      try { verCompare(body, c, await contentAt(c.sha)); body.hidden = false; btn.textContent = "▲ बंद करा"; }
+      catch (e) { toast("ही आवृत्ती उघडता आली नाही: " + (e.detail || e.message), true); btn.textContent = "🔍 तुलना करा"; }
+      finally { btn.disabled = false; }
+    } }, "🔍 तुलना करा");
+    return h("div", { class: "card ver-row" + (latest ? " ver-latest" : "") },
+      h("div", { class: "ver-head" },
+        h("div", {}, h("b", {}, fmtWhenFull(c.commit.author.date)), latest ? h("span", { class: "ver-tag" }, "सध्याची") : null,
+          h("div", { class: "muted ver-msg" }, title, who ? ` — ${who}` : "")),
+        btn),
+      body);
+  }
+  function verCompare(body, c, old) {
+    const diff = CONTENT_KEYS.filter(k => k in old && JSON.stringify(old[k]) !== JSON.stringify(state[k]));
+    const dl = h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => downloadJson(old, `khanapur-content-${c.commit.author.date.slice(0, 10)}-${c.sha.slice(0, 7)}.json`) }, "📥 ही आवृत्ती डाउनलोड करा");
+    if (!diff.length) { body.replaceChildren(h("p", { class: "muted" }, "✓ ही आवृत्ती आत्ताच्या माहितीसारखीच आहे — परत आणण्यासारखे काही नाही."), dl); return; }
+    const locked = (k) => !isSuper() && SUPER_KEYS.includes(k);
+    const checks = diff.map(k => {
+      const warn = isEmptyVal(state[k]) && !isEmptyVal(old[k]);
+      const cb = h("input", { type: "checkbox", disabled: locked(k) });
+      return { k, cb, row: h("label", { class: "ver-sec" + (warn ? " ver-warn" : "") }, cb,
+        h("span", {}, h("b", {}, secTitle(k)), h("small", { class: "muted" }, ` — आता: ${secSize(state[k])} • तेव्हा: ${secSize(old[k])}`),
+          warn ? h("small", { class: "ver-warn-t" }, " ⚠️ आता रिकामा आहे") : null,
+          locked(k) ? h("small", { class: "muted" }, " 🔒 फक्त Super Admin") : null)) };
+    });
+    const restore = h("button", { class: "btn btn-primary btn-sm", type: "button", onclick: () => {
+      const pick = checks.filter(x => x.cb.checked).map(x => x.k);
+      if (!pick.length) return toast("आधी परत आणायचे विभाग निवडा", true);
+      if (!confirm(`${fmtWhenFull(c.commit.author.date)} ची माहिती या विभागांत परत आणायची?\n\n• ${pick.map(secTitle).join("\n• ")}\n\nया विभागांतील आत्ताची माहिती बदलली जाईल. 'जतन करा' दाबेपर्यंत वेबसाइटवर काही बदलणार नाही.`)) return;
+      for (const k of pick) state[k] = clone(old[k]);
+      changed(); showTab(curTab);
+      toast(`✅ ${pick.length} विभाग परत आणले — तपासून खालील 'जतन करा' दाबा`);
+    } }, "↩️ निवडलेले विभाग परत आणा");
+    body.replaceChildren(
+      h("p", {}, `आत्ताच्या माहितीपेक्षा ${diff.length} विभाग वेगळे आहेत. परत आणायचे विभाग निवडा:`),
+      h("div", { class: "ver-secs" }, checks.map(x => x.row)),
+      h("div", { class: "rep-actions" }, restore, dl));
+  }
+  TABS.push({ id: "versions", icon: "🕘", name: "आवृत्त्या", panel: versionsPanel,
+    help: "मागील जतन केलेल्या आवृत्त्या: चुकून पुसलेली / बदललेली माहिती परत आणा, आणि backup डाउनलोड करा." });
   TABS.push({ id: "report", icon: "📊", name: "अहवाल", panel: reportPanel,
     help: "वेबसाइटवरून आलेल्या तक्रारी व सूचना (कूटबद्ध) आणि गावकऱ्यांच्या मतांचा मासिक अहवाल — प्रत्येक तक्रारीची स्थिती ठरवा आणि अहवाल ग्रामपंचायतीला WhatsApp / प्रिंटने पाठवा. महिन्याच्या सुरुवातीला मागील महिन्याचा अहवाल पाठवा." });
 

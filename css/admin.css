@@ -267,3 +267,18 @@ a.btn { text-decoration: none; }
 .rep-to input { display: block; width: 100%; max-width: 420px; margin: .35rem 0; }
 .rep-panel > div > input[type=password], .rep-panel input[type=password] { display: block; width: 100%; max-width: 360px; margin: .4rem 0; }
 .rep-st input { width: 100%; }
+
+/* 🕘 versions */
+.ver-top p { margin: 0 0 .4rem; }
+.ver-list h3 { margin: 1rem 0 .5rem; }
+.ver-row { margin: .5rem 0; padding: .7rem .9rem; }
+.ver-latest { border-left: 4px solid #16a34a; }
+.ver-head { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+.ver-msg { font-size: .85rem; margin-top: .15rem; word-break: break-word; }
+.ver-tag { margin-left: .4rem; font-size: .72rem; background: #dcfce7; color: #166534; padding: .05rem .45rem; border-radius: 999px; }
+.ver-body { margin-top: .7rem; border-top: 1px dashed #e2e8f0; padding-top: .6rem; }
+.ver-secs { display: grid; gap: .35rem; margin: .4rem 0; }
+.ver-sec { display: flex; gap: .5rem; align-items: flex-start; padding: .35rem .5rem; border-radius: 8px; background: #f8fafc; cursor: pointer; }
+.ver-sec input { margin-top: .25rem; }
+.ver-warn { background: #fff7ed; outline: 1px solid #fdba74; }
+.ver-warn-t { color: #c2410c; font-weight: 700; }
