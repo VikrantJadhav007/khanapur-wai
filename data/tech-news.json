@@ -1,82 +1,173 @@
 {
- "updated": "2026-12-15T20:18:14.899Z",
+ "updated": "2026-12-16T12:20:35.438Z",
  "items": [
   {
-   "t": "iOS 28 tipped to bring multitasking changes to iPhone Duo and future iPhone Pro models: What could Apple change next?",
-   "l": "https://www.livemint.com/technology/ios-28-tipped-to-bring-multitasking-changes-to-iphone-duo-and-future-iphone-pro-models-what-could-apple-change-next-11797355566377.html",
+   "t": "Indian govt should accelerate DPDP Act implementation as data threats to biz grow globally: Acronis chief",
+   "l": "https://www.livemint.com/technology/indian-govt-should-accelerate-dpdp-act-implementation-as-data-threats-to-biz-grow-globally-acronis-chief-11797423113136.html",
    "s": "Mint",
    "c": "biz",
-   "d": "2026-12-15T18:00:23.000Z"
+   "d": "2026-12-16T12:11:52.000Z"
   },
   {
-   "t": "Apple Watch’s planned listening features paused: What are Siri Recap and Live Rewind, and why are they delayed?",
-   "l": "https://www.livemint.com/technology/apple-watch-s-planned-listening-features-paused-what-are-siri-recap-and-live-rewind-and-why-are-they-delayed-11797350589414.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-15T16:11:06.000Z"
-  },
-  {
-   "t": "UK orders Meta to let rival AI agents on WhatsApp",
-   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/uk-orders-meta-to-let-rival-ai-agents-on-whatsapp/articleshow/136764161.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-15T15:28:11.000Z"
-  },
-  {
-   "t": "New York Times signs expanded AI content deal with Google",
-   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/new-york-times-signs-expanded-ai-content-deal-with-google/articleshow/136764069.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-15T15:24:12.000Z"
-  },
-  {
-   "t": "Oracle rises as cloud growth eases funding worries, but AI fears linger",
-   "l": "https://economictimes.indiatimes.com/tech/technology/oracle-rises-as-cloud-growth-eases-funding-worries-but-ai-fears-linger/articleshow/136764026.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-15T15:21:37.000Z"
-  },
-  {
-   "t": "Karnataka HC pauses probe of Myntra after potential $535 million penalty warning",
-   "l": "https://economictimes.indiatimes.com/tech/startups/karnataka-hc-pauses-probe-of-myntra-after-potential-535-million-penalty-warning/articleshow/136760754.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-15T13:28:39.000Z"
-  },
-  {
-   "t": "Google launches new Gemini Agent to manage emails, plan trips and handle daily tasks: How the new AI assistant works",
-   "l": "https://www.livemint.com/technology/google-launches-new-gemini-agent-to-manage-emails-plan-trips-and-handle-daily-tasks-how-the-new-ai-assistant-works-11797336555004.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-15T12:59:10.000Z"
-  },
-  {
-   "t": "Safety-essential infra for scaling AI, not a barrier: Googles India VP Preeti Lobana",
-   "l": "https://www.livemint.com/technology/safetyessential-infra-for-scaling-ai-not-a-barrier-googles-india-vp-preeti-lobana-11797335876167.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-15T11:57:55.000Z"
-  },
-  {
-   "t": "Noise launches NOMA IntelliFlow air purifiers with AI features, PM2.5 sensors and four-stage filtration",
-   "l": "https://www.livemint.com/technology/tech-news/noise-launches-noma-intelliflow-air-purifiers-with-ai-features-pm2-5-sensors-and-four-stage-filtration-11797333536963.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-15T11:23:32.000Z"
-  },
-  {
-   "t": "Apple redesigns Health app with AI insights and Health Age: What's new",
-   "l": "https://www.business-standard.com/technology/tech-news/apple-redesigns-health-app-with-ai-insights-and-health-age-what-s-new-126121500824_1.html",
+   "t": "OpenAI delays unveiling of its first AI hardware device until 2027: Report",
+   "l": "https://www.business-standard.com/technology/tech-news/openai-delays-unveiling-of-its-first-ai-hardware-device-until-2027-report-126121600918_1.html",
    "s": "Business Standard",
    "c": "biz",
-   "d": "2026-12-15T10:33:47.000Z"
+   "d": "2026-12-16T11:31:51.000Z"
   },
   {
-   "t": "Beyond a single cloud: Why businesses need to rethink provider dependence",
-   "l": "https://www.business-standard.com/technology/tech-news/beyond-a-single-cloud-why-businesses-need-to-rethink-provider-dependence-126121500815_1.html",
+   "t": "Consumer electronics in 2026: How rising hardware costs reshaped the market",
+   "l": "https://www.business-standard.com/technology/tech-news/consumer-electronics-in-2026-how-rising-hardware-costs-reshaped-the-market-126121600885_1.html",
    "s": "Business Standard",
    "c": "biz",
-   "d": "2026-12-15T10:28:38.000Z"
+   "d": "2026-12-16T11:15:40.000Z"
+  },
+  {
+   "t": "Canada issues AI cyberattack advisory, urges citizens to plan for outages",
+   "l": "https://www.business-standard.com/technology/tech-news/canada-issues-ai-cyberattack-advisory-urges-citizens-to-plan-for-outages-126121600851_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-16T10:57:18.000Z"
+  },
+  {
+   "t": "India tops AI talent pool rankings among 15 nations, beats US, China: CBRE",
+   "l": "https://www.business-standard.com/technology/artificial-intelligence/india-tops-ai-talent-pool-rankings-among-15-nations-beats-us-china-cbre-126121600733_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-16T10:19:51.000Z"
+  },
+  {
+   "t": "India leads global AI talent pool with 7.29 lakh professionals, ahead of US and China: Report",
+   "l": "https://www.livemint.com/technology/india-leads-global-ai-talent-pool-with-7-29-lakh-professionals-ahead-of-us-and-china-report-11797412061774.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-16T09:07:41.000Z"
+  },
+  {
+   "t": "How India Ubered 2026? Delhi NCR Uber’s busiest market in India",
+   "l": "https://www.thehindu.com/sci-tech/technology/how-india-ubered-2026-delhi-ncr-ubers-busiest-market-in-india/article71821710.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-16T08:11:59.000Z"
+  },
+  {
+   "t": "Apple Music introduces Selfie Sing: How it works, supported iPhone and more",
+   "l": "https://www.business-standard.com/technology/tech-news/apple-music-introduces-selfie-sing-how-it-works-supported-iphone-and-more-126121600524_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-16T07:51:34.000Z"
+  },
+  {
+   "t": "Inspur-linked firms shipped $4 billion in servers to ByteDance after US blacklist, records show",
+   "l": "https://economictimes.indiatimes.com/tech/technology/inspur-linked-firms-shipped-4-billion-in-servers-to-bytedance-after-us-blacklist-records-show/articleshow/136781602.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-16T07:42:53.000Z"
+  },
+  {
+   "t": "Cyberattack-hit Woolworths won't resume online shopping until New Year",
+   "l": "https://economictimes.indiatimes.com/tech/technology/cyberattack-hit-woolworths-wont-resume-online-shopping-until-new-year/articleshow/136781235.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-16T07:14:56.000Z"
+  },
+  {
+   "t": "MeitY-backed centre in Dehradun to help startups build indigenous Industry 4.0 technologies",
+   "l": "https://www.livemint.com/technology/meitybacked-centre-in-dehradun-to-help-startups-build-indigenous-industry-4-0-technologies-11797404350927.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-16T06:59:10.000Z"
+  },
+  {
+   "t": "Meta launches Muse AI agent in India: What it can do, subscription plans",
+   "l": "https://www.business-standard.com/technology/tech-news/meta-launches-muse-ai-agent-in-india-what-it-can-do-subscription-plans-126121600360_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-16T06:15:19.000Z"
+  },
+  {
+   "t": "UKs Burnham highlights risks to financial system to underline cyber threat",
+   "l": "https://www.livemint.com/technology/uks-burnham-highlights-risks-to-financial-system-to-underline-cyber-threat-11797400902137.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-16T06:01:41.000Z"
+  },
+  {
+   "t": "Meta launches AI agent Muse in India with plans starting at ₹1,099",
+   "l": "https://www.business-standard.com/technology/tech-news/meta-launches-personalised-ai-agent-muse-in-india-available-on-ios-126121600306_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-16T05:34:00.000Z"
+  },
+  {
+   "t": "Meta’s Muse AI comes to India via app and WhatsApp",
+   "l": "https://www.thehindu.com/sci-tech/technology/metas-muse-ai-comes-to-india-via-app-and-whatsapp/article71821121.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-16T05:31:36.000Z"
+  },
+  {
+   "t": "Australia probes criminal links to cyberattacks, PM Albanese urges AI safeguards",
+   "l": "https://www.thehindu.com/sci-tech/technology/australia-probes-criminal-links-to-cyberattacks-pm-albanese-urges-ai-safeguards/article71820828.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-16T05:01:30.000Z"
+  },
+  {
+   "t": "Apple iPhone 18, 18e and Air 2 launch timeline leaked: Mass production tipped for March 2027",
+   "l": "https://www.livemint.com/technology/gadgets/apple-iphone-18-18e-and-air-2-launch-timeline-leaked-mass-production-tipped-for-march-2027-11797394353870.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-16T04:43:03.000Z"
+  },
+  {
+   "t": "Nvidia halts China shipments of several AI chips that meet U.S. export rules, sources say",
+   "l": "https://www.thehindu.com/sci-tech/technology/nvidia-halts-china-shipments-of-several-ai-chips-that-meet-us-export-rules-sources-say/article71820813.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-16T04:42:21.000Z"
+  },
+  {
+   "t": "Anthropic, OpenAI, and Meta say Russian firm used AI to lure foreign men to fight in Ukraine",
+   "l": "https://www.thehindu.com/sci-tech/technology/anthropic-openai-and-meta-say-russian-firm-used-ai-to-lure-foreign-men-to-fight-in-ukraine/article71820806.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-16T04:23:01.000Z"
+  },
+  {
+   "t": "Australia says Big Tech failing to tackle AI-generated child sexual abuse material",
+   "l": "https://economictimes.indiatimes.com/tech/technology/australia-says-big-tech-failing-to-tackle-ai-generated-child-sexual-abuse-material/articleshow/136776899.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-16T03:43:44.000Z"
+  },
+  {
+   "t": "Nvidia CEO Jensen Huang acknowledged more affairs with foreigners: report",
+   "l": "https://www.thehindu.com/news/international/nvidia-ceo-jensen-huang-acknowledged-more-affairs-with-foreigners-report/article71820750.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-16T02:10:51.000Z"
+  },
+  {
+   "t": "Nvidia shares down 50%, or almost $2.9 tn, from peak",
+   "l": "https://www.thehindu.com/business/nvidia-shares-down-50-or-almost-29-tn-from-peak/article71820037.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-15T22:57:14.000Z"
+  },
+  {
+   "t": "McDonaldisation of creativity in the age of artificial intelligence",
+   "l": "https://www.thehindu.com/sci-tech/technology/mcdonaldisation-of-creativity-in-the-age-of-artificial-intelligence/article71819540.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-15T17:04:09.000Z"
+  },
+  {
+   "t": "Chinese executive resigns from Lettall days after U.S. Nvidia-chip indictment",
+   "l": "https://www.thehindu.com/news/international/chinese-executive-resigns-from-lettall-days-after-us-nvidia-chip-indictment/article71819017.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-15T16:17:34.000Z"
   },
   {
    "t": "Tackling EdTech’s engagement problem",
@@ -91,34 +182,6 @@
    "s": "ABP माझा",
    "c": "mr",
    "d": "2026-12-15T09:04:20.000Z"
-  },
-  {
-   "t": "Voice AI in education needs to move beyond chatbots, focus on authentication and infrastructure: Report",
-   "l": "https://www.livemint.com/technology/voice-ai-in-education-needs-to-move-beyond-chatbots-focus-on-authentication-and-infrastructure-report-11797324753578.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-15T08:52:33.000Z"
-  },
-  {
-   "t": "Apple's Siri AI can now cleanup inbox, organise photos, more: What's new",
-   "l": "https://www.business-standard.com/technology/tech-news/apple-s-siri-ai-can-now-cleanup-inbox-organise-photos-more-what-s-new-126121500635_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-15T08:51:26.000Z"
-  },
-  {
-   "t": "Memory chip prices set to slide from 2028 as supply outpaces demand",
-   "l": "https://economictimes.indiatimes.com/tech/technology/memory-chip-prices-set-to-slide-from-2028-as-supply-outpaces-demand/articleshow/136751695.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-15T08:34:41.000Z"
-  },
-  {
-   "t": "Apple iOS 27.3 update adds new Siri AI features but introduces daily usage limits: All you need to know",
-   "l": "https://www.livemint.com/technology/apps/apple-ios-27-3-update-adds-new-siri-ai-features-but-introduces-daily-usage-limits-all-you-need-to-know-11797321751582.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-15T08:08:07.000Z"
   },
   {
    "t": "AI’s immense promise is matched by its growing perils",
@@ -154,69 +217,6 @@
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-15T05:39:05.000Z"
-  },
-  {
-   "t": "Nvidia is turning into an AI landlord. Will its customers pay the price?",
-   "l": "https://www.thehindu.com/sci-tech/technology/nvidia-is-turning-into-an-ai-landlord-will-its-customers-pay-the-price/article71816553.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-15T04:35:59.000Z"
-  },
-  {
-   "t": "Apple indefinitely delays launch of some AI-powered smartwatch features: Report",
-   "l": "https://www.thehindu.com/sci-tech/technology/apple-indefinitely-delays-launch-of-some-ai-powered-smartwatch-features-report/article71816436.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-15T04:20:29.000Z"
-  },
-  {
-   "t": "Florida joins U.S. states investigating Meta's Muse AI agent over privacy concerns",
-   "l": "https://www.thehindu.com/sci-tech/technology/florida-joins-states-investigating-metas-muse-ai-agent-over-privacy-concerns/article71816445.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-15T03:59:06.000Z"
-  },
-  {
-   "t": "Google launches Gemini AI assistant to handle emails and errands",
-   "l": "https://www.thehindu.com/sci-tech/technology/google-launches-gemini-ai-assistant-to-handle-emails-and-errands/article71816431.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-15T03:46:50.000Z"
-  },
-  {
-   "t": "Hackers exploited Microsoft flaw to target federal, state and local agencies, security firms say",
-   "l": "https://www.thehindu.com/sci-tech/technology/hackers-exploited-microsoft-flaw-to-target-federal-state-and-local-agencies-security-firms-say/article71816362.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-15T02:47:27.000Z"
-  },
-  {
-   "t": "Musk’s SpaceX faces mass litigation over AI-generated child sexual abuse images",
-   "l": "https://www.thehindu.com/news/international/musks-spacex-faces-mass-litigation-over-ai-generated-child-sexual-abuse-images/article71816346.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-15T01:39:52.000Z"
-  },
-  {
-   "t": "Microsoft says network-level issue identified in West Europe impacting Microsoft 365 services",
-   "l": "https://www.thehindu.com/sci-tech/technology/microsoft-says-network-level-issue-identified-in-west-europe-impacting-microsoft-365-services/article71815209.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-14T16:13:02.000Z"
-  },
-  {
-   "t": "French supermarket cyber attack: EU adopts sanctions against Iran",
-   "l": "https://www.thehindu.com/news/international/french-supermarket-cyber-attack-eu-adopts-sanctions-against-iran/article71813958.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-14T12:44:37.000Z"
-  },
-  {
-   "t": "Microsoft outages in 2026: A timeline",
-   "l": "https://www.thehindu.com/sci-tech/technology/microsoft-outages-in-2026-a-timeline/article71813748.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-14T12:44:02.000Z"
   },
   {
    "t": "WhatsApp Facebook Instagram Down Reason : संपूर्ण जगाचं स्क्रोलिंग थांबलं, मायक्रोसॉफ्ट अज्यूर काय आहे?",
