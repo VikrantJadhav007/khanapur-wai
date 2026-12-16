@@ -1306,7 +1306,10 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
      The villager picks a photo (camera or gallery); it is framed on a canvas on the phone itself — nothing is
      uploaded. Three frame styles, post (4:5) or WhatsApp status (9:16), drag / pinch / slider to place the photo,
      optional name line, then share or download a JPEG. */
-  const SF = { img: null, style: "gold", size: "post", zoom: 1, ox: 0, oy: 0, name: "" };
+  const sfShivSeason = () => { const d = new Date(); return d.getMonth() === 1 && d.getDate() >= 5 && d.getDate() <= 28; };
+  const SF = { img: null, style: sfShivSeason() ? "shiv" : "gold", size: "post", zoom: 1, ox: 0, oy: 0, name: "" };
+  let sfShivImg = null;
+  const sfShiv = () => { if (!sfShivImg) { sfShivImg = new Image(); sfShivImg.src = "images/shivaji-maharaj.jpg"; } return sfShivImg; };
   const SF_SIZES = { post: [1080, 1350], status: [1080, 1920] };
   const HEART = new Path2D("M16 28.5 13.7 26.4C5.6 19 .3 14.2.3 8.3.3 3.5 4 0 8.7 0c2.7 0 5.3 1.2 7.3 3.2C18 1.2 20.6 0 23.3 0 28 0 31.7 3.5 31.7 8.3c0 5.9-5.3 10.7-13.4 18.1z");
   let sfFlowerImgs = null;
@@ -1332,6 +1335,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     const shadeTop = H * (SF.style === "simple" ? 0.7 : 0.62), g2 = c.createLinearGradient(0, shadeTop, 0, H);
     g2.addColorStop(0, "rgba(60,8,4,0)"); g2.addColorStop(0.45, "rgba(60,8,4,.72)"); g2.addColorStop(1, "rgba(50,6,3,.95)");
     c.fillStyle = g2; c.fillRect(0, shadeTop, W, H - shadeTop);
+    if (SF.style === "shiv") return sfDrawShiv(c, W, H, flower);
     if (SF.style === "gold" || SF.style === "saffron") {
       // golden double border
       const gold = c.createLinearGradient(0, 0, W, H); gold.addColorStop(0, "#FDE68A"); gold.addColorStop(0.5, "#D97706"); gold.addColorStop(1, "#FCD34D");
@@ -1373,6 +1377,53 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     c.fillStyle = "rgba(255,255,255,.8)"; c.font = `600 30px Mukta, sans-serif`; c.fillText("🌐 " + (/^(localhost|127\.)/.test(location.hostname) ? "apalekhanapur.in" : location.hostname.replace(/^www\./, "")), W / 2, yUrl);
     c.shadowBlur = 0;
   }
+  /* 🚩 Shiv Jayanti frame: bhagwa top band, Maharaj's portrait in a golden medallion, greeting ribbon */
+  function sfDrawShiv(c, W, H, flower) {
+    const vill = L(CONFIG.villageName), st = SF.size === "status";
+    const gold = c.createLinearGradient(0, 0, W, H); gold.addColorStop(0, "#FDE68A"); gold.addColorStop(0.5, "#D97706"); gold.addColorStop(1, "#FCD34D");
+    // bhagwa glow at the top
+    const top = st ? 470 : 400, g = c.createLinearGradient(0, 0, 0, top);
+    g.addColorStop(0, "rgba(194,65,12,.97)"); g.addColorStop(0.55, "rgba(234,88,12,.8)"); g.addColorStop(1, "rgba(234,88,12,0)");
+    c.fillStyle = g; c.fillRect(0, 0, W, top);
+    // frame
+    c.strokeStyle = gold; c.lineWidth = 22; c.strokeRect(11, 11, W - 22, H - 22);
+    c.strokeStyle = "rgba(255,240,200,.85)"; c.lineWidth = 3; c.strokeRect(34, 34, W - 68, H - 68);
+    // Maharaj's portrait medallion (top left)
+    const mx = 190, my = st ? 215 : 200, mr = 128, im = sfShiv();
+    c.save(); c.shadowColor = "rgba(0,0,0,.5)"; c.shadowBlur = 24; c.fillStyle = "#7C2D12"; c.beginPath(); c.arc(mx, my, mr + 14, 0, Math.PI * 2); c.fill(); c.restore();
+    if (im.complete && im.naturalWidth) {
+      c.save(); c.beginPath(); c.arc(mx, my, mr, 0, Math.PI * 2); c.clip();
+      const s = (mr * 2.25) / im.naturalWidth; c.drawImage(im, mx - im.naturalWidth * s / 2, my - mr * 1.08, im.naturalWidth * s, im.naturalHeight * s); c.restore();
+    }
+    c.strokeStyle = gold; c.lineWidth = 12; c.beginPath(); c.arc(mx, my, mr + 6, 0, Math.PI * 2); c.stroke();
+    for (let i = 0; i < 12; i++) { const a = -Math.PI * 0.95 + i * Math.PI * 0.9 / 11; flower(i % 2, mx + Math.cos(a) * (mr + 18), my + Math.sin(a) * (mr + 18), 17, i); }
+    // bhagwa flag (top right)
+    const fx = W - 120, fy = 70; c.fillStyle = "#5B2408"; c.fillRect(fx - 5, fy, 10, 250);
+    c.fillStyle = "#F97316"; c.beginPath(); c.moveTo(fx, fy + 4); c.lineTo(fx - 175, fy + 52); c.lineTo(fx - 70, fy + 80); c.lineTo(fx - 175, fy + 125); c.lineTo(fx, fy + 140); c.closePath(); c.fill();
+    c.fillStyle = "#FDE68A"; c.beginPath(); c.arc(fx, fy - 4, 10, 0, Math.PI * 2); c.fill();
+    // title
+    c.textAlign = "center"; c.textBaseline = "alphabetic"; c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = 10;
+    const tl = mx + mr + 28, trr = fx - 186, tx = (tl + trr) / 2, fit = (txt, px, wt, fam, maxW) => { let f = px; c.font = `${wt} ${f}px ${fam}`; while (f > 20 && c.measureText(txt).width > maxW) { f -= 2; c.font = `${wt} ${f}px ${fam}`; } return f; };
+    c.fillStyle = "#FFF7D6"; fit(t("sf_shiv_jai"), 40, 700, "Eczar, Mukta, serif", trr - tl + 40); c.fillText(t("sf_shiv_jai"), tx, my - 62);
+    const tg = c.createLinearGradient(0, my - 40, 0, my + 70); tg.addColorStop(0, "#FFFBEB"); tg.addColorStop(1, "#FBBF24");
+    c.fillStyle = tg; fit(t("sf_shiv_title"), 118, 700, "Eczar, Mukta, serif", trr - tl); c.fillText(t("sf_shiv_title"), tx, my + 52);
+    c.fillStyle = "#FFE8A3"; c.font = `600 36px Mukta, sans-serif`; c.fillText(t("sf_shiv_date"), tx, my + 108);
+    c.shadowBlur = 0;
+    // greeting ribbon at the bottom
+    const yUrl = H - 58, ySub = yUrl - (st ? 70 : 60), yName = ySub - 64, msg = t("sf_shiv_wish");
+    const fs0 = fit(msg, 66, 700, "Eczar, Mukta, serif", W - 260), mw = c.measureText(msg).width + 110, rh = fs0 * 1.65, ry = (SF.name ? yName : ySub) - 62 - rh / 2;
+    const rx = (W - mw) / 2, rg = c.createLinearGradient(rx, 0, rx + mw, 0); rg.addColorStop(0, "#C2410C"); rg.addColorStop(0.5, "#F97316"); rg.addColorStop(1, "#C2410C");
+    c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 22; c.fillStyle = rg;
+    c.beginPath(); c.moveTo(rx - 40, ry - rh / 2); c.lineTo(rx + mw + 40, ry - rh / 2); c.lineTo(rx + mw + 10, ry); c.lineTo(rx + mw + 40, ry + rh / 2); c.lineTo(rx - 40, ry + rh / 2); c.lineTo(rx - 10, ry); c.closePath(); c.fill();
+    c.shadowBlur = 0; c.strokeStyle = "#FDE68A"; c.lineWidth = 4; c.stroke();
+    c.fillStyle = "#FFFFFF"; c.textBaseline = "middle"; c.fillText(msg, W / 2, ry + 4); c.textBaseline = "alphabetic";
+    c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 6;
+    if (SF.name) { c.fillStyle = "#FFFFFF"; c.font = `700 50px Mukta, sans-serif`; c.fillText(`— ${SF.name}`, W / 2, yName); }
+    c.fillStyle = "#FDE68A"; c.font = `700 42px Mukta, sans-serif`; c.fillText(`I ❤️ ${vill} • ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`, W / 2, ySub);
+    c.fillStyle = "rgba(255,255,255,.8)"; c.font = `600 30px Mukta, sans-serif`; c.fillText("🌐 " + (/^(localhost|127\.)/.test(location.hostname) ? "apalekhanapur.in" : location.hostname.replace(/^www\./, "")), W / 2, yUrl);
+    c.shadowBlur = 0;
+    for (const x of [70, W - 70]) { flower(0, x, H - 70, 40, 0.3); flower(2, x + (x < W / 2 ? 40 : -40), H - 112, 16, 1); }
+  }
   async function openSelfie() {
     openModal(`
       <h3>📸 ${t("sf_title")}</h3>
@@ -1382,7 +1433,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
         <label class="btn btn-primary sf-pick">📷 ${t("sf_pick")}<input type="file" id="sfFile" accept="image/*" hidden></label>
         <label class="sf-zoom">🔍 <input type="range" id="sfZoom" min="1" max="3" step="0.01" value="${SF.zoom}"></label>
       </div>
-      <div class="sf-opts" id="sfStyle">${[["gold", "🌼 " + t("sf_gold")], ["saffron", "🚩 " + t("sf_saffron")], ["simple", "✨ " + t("sf_simple")]].map(([k, l]) => `<button type="button" data-k="${k}" class="${SF.style === k ? "on" : ""}">${l}</button>`).join("")}</div>
+      <div class="sf-opts" id="sfStyle">${[["shiv", "🚩 " + t("sf_shiv")], ["gold", "🌼 " + t("sf_gold")], ["saffron", "🚩 " + t("sf_saffron")], ["simple", "✨ " + t("sf_simple")]].map(([k, l]) => `<button type="button" data-k="${k}" class="${SF.style === k ? "on" : ""}">${l}</button>`).join("")}</div>
       <div class="sf-opts" id="sfSize">${[["post", "🖼️ " + t("sf_post")], ["status", "📱 " + t("sf_status")]].map(([k, l]) => `<button type="button" data-k="${k}" class="${SF.size === k ? "on" : ""}">${l}</button>`).join("")}</div>
       <input id="sfName" maxlength="30" placeholder="${esc(t("sf_name"))}" value="${esc(SF.name)}">
       <div class="sf-row">
@@ -1392,7 +1443,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       <p class="muted sf-note">🔒 ${t("sf_private")}</p>`);
     const cv = $("#sfCanvas"), redraw = () => sfDraw(cv);
     try { await Promise.all([document.fonts.load("700 80px Eczar"), document.fonts.load("700 50px Mukta")]); } catch {}
-    sfFlowers().forEach(i => i.complete || i.addEventListener("load", redraw, { once: true }));
+    [...sfFlowers(), sfShiv()].forEach(i => i.complete || i.addEventListener("load", redraw, { once: true }));
     redraw();
     $("#sfFile").onchange = (e) => {
       const f = e.target.files && e.target.files[0]; if (!f) return;
@@ -1434,6 +1485,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     };
   }
   $("#selfieBtn").addEventListener("click", openSelfie);
+  if (sfShivSeason()) $("#selfieBtn").classList.add("sf-shiv");
 
   /* ---------------- Entertainment & Talent (मनोरंजन व कलागुण) ---------------- */
   const TTYPES = {

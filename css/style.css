@@ -1279,3 +1279,8 @@ label.chk input { width: auto; margin-top: .2rem; }
   .hero-cta { margin-top: .75rem; }
 }
 @media (max-width: 380px) { .hero-cta { gap: .25rem; } .hero-cta .btn { padding: .42rem .5rem; } }
+
+.sf-shivl { display: none; }
+.sf-btn.sf-shiv { background: linear-gradient(135deg, #EA580C, #C2410C); border-color: #FDE68A; color: #fff; }
+.sf-btn.sf-shiv .sf-long, .sf-btn.sf-shiv .sf-short { display: none; }
+.sf-btn.sf-shiv .sf-shivl { display: inline; }
