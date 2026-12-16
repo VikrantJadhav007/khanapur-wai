@@ -1284,3 +1284,7 @@ label.chk input { width: auto; margin-top: .2rem; }
 .sf-btn.sf-shiv { background: linear-gradient(135deg, #EA580C, #C2410C); border-color: #FDE68A; color: #fff; }
 .sf-btn.sf-shiv .sf-long, .sf-btn.sf-shiv .sf-short { display: none; }
 .sf-btn.sf-shiv .sf-shivl { display: inline; }
+
+.sf-saml { display: none; }
+.sf-btn.sf-sam .sf-shivl { display: none; }
+.sf-btn.sf-sam .sf-saml { display: inline; }
