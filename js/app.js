@@ -399,6 +399,31 @@
     $$("#panchang [data-pt]").forEach(b => b.onclick = () => { panFilter = b.dataset.pt; renderPanchang(); });
   }
 
+  /* ---------------- 📅 Din vishesh: today's special days (fixed MM-DD list from Admin) + today's panchang ---------------- */
+  const dvOn = (d) => DINVISHESH.filter(x => x && x.d === mmdd(d) && L(x.t));
+  let dvShown = "";
+  function renderDinVishesh() {
+    const el = $("#dinVishesh"); if (!el) return;
+    const now = today(); dvShown = mmdd(now);
+    const items = dvOn(now), seen = new Set(items.map(x => L(x.t)));
+    const pan = PANCHANG.filter(p => p.date && daysUntil(p.date) === 0 && L(p.name) && !seen.has(L(p.name)) && ![...seen].some(s => s.includes(L(p.name))));
+    let next = null;
+    if (!items.length) for (let i = 1; i <= 60 && !next; i++) { const d = new Date(now); d.setDate(d.getDate() + i); const l = dvOn(d); if (l.length) next = { i, d, l }; }
+    const tmr = new Date(now); tmr.setDate(tmr.getDate() + 1); const tl = items.length ? dvOn(tmr) : [];
+    const li = (x) => `<li><span class="dv-ic">${esc(x.icon || "📌")}</span><span>${esc(L(x.t))}</span></li>`;
+    el.innerHTML = `<div class="dv-head"><h3>📅 ${t("dv_title")}</h3><span class="dv-date">${now.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span></div>`
+      + (items.length ? `<ul class="dv-list">${items.map(li).join("")}</ul>` : `<p class="dv-none">${t("dv_none")}</p>`)
+      + (pan.length ? `<div class="dv-pan">🗓️ <b>${t("dv_pan")}:</b> ${pan.map(p => esc(L(p.name))).join(" • ")}</div>` : "")
+      + (next ? `<p class="dv-more">⏭️ ${t("dv_next")} (${next.i === 1 ? t("dv_tomorrow") : next.d.toLocaleDateString(locale(), { day: "numeric", month: "long" })}): ${next.l.map(x => esc(L(x.t))).join(" • ")}</p>` : "")
+      + (tl.length ? `<p class="dv-more">⏭️ ${t("dv_tomorrow")}: ${tl.map(x => esc(L(x.t))).join(" • ")}</p>` : "")
+      + (items.length || pan.length ? `<button class="link-btn dv-share" type="button">📤 ${t("dv_share")}</button>` : "");
+    const sh = el.querySelector(".dv-share");
+    if (sh) sh.onclick = () => waShare(`📅 *${t("dv_title")}* — ${now.toLocaleDateString(locale(), { day: "numeric", month: "long", year: "numeric" })}\n\n${items.map(x => `${x.icon || "📌"} ${L(x.t)}`).concat(pan.map(p => `🗓️ ${L(p.name)}`)).join("\n")}\n\n📍 ${L(CONFIG.villageName)}\n🔗 ${siteUrl()}`);
+  }
+  // Keep the card right when the page stays open past midnight or the phone wakes up the next day
+  setInterval(() => { if (dvShown && dvShown !== mmdd(new Date())) renderDinVishesh(); }, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && dvShown && dvShown !== mmdd(new Date())) renderDinVishesh(); });
+
   /* ---------------- 🐄 Veterinary help ---------------- */
   function renderVet() {
     const v = VET || {}, helps = (v.helplines || []).filter(x => x.num), places = v.places || [];
@@ -1568,7 +1593,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     document.title = `${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`;
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu(); renderTech();
-    renderHistory(); renderMore(); renderServices(); renderPanchang(); renderVet(); renderPride(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
+    renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
     renderSosOptin(); renderSosBar();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
@@ -2044,7 +2069,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Admin content (data/content.json) ----------------
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
-  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, VET, PRIDE, SOLDIERS, SURVEY,
+  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, VET, PRIDE, SOLDIERS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {

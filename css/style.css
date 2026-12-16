@@ -1152,3 +1152,19 @@ label.chk input { width: auto; margin-top: .2rem; }
 /* 🔔 village news notifications card (inside the SOS opt-in block) */
 .news-card { margin-top: .7rem; background: linear-gradient(135deg, #eff6ff, var(--card)); border-color: #bfdbfe; border-left-color: #2563eb; }
 .news-card .sos-card-body > b { color: #1d4ed8; }
+
+/* 📅 Din vishesh (home) */
+.dv-wrap { margin-top: 1.2rem; }
+.dv-card { border-left: 5px solid #F59E0B; background: linear-gradient(120deg, #FFFBEB, #FFF7ED 60%, #FEF3C7); }
+[data-theme="dark"] .dv-card { background: var(--card); }
+.dv-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem .8rem; }
+.dv-head h3 { margin: 0; color: #9A3412; }
+[data-theme="dark"] .dv-head h3 { color: #FDBA74; }
+.dv-date { font-size: .9rem; color: var(--muted, #6b7280); font-weight: 600; }
+.dv-list { list-style: none; margin: .6rem 0 .2rem; padding: 0; display: grid; gap: .45rem; }
+.dv-list li { display: flex; gap: .55rem; align-items: flex-start; font-size: 1.02rem; font-weight: 600; line-height: 1.4; }
+.dv-ic { flex: none; width: 1.6rem; text-align: center; font-size: 1.15rem; }
+.dv-none { margin: .6rem 0 .2rem; color: var(--muted, #6b7280); }
+.dv-pan { margin-top: .5rem; font-size: .95rem; }
+.dv-more { margin: .45rem 0 0; font-size: .88rem; color: var(--muted, #6b7280); }
+.dv-share { margin-top: .5rem; }

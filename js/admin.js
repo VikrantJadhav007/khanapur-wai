@@ -16,7 +16,7 @@
   const DEMO = new URLSearchParams(location.search).has("demo");
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
-  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, VET, PRIDE, SOLDIERS, SURVEY,
+  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, VET, PRIDE, SOLDIERS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
@@ -1485,6 +1485,9 @@
     TABS.splice(TABS.findIndex(x => x.id === "fund"), 0, prideTab);
     const ev = TABS.find(x => x.id === "events");
     if (ev) ev.sections.push(
+      { key: "DINVISHESH", title: "📅 दिनविशेष (दरवर्षी त्याच तारखेला)", sum: (x) => `${x.d || ""} • ${x.icon || ""} ${txt(x.t)}`,
+        help: "मुखपृष्ठावर 'आजचा दिनविशेष' मध्ये आजच्या तारखेच्या नोंदी आपोआप दिसतात (दररोज बदलतात). दिनांक MM-DD स्वरूपात लिहा — उदा. १९ फेब्रुवारीसाठी 02-19. जयंती/पुण्यतिथी व वर्ष खात्रीशीर असेल तरच जोडा. तिथीनुसार बदलणारे सण 'सण-उत्सव व पंचांग' मध्ये जोडा.",
+        add: () => ({ d: today().slice(5), icon: "📌", t: bi() }), f: [F.text("d", "दिनांक (MM-DD, उदा. 02-19)", { req: true }), F.text("icon", "चिन्ह (emoji, उदा. 🚩)"), F.bi("t", "दिनविशेष", { req: true })] },
       { key: "PANCHANG", title: "🗓️ सण-उत्सव व पंचांग", sum: (x) => `${x.date || ""} • ${txt(x.name)}`, end: (x) => x.date,
         help: "एकादशी, संकष्टी, पौर्णिमा, अमावास्या, सण आणि गावातील यात्रा. आधीच्या तारखा 'जुने काढा' ने काढता येतात.",
         add: () => ({ date: today(), type: "festival", name: bi() }), f: [F.date("date", "दिनांक", { req: true }), F.sel("type", "प्रकार", PAN_T), F.bi("name", "नाव", { req: true })] },
