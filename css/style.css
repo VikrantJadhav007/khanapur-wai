@@ -1215,3 +1215,19 @@ label.chk input { width: auto; margin-top: .2rem; }
 @keyframes loveFly { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); } 15% { opacity: 1; }
   100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% - var(--up))) scale(1.2) rotate(20deg); } }
 @media (prefers-reduced-motion: reduce) { .lp-h { animation: none; } }
+
+/* 📸 Selfie frame */
+.sf-btn { margin-top: .35rem; background: rgba(0,0,0,.28); color: #FFF7D6; border: 1px solid rgba(253,230,138,.6); border-radius: 999px; padding: .35rem .95rem; font: 600 .88rem/1.2 Mukta, sans-serif; cursor: pointer; }
+.sf-btn:hover { background: rgba(0,0,0,.4); }
+.sf-stage { background: #1f2937; border-radius: 12px; padding: 6px; display: flex; justify-content: center; }
+#sfCanvas { max-width: 100%; max-height: 52vh; width: auto; height: auto; border-radius: 8px; touch-action: none; cursor: grab; display: block; }
+.sf-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: center; margin: .6rem 0; }
+.sf-pick { cursor: pointer; margin: 0; }
+.modal-panel .sf-pick { display: inline-flex; font-size: 1rem; margin: 0; }
+.sf-zoom { display: flex !important; align-items: center; gap: .4rem; margin: 0 !important; flex: 1 1 140px; }
+.sf-zoom input { flex: 1; }
+.sf-opts { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin: .4rem 0; }
+.sf-opts button { border: 1px solid var(--line, #e5e7eb); background: var(--card, #fff); color: inherit; border-radius: 999px; padding: .3rem .8rem; font: 600 .88rem Mukta, sans-serif; cursor: pointer; }
+.sf-opts button.on { background: var(--saffron, #EA580C); border-color: transparent; color: #fff; }
+#sfName { width: 100%; padding: .55rem .7rem; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; font: inherit; margin: .3rem 0; }
+.sf-note { font-size: .82rem; text-align: center; margin: .3rem 0; }

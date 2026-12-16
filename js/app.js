@@ -1302,6 +1302,139 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   });
   fetch(`https://abacus.jasoncameron.dev/get/${loveKey()}`).then(r => r.ok ? r.json() : null).then(j => { if (j && Number.isFinite(j.value)) loveTotal = j.value; showLove(); }).catch(showLove);
 
+  /* ---------------- 📸 I ❤️ Khanapur selfie frame ----------------
+     The villager picks a photo (camera or gallery); it is framed on a canvas on the phone itself — nothing is
+     uploaded. Three frame styles, post (4:5) or WhatsApp status (9:16), drag / pinch / slider to place the photo,
+     optional name line, then share or download a JPEG. */
+  const SF = { img: null, style: "gold", size: "post", zoom: 1, ox: 0, oy: 0, name: "" };
+  const SF_SIZES = { post: [1080, 1350], status: [1080, 1920] };
+  const HEART = new Path2D("M16 28.5 13.7 26.4C5.6 19 .3 14.2.3 8.3.3 3.5 4 0 8.7 0c2.7 0 5.3 1.2 7.3 3.2C18 1.2 20.6 0 23.3 0 28 0 31.7 3.5 31.7 8.3c0 5.9-5.3 10.7-13.4 18.1z");
+  let sfFlowerImgs = null;
+  function sfFlowers() {
+    if (sfFlowerImgs) return sfFlowerImgs;
+    sfFlowerImgs = FLOWERS.map(f => { const i = new Image(); i.src = f[0].slice(5, -2); return i; });
+    return sfFlowerImgs;
+  }
+  function sfDraw(cv) {
+    const [W, H] = SF_SIZES[SF.size], c = cv.getContext("2d"); cv.width = W; cv.height = H;
+    const vill = L(CONFIG.villageName), sub = `${t("taluka")} ${L(CONFIG.taluka)} • ${t("district")} ${L(CONFIG.district)}`;
+    // photo (cover + zoom + offset) or a placeholder
+    if (SF.img) {
+      const s = Math.max(W / SF.img.width, H / SF.img.height) * SF.zoom, w = SF.img.width * s, h = SF.img.height * s;
+      SF.ox = Math.min(Math.max(SF.ox, W - w), 0); SF.oy = Math.min(Math.max(SF.oy, H - h), 0);   // keep the photo covering the frame
+      c.drawImage(SF.img, SF.ox, SF.oy, w, h);
+    } else {
+      const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#7C1D12"); g.addColorStop(1, "#EA580C"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.fillStyle = "rgba(255,255,255,.9)"; c.textAlign = "center"; c.font = `700 64px Mukta, sans-serif`; c.fillText("📸 " + t("sf_pick_hint"), W / 2, H * 0.42);
+    }
+    const fl = sfFlowers(), flower = (k, x, y, r, rot = 0) => { const im = fl[k]; if (!im.complete || !im.naturalWidth) return; c.save(); c.translate(x, y); c.rotate(rot); c.drawImage(im, -r, -r, r * 2, r * 2); c.restore(); };
+    // bottom shade for the text
+    const shadeTop = H * (SF.style === "simple" ? 0.7 : 0.62), g2 = c.createLinearGradient(0, shadeTop, 0, H);
+    g2.addColorStop(0, "rgba(60,8,4,0)"); g2.addColorStop(0.45, "rgba(60,8,4,.72)"); g2.addColorStop(1, "rgba(50,6,3,.95)");
+    c.fillStyle = g2; c.fillRect(0, shadeTop, W, H - shadeTop);
+    if (SF.style === "gold" || SF.style === "saffron") {
+      // golden double border
+      const gold = c.createLinearGradient(0, 0, W, H); gold.addColorStop(0, "#FDE68A"); gold.addColorStop(0.5, "#D97706"); gold.addColorStop(1, "#FCD34D");
+      c.strokeStyle = gold; c.lineWidth = 22; c.strokeRect(11, 11, W - 22, H - 22);
+      c.strokeStyle = "rgba(255,240,200,.85)"; c.lineWidth = 3; c.strokeRect(34, 34, W - 68, H - 68);
+    }
+    if (SF.style === "gold") {
+      // marigold toran across the top, with hanging strings
+      const n = 13;
+      for (let i = 0; i < n; i++) { const x = 40 + i * (W - 80) / (n - 1); flower(i % 2, x, 30, 30, i); }
+      for (let j = 1; j < 6; j++) { const x = j * W / 6; for (let k = 1; k <= 3; k++) flower(k === 3 ? 2 : k % 2, x, 30 + k * 46, k === 3 ? 18 : 22, j + k); }
+      for (const [x, y] of [[70, H - 70], [W - 70, H - 70]]) { flower(0, x, y, 40, 0.3); flower(4, x + (x < W / 2 ? 46 : -46), y - 22, 22); flower(2, x + (x < W / 2 ? 24 : -24), y - 52, 16, 1); }
+    }
+    if (SF.style === "saffron") {
+      // saffron band with "Jai Shivray" on top and bhagwa flags in the corners
+      const g3 = c.createLinearGradient(0, 0, 0, 150); g3.addColorStop(0, "rgba(234,88,12,.95)"); g3.addColorStop(1, "rgba(234,88,12,0)");
+      c.fillStyle = g3; c.fillRect(0, 0, W, 170);
+      c.fillStyle = "#FFF7D6"; c.textAlign = "center"; c.font = `700 50px Eczar, Mukta, serif`; c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 8;
+      c.fillText(t("jai"), W / 2, 100); c.shadowBlur = 0;
+      for (const sx of [1, -1]) { const x0 = sx > 0 ? 60 : W - 60; c.fillStyle = "#7C2D12"; c.fillRect(x0 - 4, 120, 8, 180);
+        c.fillStyle = "#F97316"; c.beginPath(); c.moveTo(x0, 124); c.lineTo(x0 + sx * 110, 160); c.lineTo(x0 + sx * 40, 176); c.lineTo(x0 + sx * 110, 205); c.lineTo(x0, 215); c.closePath(); c.fill(); }
+    }
+    // "I ❤️ Khanapur" pill
+    const big = SF.size === "status" ? 96 : 84, yUrl = H - (SF.style === "simple" ? 40 : 58), ySub = yUrl - (SF.size === "status" ? 70 : 60), yName = ySub - 64;
+    c.font = `700 ${big}px Eczar, Mukta, serif`; const vw = c.measureText(vill).width;
+    c.font = `700 ${big * 1.05}px Georgia, serif`; const iw = c.measureText("I").width;
+    const hw = big * 0.95, gap = big * 0.28, pw = iw + hw + vw + gap * 2 + big * 1.1, ph = big * 1.45, px = (W - pw) / 2, py = (SF.name ? yName : ySub) - 62 - ph / 2;
+    c.shadowColor = "rgba(0,0,0,.4)"; c.shadowBlur = 24; c.fillStyle = "#FFFFFF";
+    c.beginPath(); c.roundRect ? c.roundRect(px, py - ph / 2, pw, ph, ph / 2) : c.rect(px, py - ph / 2, pw, ph); c.fill(); c.shadowBlur = 0;
+    c.strokeStyle = "#FCD34D"; c.lineWidth = 6; c.stroke();
+    let x = px + big * 0.55; c.textBaseline = "middle"; c.textAlign = "left";
+    c.fillStyle = "#111827"; c.font = `700 ${big * 1.05}px Georgia, serif`; c.fillText("I", x, py + big * 0.04); x += iw + gap;
+    c.save(); c.translate(x, py - hw * 0.45); c.scale(hw / 32, hw / 32); c.fillStyle = "#E11D48"; c.fill(HEART); c.restore(); x += hw + gap;
+    c.fillStyle = "#9A3412"; c.font = `700 ${big}px Eczar, Mukta, serif`; c.fillText(vill, x, py + big * 0.08);
+    // name, place, site
+    c.textAlign = "center"; c.textBaseline = "alphabetic"; c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 6;
+    if (SF.name) { c.fillStyle = "#FFFFFF"; c.font = `700 50px Mukta, sans-serif`; c.fillText(`${t("sf_me")} ${SF.name}`, W / 2, yName); }
+    c.fillStyle = "#FDE68A"; c.font = `600 42px Mukta, sans-serif`; c.fillText(sub, W / 2, ySub);
+    c.fillStyle = "rgba(255,255,255,.8)"; c.font = `600 30px Mukta, sans-serif`; c.fillText("🌐 " + (/^(localhost|127\.)/.test(location.hostname) ? "apalekhanapur.in" : location.hostname.replace(/^www\./, "")), W / 2, yUrl);
+    c.shadowBlur = 0;
+  }
+  async function openSelfie() {
+    openModal(`
+      <h3>📸 ${t("sf_title")}</h3>
+      <p class="muted sf-note">${t("sf_sub")}</p>
+      <div class="sf-stage"><canvas id="sfCanvas" aria-label="${esc(t("sf_title"))}"></canvas></div>
+      <div class="sf-row">
+        <label class="btn btn-primary sf-pick">📷 ${t("sf_pick")}<input type="file" id="sfFile" accept="image/*" hidden></label>
+        <label class="sf-zoom">🔍 <input type="range" id="sfZoom" min="1" max="3" step="0.01" value="${SF.zoom}"></label>
+      </div>
+      <div class="sf-opts" id="sfStyle">${[["gold", "🌼 " + t("sf_gold")], ["saffron", "🚩 " + t("sf_saffron")], ["simple", "✨ " + t("sf_simple")]].map(([k, l]) => `<button type="button" data-k="${k}" class="${SF.style === k ? "on" : ""}">${l}</button>`).join("")}</div>
+      <div class="sf-opts" id="sfSize">${[["post", "🖼️ " + t("sf_post")], ["status", "📱 " + t("sf_status")]].map(([k, l]) => `<button type="button" data-k="${k}" class="${SF.size === k ? "on" : ""}">${l}</button>`).join("")}</div>
+      <input id="sfName" maxlength="30" placeholder="${esc(t("sf_name"))}" value="${esc(SF.name)}">
+      <div class="sf-row">
+        <button type="button" class="btn btn-wa" id="sfShare">📤 ${t("sf_share")}</button>
+        <button type="button" class="btn btn-outline" id="sfSave">⬇️ ${t("sf_save")}</button>
+      </div>
+      <p class="muted sf-note">🔒 ${t("sf_private")}</p>`);
+    const cv = $("#sfCanvas"), redraw = () => sfDraw(cv);
+    try { await Promise.all([document.fonts.load("700 80px Eczar"), document.fonts.load("700 50px Mukta")]); } catch {}
+    sfFlowers().forEach(i => i.complete || i.addEventListener("load", redraw, { once: true }));
+    redraw();
+    $("#sfFile").onchange = (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const img = new Image(), url = URL.createObjectURL(f);
+      img.onload = () => { SF.img = img; SF.zoom = 1; $("#sfZoom").value = 1; const [W, H] = SF_SIZES[SF.size], s = Math.max(W / img.width, H / img.height);
+        SF.ox = (W - img.width * s) / 2; SF.oy = (H - img.height * s) / 2.6; redraw(); };
+      img.onerror = () => toast("⚠️ " + t("sf_bad"));
+      img.src = url;
+    };
+    const zoomTo = (z, cx, cy) => {   // keep the point under the finger in place while zooming
+      if (!SF.img) return; const [W, H] = SF_SIZES[SF.size]; z = Math.min(3, Math.max(1, z));
+      const k = z / SF.zoom; cx ??= W / 2; cy ??= H / 2;
+      SF.ox = cx - (cx - SF.ox) * k; SF.oy = cy - (cy - SF.oy) * k; SF.zoom = z; $("#sfZoom").value = z; redraw();
+    };
+    $("#sfZoom").oninput = (e) => zoomTo(+e.target.value);
+    const pts = new Map(); let pinch = 0;
+    const toCanvas = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+    cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, toCanvas(e)); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+    cv.addEventListener("pointermove", (e) => {
+      if (!pts.has(e.pointerId) || !SF.img) return; const p = toCanvas(e), old = pts.get(e.pointerId); pts.set(e.pointerId, p);
+      if (pts.size === 1) { SF.ox += p[0] - old[0]; SF.oy += p[1] - old[1]; redraw(); }
+      else if (pts.size === 2 && pinch) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomTo(SF.zoom * d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; }
+    });
+    const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = 0; };
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+    cv.addEventListener("wheel", (e) => { if (!SF.img) return; e.preventDefault(); const [x, y] = toCanvas(e); zoomTo(SF.zoom * (e.deltaY < 0 ? 1.08 : 0.93), x, y); }, { passive: false });
+    const pick = (id, key) => $$(`#${id} button`).forEach(b => b.onclick = () => { SF[key] = b.dataset.k; $$(`#${id} button`).forEach(x => x.classList.toggle("on", x === b)); redraw(); });
+    pick("sfStyle", "style"); pick("sfSize", "size");
+    $("#sfName").oninput = (e) => { SF.name = e.target.value.trim().slice(0, 30); redraw(); };
+    const blob = () => new Promise(r => cv.toBlob(r, "image/jpeg", 0.92));
+    const fname = () => `I-love-${String(CONFIG.villageName?.en || "Khanapur").replace(/\W+/g, "-")}.jpg`;
+    const download = async () => { const b = await blob(); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = fname(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+    $("#sfSave").onclick = () => { if (!SF.img) return toast("📷 " + t("sf_pick_first")); download(); };
+    $("#sfShare").onclick = async () => {
+      if (!SF.img) return toast("📷 " + t("sf_pick_first"));
+      const file = new File([await blob()], fname(), { type: "image/jpeg" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: `I ❤️ ${L(CONFIG.villageName)} 🚩 ${siteUrl()}` }); } catch {} }
+      else { await download(); toast("⬇️ " + t("sf_saved")); }
+    };
+  }
+  $("#selfieBtn").addEventListener("click", openSelfie);
+
   /* ---------------- Entertainment & Talent (मनोरंजन व कलागुण) ---------------- */
   const TTYPES = {
     poem:     { icon: "📝", mr: "कविता", en: "Poem" },
