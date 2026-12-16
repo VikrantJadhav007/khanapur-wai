@@ -68,7 +68,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--saffron); }
 .header-inner { display: flex; align-items: center; gap: 1rem; padding: .55rem 0; }
 .brand { display: flex; align-items: center; gap: .6rem; color: var(--text); margin-right: auto; }
 .brand-logo { width: 42px; height: 42px; }
-.brand strong { display: block; font-size: 1.2rem; color: var(--maroon-2); line-height: 1.1; font-family: "Tiro Devanagari Marathi", serif; }
+.brand strong { display: block; font-size: 1.2rem; color: var(--maroon-2); line-height: 1.1; font-family: "Eczar", "Tiro Devanagari Marathi", serif; }
 [data-theme="dark"] .brand strong { color: var(--gold); }
 .brand small { color: var(--muted); font-size: .78rem; }
 .nav { display: flex; gap: .2rem; flex-wrap: wrap; }
@@ -102,11 +102,11 @@ input:focus, textarea:focus { outline: none; border-color: var(--saffron); }
 
 .hero-inner { display: grid; grid-template-columns: 1fr 1.6fr 1fr; align-items: center; gap: 1.5rem; }
 .hero-center { text-align: center; }
-.jai { font-family: "Tiro Devanagari Marathi", serif; color: var(--gold); font-size: 1.3rem; letter-spacing: 1px; animation: glow 3s ease-in-out infinite; }
+.jai { font-family: "Eczar", "Tiro Devanagari Marathi", serif; color: var(--gold); font-size: 1.3rem; letter-spacing: 1px; animation: glow 3s ease-in-out infinite; }
 @keyframes glow { 50% { text-shadow: 0 0 18px rgba(255,186,8,.9); } }
 .welcome { opacity: .9; font-size: 1.1rem; margin-top: .3rem; }
 .village-title {
-  font-family: "Tiro Devanagari Marathi", serif; font-size: clamp(2.8rem, 8vw, 5.5rem); line-height: 1.1;
+  font-family: "Eczar", "Tiro Devanagari Marathi", serif; font-size: clamp(2.8rem, 8vw, 5.5rem); line-height: 1.1;
   background: linear-gradient(180deg, #FFF6D6, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 4px 10px rgba(0,0,0,.35)); margin: .2rem 0;
 }
@@ -438,7 +438,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--saffron); }
 
 /* Footer */
 .footer { background: #1a0a06; color: #e9d6c3; text-align: center; padding: 2rem 0 5.5rem; }
-.footer-title { font-family: "Tiro Devanagari Marathi", serif; font-size: 1.3rem; color: var(--gold); }
+.footer-title { font-family: "Eczar", "Tiro Devanagari Marathi", serif; font-size: 1.3rem; color: var(--gold); }
 
 /* Bottom nav (mobile) */
 .bottom-nav { display: none; }
