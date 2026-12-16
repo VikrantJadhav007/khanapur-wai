@@ -1495,7 +1495,7 @@
       ["tempo", "टेम्पो / वाहतूक"], ["cook", "आचारी"], ["mandap", "मंडप / डेकोरेशन"], ["tailor", "शिंपी"], ["mechanic", "मेकॅनिक"], ["other", "इतर"]];
     const BG = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map(g => [g, g]);
     const PAN_T = [["festival", "सण-उत्सव"], ["ekadashi", "एकादशी"], ["sankashti", "संकष्टी"], ["purnima", "पौर्णिमा"], ["amavasya", "अमावास्या"], ["village", "गावातील यात्रा"]];
-    const PR_T = [["govt", "सरकारी सेवा"], ["army", "संरक्षण दल"], ["police", "पोलीस"], ["doctor", "डॉक्टर"], ["engineer", "इंजिनिअर"], ["teacher", "शिक्षण"], ["sports", "क्रीडा"], ["business", "उद्योग"], ["other", "इतर"]];
+    const PR_T = [["govt", "सरकारी सेवा"], ["army", "संरक्षण दल"], ["police", "पोलीस"], ["doctor", "डॉक्टर"], ["engineer", "इंजिनिअर"], ["teacher", "शिक्षण"], ["sports", "क्रीडा"], ["business", "उद्योग"], ["public", "सामाजिक / राजकीय कार्य"], ["other", "इतर"]];
     const SO_T = [["serving", "सध्या सेवेत"], ["ex", "माजी सैनिक"], ["martyr", "शहीद"]];
     const servicesTab = { id: "services", icon: "🧰", name: "सेवा", help: "एसटी बस वेळा, डॉक्टर / मेडिकल, गावातील कारागीर व सेवा आणि रक्तदाते. फोन नंबर फक्त संबंधित व्यक्तीच्या संमतीने जोडा.", sections: [
       { key: "BUSES", title: "🚌 एसटी बस वेळापत्रक", sum: (x) => `${x.time || ""} → ${txt(x.to)}`, add: () => ({ time: "", to: bi(), via: bi(), kind: bi(), days: bi() }),

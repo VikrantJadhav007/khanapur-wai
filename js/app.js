@@ -459,7 +459,7 @@
   }
 
   /* ---------------- 🎖️ Village pride & 🪖 our soldiers ---------------- */
-  const PRIDE_CATS = { govt: ["🏛️", "सरकारी सेवा", "Government service"], army: ["🪖", "संरक्षण दल", "Defence"], police: ["👮", "पोलीस", "Police"], doctor: ["🩺", "डॉक्टर", "Doctor"],
+  const PRIDE_CATS = { govt: ["🏛️", "सरकारी सेवा", "Government service"], public: ["🤝", "सामाजिक / राजकीय कार्य", "Social / public life"], army: ["🪖", "संरक्षण दल", "Defence"], police: ["👮", "पोलीस", "Police"], doctor: ["🩺", "डॉक्टर", "Doctor"],
     engineer: ["🛠️", "इंजिनिअर", "Engineer"], teacher: ["📚", "शिक्षण", "Education"], sports: ["🏅", "क्रीडा", "Sports"], business: ["💼", "उद्योग", "Business"], other: ["⭐", "इतर", "Other"] };
   const SOLDIER_ST = { serving: ["🪖", "सध्या सेवेत", "Serving"], ex: ["🎖️", "माजी सैनिक", "Ex-serviceman"], martyr: ["🌹", "शहीद", "Martyr"] };
   const personPic = (p, fallback) => p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${fallback}'}))">` : `<span>${fallback}</span>`;
