@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-16T06:06:53.427Z",
+  "updated": "2026-12-16T11:10:33.291Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -5470,5 +5470,15 @@
     "en": "Dr. Panjabrao Deshmukh Jayanti (1898)"
    }
   }
- ]
+ ],
+ "AARTI": {
+  "src": "audio/aarti-2026-12-16-jvjqff.mp3",
+  "start": 0,
+  "dur": "03:11",
+  "title": {
+   "mr": "श्री भैरवनाथ आरती",
+   "en": "Shri Bhairavnath Aarti"
+  },
+  "credit": ""
+ }
 }
