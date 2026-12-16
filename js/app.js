@@ -1239,6 +1239,69 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     setTimeout(() => layer.remove(), 5000);
   }
 
+  /* ---------------- 🌼 Pushpavrushti: flowers fall on the three portraits when the site opens ----------------
+     Marigold, rose and jasmine (small inline SVGs). About half fall onto the portraits and fade there, the
+     rest drift down across the hero. Tapping a portrait showers flowers on it again. Off for reduced motion. */
+  const svgUrl = (s) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'>${s}</svg>`)}")`;
+  const ring = (n, rx, ry, cy, fill) => Array.from({ length: n }, (_, i) => `<ellipse cx='20' cy='${cy}' rx='${rx}' ry='${ry}' fill='${fill}' transform='rotate(${i * 360 / n} 20 20)'/>`).join("");
+  const FLOWERS = [
+    [svgUrl(ring(14, 4.2, 8, 9, "#EA580C") + ring(12, 3.6, 6.5, 12, "#F59E0B") + ring(10, 3, 4.5, 15, "#FBBF24") + "<circle cx='20' cy='20' r='3.4' fill='#B45309'/>"), 26, 34, 3],   // marigold (zendu)
+    [svgUrl(ring(16, 4.4, 8.5, 9, "#FACC15") + ring(12, 3.6, 6, 13, "#FDE047") + "<circle cx='20' cy='20' r='3' fill='#CA8A04'/>"), 24, 30, 2],                      // yellow marigold
+    [svgUrl("<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FB7185'/><stop offset='1' stop-color='#BE123C'/></linearGradient></defs><path d='M20 3C33 9 35 27 20 37 5 27 7 9 20 3Z' fill='url(#g)'/><path d='M20 8C24 16 24 26 20 33' stroke='#9F1239' stroke-width='1' fill='none' opacity='.45'/>"), 14, 20, 4],   // rose petal
+    [svgUrl("<path d='M20 4C28 12 28 28 20 36 12 28 12 12 20 4Z' fill='#F97316'/>"), 10, 15, 4],                                                                    // marigold petal
+    [svgUrl(ring(5, 5.2, 9, 10, "#FFFFFF") + "<circle cx='20' cy='20' r='3' fill='#FDE68A'/>"), 15, 20, 2]                                                          // jasmine (mogra)
+  ];
+  const FL_POOL = FLOWERS.flatMap((f, i) => Array(f[3]).fill(i));
+  function flowerRain(opts = {}) {
+    const host = $(".hero"); if (!host || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const hr = host.getBoundingClientRect(), W = hr.width, H = host.offsetHeight;
+    const frames = opts.frames || $$(".hero-portraits .portrait-frame");
+    const tg = frames.map(f => { const r = f.getBoundingClientRect(); return { x: r.left - hr.left + r.width / 2, w: r.width, y: r.top - hr.top, h: r.height }; }).filter(t => t.w);
+    const n = opts.n || (W < 640 ? 42 : 70), spread = opts.spread ?? 3.2, onPortrait = opts.frames ? 1 : 0.55;
+    const layer = document.createElement("div"); layer.className = "flower-rain"; layer.setAttribute("aria-hidden", "true");
+    let last = 0;
+    for (let i = 0; i < n; i++) {
+      const [img, s0, s1] = FLOWERS[FL_POOL[Math.floor(Math.random() * FL_POOL.length)]], size = s0 + Math.random() * (s1 - s0);
+      let x, end, land = false;
+      if (tg.length && Math.random() < onPortrait) { const t = tg[i % tg.length]; x = t.x + (Math.random() - 0.5) * t.w * 0.95; end = t.y + t.h * (0.05 + Math.random() * 0.75); land = true; }
+      else { x = Math.random() * W; end = H + 40; }
+      const dur = (land ? 2.6 : 3.6) * (0.75 + end / Math.max(H, 1) * 0.6) + Math.random() * 1.4, delay = (opts.delay || 0) + Math.random() * spread;
+      last = Math.max(last, delay + dur);
+      const el = document.createElement("i"); if (land) el.className = "land";
+      el.style.cssText = `left:${(x - size / 2).toFixed(1)}px;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;background-image:${img};--fall:${(end + 40).toFixed(0)}px;--dx:${((Math.random() - 0.5) * 90).toFixed(0)}px;--rot:${(Math.random() * 720 - 360).toFixed(0)}deg;animation-duration:${dur.toFixed(2)}s;animation-delay:${delay.toFixed(2)}s`;
+      layer.appendChild(el);
+    }
+    host.appendChild(layer);
+    setTimeout(() => layer.remove(), (last + 0.6) * 1000);
+  }
+  // On every visit, once the portraits are in place; tap a portrait to offer flowers again
+  Promise.race([Promise.all($$(".hero-portraits img").map(i => i.complete ? 0 : new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); }))), new Promise(r => setTimeout(r, 1800))])
+    .then(() => setTimeout(flowerRain, 350));
+  $$(".hero-portraits .portrait-frame").forEach(f => { f.style.cursor = "pointer"; f.addEventListener("click", () => flowerRain({ frames: [f], n: 24, spread: 1.2 })); });
+
+  /* ---------------- I ❤️ Khanapur: one heart per phone, counted on the free abacus counter ---------------- */
+  const loveKey = () => { const vc = CONFIG.visitCounter || {}; return `${vc.namespace || "khanapur-wai"}/love${[].concat(vc.liveHost).includes(location.hostname) ? "" : "-test"}`; };
+  let loveTotal = null;
+  const showLove = () => { const el = $("#loveCount"); if (!el) return;
+    el.textContent = loveTotal ? `❤️ ${num(loveTotal)} ${t("love_n")}` : t("love_tap"); $("#lovePill").classList.toggle("on", !!store.get("loved", false)); };
+  function heartBurst(btn) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = btn.getBoundingClientRect();
+    for (let i = 0; i < 14; i++) {
+      const h = document.createElement("span"); h.className = "love-fly"; h.textContent = ["❤️", "💖", "🧡", "💛"][i % 4];
+      h.style.cssText = `left:${r.left + r.width * (0.2 + Math.random() * 0.6)}px;top:${r.top + r.height / 2}px;--dx:${((Math.random() - 0.5) * 160).toFixed(0)}px;--up:${(90 + Math.random() * 120).toFixed(0)}px;animation-delay:${(Math.random() * 0.25).toFixed(2)}s;font-size:${(14 + Math.random() * 14).toFixed(0)}px`;
+      document.body.appendChild(h); setTimeout(() => h.remove(), 1700);
+    }
+  }
+  $("#lovePill").addEventListener("click", async (e) => {
+    heartBurst(e.currentTarget);
+    if (store.get("loved", false)) return;
+    store.set("loved", true); showLove();
+    try { const r = await (await fetch(`https://abacus.jasoncameron.dev/hit/${loveKey()}`)).json(); if (Number.isFinite(r.value)) loveTotal = r.value; } catch { loveTotal = (loveTotal || 0) + 1; }
+    showLove(); toast(t("love_thanks"));
+  });
+  fetch(`https://abacus.jasoncameron.dev/get/${loveKey()}`).then(r => r.ok ? r.json() : null).then(j => { if (j && Number.isFinite(j.value)) loveTotal = j.value; showLove(); }).catch(showLove);
+
   /* ---------------- Entertainment & Talent (मनोरंजन व कलागुण) ---------------- */
   const TTYPES = {
     poem:     { icon: "📝", mr: "कविता", en: "Poem" },
@@ -1586,7 +1649,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu(); renderTech();
     renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
-    renderSosOptin(); renderSosBar(); fbFormLang();
+    renderSosOptin(); renderSosBar(); fbFormLang(); showLove();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
     $("#fact").textContent = L(FACTS[factIdx % FACTS.length]);
