@@ -1411,7 +1411,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     c.shadowBlur = 0;
     // greeting ribbon at the bottom
     const yUrl = H - 58, ySub = yUrl - (st ? 70 : 60), yName = ySub - 64, msg = t("sf_shiv_wish");
-    const fs0 = fit(msg, 66, 700, "Eczar, Mukta, serif", W - 260), mw = c.measureText(msg).width + 110, rh = fs0 * 1.65, ry = (SF.name ? yName : ySub) - 62 - rh / 2;
+    const fs0 = fit(msg, 70, 800, "Mukta, sans-serif", W - 260), mw = c.measureText(msg).width + 110, rh = fs0 * 1.65, ry = (SF.name ? yName : ySub) - 62 - rh / 2;
     const rx = (W - mw) / 2, rg = c.createLinearGradient(rx, 0, rx + mw, 0); rg.addColorStop(0, "#C2410C"); rg.addColorStop(0.5, "#F97316"); rg.addColorStop(1, "#C2410C");
     c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 22; c.fillStyle = rg;
     c.beginPath(); c.moveTo(rx - 40, ry - rh / 2); c.lineTo(rx + mw + 40, ry - rh / 2); c.lineTo(rx + mw + 10, ry); c.lineTo(rx + mw + 40, ry + rh / 2); c.lineTo(rx - 40, ry + rh / 2); c.lineTo(rx - 10, ry); c.closePath(); c.fill();
