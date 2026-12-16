@@ -1836,6 +1836,7 @@
     return JSON.parse(f.content ? b64ToText(f.content) : b64ToText((await gh(`/git/blobs/${f.sha}`)).content));
   }
   function versionsPanel() {
+    if (!isSuper()) return h("p", { class: "muted center" }, "🔒 फक्त Super Admin साठी.");
     const wrap = h("div", { class: "ver-panel" });
     const list = h("div", { class: "ver-list" }, h("p", { class: "muted center" }, "⏳ मागील जतन आणत आहे…"));
     const now = () => Object.fromEntries(CONTENT_KEYS.map(k => [k, state[k]]));
@@ -1899,7 +1900,7 @@
       h("div", { class: "ver-secs" }, checks.map(x => x.row)),
       h("div", { class: "rep-actions" }, restore, dl));
   }
-  TABS.push({ id: "versions", icon: "🕘", name: "आवृत्त्या", panel: versionsPanel,
+  TABS.push({ id: "versions", icon: "🕘", name: "आवृत्त्या", super: true, panel: versionsPanel,
     help: "मागील जतन केलेल्या आवृत्त्या: चुकून पुसलेली / बदललेली माहिती परत आणा, आणि backup डाउनलोड करा." });
   TABS.push({ id: "report", icon: "📊", name: "अहवाल", panel: reportPanel,
     help: "वेबसाइटवरून आलेल्या तक्रारी व सूचना (कूटबद्ध) आणि गावकऱ्यांच्या मतांचा मासिक अहवाल — प्रत्येक तक्रारीची स्थिती ठरवा आणि अहवाल ग्रामपंचायतीला WhatsApp / प्रिंटने पाठवा. महिन्याच्या सुरुवातीला मागील महिन्याचा अहवाल पाठवा." });
