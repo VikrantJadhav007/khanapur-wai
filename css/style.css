@@ -1231,3 +1231,51 @@ label.chk input { width: auto; margin-top: .2rem; }
 .sf-opts button.on { background: var(--saffron, #EA580C); border-color: transparent; color: #fff; }
 #sfName { width: 100%; padding: .55rem .7rem; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; font: inherit; margin: .3rem 0; }
 .sf-note { font-size: .82rem; text-align: center; margin: .3rem 0; }
+
+/* 📱 Phones: the whole hero — name, buttons and the three portraits — fits on the first screen */
+@media (max-width: 600px) {
+  .hero { padding: .7rem 0 .9rem; }
+  .jai { font-size: .98rem; letter-spacing: .5px; }
+  .welcome { font-size: .86rem; margin-top: .05rem; }
+  .village-title { font-size: 2.55rem; margin: 0; line-height: 1.15; }
+  .village-sub { font-size: .86rem; padding: .18rem .75rem; }
+  .geo-chip { margin-top: .3rem; font-size: .74rem; padding: .08rem .65rem; }
+  .hero-center > p:has(.geo-chip) { margin: 0; }
+  .tagline { margin-top: .3rem; font-size: .86rem; }
+  .love-wrap { margin-top: .5rem; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: .3rem .45rem; }
+  .love-pill { font-size: 1.02rem; padding: .3rem .85rem .3rem .8rem; gap: .32rem; border-width: 2px; }
+  .lp-i { font-size: 1.1rem; }
+  .lp-h { width: 1.2rem; height: 1.08rem; }
+  .sf-btn { margin-top: 0; padding: .3rem .7rem; font-size: .78rem; }
+  .love-count { order: 3; flex-basis: 100%; text-align: center; font-size: .74rem; }
+  .hero-cta { margin-top: .55rem; gap: .35rem; flex-wrap: nowrap; }
+  .hero-cta .btn { padding: .42rem .68rem; font-size: .78rem; white-space: nowrap; gap: .25rem; }
+  .hero-portraits { margin-top: .7rem; gap: .4rem; }
+  .hero-portraits .portrait-frame { width: min(108px, 100%); padding: 3px; }
+  .hero-portraits .portrait-center .portrait-frame { width: min(120px, 100%); }
+  .hero-portraits figcaption { font-size: .62rem; padding: .1rem .4rem; margin-top: .3rem; }
+  .portrait { animation-name: floatSm; }
+}
+@keyframes floatSm { 50% { transform: translateY(-4px); } }
+@media (max-width: 380px) {
+  .hero-cta .btn-wa [data-i18n="share"] { display: none; }
+  .village-title { font-size: 2.3rem; }
+}
+/* short phones: drop the welcome line and the tagline to make room */
+@media (max-width: 600px) and (max-height: 700px) {
+  .welcome, .tagline { display: none; }
+  .hero-portraits .portrait-frame { width: min(98px, 100%); }
+  .hero-portraits .portrait-center .portrait-frame { width: min(108px, 100%); }
+}
+.sf-short { display: none; }
+@media (max-width: 600px) {
+  .sf-long { display: none; } .sf-short { display: inline; }
+  .hero-cta .btn { padding: .42rem .58rem; font-size: .76rem; }
+}
+@media (max-width: 600px) and (min-height: 780px) {
+  .hero-portraits { margin-top: 1rem; }
+  .hero-portraits .portrait-frame { width: min(124px, 100%); }
+  .hero-portraits .portrait-center .portrait-frame { width: min(138px, 100%); }
+  .hero-cta { margin-top: .75rem; }
+}
+@media (max-width: 380px) { .hero-cta { gap: .25rem; } .hero-cta .btn { padding: .42rem .5rem; } }
