@@ -2,6 +2,8 @@
 # GitHub skips most scheduled runs on this repo (often only one a day starts), so a run that does start
 # keeps checking MSAMB every 30 minutes itself, and before its time limit starts the next run.
 # This chain covers 7 AM – 11:30 PM IST; the schedule below only (re)starts it each morning/day.
+# It stops for the day once both markets show today's rates and one more check 30 minutes later finds no change,
+# so on most days a run lasts only until the evening upload (a run "in progress" for hours is normal).
 # A commit is made only when the rates actually change.
 name: Update market rates
 on:
@@ -21,18 +23,25 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - name: Fetch rates every 30 minutes (for up to 5½ hours)
+      - name: Check MSAMB every 30 minutes until today's rates arrive (up to 5½ hours — normal)
         run: |
           git config user.name "mandi-bot"
           git config user.email "mandi-bot@users.noreply.github.com"
-          stop_at=$(( $(date +%s) + 330 * 60 ))
+          stop_at=$(( $(date +%s) + 330 * 60 )); stable=0
           while :; do
             git pull -q --rebase origin main || true
             node tools/update-mandi.js || echo "MSAMB did not answer this time; trying again in 30 minutes"
             git add data/mandi.json
+            changed=0
             if ! git diff --cached --quiet; then
+              changed=1
               git commit -q -m "Update market rates"
               for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 5; done
+            fi
+            today=$(TZ=Asia/Kolkata date +%F)
+            if node -e "const m=require('./data/mandi.json').markets;process.exit(m.length>=2&&m.every(x=>x.date==='$today')?0:1)"; then
+              if [ $changed = 0 ]; then stable=$((stable + 1)); else stable=0; fi
+              if [ $stable -ge 1 ]; then echo "Both markets have today's ($today) rates and nothing changed since the last check: done for today."; exit 0; fi
             fi
             hm=$(TZ=Asia/Kolkata date +%H%M)
             if [ $((10#$hm)) -ge 2330 ] || [ $((10#$hm)) -lt 700 ]; then echo "Night (IST $hm): stopping until tomorrow's schedule."; exit 0; fi
