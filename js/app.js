@@ -495,6 +495,7 @@
     $$("#surveyList .sv-q").forEach(card => card.querySelectorAll(".poll-opt").forEach(b => b.onclick = () => {
       const s = SURVEY.find(x => x.id === card.dataset.sv), key = "sv-" + s.id, v = store.get(key, { counts: s.options.map(() => 0), mine: null });
       if (v.mine !== null) return;
+      if (!chat.ready(() => b.click())) return;
       const i = +b.dataset.i; v.mine = i;
       if (chat.live) { store.set(key, { counts: [], mine: i }); chat.db.ref(`polls/${s.id}/${i}`).transaction(n => (n || 0) + 1); }
       else { v.counts[i] = (v.counts[i] || 0) + 1; store.set(key, v); }
@@ -785,6 +786,7 @@
     }).join("") + `<small class="muted">${num(total)} ${t("votes")}</small>`;
     $$("#poll .poll-opt").forEach(b => b.onclick = () => {
       if (votes.mine !== null) return;
+      if (!chat.ready(() => b.click())) return;
       const i = +b.dataset.i; votes.mine = i;
       if (chat.live) { store.set(POLL.id, { counts: [], mine: i }); chat.db.ref(`polls/${POLL.id}/${i}`).transaction(n => (n || 0) + 1); }
       else { votes.counts[i]++; store.set(POLL.id, votes); }
@@ -1960,35 +1962,69 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     msgs: [],
     live: false,
     db: null,
+    /* The free Firebase plan allows only 100 phones connected at the same time. So a phone connects
+       only when the chat / poll / survey part of the page comes near the screen (or someone votes or
+       sends), and goes offline again when the visitor scrolls away or leaves the app. */
+    fb: null, connecting: null, online: false, near: 0, idleTimer: 0,
     async init() {
       $("#chatName").value = this.name;
-      const fb = chatFirebase();
-      if (fb) {
+      this.fb = chatFirebase();
+      if (this.fb) this.watch(); else this.local();
+      this.status(); this.render();
+    },
+    local() {
+      this.live = false;
+      this.msgs = store.get("chat-msgs", [
+        { name: "ग्रामपंचायत", text: "सर्व गावकऱ्यांचे गाव गप्पांमध्ये स्वागत! 🙏 Welcome to village chat!", ts: Date.now() }
+      ]).filter(m => m.ts > Date.now() - CHAT_TTL);
+      window.addEventListener("storage", e => { if (e.key === "chat-msgs") { this.msgs = store.get("chat-msgs", []); this.render(); } });
+    },
+    watch() {
+      const parts = ["#chat", "#poll", "#survey"].map(q => $(q)).filter(Boolean);
+      if (!("IntersectionObserver" in window)) { this.connect(); return; }
+      const seen = new Set();
+      const io = new IntersectionObserver(es => {
+        es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+        this.near = seen.size; this.idle();
+      }, { rootMargin: "400px 0px" });
+      parts.forEach(p => io.observe(p));
+      document.addEventListener("visibilitychange", () => this.idle());
+      $("#chatText").addEventListener("focus", () => this.connect(), { once: true });
+    },
+    // connect while those parts are near and the app is open; otherwise go offline after a short wait
+    idle() {
+      clearTimeout(this.idleTimer);
+      if (this.near && !document.hidden) { this.connect(); return; }
+      if (this.online) this.idleTimer = setTimeout(() => { if (!this.near || document.hidden) this.offline(); }, document.hidden ? 30e3 : 90e3);
+    },
+    offline() { if (this.db && this.online) { this.db.goOffline(); this.online = false; } },
+    connect() {
+      if (!this.fb) return Promise.resolve();
+      if (this.db) { if (!this.online) { this.db.goOnline(); this.online = true; } return Promise.resolve(); }
+      return this.connecting || (this.connecting = (async () => {
         try {
           await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
           await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js");
-          firebase.initializeApp(fb);
-          this.db = firebase.database(); this.live = true;
+          firebase.initializeApp(this.fb);
+          this.db = firebase.database(); this.live = true; this.online = true;
           const ref = this.db.ref("chat"), cutoff = Date.now() - CHAT_TTL;
           const recent = ref.orderByChild("ts").startAt(cutoff).limitToLast(200);
-          recent.on("child_added", s => { this.msgs.push({ ...s.val(), id: s.key }); this.render(); });
+          recent.on("child_added", s => { if (!this.msgs.some(m => m.id === s.key)) this.msgs.push({ ...s.val(), id: s.key }); this.render(); });
           recent.on("child_removed", s => { this.msgs = this.msgs.filter(m => m.id !== s.key); this.render(); });
           // housekeeping: remove messages older than 24 hours
           ref.orderByChild("ts").endAt(cutoff).limitToFirst(100).once("value", s => s.forEach(c => { c.ref.remove().catch(() => {}); }));
           setInterval(() => this.render(), 5 * 60e3);
           this.db.ref("polls/" + POLL.id).on("value", s => { const v = s.val() || {}; pollShared = POLL.options.map((_, i) => v[i] || 0); renderPoll(); });
           surveyLive(this.db);
-        } catch (e) { console.warn("Firebase failed, using local chat", e); this.live = false; }
-      }
-      if (!this.live) {
-        this.msgs = store.get("chat-msgs", [
-          { name: "ग्रामपंचायत", text: "सर्व गावकऱ्यांचे गाव गप्पांमध्ये स्वागत! 🙏 Welcome to village chat!", ts: Date.now() - 3600e3 }
-        ]).filter(m => m.ts > Date.now() - CHAT_TTL);
-        window.addEventListener("storage", e => { if (e.key === "chat-msgs") { this.msgs = store.get("chat-msgs", []); this.render(); } });
-      }
-      this.status(); this.render();
+          sosLive();
+          this.idle();
+        } catch (e) { console.warn("Firebase failed, using local chat", e); this.fb = null; this.local(); }
+        this.status(); this.render();
+      })());
     },
-    status() { $("#chatStatus").textContent = this.live ? t("chat_live") : "ℹ️ " + t("chat_local"); },
+    // a vote / message tapped before the connection is ready waits for it, so it is shared, not kept only on this phone
+    ready(fn) { if (this.fb && !this.live) { this.connect().then(fn); return false; } return true; },
+    status() { $("#chatStatus").textContent = this.live ? t("chat_live") : this.fb ? t("chat_wait") : "ℹ️ " + t("chat_local"); },
     send(name, text) {
       const m = { name: name.slice(0, 30), text: text.slice(0, 500), ts: Date.now() };
       if (this.live) this.db.ref("chat").push({ ...m, ts: firebase.database.ServerValue.TIMESTAMP }).catch(() => toast(t("chat_fail")));
@@ -2009,6 +2045,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     const name = $("#chatName").value.trim(), text = $("#chatText").value.trim();
     if (!name || !text) return;
     chat.name = name; store.set("chat-name", name);
+    if (!chat.ready(() => $("#chatForm").requestSubmit())) return;
     chat.send(name, text); $("#chatText").value = "";
   };
   function loadScript(src) {
@@ -2496,7 +2533,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     if (new URLSearchParams(location.search).has("sostest")) openSos(true);
     loadSos();
     document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - sosChecked > 60e3) loadSos(); });
-    setInterval(() => { if (!document.hidden && !chat.live) loadSos(); }, 3 * 60e3);
+    setInterval(() => { if (!document.hidden && !(chat.live && chat.online)) loadSos(); }, 3 * 60e3);
     setInterval(renderSosBar, 60e3);                     // hides the bar once the alert expires
     if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", (e) => {
       const m = e.data || {};
@@ -2714,7 +2751,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   loadContent().finally(() => {
     net.off = !navigator.onLine || net.failed; drawNet();
     sfApplySeason();
-    chat.init().then(sosLive);
+    chat.init();
     applyLang();
     loadWeather();
     loadMandi(); loadTechNews();
