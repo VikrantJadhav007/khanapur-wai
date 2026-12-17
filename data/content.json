@@ -3503,6 +3503,22 @@
    }
   },
   {
+   "date": "2027-04-21",
+   "type": "village",
+   "name": {
+    "mr": "श्री भैरवनाथ जोगुबाई यात्रा — पहिला दिवस",
+    "en": "Shri Bhairavnath Jogubai Yatra — day 1"
+   }
+  },
+  {
+   "date": "2027-04-22",
+   "type": "village",
+   "name": {
+    "mr": "श्री भैरवनाथ जोगुबाई यात्रा — दुसरा दिवस",
+    "en": "Shri Bhairavnath Jogubai Yatra — day 2"
+   }
+  },
+  {
    "date": "2027-04-24",
    "type": "sankashti",
    "name": {

@@ -1602,7 +1602,17 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     c.fillStyle = "rgba(255,255,255,.8)"; c.font = `600 30px Mukta, sans-serif`; c.fillText("🌐 " + (/^(localhost|127\.)/.test(location.hostname) ? "apalekhanapur.in" : location.hostname.replace(/^www\./, "")), W / 2, yUrl);
     c.shadowBlur = 0;
   }
-  const sfYatraDate = () => { const y = sfYatra(); return y && daysUntil(y.date) <= 45 ? new Date(y.date + "T00:00:00").toLocaleDateString(locale(), { day: "numeric", month: "long", year: "numeric" }) : `${L(CONFIG.villageName)} • ${t("taluka")} ${L(CONFIG.taluka)}`; };
+  const sfYatraDate = () => {
+    const y = sfYatra(); if (!y || daysUntil(y.date) > 45) return `${L(CONFIG.villageName)} • ${t("taluka")} ${L(CONFIG.taluka)}`;
+    const D = (x) => new Date(x + "T00:00:00"), full = { day: "numeric", month: "long", year: "numeric" };
+    // a yatra kept as consecutive days (e.g. 21 and 22 April) is shown as one span
+    const days = [y.date]; for (;;) { const n = new Date(D(days[days.length - 1]).getTime() + 864e5), iso = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+      if (PANCHANG.some(e => e.type === "village" && e.date === iso)) days.push(iso); else break; }
+    const a = D(days[0]), b = D(days[days.length - 1]);
+    if (days.length === 1) return a.toLocaleDateString(locale(), full);
+    if (a.getMonth() !== b.getMonth()) return a.toLocaleDateString(locale(), { day: "numeric", month: "long" }) + " – " + b.toLocaleDateString(locale(), full);
+    return a.toLocaleDateString(locale(), { day: "numeric" }) + (days.length === 2 ? (lang === "mr" ? " व " : " & ") : "–") + b.toLocaleDateString(locale(), full);
+  };
   /* 🚩 Jayanti frames (Shivaji / Sambhaji Maharaj): bhagwa top band, Maharaj's portrait in a golden medallion, greeting ribbon */
   function sfDrawFest(c, W, H, flower, fk) {
     const F = SF_FEST[fk], K = (x) => t(F.key + "_" + x), right = F.side === "right", d = right ? -1 : 1;
@@ -1704,7 +1714,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = 0; };
     cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
     cv.addEventListener("wheel", (e) => { if (!SF.img) return; e.preventDefault(); const [x, y] = toCanvas(e); zoomTo(SF.zoom * (e.deltaY < 0 ? 1.08 : 0.93), x, y); }, { passive: false });
-    const pick = (id, key) => $$(`#${id} button`).forEach(b => b.onclick = () => { SF[key] = b.dataset.k; $$(`#${id} button`).forEach(x => x.classList.toggle("on", x === b)); redraw(); });
+    const pick = (id, key) => $$(`#${id} button`).forEach(b => b.onclick = () => { SF[key] = b.dataset.k; if (key === "style") sfPicked = true; $$(`#${id} button`).forEach(x => x.classList.toggle("on", x === b)); redraw(); });
     pick("sfStyle", "style"); pick("sfSize", "size");
     $("#sfName").oninput = (e) => { SF.name = e.target.value.trim().slice(0, 30); redraw(); };
     const blob = () => new Promise(r => cv.toBlob(r, "image/jpeg", 0.92));
@@ -1719,7 +1729,16 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     };
   }
   $("#selfieBtn").addEventListener("click", openSelfie);
-  if (sfSeason()) $("#selfieBtn").classList.add("sf-shiv", "sf-" + sfSeason());
+  /* festival look for the selfie button + default frame. Run again once data/content.json has
+     loaded, because the yatra dates come from Admin → पंचांग (not from js/data.js). */
+  let sfPicked = false;
+  function sfApplySeason() {
+    const s = sfSeason(), b = $("#selfieBtn");
+    b.classList.remove("sf-shiv", ...Object.keys(SF_FEST).map(k => "sf-" + k));
+    if (s) b.classList.add("sf-shiv", "sf-" + s);
+    if (!sfPicked) SF.style = s || "gold";
+  }
+  sfApplySeason();
 
   /* ---------------- Entertainment & Talent (मनोरंजन व कलागुण) ---------------- */
   const TTYPES = {
@@ -2669,6 +2688,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
 
   loadContent().finally(() => {
     net.off = !navigator.onLine || net.failed; drawNet();
+    sfApplySeason();
     chat.init().then(sosLive);
     applyLang();
     loadWeather();
