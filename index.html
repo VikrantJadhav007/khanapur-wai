@@ -2,6 +2,9 @@
 <html lang="mr">
 <head>
   <meta charset="UTF-8">
+  <!-- Security: only these sources may load code / content (no inline scripts). Adding a new outside
+       service (script, API, video, map) means adding its address here too. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://abacus.jasoncameron.dev https://api.open-meteo.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://fcm.googleapis.com https://www.gstatic.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://maps.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>खानापूर, ता. वाई, जि. सातारा | Khanapur Village</title>
   <meta name="description" content="Khanapur, Taluka Wai, District Satara — village news, jobs, agriculture, education, history and community chat. खानापूर गावाचे अधिकृत संकेतस्थळ.">
@@ -42,12 +45,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="आपले खानापूर">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <!-- Start downloading the latest content now, alongside the scripts (js/app.js picks it up) -->
-  <script>window.CONTENT_REQ = fetch("data/content.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; });</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Web fonts load without holding up the first paint (phone fonts show until they arrive) -->
-  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Eczar:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Eczar:wght@600;700&display=swap" rel="stylesheet" media="print" id="fontCss">
+  <!-- starts the content download now and switches the fonts on (js/boot.js) -->
+  <script src="js/boot.js"></script>
   <noscript><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Eczar:wght@600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -135,14 +138,14 @@
       <figure class="portrait portrait-left">
         <div class="portrait-frame">
           <img src="images/shivaji-maharaj.jpg" alt="Chhatrapati Shivaji Maharaj"
-               onerror="this.onerror=null;this.src='images/placeholder-shivaji.svg'">
+               data-fallback="images/placeholder-shivaji.svg">
         </div>
         <figcaption data-i18n="shivaji"></figcaption>
       </figure>
       <figure class="portrait portrait-center">
         <div class="portrait-frame">
           <img src="images/village-god.jpg" alt="Village deity"
-               onerror="this.onerror=null;this.src='images/placeholder-god.svg'">
+               data-fallback="images/placeholder-god.svg">
           <button type="button" class="aarti-btn" id="aartiBtn" hidden><span class="aa-i" aria-hidden="true">🔔</span><span class="aa-t" data-i18n="aarti_play"></span><i class="aa-bar" aria-hidden="true"></i></button>
         </div>
         <figcaption data-cfg="villageGod"></figcaption>
@@ -151,7 +154,7 @@
         <div class="portrait-frame">
           <!-- public domain: late-17th-century painting, British Library (Wikimedia Commons) -->
           <img src="images/sambhaji-maharaj.jpg" alt="Chhatrapati Sambhaji Maharaj"
-               onerror="this.onerror=null;this.src='images/placeholder-shivaji.svg'">
+               data-fallback="images/placeholder-shivaji.svg">
         </div>
         <figcaption data-i18n="sambhaji"></figcaption>
       </figure>
@@ -497,6 +500,7 @@
     <div class="section-head"><h2>☎️ <span data-i18n="contact_title"></span></h2></div>
     <h3 class="sub-h">🚨 <span data-i18n="emergency"></span></h3>
     <button class="btn ws-emg" type="button" data-ws-open>🛡️ <span data-i18n="ws_btn"></span></button>
+    <button class="btn ap-emg" type="button" data-ap-open>🌧️ <span data-i18n="ap_btn"></span></button>
     <div class="emergency" id="emergency"></div>
     <button class="btn rep-btn rep-wide" type="button" data-report data-i18n="rep_btn"></button>
     <div class="card utility" id="utilityBox"></div>

@@ -1998,3 +1998,6 @@
   if (DEMO) start();
   else if (saved?.token) { token = saved.token; user = saved.user || ""; pwAdmin = saved.admin || ""; start(); }
 })();
+
+/* "रद्द" buttons inside <dialog>s (kept out of the HTML so the Content-Security-Policy can forbid inline code) */
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-close-dialog]"); if (b) b.closest("dialog")?.close(); });

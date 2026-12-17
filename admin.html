@@ -2,6 +2,7 @@
 <html lang="mr">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' https://api.github.com https://*.firebasedatabase.app https://*.firebaseio.com https://abacus.jasoncameron.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -79,7 +80,7 @@
     <label class="chk"><input type="checkbox" id="dnShow" checked> "अलीकडील देणगीदार" यादीत नाव दाखवा</label>
     <p class="muted">एकूण जमा रक्कम व देणगीदार संख्या आपोआप वाढेल.</p>
     <div class="row-end">
-      <button class="btn btn-ghost" type="button" onclick="this.closest('dialog').close()">रद्द</button>
+      <button class="btn btn-ghost" type="button" data-close-dialog>रद्द</button>
       <button class="btn btn-primary">जोडा</button>
     </div>
   </form>

@@ -462,7 +462,7 @@
   const PRIDE_CATS = { govt: ["🏛️", "सरकारी सेवा", "Government service"], public: ["🤝", "सामाजिक / राजकीय कार्य", "Social / public life"], army: ["🪖", "संरक्षण दल", "Defence"], police: ["👮", "पोलीस", "Police"], doctor: ["🩺", "डॉक्टर", "Doctor"],
     engineer: ["🛠️", "इंजिनिअर", "Engineer"], teacher: ["📚", "शिक्षण", "Education"], sports: ["🏅", "क्रीडा", "Sports"], business: ["💼", "उद्योग", "Business"], other: ["⭐", "इतर", "Other"] };
   const SOLDIER_ST = { serving: ["🪖", "सध्या सेवेत", "Serving"], ex: ["🎖️", "माजी सैनिक", "Ex-serviceman"], martyr: ["🌹", "शहीद", "Martyr"] };
-  const personPic = (p, fallback) => p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${fallback}'}))">` : `<span>${fallback}</span>`;
+  const personPic = (p, fallback) => p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy" data-fallback-text="${fallback}">` : `<span>${fallback}</span>`;
   function renderPride() {
     const pr = PRIDE.slice().sort((a, b) => String(b.year || "").localeCompare(String(a.year || "")));
     $("#prideList").innerHTML = pr.length ? pr.map(p => { const c = PRIDE_CATS[p.cat] || PRIDE_CATS.other; return `<div class="pride-card">
@@ -798,7 +798,7 @@
     $("#galleryGrid").innerHTML = GALLERY.map((g, i) => `
       <figure class="g-item reveal" data-g="${i}">
         <span class="g-emoji">${g.emoji || "🖼️"}</span>
-        <img src="${esc(g.src)}" alt="${esc(L(g.caption))}" loading="lazy" onerror="this.remove()">
+        <img src="${esc(g.src)}" alt="${esc(L(g.caption))}" loading="lazy" data-hide-broken>
         <figcaption>${esc(L(g.caption))}</figcaption>
       </figure>`).join("");
     $$("#galleryGrid .g-item").forEach(f => f.onclick = () => {
@@ -1464,6 +1464,119 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     wsDraw(); wsLocate();
   }
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-ws-open]"); if (b) { e.preventDefault(); wsOpen(); } });
+
+  /* ---------------- 🌧️ Disaster guide: flood, lightning, snakebite ----------------
+     Short do / don't lists based on the usual NDMA (National Disaster Management Authority) and first-aid
+     advice. Part of the app itself, so it opens without internet. Not a substitute for a doctor:
+     the lists point to 108 / hospital. Open with the button in ☎️ Contact or ./?aapatti=1 (or =flood|light|snake) */
+  const AP = {
+    mr: { title: "आपत्ती — काय करावे?", note: "ही प्राथमिक माहिती आहे — डॉक्टरांचा उपचार व प्रशासनाच्या सूचनांना पर्याय नाही. इंटरनेट नसतानाही हे पान उघडते.",
+      do: "✅ हे करा", dont: "❌ हे करू नका", listen: "🔊 ऐका", share: "📤 शेअर करा", call112: "112 — आपत्कालीन", call108: "108 — रुग्णवाहिका",
+      tabs: {
+        flood: { ic: "🌊", name: "पूर",
+          do: ["ग्रामपंचायत / प्रशासनाच्या सूचना ऐका; सांगितल्यावर लगेच घर सोडा.",
+               "आपत्कालीन पिशवी तयार ठेवा: पिण्याचे पाणी, सुका खाऊ, नेहमीची औषधे, टॉर्च, बॅटरी, चार्ज केलेला मोबाईल / पॉवर बँक.",
+               "आधार, रेशन कार्ड, बँक पासबुक प्लास्टिकच्या पिशवीत ठेवा.",
+               "पाणी वाढू लागले तर कुटुंब व जनावरांसह उंच ठिकाणी जा.",
+               "घर सोडताना मुख्य वीजपुरवठा (मेन स्विच) व गॅस बंद करा.",
+               "पुरानंतर उकळलेले / शुद्ध केलेले पाणीच प्या; घरात परतताना साप-विंचू पासून सावध राहा."],
+          dont: ["वाहत्या पाण्यातून चालू नका — कमी दिसणारे पाणीही माणसाला वाहून नेऊ शकते.",
+               "पुलावरून / रस्त्यावरून पाणी वाहत असेल तर गाडी, दुचाकी किंवा ट्रॅक्टर घालू नका.",
+               "तुटलेल्या विजेच्या तारा व ओल्या विजेच्या खांबांपासून दूर राहा.",
+               "पाण्यात भिजलेले अन्न खाऊ नका.",
+               "अफवांवर विश्वास ठेवू नका — अधिकृत सूचनाच पुढे पाठवा."] },
+        light: { ic: "⚡", name: "वीज पडणे",
+          do: ["ढगांचा गडगडाट ऐकू आला की लगेच पक्क्या घरात / इमारतीत जा.",
+               "घरात: टीव्ही, फ्रिज, मोटर यांचे प्लग काढा; खिडक्या-दारांपासून दूर राहा.",
+               "उघड्यावर अडकलात तर: दोन्ही पाय जुळवून उकिडवे बसा, डोके खाली, हातांनी कान झाका.",
+               "गटात असाल तर एकमेकांपासून थोडे अंतर ठेवा.",
+               "शेवटचा गडगडाट ऐकल्यानंतर किमान ३० मिनिटे आतच थांबा.",
+               "वीज पडलेल्या व्यक्तीला हात लावणे सुरक्षित आहे — लगेच 108 ला कॉल करा."],
+          dont: ["झाडाखाली आसरा घेऊ नका.",
+               "उघड्या शेतात, टेकडीवर, पाण्यात (नदी, तलाव, विहीर) थांबू नका; पोहणे / मासेमारी थांबवा.",
+               "विजेचे खांब, लोखंडी कुंपण, मोबाईल टॉवर, ट्रॅक्टर / दुचाकी यांच्याजवळ थांबू नका.",
+               "वादळात नळाचे पाणी, अंघोळ व लँडलाइन फोन टाळा.",
+               "जमिनीवर आडवे पडू नका."],
+          tip: "📲 वीज पडण्याचा आगाऊ इशारा: सरकारचे 'दामिनी' (Damini) ॲप आणि NDMA चे 'सचेत' (Sachet) ॲप." },
+        snake: { ic: "🐍", name: "साप चावणे",
+          do: ["घाबरू नका व रुग्णाला धीर द्या — बहुतेक साप बिनविषारी असतात आणि वेळेवर उपचाराने जीव वाचतो.",
+               "लगेच 108 ला कॉल करा व सरकारी दवाखान्यात न्या — तिथे सर्पदंशावरचे औषध (ASV) मिळते.",
+               "रुग्णाला शांत व स्थिर ठेवा; चावलेला हात / पाय हलवू नका — काठी व सैल कापडाने आधार द्या.",
+               "अंगठी, घड्याळ, बांगड्या, पैंजण, घट्ट कपडे लगेच काढा (सूज येते).",
+               "चावल्याची वेळ लक्षात ठेवा; शक्य असेल तर सापाचा लांबून फोटो घ्या."],
+          dont: ["जखम कापू नका, तोंडाने विष ओढू नका.",
+               "घट्ट दोरी / आवळपट्टी बांधू नका.",
+               "बर्फ, लेप, जडीबुटी, मंत्र-तंत्र यात वेळ घालवू नका.",
+               "रुग्णाला चालवू नका — उचलून / वाहनाने न्या.",
+               "सापाला पकडण्याचा किंवा मारण्याचा प्रयत्न करू नका."],
+          tip: "🔦 काळजी: रात्री टॉर्च व बूट वापरा; जमिनीवर झोपताना मच्छरदाणी लावा; गवत, लाकडाच्या ढिगाऱ्यात हात घालू नका." }
+      } },
+    en: { title: "Disasters — what to do", note: "Basic information only — not a substitute for a doctor or official instructions. This page opens even without internet.",
+      do: "✅ Do", dont: "❌ Don't", listen: "🔊 Listen", share: "📤 Share", call112: "112 — Emergency", call108: "108 — Ambulance",
+      tabs: {
+        flood: { ic: "🌊", name: "Flood",
+          do: ["Follow Gram Panchayat / administration alerts; leave at once when told to.",
+               "Keep an emergency bag: drinking water, dry food, regular medicines, torch, batteries, charged phone / power bank.",
+               "Keep Aadhaar, ration card and bank passbook in a plastic bag.",
+               "If the water rises, move with family and animals to higher ground.",
+               "Switch off the main power switch and gas before leaving home.",
+               "After the flood drink only boiled / purified water; watch for snakes and scorpions when you return home."],
+          dont: ["Don't walk through flowing water — even shallow-looking water can sweep a person away.",
+               "Don't drive a car, bike or tractor across a bridge or road with water flowing over it.",
+               "Stay away from fallen power lines and wet electric poles.",
+               "Don't eat food that was soaked in flood water.",
+               "Don't spread rumours — forward only official alerts."] },
+        light: { ic: "⚡", name: "Lightning",
+          do: ["When you hear thunder, go inside a proper house / building at once.",
+               "Indoors: unplug TV, fridge and motors; stay away from windows and doors.",
+               "Caught outside: crouch with feet together, head down, hands over ears.",
+               "In a group, keep some distance from each other.",
+               "Stay inside for at least 30 minutes after the last thunder.",
+               "It is safe to touch a person struck by lightning — call 108 at once."],
+          dont: ["Don't shelter under a tree.",
+               "Don't stay in open fields, on hilltops or in water (river, lake, well); stop swimming / fishing.",
+               "Don't stand near electric poles, metal fences, mobile towers, tractors or bikes.",
+               "Avoid tap water, bathing and landline phones during the storm.",
+               "Don't lie flat on the ground."],
+          tip: "📲 Lightning warnings in advance: the government 'Damini' app and NDMA's 'Sachet' app." },
+        snake: { ic: "🐍", name: "Snakebite",
+          do: ["Stay calm and reassure the person — most snakes are not venomous, and timely treatment saves lives.",
+               "Call 108 at once and go to a government hospital — it has the snakebite medicine (ASV).",
+               "Keep the person calm and still; don't move the bitten arm / leg — support it with a stick and loose cloth.",
+               "Remove rings, watch, bangles, anklets and tight clothes at once (it swells).",
+               "Note the time of the bite; if possible take a photo of the snake from a distance."],
+          dont: ["Don't cut the wound or suck out the venom.",
+               "Don't tie a tight rope / tourniquet.",
+               "Don't waste time on ice, pastes, herbs or rituals.",
+               "Don't make the person walk — carry them / use a vehicle.",
+               "Don't try to catch or kill the snake."],
+          tip: "🔦 Prevention: use a torch and shoes at night; sleep under a mosquito net if on the floor; don't put hands into grass or wood piles." }
+      } }
+  };
+  let apTab = "flood";
+  const apText = (T, k) => { const x = T.tabs[k]; return [x.name, T.do, ...x.do, T.dont, ...x.dont, x.tip || ""].join(". "); };
+  function apDraw() {
+    const T = AP[lang] || AP.mr, x = T.tabs[apTab];
+    const li = (a) => a.map(s => `<li>${esc(s)}</li>`).join("");
+    openModal(`<div class="ap-box"><h3>🌧️ ${esc(T.title)}</h3>
+      <div class="ap-tabs" role="tablist">${Object.entries(T.tabs).map(([k, v]) => `<button type="button" role="tab" data-ap-tab="${k}" class="${k === apTab ? "on" : ""}" aria-selected="${k === apTab}">${v.ic} ${esc(v.name)}</button>`).join("")}</div>
+      <div class="ap-call"><a class="ap-c108" href="tel:108">🚑 ${esc(T.call108)}</a><a class="ap-c112" href="tel:112">📞 ${esc(T.call112)}</a></div>
+      <h4 class="ap-do">${T.do}</h4><ul class="ap-list ap-yes">${li(x.do)}</ul>
+      <h4 class="ap-dont">${T.dont}</h4><ul class="ap-list ap-no">${li(x.dont)}</ul>
+      ${x.tip ? `<p class="ap-tip">${esc(x.tip)}</p>` : ""}
+      <div class="ap-acts"><button type="button" class="btn btn-outline btn-sm" data-ap-say>${T.listen}</button><button type="button" class="btn btn-wa btn-sm" data-ap-share>${T.share}</button></div>
+      <p class="ap-note">ℹ️ ${esc(T.note)}</p></div>`);
+  }
+  function apOpen(k) { if (k && AP.mr.tabs[k]) apTab = k; apDraw(); }
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-ap-open]")) { e.preventDefault(); apOpen(); return; }
+    const tb = e.target.closest("[data-ap-tab]"); if (tb) { if ("speechSynthesis" in window) speechSynthesis.cancel(); apTab = tb.dataset.apTab; apDraw(); return; }
+    if (e.target.closest("[data-ap-say]")) { speak(apText(AP[lang] || AP.mr, apTab)); return; }
+    if (e.target.closest("[data-ap-share]")) { const T = AP[lang] || AP.mr, x = T.tabs[apTab];
+      waShare(`${x.ic} *${x.name}* — ${T.title}\n\n${T.do}\n${x.do.map(s => "• " + s).join("\n")}\n\n${T.dont}\n${x.dont.map(s => "• " + s).join("\n")}${x.tip ? "\n\n" + x.tip : ""}\n\n🚑 108 • 📞 112\n${location.origin}/?aapatti=${apTab}`); }
+  });
+  { const q = new URLSearchParams(location.search).get("aapatti"); if (q !== null) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => apOpen(q), 300); } }
+
   // app shortcut (manifest) and shared links: ./?madat=1 opens the help screen straight away
   if (new URLSearchParams(location.search).has("madat")) {
     history.replaceState(null, "", location.pathname + location.hash);
