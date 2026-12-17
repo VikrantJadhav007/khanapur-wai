@@ -1,26 +1,145 @@
 {
- "updated": "2026-12-17T07:13:34.914Z",
+ "updated": "2026-12-17T17:12:41.341Z",
  "items": [
   {
-   "t": "Google adds agentic capabilities to Gemini Live with new models: What's new",
-   "l": "https://www.business-standard.com/technology/tech-news/google-adds-agentic-capabilities-to-gemini-live-with-new-models-what-s-new-126121700363_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-17T06:29:50.000Z"
+   "t": "Apple launches new repair programs in India",
+   "l": "https://www.thehindu.com/sci-tech/technology/apple-launches-new-repair-programs-in-india/article71828111.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-17T15:53:37.000Z"
   },
   {
-   "t": "Google rolls out Gemini Titanium as AI-driven cyber threats raise security concerns",
-   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/google-rolls-out-gemini-titanium-as-ai-driven-cyber-threats-raise-security-concerns/articleshow/136810957.cms",
+   "t": "TikTok fined $2 billion as EU targets features that keep users scrolling",
+   "l": "https://economictimes.indiatimes.com/tech/technology/tiktok-fined-2-billion-as-eu-targets-features-that-keep-users-scrolling/articleshow/136827251.cms",
    "s": "ET Tech",
    "c": "biz",
-   "d": "2026-12-17T06:00:24.000Z"
+   "d": "2026-12-17T15:52:57.000Z"
   },
   {
-   "t": "Google releases Gemini Titanium model to take on GPT Astra, Claude Mythos",
-   "l": "https://www.business-standard.com/technology/tech-news/google-releases-gemini-titanium-model-to-take-on-gpt-astra-claude-mythos-126121700286_1.html",
+   "t": "Foxconn cooperating with police after reported Nvidia chip theft in Taiwan",
+   "l": "https://economictimes.indiatimes.com/tech/technology/foxconn-cooperating-with-police-after-reported-nvidia-chip-theft-in-taiwan/articleshow/136824812.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-17T14:09:55.000Z"
+  },
+  {
+   "t": "82% of Indian Organisations Report Higher Storage Costs Amid NAND Flash Price Hikes, Finds Dell-IDC Study",
+   "l": "https://economictimes.indiatimes.com/tech/internet/82-of-indian-organisations-report-higher-storage-costs-amid-nand-flash-price-hikes-finds-dell-idc-study/articleshow/136823330.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-17T13:29:22.000Z"
+  },
+  {
+   "t": "Poland's Orlen hit by cyberattack, halts gas trading",
+   "l": "https://economictimes.indiatimes.com/tech/technology/polands-orlen-hit-by-cyberattack-halts-gas-trading/articleshow/136823019.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-17T13:18:47.000Z"
+  },
+  {
+   "t": "Finland says Russian intelligence targeted government workers’ Signal accounts",
+   "l": "https://www.livemint.com/technology/finland-says-russian-intelligence-targeted-government-workers-signal-accounts-11797510986920.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-17T12:36:26.000Z"
+  },
+  {
+   "t": "Bots dominated web activities in 2026, Anthropic Claude leads: Report",
+   "l": "https://www.business-standard.com/technology/artificial-intelligence/bots-dominated-web-activities-in-2026-anthropic-claude-leads-report-126121700889_1.html",
    "s": "Business Standard",
    "c": "biz",
-   "d": "2026-12-17T05:45:41.000Z"
+   "d": "2026-12-17T11:48:15.000Z"
+  },
+  {
+   "t": "Bank of Baroda services down? Customers flag net banking disruptions, app glitches; bank suggests alternative channels",
+   "l": "https://www.livemint.com/technology/bank-of-baroda-services-down-customers-flag-net-banking-disruptions-app-glitches-bank-suggests-alternative-channels-11797507526062.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-17T11:46:20.000Z"
+  },
+  {
+   "t": "From AI adoption to opt-outs: Why companies rethink AI use in creative work",
+   "l": "https://www.business-standard.com/technology/tech-news/from-ai-adoption-to-opt-outs-why-companies-rethink-ai-use-in-creative-work-126121700856_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-17T11:33:22.000Z"
+  },
+  {
+   "t": "Chinese companies hunt for access to AI chips in cat-and-mouse game with US",
+   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/chinese-companies-hunt-for-access-to-ai-chips-in-cat-and-mouse-game-with-us/articleshow/136819356.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-17T11:20:28.000Z"
+  },
+  {
+   "t": "Nvidia's H200 is most advanced chip US will sell to China but limit will rise, Bessent says",
+   "l": "https://economictimes.indiatimes.com/tech/technology/nvidias-h200-is-most-advanced-chip-us-will-sell-to-china-but-limit-will-rise-bessent-says/articleshow/136819186.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-17T11:16:59.000Z"
+  },
+  {
+   "t": "Nothing hikes Phone 4a, 4a Pro prices by ₹2,000 in India from December 23: Check revised rates, variants and details",
+   "l": "https://www.livemint.com/technology/nothing-hikes-phone-4a-4a-pro-prices-by-2-000-in-india-from-december-23-check-revised-rates-variants-and-details-11797504477614.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-17T11:12:23.000Z"
+  },
+  {
+   "t": "Sustainable tech funding rebounds as investors make fewer, bigger bets",
+   "l": "https://www.livemint.com/technology/sustainable-tech-funding-rebounds-as-investors-make-fewer-bigger-bets-11797505626950.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-17T11:07:06.000Z"
+  },
+  {
+   "t": "Microsoft 365 outage resolved; company says India users were unaffected",
+   "l": "https://www.business-standard.com/technology/tech-news/microsoft-365-outage-hits-india-again-users-report-login-failures-126121700765_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-17T10:57:49.000Z"
+  },
+  {
+   "t": "Anna’s Archive says it is locked out of servers and likely to “end”",
+   "l": "https://www.thehindu.com/sci-tech/technology/piracy-database-annas-archive-says-it-is-locked-out-of-servers-and-likely-to-end/article71825510.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-17T10:53:11.000Z"
+  },
+  {
+   "t": "Microsoft systems at US agencies targeted by AI hacks; DOJ alert system breached, data stolen: Report",
+   "l": "https://www.livemint.com/technology/microsoft-systems-at-us-agencies-targeted-by-ai-hacks-doj-alert-system-breached-data-stolen-report-11797501006932.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-17T10:31:00.000Z"
+  },
+  {
+   "t": "Microsoft 365 outage hits again: Users report login failures and HTTP 503 errors across cities",
+   "l": "https://www.livemint.com/technology/tech-news/microsoft-365-outage-hits-india-again-users-report-login-failures-and-http-503-errors-across-cities-11797502460211.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-17T10:24:30.000Z"
+  },
+  {
+   "t": "Vivo launches V80 FE in India with Dimensity processor and Sony sensor",
+   "l": "https://www.thehindu.com/sci-tech/technology/gadgets/vivo-launches-v80-fe-in-india-with-dimensity-processor-and-sony-sensor/article71826551.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-17T09:27:31.000Z"
+  },
+  {
+   "t": "Trump says Amazon, Microsoft will be allowed to sign White House Accord",
+   "l": "https://www.thehindu.com/sci-tech/technology/trump-says-amazon-microsoft-will-be-allowed-to-sign-white-house-accord/article71826489.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-17T09:17:48.000Z"
+  },
+  {
+   "t": "How SIM-binding will change the way India messages",
+   "l": "https://www.thehindu.com/sci-tech/technology/how-sim-binding-will-change-the-way-india-messages/article71813230.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-17T06:09:16.000Z"
   },
   {
    "t": "Italy joins global crackdown on children's social media use",
@@ -42,97 +161,6 @@
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-17T04:33:49.000Z"
-  },
-  {
-   "t": "Physical Intelligence launches new model after raising $1.5 billion in new round",
-   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/physical-intelligence-launches-new-model-after-raising-1-5-billion-in-new-round/articleshow/136809369.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-17T04:29:21.000Z"
-  },
-  {
-   "t": "New York attorney general is investigating Nvidia",
-   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/the-new-york-attorney-general-is-investigating-nvidia/articleshow/136808748.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-17T03:56:59.000Z"
-  },
-  {
-   "t": "Meta bringing AI token budgets in January to rein in costs",
-   "l": "https://economictimes.indiatimes.com/tech/technology/meta-bringing-ai-token-budgets-in-january-to-rein-in-costs/articleshow/136808696.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-17T03:49:22.000Z"
-  },
-  {
-   "t": "Piracy database Anna’s Archive says it is locked out of servers and likely to “end”",
-   "l": "https://www.thehindu.com/sci-tech/technology/piracy-database-annas-archive-says-it-is-locked-out-of-servers-and-likely-to-end/article71825510.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-17T03:33:26.000Z"
-  },
-  {
-   "t": "Anthropic halts work with AI data startup Mercor after cyberattack",
-   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/anthropic-halts-work-with-ai-data-startup-mercor-after-cyberattack/articleshow/136807995.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-17T03:14:45.000Z"
-  },
-  {
-   "t": "Character.AI gets court approval to sell its business for $25 million",
-   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/character-ai-gets-court-approval-to-sell-its-business-for-25-million/articleshow/136807870.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-17T03:08:15.000Z"
-  },
-  {
-   "t": "TSMC confirms new $22.6 billion factory in Texas",
-   "l": "https://economictimes.indiatimes.com/tech/technology/tsmc-confirms-new-22-6-billion-factory-in-texas/articleshow/136807491.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-17T02:44:18.000Z"
-  },
-  {
-   "t": "US states sue AI companies to require safety measures before release of 'high-risk' models",
-   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/us-states-sue-ai-companies-to-require-safety-measures-before-release-of-high-risk-models/articleshow/136807220.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-17T02:30:02.000Z"
-  },
-  {
-   "t": "Trump says Amazon, Microsoft will be allowed to sign White House Accord",
-   "l": "https://economictimes.indiatimes.com/tech/technology/trump-says-amazon-microsoft-will-be-allowed-to-sign-white-house-accord/articleshow/136807121.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-17T02:26:41.000Z"
-  },
-  {
-   "t": "Apple, Micron announce $8.5 billion deal to develop memory for 5G modems",
-   "l": "https://www.business-standard.com/technology/tech-news/apple-micron-announce-8-5-billion-deal-to-develop-memory-for-5g-modems-126121700012_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-16T18:43:28.000Z"
-  },
-  {
-   "t": "iPhone 17 vs Galaxy S25 Ultra vs Vivo X500: How do their prices, features and specifications stack up? Details here",
-   "l": "https://www.livemint.com/technology/iphone-17-vs-galaxy-s25-ultra-vs-vivo-x500-how-do-their-prices-features-and-specifications-stack-up-details-here-11797443658918.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-16T18:31:56.000Z"
-  },
-  {
-   "t": "Google to allow US schools to opt out of AI tools under FTC deal terms",
-   "l": "https://www.business-standard.com/technology/tech-news/google-to-allow-us-schools-to-opt-out-of-ai-tools-under-ftc-deal-terms-126121601705_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-16T18:18:08.000Z"
-  },
-  {
-   "t": "AI anxiety moves from layoff worries to existential fears",
-   "l": "https://www.livemint.com/technology/ai-anxiety-moves-from-layoff-worries-to-existential-fears-11797426113421.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-16T13:01:53.000Z"
   },
   {
    "t": "Nvidia CEO Jensen Huang acknowledged more affairs with foreigners: report",
@@ -182,34 +210,6 @@
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-16T04:23:01.000Z"
-  },
-  {
-   "t": "How SIM-binding will change the way India messages",
-   "l": "https://www.thehindu.com/sci-tech/technology/how-sim-binding-will-change-the-way-india-messages/article71813230.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-16T03:14:39.000Z"
-  },
-  {
-   "t": "McDonaldisation of creativity in the age of artificial intelligence",
-   "l": "https://www.thehindu.com/sci-tech/technology/mcdonaldisation-of-creativity-in-the-age-of-artificial-intelligence/article71819540.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-15T17:04:09.000Z"
-  },
-  {
-   "t": "Chinese executive resigns from Lettall days after U.S. Nvidia-chip indictment",
-   "l": "https://www.thehindu.com/news/international/chinese-executive-resigns-from-lettall-days-after-us-nvidia-chip-indictment/article71819017.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-15T16:17:34.000Z"
-  },
-  {
-   "t": "Tackling EdTech’s engagement problem",
-   "l": "https://www.thehindu.com/opinion/op-ed/tackling-edtechs-engagement-problem/article71815332.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-15T09:27:49.000Z"
   },
   {
    "t": "TRAI New Rules 2027 : मोबाईल नेटवर्क बंद पडल्यास ग्राहकांना भरपाई मिळणार? 2027 पासून नवा नियम लागू होणार; ट्रायचा नवा नेमका नियम काय?",
