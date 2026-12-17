@@ -1370,3 +1370,9 @@ label.chk input { width: auto; margin-top: .2rem; }
 /* the safety tile fills the last row (3 of 6 columns on desktop, the whole row on phones) */
 .quick .ws-tile { grid-column: span 3; flex-direction: row; justify-content: center; gap: .7rem; border: 2px solid #F9A8D4; }
 .quick .ws-tile b { font-size: 1.05rem; }
+
+/* 🔄 refresh chip in the top bar */
+.refresh-chip { padding: .15rem .45rem; line-height: 1; }
+.refresh-chip .rf-i { display: inline-block; }
+.refresh-chip.busy .rf-i { animation: rfSpin .8s linear infinite; }
+@keyframes rfSpin { to { transform: rotate(360deg); } }

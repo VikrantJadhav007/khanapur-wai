@@ -2079,6 +2079,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     try { drawNet(); } catch { /* before the connection watcher starts */ }
     $$("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
     $$("[data-cfg]").forEach(el => el.textContent = L(CONFIG[el.dataset.cfg]));
+    $$("[data-i18n-title]").forEach(el => { el.title = t(el.dataset.i18nTitle); el.setAttribute("aria-label", el.title); });
     $$(".lang-switch button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
     $("#searchInput").placeholder = t("search_ph");
     $("#chatName").placeholder = t("chat_name");
@@ -2197,6 +2198,30 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadSW) newVersion = true; hadSW = true; });
     document.addEventListener("visibilitychange", () => { if (newVersion && document.visibilityState === "visible") location.reload(); });
   }
+  /* 🔄 top-bar refresh: drop the phone's saved copy, download the latest published files and reload.
+     (Without it a phone switches to a new version only on its next visit.) Needs internet, because
+     the saved copy is what makes the site open offline. */
+  $("#refreshBtn").addEventListener("click", async () => {
+    const btn = $("#refreshBtn");
+    if (btn.classList.contains("busy")) return;
+    if (!navigator.onLine) { toast(t("refresh_off")); return; }
+    btn.classList.add("busy"); toast(t("refresh_busy"));
+    try {
+      // test the connection first, so a dead network never leaves the phone without its saved copy
+      const ok = await fetch("sw.js?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok).catch(() => false);
+      if (!ok) { btn.classList.remove("busy"); toast(t("refresh_off")); return; }
+      if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        // a new sw.js (new version) installs in the background; don't keep the visitor waiting for it
+        if (reg) await Promise.race([reg.update().catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
+      }
+      if ("caches" in window) { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); }
+      // fetch the core files past every cache, so the reload shows today's version
+      await Promise.all(["./", "css/style.css", "js/config.js", "js/data.js", "js/app.js", "manifest.json"]
+        .map(u => fetch(u, { cache: "reload" }).catch(() => {})));
+    } catch {}
+    location.reload();
+  });
 
   /* ---------------- SOS emergency alerts ----------------
      Only admins raise an SOS: Admin → 🚨 SOS commits data/sos.json, and a GitHub Action
