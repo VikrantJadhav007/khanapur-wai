@@ -1762,6 +1762,102 @@
    "phone": "919764040850"
   },
   {
+   "icon": "🍽️",
+   "image": "images/ads/jagdamb-caterers.jpg",
+   "full": "images/ads/jagdamb-caterers-full.jpg",
+   "name": {
+    "mr": "जगदंब कॅटरर्स",
+    "en": "Jagdamb Caterers"
+   },
+   "owner": {
+    "mr": "श्री. महादेव नामदेव मोरे व श्री. विलास महादेव मोरे",
+    "en": "Shri Mahadev Namdev More & Shri Vilas Mahadev More"
+   },
+   "text": {
+    "mr": "सर्व शुभकार्यांसाठी उपलब्ध. लहान-मोठ्या कार्यक्रमाच्या ऑर्डर स्वीकारल्या जातील. उत्कृष्ट चव आणि विश्वासार्ह सेवा. संपर्क: श्री. महादेव मोरे — 74101 78406; श्री. विलास मोरे — 92840 70469, 90756 00842.",
+    "en": "Available for every auspicious occasion. Orders taken for small and large events. Great taste and reliable service. Contact: Shri Mahadev More — 74101 78406; Shri Vilas More — 92840 70469, 90756 00842."
+   },
+   "services": [
+    {
+     "mr": "लग्न",
+     "en": "Weddings"
+    },
+    {
+     "mr": "वाढदिवस",
+     "en": "Birthdays"
+    },
+    {
+     "mr": "वास्तुशांती",
+     "en": "Vastu Shanti"
+    },
+    {
+     "mr": "पूजा",
+     "en": "Puja"
+    },
+    {
+     "mr": "जागरण",
+     "en": "Jagaran"
+    },
+    {
+     "mr": "लहान-मोठ्या ऑर्डर",
+     "en": "Small & large orders"
+    }
+   ],
+   "address": {
+    "mr": "मु. पो. खानापूर, ता. वाई, जि. सातारा",
+    "en": "At Post Khanapur, Tal. Wai, Dist. Satara"
+   },
+   "phone": "917410178406"
+  },
+  {
+   "icon": "🔩",
+   "image": "images/ads/jagdamb-welding-works.jpg",
+   "full": "images/ads/jagdamb-welding-works-full.jpg",
+   "name": {
+    "mr": "जगदंब वेल्डिंग वर्क्स",
+    "en": "Jagdamb Welding Works"
+   },
+   "owner": {
+    "mr": "प्रोप्रायटर: श्री. विक्रम महादेव मोरे",
+    "en": "Proprietor: Shri Vikram Mahadev More"
+   },
+   "text": {
+    "mr": "सर्व प्रकारची वेल्डिंगची कामे केली जातील — गेट, ग्रिल, रेलिंग, शेड व स्ट्रक्चर.",
+    "en": "All types of welding work — gates, grills, railings, sheds and structures."
+   },
+   "services": [
+    {
+     "mr": "लोखंडी गेट",
+     "en": "Iron gates"
+    },
+    {
+     "mr": "फॅब्रिकेशन कामे",
+     "en": "Fabrication"
+    },
+    {
+     "mr": "गेट तयार करणे",
+     "en": "Gate making"
+    },
+    {
+     "mr": "ग्रिल कामे",
+     "en": "Grill work"
+    },
+    {
+     "mr": "रेलिंग",
+     "en": "Railings"
+    },
+    {
+     "mr": "शेड व स्ट्रक्चर",
+     "en": "Sheds & structures"
+    },
+    {
+     "mr": "इतर सर्व वेल्डिंग कामे",
+     "en": "All other welding work"
+    }
+   ],
+   "phone": "919284070469"
+  },
+  {
    "icon": "🏪",
    "name": {
     "mr": "श्री किराणा स्टोअर्स",
