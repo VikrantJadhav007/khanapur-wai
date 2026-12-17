@@ -1234,7 +1234,7 @@ label.chk input { width: auto; margin-top: .2rem; }
 
 /* 📱 Phones: the whole hero — name, buttons and the three portraits — fits on the first screen */
 @media (max-width: 600px) {
-  .hero { padding: .7rem 0 .9rem; }
+  .hero { padding: .7rem 0 calc(22px + .55rem); } /* keep the portrait names clear of the marigold toran (22px) */
   .jai { font-size: .98rem; letter-spacing: .5px; }
   .welcome { font-size: .86rem; margin-top: .05rem; }
   .village-title { font-size: 2.55rem; margin: 0; line-height: 1.15; }
