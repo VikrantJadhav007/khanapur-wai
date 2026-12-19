@@ -1692,6 +1692,285 @@
     "mr": "ही सर्वसाधारण माहिती आहे. लसीकरण, जंतनाशक व औषधे जवळच्या सरकारी पशुवैद्यकीय दवाखान्याच्या सल्ल्यानेच ठरवा.",
     "en": "This is general information. Decide vaccination, deworming and medicines with the nearest government veterinary clinic."
    }
+  },
+  {
+   "id": "matsya",
+   "icon": "🐟",
+   "title": {
+    "mr": "मत्स्यपालन — शेततळे व तलावात मासे",
+    "en": "Fish farming — in farm ponds and tanks"
+   },
+   "intro": {
+    "mr": "शेततळ्यातील पाण्यातून जास्तीचे उत्पन्न: तळ्याची तयारी, मत्स्यबीज, खाद्य, पाण्याची काळजी आणि विक्री.",
+    "en": "Extra income from farm-pond water: preparing the pond, fish seed, feeding, water care and selling."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "तळ्याची तयारी",
+      "en": "Preparing the pond"
+     },
+     "steps": [
+      {
+       "mr": "वर्षातील किमान ८–१० महिने पाणी टिकेल असे तळे निवडा. पाण्याची खोली साधारण १.५–२ मीटर असावी.",
+       "en": "Choose a pond that holds water for at least 8–10 months a year, about 1.5–2 metres deep."
+      },
+      {
+       "mr": "नवीन बीज सोडण्यापूर्वी तळ्यातील मांसाहारी व नको असलेले मासे आणि जास्तीचे तण काढून टाका.",
+       "en": "Before stocking, remove predatory and unwanted fish and excess weeds."
+      },
+      {
+       "mr": "मातीच्या तळ्यात माती परीक्षणानुसार चुना व शेणखत वापरा, म्हणजे माशांचे नैसर्गिक खाद्य (प्लवंग) तयार होते.",
+       "en": "In earthen ponds use lime and manure according to a soil test so that natural fish food (plankton) develops."
+      },
+      {
+       "mr": "प्लास्टिक अस्तर असलेल्या शेततळ्यातही मत्स्यपालन करता येते; अशा तळ्यात खाद्य व पाण्याच्या दर्जाकडे जास्त लक्ष द्या.",
+       "en": "Fish can be raised in plastic-lined farm ponds too; there, take extra care with feeding and water quality."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "मत्स्यबीज",
+      "en": "Fish seed"
+     },
+     "steps": [
+      {
+       "mr": "कटला, रोहू आणि मृगळ या भारतीय प्रमुख कार्प माशांचे एकत्र (मिश्र) पालन करा. ते तळ्यातील वेगवेगळ्या थरातील अन्न खातात.",
+       "en": "Raise the Indian major carps catla, rohu and mrigal together (composite culture); they feed at different levels of the pond."
+      },
+      {
+       "mr": "गवत खाणारा (ग्रास कार्प) आणि सायप्रिनस सोबत घेतल्यास तळ्याचा अधिक चांगला वापर होतो.",
+       "en": "Adding grass carp and common carp makes even better use of the pond."
+      },
+      {
+       "mr": "लहान जिरे (स्पॉन) ऐवजी थोडे मोठे बोटुकली आकाराचे बीज सोडा; ते जास्त प्रमाणात जगते.",
+       "en": "Stock fingerlings rather than tiny spawn; more of them survive."
+      },
+      {
+       "mr": "बीज शासकीय मत्स्यबीज केंद्रातून किंवा विश्वासू पुरवठादाराकडून घ्या. सोडण्यापूर्वी पिशवी काही वेळ तळ्याच्या पाण्यात ठेवून तापमान जुळू द्या.",
+       "en": "Buy seed from a government fish-seed centre or a trusted supplier. Float the bag in the pond for a while before release so the temperatures match."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "खाद्य व पाण्याची काळजी",
+      "en": "Feeding and water care"
+     },
+     "steps": [
+      {
+       "mr": "भाताचा कोंडा व पेंड यांचे मिश्रण किंवा तयार मत्स्यखाद्य रोज ठरलेल्या वेळी व ठरलेल्या जागी द्या.",
+       "en": "Give a mix of rice bran and oil cake, or ready fish feed, at a fixed time and place every day."
+      },
+      {
+       "mr": "जितके मासे खातात तितकेच खाद्य द्या. उरलेले खाद्य पाणी खराब करते.",
+       "en": "Feed only as much as the fish eat; leftover feed spoils the water."
+      },
+      {
+       "mr": "सकाळी मासे पाण्याच्या पृष्ठभागावर येऊन तोंड उघडझाप करत असतील तर ऑक्सिजन कमी आहे: खाद्य व खत थांबवा, ताजे पाणी सोडा किंवा पाणी ढवळा.",
+       "en": "If fish gasp at the surface in the morning, oxygen is low: stop feed and manure, add fresh water or stir the water."
+      },
+      {
+       "mr": "शेतातील कीटकनाशके व रसायनांचे पाणी तळ्यात जाणार नाही याची काळजी घ्या.",
+       "en": "Don't let water carrying pesticides or chemicals flow into the pond."
+      },
+      {
+       "mr": "बगळे, पाणकावळे यांच्यापासून संरक्षणासाठी तळ्यावर दोऱ्या किंवा जाळी लावा.",
+       "en": "Stretch lines or nets over the pond to keep off herons and cormorants."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "काढणी व विक्री",
+      "en": "Harvest and sale"
+     },
+     "steps": [
+      {
+       "mr": "साधारण ८–१२ महिन्यांत मासे विक्रीयोग्य होतात. मोठे मासे आधी काढून लहानांना वाढू द्या.",
+       "en": "Fish usually reach market size in 8–12 months. Take out the big ones first and let the smaller ones grow."
+      },
+      {
+       "mr": "स्थानिक बाजार, हॉटेल व थेट ग्राहक यांच्याशी आधीच संपर्क ठेवा. मासे ताजे व बर्फात ठेवून विका.",
+       "en": "Line up local markets, hotels and direct buyers in advance. Sell fish fresh, on ice."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "मत्स्यपालनासाठी अनुदान व प्रशिक्षणाबद्दल जिल्हा मत्स्यव्यवसाय विभागात विचारा (उदा. प्रधानमंत्री मत्स्य संपदा योजना).",
+     "en": "Ask the district Fisheries Department about subsidies and training (e.g. Pradhan Mantri Matsya Sampada Yojana)."
+    }
+   ],
+   "phones": [
+    {
+     "label": {
+      "mr": "किसान कॉल सेंटर",
+      "en": "Kisan Call Centre"
+     },
+     "num": "18001801551"
+    }
+   ],
+   "links": [],
+   "note": {
+    "mr": "ही सर्वसाधारण माहिती आहे. बीजाचे प्रमाण, खाद्य व चुना-खताची मात्रा मत्स्यव्यवसाय विभागाच्या सल्ल्यानेच ठरवा.",
+    "en": "This is general information. Decide stocking numbers, feed and lime/manure doses with the Fisheries Department."
+   }
+  },
+  {
+   "id": "madhumakshi",
+   "icon": "🐝",
+   "title": {
+    "mr": "मधुमक्षिका पालन — मध आणि जास्त उत्पादन",
+    "en": "Beekeeping — honey and better crop yields"
+   },
+   "intro": {
+    "mr": "मधमाश्या मधासोबत परागीभवन करून पिकांचे उत्पादन वाढवतात. पेट्या, जागा, निगा, मध काढणी आणि दंशावर प्रथमोपचार.",
+    "en": "Bees give honey and also raise crop yields through pollination. Boxes, site, care, honey harvest and first aid for stings."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "सुरुवात",
+      "en": "Getting started"
+     },
+     "steps": [
+      {
+       "mr": "सुरुवात करण्यापूर्वी प्रशिक्षण घ्या. महाबळेश्वर येथील मध संचालनालयात मधुमक्षिका पालनाचे प्रशिक्षण आणि मार्गदर्शन मिळते.",
+       "en": "Get trained before you start. The Honey Directorate at Mahabaleshwar offers beekeeping training and guidance."
+      },
+      {
+       "mr": "आपल्या भागात भारतीय सातेरी मधमाशी आणि इटालियन मधमाशी पेट्यांमध्ये पाळल्या जातात.",
+       "en": "In our area the Indian (Apis cerana) bee and the Italian bee are kept in boxes."
+      },
+      {
+       "mr": "वसाहत (कॉलनी) असलेल्या पेट्या प्रमाणित पुरवठादाराकडूनच घ्या. सुरुवातीला २–४ पेट्यांपासून सुरुवात करा.",
+       "en": "Buy colonies in boxes only from a certified supplier, and start with 2–4 boxes."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "पेट्यांची जागा",
+      "en": "Where to keep the boxes"
+     },
+     "steps": [
+      {
+       "mr": "जवळपास वर्षभर फुले मिळतील (शेती, फळबागा, जंगल) आणि स्वच्छ पाणी जवळ असेल अशी जागा निवडा.",
+       "en": "Pick a place with flowers for most of the year (crops, orchards, forest) and clean water nearby."
+      },
+      {
+       "mr": "पेट्या सावलीत, स्टँडवर ठेवा. मुंग्यांपासून बचावासाठी स्टँडच्या पायाखाली पाण्याच्या वाट्या ठेवा.",
+       "en": "Keep boxes in shade, on stands, with water cups under the legs to stop ants."
+      },
+      {
+       "mr": "रस्ता, शाळा, गोठा व घरांपासून थोड्या अंतरावर ठेवा. पेट्यांचे तोंड लोकांच्या वाटेकडे नसावे.",
+       "en": "Keep them a little away from roads, schools, cattle sheds and houses, with entrances facing away from paths."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "निगा",
+      "en": "Care"
+     },
+     "steps": [
+      {
+       "mr": "आठवड्यातून एकदा शांतपणे पेटी उघडून तपासा: राणीमाशी, अंडी, मध व परागाचा साठा.",
+       "en": "Open and check each box calmly once a week: queen, eggs, honey and pollen stores."
+      },
+      {
+       "mr": "तपासणीच्या वेळी जाळीची टोपी, हातमोजे व फिकट रंगाचे कपडे घाला आणि धुरकटीचा वापर करा.",
+       "en": "Wear a veil, gloves and light-coloured clothes, and use a smoker when inspecting."
+      },
+      {
+       "mr": "मेणपतंग, मुंग्या, गांधीलमाशी व वेडा राघू यांसारख्या शत्रूंपासून वसाहतीचे रक्षण करा.",
+       "en": "Protect colonies from wax moth, ants, wasps and bee-eater birds."
+      },
+      {
+       "mr": "पावसाळ्यात किंवा फुले नसलेल्या काळात प्रशिक्षकांच्या सल्ल्याने साखरेच्या पाकाचे पूरक खाद्य द्या.",
+       "en": "In the monsoon or when there are no flowers, give sugar-syrup feeding as your trainer advises."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "मध काढणी",
+      "en": "Harvesting honey"
+     },
+     "steps": [
+      {
+       "mr": "फक्त मेणाने बंद (सील) झालेल्या मधाच्या फ्रेम काढा. कच्चा मध लवकर आंबतो.",
+       "en": "Take only frames where the honey is capped with wax; unripe honey ferments quickly."
+      },
+      {
+       "mr": "मध यंत्राने (एक्स्ट्रॅक्टर) काढा. पोळे पिळू नका, म्हणजे फ्रेम परत वापरता येतात आणि अळ्या मरत नाहीत.",
+       "en": "Use an extractor; don't squeeze the combs, so frames can be reused and the brood isn't killed."
+      },
+      {
+       "mr": "मध गाळून स्वच्छ, कोरड्या, झाकण असलेल्या बाटल्यांत भरा. लेबलवर नाव, ठिकाण व तारीख लिहा.",
+       "en": "Strain the honey into clean, dry, lidded bottles and label them with name, place and date."
+      },
+      {
+       "mr": "वसाहतीसाठी पुरेसा मध पेटीतच ठेवा.",
+       "en": "Leave enough honey in the box for the colony."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "⚠️ मधमाशी चावल्यास",
+      "en": "⚠️ If stung"
+     },
+     "steps": [
+      {
+       "mr": "काटा नखाने किंवा कार्डने बाजूला खरवडून काढा. चिमटीत दाबून काढू नका, विष आत जाते.",
+       "en": "Scrape the sting out sideways with a fingernail or card. Don't pinch it; that pushes in more venom."
+      },
+      {
+       "mr": "जागा धुवा आणि थंड पाण्याचा किंवा बर्फाचा शेक द्या.",
+       "en": "Wash the spot and apply cold water or ice."
+      },
+      {
+       "mr": "चेहरा-ओठ सुजणे, श्वास घेण्यास त्रास किंवा चक्कर येत असेल तर लगेच 108 ला कॉल करा.",
+       "en": "If the face or lips swell, breathing is difficult or the person feels faint, call 108 at once."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "फुलोऱ्याच्या काळात फवारणी करायची असल्यास शेजारच्या मधपाळांना आधी कळवा आणि संध्याकाळी फवारा.",
+     "en": "If you must spray during flowering, warn nearby beekeepers first and spray in the evening."
+    },
+    {
+     "mr": "स्ट्रॉबेरी, फळबागा, सूर्यफूल, कारळे यांसारख्या पिकांत मधमाश्यांमुळे परागीभवन चांगले होऊन उत्पादन वाढते.",
+     "en": "In crops such as strawberry, orchards, sunflower and niger, bees improve pollination and raise yields."
+    }
+   ],
+   "phones": [
+    {
+     "label": {
+      "mr": "रुग्णवाहिका",
+      "en": "Ambulance"
+     },
+     "num": "108"
+    },
+    {
+     "label": {
+      "mr": "किसान कॉल सेंटर",
+      "en": "Kisan Call Centre"
+     },
+     "num": "18001801551"
+    }
+   ],
+   "links": [],
+   "note": {
+    "mr": "ही सर्वसाधारण माहिती आहे. पेट्या, वसाहती व योजनांबद्दल मध संचालनालय (महाबळेश्वर) किंवा खादी व ग्रामोद्योग मंडळाकडे चौकशी करा.",
+    "en": "This is general information. For boxes, colonies and schemes, ask the Honey Directorate (Mahabaleshwar) or the Khadi and Village Industries Board."
+   }
   }
  ],
  "SCHEMES": [
