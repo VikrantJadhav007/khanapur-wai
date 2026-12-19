@@ -1429,3 +1429,7 @@ label.chk input { width: auto; margin-top: .2rem; }
 .msg-flag { border: 0; background: none; padding: 0 .15rem; font-size: .75rem; cursor: pointer; opacity: .55; line-height: 1; }
 .msg-flag:hover, .msg-flag:focus-visible { opacity: 1; }
 .ads-warn { margin: .2rem auto 1rem; max-width: 760px; }
+
+/* ↓ "go to the end" button, sits just above the ↑ back-to-top button */
+.to-end { position: fixed; right: 19px; bottom: 132px; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--saffron); background: #fff; color: var(--saffron); font-size: 1.1rem; font-weight: 700; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: .3s; z-index: 40; }
+.to-end.show { opacity: 1; pointer-events: auto; }

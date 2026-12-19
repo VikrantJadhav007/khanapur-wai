@@ -2383,8 +2383,16 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Nav / scroll ---------------- */
   $("#menuBtn").onclick = () => $("#nav").classList.toggle("open");
   $$("#nav a").forEach(a => a.addEventListener("click", () => $("#nav").classList.remove("open")));
-  window.addEventListener("scroll", () => $("#toTop").classList.toggle("show", scrollY > 600), { passive: true });
+  const toEnd = $("#toEnd");
+  const onScrollBtns = () => {
+    $("#toTop").classList.toggle("show", scrollY > 600);
+    // ↓ shows once you start scrolling and hides when the footer is near
+    toEnd.classList.toggle("show", scrollY > 300 && document.documentElement.scrollHeight - (scrollY + innerHeight) > 900);
+  };
+  window.addEventListener("scroll", onScrollBtns, { passive: true });
   $("#toTop").onclick = () => scrollTo({ top: 0 });
+  // pictures/sections below may still be loading and make the page longer, so follow the end for a moment
+  toEnd.onclick = () => { let n = 0; const go = () => { scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }); if (++n < 6) setTimeout(go, 250); }; go(); };
 
   const secObs = new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
