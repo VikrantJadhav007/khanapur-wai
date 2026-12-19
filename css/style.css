@@ -1418,4 +1418,4 @@ label.chk input { width: auto; margin-top: .2rem; }
 [data-theme="dark"] .ap-do { color: #4ADE80; } [data-theme="dark"] .ap-dont { color: #F87171; }
 
 /* Sambhaji Maharaj's portrait slightly smaller than his father Shivaji Maharaj's (all screen sizes) */
-.hero-portraits .portrait-right .portrait-frame { transform: scale(.9); transform-origin: 50% 100%; }
+.hero-portraits .portrait-right .portrait-frame { transform: scale(.95); transform-origin: 50% 100%; }
