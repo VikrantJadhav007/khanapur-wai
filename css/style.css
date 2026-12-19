@@ -1419,3 +1419,7 @@ label.chk input { width: auto; margin-top: .2rem; }
 
 /* Sambhaji Maharaj's portrait slightly smaller than his father Shivaji Maharaj's (all screen sizes) */
 .hero-portraits .portrait-right .portrait-frame { transform: scale(.95); transform-origin: 50% 100%; }
+
+/* footer disclaimer: the very last line of the site */
+.footer .disclaimer { max-width: 760px; margin: 1.4rem auto 0; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.18); font-size: .78rem; line-height: 1.6; opacity: .82; }
+.footer .disclaimer .disc-link { color: inherit; text-decoration: underline dotted; white-space: nowrap; font-weight: 600; }
