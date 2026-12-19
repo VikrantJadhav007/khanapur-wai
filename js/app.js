@@ -1111,6 +1111,15 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
   };
   /* Top strip shows only the water slot running now or the next one today (the full timetable is in the
      water & power box), so the same list isn't repeated twice on the page. Gone once today's supply is over. */
+  /* Power-cut notices show in the top strip only on the day itself, until the cut is over
+     (advance notices stay in the water & power box below). Other notices are unchanged. */
+  function powerToday(a) {
+    if (a.type !== "power") return true;
+    const td = todayStr(), last = a.until || a.date;
+    if (td < a.date || td > last) return false;
+    if (td === last && a.to) { const d = new Date(), now = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); if (now >= a.to) return false; }
+    return true;
+  }
   function waterStrip(wt) {
     const d = new Date(), now = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
     const slots = (list) => [...new Set(list.map(w => w.from + "|" + (w.to || "")))].map(k => { const [f, to] = k.split("|");
@@ -1129,7 +1138,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     const al = activeAlerts(), wt = waterToday();
     const strip = $("#noticeStrip");
     const items = [
-      ...al.map(a => `<div class="nt-item nt-${esc(a.type || "other")}"><span class="nt-ic">${alertIcon(a)}</span><div><b>${alertWhen(a)}</b> — ${esc(LM(a.text))}${a.by ? ` <small>(${esc(LM(a.by))})</small>` : ""}</div></div>`),
+      ...al.filter(powerToday).map(a => `<div class="nt-item nt-${esc(a.type || "other")}"><span class="nt-ic">${alertIcon(a)}</span><div><b>${alertWhen(a)}</b> — ${esc(LM(a.text))}${a.by ? ` <small>(${esc(LM(a.by))})</small>` : ""}</div></div>`),
       ...waterStrip(wt)
     ];
     strip.hidden = !items.length;
