@@ -780,6 +780,294 @@
     "mr": "माती परीक्षणाची सोय व शुल्क याबद्दल कृषी सहाय्यक किंवा तालुका कृषी कार्यालयात विचारा.",
     "en": "Ask the agriculture assistant or Taluka Agriculture Office about soil-testing facilities and fees."
    }
+  },
+  {
+   "id": "us",
+   "icon": "🎋",
+   "title": {
+    "mr": "ऊस लागवड — लागणीपासून तोडणीपर्यंत",
+    "en": "Sugarcane — from planting to harvest"
+   },
+   "intro": {
+    "mr": "हंगाम, बेणे, पाणी, पाचट, कीड आणि कारखान्याची नोंद. कमी खर्चात जास्त उत्पादनासाठी.",
+    "en": "Seasons, seed cane, water, trash, pests and factory registration, for a better yield at lower cost."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "लागणीचे हंगाम",
+      "en": "Planting seasons"
+     },
+     "steps": [
+      {
+       "mr": "आडसाली: जुलै–ऑगस्ट (सर्वात जास्त कालावधी व उत्पादन).",
+       "en": "Adsali: July–August (longest duration, highest yield)."
+      },
+      {
+       "mr": "पूर्वहंगामी: ऑक्टोबर–नोव्हेंबर.",
+       "en": "Pre-seasonal: October–November."
+      },
+      {
+       "mr": "सुरू: जानेवारी–फेब्रुवारी.",
+       "en": "Suru: January–February."
+      },
+      {
+       "mr": "हंगाम निवडताना पाण्याची उपलब्धता आणि कारखान्याचे तोडणी वेळापत्रक लक्षात घ्या.",
+       "en": "Choose the season according to water availability and the factory's harvest schedule."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "बेणे (बियाणे ऊस)",
+      "en": "Seed cane"
+     },
+     "steps": [
+      {
+       "mr": "साधारण ९–११ महिन्यांचा, निरोगी, कीड-रोगमुक्त ऊस बेण्यासाठी निवडा. शक्यतो बेणे मळ्यातूनच घ्या.",
+       "en": "Use healthy, pest- and disease-free cane about 9–11 months old, preferably from a seed-cane nursery."
+      },
+      {
+       "mr": "एक किंवा दोन डोळ्यांच्या टिपऱ्या किंवा रोपवाटिकेतील रोपे वापरल्यास बेणे कमी लागते आणि उगवण एकसारखी होते.",
+       "en": "One- or two-bud setts, or nursery-raised seedlings, need less seed cane and give even germination."
+      },
+      {
+       "mr": "लागणीपूर्वी बेणेप्रक्रिया करा (बुरशीनाशक व जिवाणू खत). मात्रा पाकिटावरील सूचनेप्रमाणे.",
+       "en": "Treat setts before planting (fungicide and bio-fertiliser), at the dose printed on the packet."
+      },
+      {
+       "mr": "वाण निवडताना पाडेगाव ऊस संशोधन केंद्र (सातारा), व्हीएसआय किंवा आपल्या कारखान्याच्या शेती विभागाची शिफारस घ्या.",
+       "en": "For the variety, follow the recommendation of the Padegaon Sugarcane Research Station (Satara), VSI or your factory's cane department."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "पाणी, खत व मशागत",
+      "en": "Water, fertiliser and field work"
+     },
+     "steps": [
+      {
+       "mr": "ठिबक सिंचनाने पाणी व खत दोन्हींची बचत होते. यासाठी अनुदान महाडीबीटी पोर्टलवर पाहा.",
+       "en": "Drip irrigation saves both water and fertiliser; check subsidies on the MahaDBT portal."
+      },
+      {
+       "mr": "शेतात पाणी साचू देऊ नका. जास्त पाण्याने जमीन क्षारपड होते.",
+       "en": "Don't let water stand in the field; too much water makes the soil saline."
+      },
+      {
+       "mr": "खते माती परीक्षणानुसार आणि हप्त्यांत द्या. शेणखत, कंपोस्ट व प्रेसमड वापरा.",
+       "en": "Apply fertiliser according to a soil test and in split doses. Use farmyard manure, compost and pressmud."
+      },
+      {
+       "mr": "वेळेवर बांधणी (भरणी) करा, म्हणजे ऊस लोळत नाही.",
+       "en": "Earth up on time so the cane does not lodge."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "पाचट व खोडवा",
+      "en": "Trash and ratoon crop"
+     },
+     "steps": [
+      {
+       "mr": "तोडणीनंतर पाचट जाळू नका. सरीत पसरून कुजवा; त्यामुळे ओल टिकते, तण कमी होते आणि जमिनीला खत मिळते.",
+       "en": "Don't burn the trash after harvest. Spread it in the furrows to rot; it keeps moisture, cuts weeds and feeds the soil."
+      },
+      {
+       "mr": "खोडवा घेताना बुडखे जमिनीलगत छाटा आणि गेलेल्या जागी नांगी भरा.",
+       "en": "For a ratoon crop, cut stubble at ground level and fill the gaps."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "कीड-रोग",
+      "en": "Pests and diseases"
+     },
+     "steps": [
+      {
+       "mr": "हुमणी: पहिल्या पावसानंतर संध्याकाळी बाहेर पडणारे भुंगेरे प्रकाश सापळ्याने गोळा करून नष्ट करा. गावात एकत्रितपणे केल्यास जास्त फायदा.",
+       "en": "White grub: after the first rains, collect the beetles that come out in the evening with light traps and destroy them. It works best when the whole village does it together."
+      },
+      {
+       "mr": "खोडकिडा, लोकरी मावा किंवा पाने पिवळी पडणे दिसल्यास फोटो काढून कारखान्याच्या शेती अधिकाऱ्यांना किंवा कृषी सहाय्यकांना दाखवा.",
+       "en": "If you see borers, woolly aphid or yellowing leaves, take a photo and show it to the factory's cane officer or the agriculture assistant."
+      },
+      {
+       "mr": "लोकरी माव्यावर नैसर्गिक शत्रू कीटक काम करतात. उगाच फवारणी करून त्यांना मारू नका.",
+       "en": "Natural enemy insects control woolly aphid; don't kill them with needless sprays."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "नोंद व तोडणी",
+      "en": "Registration and harvest"
+     },
+     "steps": [
+      {
+       "mr": "लागणीनंतर ऊसाची नोंद कारखान्याकडे वेळेत करा.",
+       "en": "Register your cane with the factory soon after planting."
+      },
+      {
+       "mr": "७/१२ वर पिकाची नोंद होण्यासाठी 'ई-पीक पाहणी' ॲपमध्ये पीक नोंदवा.",
+       "en": "Record the crop in the 'E-Peek Pahani' app so it appears on your 7/12 extract."
+      },
+      {
+       "mr": "तोडणी कारखान्याच्या वेळापत्रकाप्रमाणे होते. तोडणीनंतर ऊस लवकर गाळपाला गेल्यास वजन व उतारा चांगला मिळतो.",
+       "en": "Harvest follows the factory schedule. Cane that reaches the mill soon after cutting gives better weight and recovery."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "पाचट जाळल्याने जमिनीतील सेंद्रिय पदार्थ आणि उपयोगी जीव नष्ट होतात.",
+     "en": "Burning trash destroys organic matter and useful life in the soil."
+    }
+   ],
+   "phones": [
+    {
+     "label": {
+      "mr": "किसान कॉल सेंटर",
+      "en": "Kisan Call Centre"
+     },
+     "num": "18001801551"
+    }
+   ],
+   "links": [
+    {
+     "name": {
+      "mr": "महाडीबीटी शेतकरी योजना",
+      "en": "MahaDBT farmer schemes"
+     },
+     "link": "https://mahadbt.maharashtra.gov.in/"
+    }
+   ],
+   "note": {
+    "mr": "ही सर्वसाधारण माहिती आहे. वाण, खत व औषधांची मात्रा कारखान्याचा शेती विभाग, कृषी विभाग किंवा कृषी विद्यापीठाच्या शिफारशीनुसारच ठरवा.",
+    "en": "This is general information. Decide variety, fertiliser and pesticide doses as recommended by the factory's cane department, the Agriculture Department or the agricultural university."
+   }
+  },
+  {
+   "id": "strawberry",
+   "icon": "🍓",
+   "title": {
+    "mr": "स्ट्रॉबेरी लागवड — महाबळेश्वर-वाई परिसरासाठी",
+    "en": "Strawberry — for the Mahabaleshwar–Wai area"
+   },
+   "intro": {
+    "mr": "थंड हवामानातील हे नगदी पीक. रोपे, गादीवाफे, आच्छादन, तोडणी आणि विक्री.",
+    "en": "A cash crop of cool weather: plants, raised beds, mulching, picking and selling."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "लागवडीची तयारी",
+      "en": "Getting ready"
+     },
+     "steps": [
+      {
+       "mr": "लागवड साधारण सप्टेंबर–ऑक्टोबरमध्ये होते आणि हिवाळ्यापासून फळे मिळू लागतात.",
+       "en": "Planting is usually in September–October and fruiting starts in winter."
+      },
+      {
+       "mr": "पाण्याचा चांगला निचरा होणारी, भुसभुशीत जमीन निवडा. पाणी साचणारी जमीन टाळा.",
+       "en": "Choose loose, well-drained soil. Avoid land where water stands."
+      },
+      {
+       "mr": "रोपे विश्वासू रोपवाटिकेतूनच, निरोगी आणि रोगमुक्त घ्या. बिल आणि वाणाचे नाव लिहून घ्या.",
+       "en": "Buy healthy, disease-free plants only from a trusted nursery, with a bill showing the variety."
+      },
+      {
+       "mr": "उंच गादीवाफे तयार करा आणि लागवडीपूर्वी भरपूर कुजलेले शेणखत मिसळा.",
+       "en": "Make raised beds and mix in plenty of well-rotted manure before planting."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "निगा",
+      "en": "Care"
+     },
+     "steps": [
+      {
+       "mr": "प्लास्टिक मल्चिंग किंवा भाताच्या पेंढ्याचे आच्छादन करा, म्हणजे फळ मातीला लागून खराब होत नाही आणि तण कमी होते.",
+       "en": "Use plastic mulch or paddy straw so fruit doesn't touch the soil and rot, and weeds are fewer."
+      },
+      {
+       "mr": "ठिबक सिंचन वापरा. वरून पाणी शिंपडल्याने फळकुज वाढते.",
+       "en": "Use drip irrigation; overhead watering increases fruit rot."
+      },
+      {
+       "mr": "खराब, कुजलेली फळे आणि रोगट पाने रोज काढून शेताबाहेर नष्ट करा.",
+       "en": "Remove rotten fruit and diseased leaves daily and destroy them outside the field."
+      },
+      {
+       "mr": "पक्षी आणि खारींपासून संरक्षणासाठी जाळी वापरा.",
+       "en": "Use nets against birds and squirrels."
+      },
+      {
+       "mr": "स्ट्रॉबेरी ताजी खाल्ली जाते. म्हणून फवारणीनंतर लेबलवरचा प्रतीक्षा कालावधी पूर्ण होईपर्यंत फळे तोडू नका.",
+       "en": "Strawberries are eaten fresh, so never pick fruit before the waiting period on the pesticide label is over."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "तोडणी व विक्री",
+      "en": "Picking and selling"
+     },
+     "steps": [
+      {
+       "mr": "फळ साधारण तीन-चतुर्थांश लाल झाल्यावर, सकाळी थंड वेळेत, देठासह हलक्या हाताने तोडा.",
+       "en": "Pick when the fruit is about three-quarters red, in the cool morning, gently and with the stalk."
+      },
+      {
+       "mr": "फळे दाबू नका. थेट लहान पनेट/डब्यात भरा आणि सावलीत थंड जागी ठेवा.",
+       "en": "Don't squeeze the fruit. Pack straight into small punnets and keep them in a cool, shaded place."
+      },
+      {
+       "mr": "वाई-महाबळेश्वर बाजार, व्यापारी, पर्यटकांना थेट विक्री आणि जॅम/प्रक्रिया उद्योग असे पर्याय वापरा.",
+       "en": "Sell through Wai–Mahabaleshwar markets and traders, directly to tourists, or to jam and processing units."
+      },
+      {
+       "mr": "'महाबळेश्वर स्ट्रॉबेरी'ला भौगोलिक मानांकन (GI) आहे. दर्जेदार माल व चांगले पॅकिंग असेल तर दर चांगला मिळतो.",
+       "en": "'Mahabaleshwar Strawberry' has a GI tag; good quality and packing fetch a better price."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "आजचे स्ट्रॉबेरीचे दर शेती विभागातील बाजारभाव व बातम्यांमध्ये पाहा.",
+     "en": "Check today's strawberry rates in the market prices and news in the Farming section."
+    }
+   ],
+   "phones": [
+    {
+     "label": {
+      "mr": "किसान कॉल सेंटर",
+      "en": "Kisan Call Centre"
+     },
+     "num": "18001801551"
+    }
+   ],
+   "links": [
+    {
+     "name": {
+      "mr": "महाडीबीटी शेतकरी योजना",
+      "en": "MahaDBT farmer schemes"
+     },
+     "link": "https://mahadbt.maharashtra.gov.in/"
+    }
+   ],
+   "note": {
+    "mr": "ही सर्वसाधारण माहिती आहे. वाण, खत व औषधांबद्दल कृषी विभाग, कृषी विद्यापीठ किंवा अनुभवी स्ट्रॉबेरी उत्पादकांचा सल्ला घ्या.",
+    "en": "This is general information. For varieties, fertiliser and pesticides, ask the Agriculture Department, the agricultural university or experienced strawberry growers."
+   }
   }
  ],
  "SCHEMES": [
