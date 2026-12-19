@@ -1068,6 +1068,320 @@
     "mr": "ही सर्वसाधारण माहिती आहे. वाण, खत व औषधांबद्दल कृषी विभाग, कृषी विद्यापीठ किंवा अनुभवी स्ट्रॉबेरी उत्पादकांचा सल्ला घ्या.",
     "en": "This is general information. For varieties, fertiliser and pesticides, ask the Agriculture Department, the agricultural university or experienced strawberry growers."
    }
+  },
+  {
+   "id": "dudh",
+   "icon": "🥛",
+   "title": {
+    "mr": "दुग्धव्यवसाय — जास्त व स्वच्छ दूध",
+    "en": "Dairy — more milk, clean milk"
+   },
+   "intro": {
+    "mr": "आहार, चारा, स्वच्छ दोहन, माज ओळख आणि वासराची काळजी. रोजच्या कमाईसाठी सोपे नियम.",
+    "en": "Feeding, fodder, clean milking, heat detection and calf care: simple rules for a steady daily income."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "आहार व पाणी",
+      "en": "Feed and water"
+     },
+     "steps": [
+      {
+       "mr": "हिरवा चारा, कोरडा चारा आणि दुधाच्या प्रमाणात पशुखाद्य असा संतुलित आहार द्या.",
+       "en": "Give a balanced diet: green fodder, dry fodder and concentrate according to milk yield."
+      },
+      {
+       "mr": "रोज खनिज मिश्रण (मिनरल मिक्स्चर) द्या. त्यामुळे माज वेळेवर येतो आणि दूध टिकते.",
+       "en": "Give mineral mixture every day; it helps timely heat and steady milk."
+      },
+      {
+       "mr": "स्वच्छ पाणी दिवसभर भरपूर उपलब्ध ठेवा. दुधाचा मोठा भाग पाणीच असतो.",
+       "en": "Keep plenty of clean water available all day; milk is mostly water."
+      },
+      {
+       "mr": "आहारात अचानक बदल करू नका. नवीन चारा हळूहळू वाढवा.",
+       "en": "Don't change the feed suddenly; introduce new fodder gradually."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "वर्षभर चारा",
+      "en": "Fodder all year"
+     },
+     "steps": [
+      {
+       "mr": "मका, ज्वारी, संकरित नेपियर गवत आणि लसूण घास यांसारखी चारा पिके घ्या.",
+       "en": "Grow fodder crops such as maize, jowar, hybrid Napier grass and lucerne."
+      },
+      {
+       "mr": "पावसाळ्यातील जास्तीच्या चाऱ्याचा मुरघास (सायलेज) करून उन्हाळ्यासाठी साठवा.",
+       "en": "Make silage from surplus monsoon fodder and store it for summer."
+      },
+      {
+       "mr": "कोरडा चारा कुट्टी करून दिल्यास नासाडी कमी होते.",
+       "en": "Chopping dry fodder reduces waste."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "स्वच्छ दोहन",
+      "en": "Clean milking"
+     },
+     "steps": [
+      {
+       "mr": "दोहनापूर्वी हात आणि कास स्वच्छ धुवा व कोरडे पुसा. नखे कापलेली ठेवा.",
+       "en": "Wash and dry your hands and the udder before milking. Keep nails short."
+      },
+      {
+       "mr": "पूर्ण मुठीने दोहन करा. अंगठा दुमडून दोहन केल्याने सडांना इजा होते.",
+       "en": "Milk with the full hand; milking with a bent thumb injures the teats."
+      },
+      {
+       "mr": "पहिल्या धारा वेगळ्या काढून पाहा. गाठी, रक्त किंवा पाण्यासारखे दूध दिसल्यास कासदाह (मस्टायटिस) असू शकतो, लगेच पशुवैद्यकांना दाखवा.",
+       "en": "Check the first squirts separately. Clots, blood or watery milk may mean mastitis; show the animal to a vet at once."
+      },
+      {
+       "mr": "दोहनानंतर जनावराला चारा द्या, म्हणजे ते लगेच खाली बसत नाही आणि सडांतून जंतू जात नाहीत.",
+       "en": "Feed the animal after milking so it stays standing and germs don't enter the teats."
+      },
+      {
+       "mr": "औषधोपचार चालू असलेल्या जनावराचे दूध पशुवैद्यक सांगतील तितके दिवस विक्रीला किंवा घरी वापरू नका.",
+       "en": "Don't sell or use milk from an animal under treatment for as many days as the vet advises."
+      },
+      {
+       "mr": "दुधाची भांडी स्टीलची आणि स्वच्छ धुतलेली वापरा. दूध लवकर संकलन केंद्रावर पोहोचवा.",
+       "en": "Use clean steel vessels and take the milk to the collection centre quickly."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "माज व प्रजनन",
+      "en": "Heat and breeding"
+     },
+     "steps": [
+      {
+       "mr": "माजाची लक्षणे: ओरडणे, अस्वस्थता, योनीमार्गातून पारदर्शक स्राव, इतर जनावरांवर चढणे, दूध कमी होणे.",
+       "en": "Signs of heat: bellowing, restlessness, clear discharge, mounting other animals, a drop in milk."
+      },
+      {
+       "mr": "सकाळी माज दिसला तर संध्याकाळी, आणि संध्याकाळी दिसला तर दुसऱ्या दिवशी सकाळी कृत्रिम रेतन करून घ्या.",
+       "en": "If heat is seen in the morning, inseminate in the evening; if seen in the evening, the next morning."
+      },
+      {
+       "mr": "रेतन सरकारी पशुवैद्यकीय दवाखान्यातून किंवा प्रशिक्षित रेतन तंत्रज्ञाकडूनच करा.",
+       "en": "Get insemination done only at the government vet clinic or by a trained AI technician."
+      },
+      {
+       "mr": "माज येत नसेल किंवा वारंवार उलटत असेल तर पशुवैद्यकांकडून तपासणी करून घ्या.",
+       "en": "If the animal doesn't come into heat or repeats often, get it examined by a vet."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "वासराची काळजी",
+      "en": "Calf care"
+     },
+     "steps": [
+      {
+       "mr": "जन्मानंतर पहिल्या तासाभरात वासराला चीक (पहिले दूध) पाजा. यातून रोगप्रतिकारशक्ती मिळते.",
+       "en": "Feed the calf colostrum (first milk) within the first hour after birth; it gives immunity."
+      },
+      {
+       "mr": "नाळ स्वच्छ ठेवा आणि वासराला कोरड्या, उबदार जागी ठेवा.",
+       "en": "Keep the navel clean and the calf in a dry, warm place."
+      },
+      {
+       "mr": "जंतनाशक आणि लसीकरण पशुवैद्यकांच्या वेळापत्रकाप्रमाणे करा.",
+       "en": "Deworm and vaccinate on the vet's schedule."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "शेण व मूत्र वाया घालवू नका: कंपोस्ट, गांडूळ खत किंवा गोबर गॅससाठी वापरा.",
+     "en": "Don't waste dung and urine: use them for compost, vermicompost or biogas."
+    },
+    {
+     "mr": "प्रत्येक जनावराची नोंदवही ठेवा: माजाची तारीख, रेतन, विणे, लसीकरण आणि रोजचे दूध.",
+     "en": "Keep a record for each animal: heat dates, insemination, calving, vaccination and daily milk."
+    }
+   ],
+   "phones": [
+    {
+     "label": {
+      "mr": "पशुवैद्यकीय मदत",
+      "en": "Veterinary help"
+     },
+     "num": "1962"
+    },
+    {
+     "label": {
+      "mr": "किसान कॉल सेंटर",
+      "en": "Kisan Call Centre"
+     },
+     "num": "18001801551"
+    }
+   ],
+   "links": [],
+   "note": {
+    "mr": "ही सर्वसाधारण माहिती आहे. आहाराचे प्रमाण, औषधे व उपचार नेहमी पशुवैद्यकांच्या सल्ल्यानेच ठरवा.",
+    "en": "This is general information. Always decide feed quantities, medicines and treatment with a vet."
+   }
+  },
+  {
+   "id": "pashupalan",
+   "icon": "🐄",
+   "title": {
+    "mr": "पशुपालन — आरोग्य, लसीकरण व गोठा",
+    "en": "Livestock — health, vaccination and shed"
+   },
+   "intro": {
+    "mr": "गाय, म्हैस, शेळी-मेंढी निरोगी ठेवण्यासाठी लसीकरण, जंतनाशक, गोठ्याची स्वच्छता आणि आजाराची लक्षणे.",
+    "en": "Keeping cows, buffaloes, goats and sheep healthy: vaccination, deworming, a clean shed and signs of illness."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "लसीकरण (वेळेवर, दरवर्षी)",
+      "en": "Vaccination (on time, every year)"
+     },
+     "steps": [
+      {
+       "mr": "लाळ्या-खुरकूत (FMD): साधारण दर सहा महिन्यांनी.",
+       "en": "Foot-and-mouth disease (FMD): about every six months."
+      },
+      {
+       "mr": "घटसर्प व फऱ्या: पावसाळ्यापूर्वी.",
+       "en": "Haemorrhagic septicaemia and black quarter: before the monsoon."
+      },
+      {
+       "mr": "लम्पी त्वचा रोग, आणि कालवडींसाठी ब्रुसेलोसिस: सरकारी मोहिमेत किंवा पशुवैद्यक सांगतील तेव्हा.",
+       "en": "Lumpy skin disease, and brucellosis for female calves: in government drives or when the vet advises."
+      },
+      {
+       "mr": "शेळ्या-मेंढ्यांसाठी पीपीआर आणि आंत्रविषार (एन्टेरोटॉक्सिमिया) लसीकरण.",
+       "en": "For goats and sheep: PPR and enterotoxaemia vaccination."
+      },
+      {
+       "mr": "गावात लसीकरण शिबिर लागल्यास सर्व जनावरांना एकत्र लस द्या. काही जनावरे राहिली तर रोग पसरू शकतो.",
+       "en": "When a vaccination camp comes to the village, vaccinate all animals together; a few left out can spread disease."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "जंतनाशक व गोचीड",
+      "en": "Deworming and ticks"
+     },
+     "steps": [
+      {
+       "mr": "पशुवैद्यकांच्या सल्ल्याने ठरावीक अंतराने जंतनाशक द्या. वासरे-करडांना जास्त काळजी लागते.",
+       "en": "Deworm at regular intervals as the vet advises; calves and kids need more care."
+      },
+      {
+       "mr": "गोचीड, उवा व माश्यांसाठी गोठा व भिंतीतील फटीही स्वच्छ करा. औषध लेबल व पशुवैद्यकांच्या सल्ल्यानेच वापरा.",
+       "en": "For ticks, lice and flies, clean the shed and cracks in the walls too. Use any product only per its label and the vet's advice."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "गोठा",
+      "en": "The shed"
+     },
+     "steps": [
+      {
+       "mr": "गोठा कोरडा, हवेशीर आणि उजेडाचा असावा. मूत्र वाहून जाण्यासाठी जमिनीला थोडा उतार ठेवा.",
+       "en": "The shed should be dry, airy and bright, with a slight slope for urine to drain."
+      },
+      {
+       "mr": "रोज शेण काढा आणि आठवड्यातून एकदा चुना फवारा किंवा जंतुनाशकाने धुवा.",
+       "en": "Remove dung daily and lime-wash or disinfect once a week."
+      },
+      {
+       "mr": "उन्हाळ्यात सावली, पंखा किंवा पाण्याचा शिडकावा करा; म्हशींना उष्णतेचा त्रास जास्त होतो.",
+       "en": "In summer give shade, a fan or water sprinkling; buffaloes suffer more from heat."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "⚠️ आजाराची लक्षणे",
+      "en": "⚠️ Signs of illness"
+     },
+     "steps": [
+      {
+       "mr": "चारा न खाणे, रवंथ बंद, ताप, नाकातोंडातून लाळ, लंगडणे, पोट फुगणे, अचानक दूध कमी होणे, अंगावर गाठी.",
+       "en": "Not eating, no cud-chewing, fever, drooling, limping, bloat, a sudden fall in milk, lumps on the skin."
+      },
+      {
+       "mr": "अशी लक्षणे दिसल्यास आजारी जनावराला वेगळे बांधा आणि लगेच पशुवैद्यकांना बोलवा (1962).",
+       "en": "If you see these, tie the sick animal apart and call the vet at once (1962)."
+      },
+      {
+       "mr": "स्वतःच्या मनाने किंवा दुकानातून विचारून इंजेक्शन/औषधे देऊ नका.",
+       "en": "Don't give injections or medicines on your own or on a shopkeeper's word."
+      },
+      {
+       "mr": "जनावर संसर्गजन्य रोगाने दगावल्यास पशुवैद्यकांच्या सूचनेप्रमाणे खोल खड्ड्यात चुना टाकून पुरा. उघड्यावर किंवा पाण्यात टाकू नका.",
+       "en": "If an animal dies of an infectious disease, bury it deep with lime as the vet instructs. Never leave it in the open or in water."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "ओळख, विमा व योजना",
+      "en": "Identity, insurance and schemes"
+     },
+     "steps": [
+      {
+       "mr": "प्रत्येक जनावराच्या कानाला १२ अंकी ओळख टॅग (पशु आधार) लावून घ्या. लसीकरण, विमा आणि योजनांसाठी तो लागतो.",
+       "en": "Get a 12-digit ear tag (Pashu Aadhaar) for every animal; it is needed for vaccination records, insurance and schemes."
+      },
+      {
+       "mr": "दुधाळ जनावरांचा पशुधन विमा उतरवा. नुकसान झाल्यास मोठा आधार मिळतो.",
+       "en": "Insure milch animals; it is a big support if one is lost."
+      },
+      {
+       "mr": "दुधाळ जनावरे, शेळी गट, गोठा व चारा यांसाठीच्या योजना पंचायत समितीचा पशुसंवर्धन विभाग किंवा पशुवैद्यकीय दवाखान्यात विचारा.",
+       "en": "Ask the Panchayat Samiti's animal husbandry office or the vet clinic about schemes for milch animals, goat units, sheds and fodder."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "नवीन जनावर विकत आणल्यास त्याला काही दिवस इतर जनावरांपासून वेगळे ठेवा आणि पशुवैद्यकांकडून तपासून घ्या.",
+     "en": "Keep a newly bought animal apart for some days and have it checked by a vet."
+    }
+   ],
+   "phones": [
+    {
+     "label": {
+      "mr": "पशुवैद्यकीय मदत",
+      "en": "Veterinary help"
+     },
+     "num": "1962"
+    },
+    {
+     "label": {
+      "mr": "किसान कॉल सेंटर",
+      "en": "Kisan Call Centre"
+     },
+     "num": "18001801551"
+    }
+   ],
+   "links": [],
+   "note": {
+    "mr": "लसीकरणाचे नेमके वेळापत्रक आणि औषधे जवळच्या सरकारी पशुवैद्यकीय दवाखान्यातून ठरवून घ्या. ही माहिती पशुवैद्यकांच्या उपचाराला पर्याय नाही.",
+    "en": "Get the exact vaccination schedule and medicines from the nearest government veterinary clinic. This is not a substitute for a vet's treatment."
+   }
   }
  ],
  "SCHEMES": [
