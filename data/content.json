@@ -273,6 +273,515 @@
    }
   }
  ],
+ "KRUSHI": [
+  {
+   "id": "biyane",
+   "icon": "🌱",
+   "title": {
+    "mr": "बियाणे खरेदी व बीजप्रक्रिया",
+    "en": "Buying seed and seed treatment"
+   },
+   "intro": {
+    "mr": "चांगले बियाणे = अर्धे पीक. खरेदी करताना काय पाहावे आणि पेरणीआधी काय करावे.",
+    "en": "Good seed is half the crop. What to check when buying and what to do before sowing."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "खरेदी करताना",
+      "en": "When buying"
+     },
+     "steps": [
+      {
+       "mr": "फक्त परवानाधारक कृषी सेवा केंद्रातूनच बियाणे घ्या.",
+       "en": "Buy seed only from a licensed agri-input shop."
+      },
+      {
+       "mr": "प्रमाणित बियाण्याच्या पिशवीवर निळा टॅग असतो. टॅगवरील लॉट नंबर, उगवणक्षमता आणि वापराची अंतिम तारीख तपासा.",
+       "en": "Certified seed bags carry a blue tag. Check the lot number, germination percentage and validity date on it."
+      },
+      {
+       "mr": "पक्के बिल घ्या. बिलावर पिकाचे नाव, वाण, लॉट नंबर आणि किंमत लिहून घ्या.",
+       "en": "Take a proper bill showing the crop, variety, lot number and price."
+      },
+      {
+       "mr": "पिशवी, टॅग, बिल आणि मूठभर बियाणे पीक काढणीपर्यंत जपून ठेवा. बियाणे खराब निघाले तर तक्रारीसाठी हे लागते.",
+       "en": "Keep the bag, tag, bill and a handful of seed until harvest. You need them if you have to complain about bad seed."
+      },
+      {
+       "mr": "फोडलेल्या किंवा टॅग नसलेल्या पिशव्या, आणि खूप स्वस्तात मिळणारे 'खुले' बियाणे टाळा.",
+       "en": "Avoid opened or untagged bags and suspiciously cheap loose seed."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "घरच्या घरी उगवण चाचणी",
+      "en": "Germination test at home"
+     },
+     "steps": [
+      {
+       "mr": "१०० दाणे मोजून ओल्या गोणपाटावर किंवा कागदावर ओळीत ठेवा आणि गुंडाळी करा.",
+       "en": "Count 100 seeds, place them in rows on a wet gunny bag or paper and roll it up."
+      },
+      {
+       "mr": "गुंडाळी ओलसर ठेवा. ६–७ दिवसांनी किती दाणे उगवले ते मोजा.",
+       "en": "Keep it moist and count the sprouted seeds after 6–7 days."
+      },
+      {
+       "mr": "उगवण कमी आढळली तर पेरणीआधी कृषी सहाय्यकांचा सल्ला घ्या.",
+       "en": "If germination is low, ask the agriculture assistant before sowing."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "बीजप्रक्रिया (पेरणीआधी)",
+      "en": "Seed treatment (before sowing)"
+     },
+     "steps": [
+      {
+       "mr": "बीजप्रक्रियेमुळे सुरुवातीचे रोग कमी होतात आणि उगवण चांगली होते.",
+       "en": "Seed treatment reduces early diseases and improves germination."
+      },
+      {
+       "mr": "आधी बुरशीनाशक किंवा ट्रायकोडर्मा, मग जिवाणू खत असा क्रम ठेवा. उदा. सोयाबीन, हरभरा, भुईमूग यांसारख्या कडधान्य/तेलबियांना रायझोबियम आणि पीएसबी.",
+       "en": "First a fungicide or Trichoderma, then bio-fertiliser. For example Rhizobium and PSB for pulses and oilseeds such as soybean, gram and groundnut."
+      },
+      {
+       "mr": "मात्रा पाकिटावरील सूचनेप्रमाणेच घ्या. प्रक्रिया केलेले बियाणे सावलीत सुकवून लगेच पेरा.",
+       "en": "Use the dose printed on the packet. Dry treated seed in the shade and sow it soon."
+      },
+      {
+       "mr": "प्रक्रिया करताना हातमोजे वापरा. प्रक्रिया केलेले बियाणे खाण्यासाठी किंवा जनावरांना देऊ नका.",
+       "en": "Wear gloves. Never eat or feed treated seed to animals."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "बियाणे बोगस निघाले तर लगेच कृषी सहाय्यक किंवा तालुका कृषी अधिकारी कार्यालय (वाई) येथे लेखी तक्रार द्या.",
+     "en": "If seed turns out fake or poor, give a written complaint at once to the agriculture assistant or the Taluka Agriculture Office (Wai)."
+    }
+   ],
+   "phones": [
+    {
+     "label": {
+      "mr": "किसान कॉल सेंटर",
+      "en": "Kisan Call Centre"
+     },
+     "num": "18001801551"
+    }
+   ],
+   "links": [],
+   "note": {
+    "mr": "ही सर्वसाधारण माहिती आहे. वाण आणि मात्रा आपल्या भागासाठी कृषी विभाग किंवा कृषी विद्यापीठाच्या शिफारशीनुसारच निवडा.",
+    "en": "This is general information. Choose varieties and doses as recommended for our area by the Agriculture Department or the agricultural university."
+   }
+  },
+  {
+   "id": "hangam",
+   "icon": "🗓️",
+   "title": {
+    "mr": "हंगामानुसार पिके व पेरणी",
+    "en": "Crops by season and sowing"
+   },
+   "intro": {
+    "mr": "खरीप, रब्बी आणि उन्हाळी हंगामात आपल्या परिसरात घेतली जाणारी पिके व पेरणीचे सोपे नियम.",
+    "en": "Crops grown in our area in the kharif, rabi and summer seasons, with simple sowing rules."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "🌧️ खरीप (जून–ऑक्टोबर)",
+      "en": "🌧️ Kharif (June–October)"
+     },
+     "steps": [
+      {
+       "mr": "सोयाबीन, भुईमूग, भात, ज्वारी, बाजरी, घेवडा, हळद, आले.",
+       "en": "Soybean, groundnut, paddy, jowar, bajra, ghevda beans, turmeric, ginger."
+      },
+      {
+       "mr": "पुरेसा पाऊस होऊन जमिनीत ओल आल्यावरच पेरणी करा. साधारण ७५–१०० मिमी पाऊस झाल्यावर पेरणीचा सल्ला दिला जातो. पहिल्या हलक्या सरीवर घाई करू नका.",
+       "en": "Sow only after enough rain has wet the soil; sowing is usually advised after about 75–100 mm of rain. Don't rush after the first light shower."
+      },
+      {
+       "mr": "उताराच्या जमिनीत उताराला आडवी पेरणी करा, म्हणजे पाणी व माती वाहून जात नाही.",
+       "en": "On sloping land sow across the slope so that water and soil are not washed away."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "❄️ रब्बी (ऑक्टोबर–मार्च)",
+      "en": "❄️ Rabi (October–March)"
+     },
+     "steps": [
+      {
+       "mr": "गहू, हरभरा, रब्बी ज्वारी, कांदा, लसूण, भाजीपाला.",
+       "en": "Wheat, gram, rabi jowar, onion, garlic, vegetables."
+      },
+      {
+       "mr": "जमिनीतील ओल टिकवण्यासाठी खरीप काढणीनंतर लगेच मशागत करा.",
+       "en": "Prepare the land soon after the kharif harvest to keep soil moisture."
+      },
+      {
+       "mr": "पाणी कमी असल्यास हरभऱ्यासारखी कमी पाण्याची पिके निवडा.",
+       "en": "If water is short, choose low-water crops such as gram."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "☀️ उन्हाळी व बारमाही",
+      "en": "☀️ Summer and year-round"
+     },
+     "steps": [
+      {
+       "mr": "ऊस, भाजीपाला, चारा पिके, उन्हाळी भुईमूग.",
+       "en": "Sugarcane, vegetables, fodder crops, summer groundnut."
+      },
+      {
+       "mr": "ठिबक किंवा तुषार सिंचनाने पाणी वाचते. यासाठी अनुदान योजना महाडीबीटी पोर्टलवर पाहा.",
+       "en": "Drip and sprinkler irrigation save water; check subsidy schemes on the MahaDBT portal."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "पीक फेरपालट करा. एकाच जमिनीत सतत तेच पीक घेतल्याने कीड-रोग वाढतात.",
+     "en": "Rotate crops. Growing the same crop on the same land again and again increases pests and diseases."
+    },
+    {
+     "mr": "पेरणीपूर्वी 'शेती हवामान' विभागातील ७ दिवसांचा अंदाज पाहा.",
+     "en": "Check the 7-day forecast in the 'Farm weather' box before sowing."
+    }
+   ],
+   "phones": [
+    {
+     "label": {
+      "mr": "किसान कॉल सेंटर",
+      "en": "Kisan Call Centre"
+     },
+     "num": "18001801551"
+    }
+   ],
+   "links": [
+    {
+     "name": {
+      "mr": "महाडीबीटी शेतकरी योजना",
+      "en": "MahaDBT farmer schemes"
+     },
+     "link": "https://mahadbt.maharashtra.gov.in/"
+    }
+   ],
+   "note": {
+    "mr": "पेरणीच्या तारखा दरवर्षी पावसानुसार बदलतात. कृषी विभागाच्या सूचनेकडे लक्ष ठेवा.",
+    "en": "Sowing dates change every year with the rain. Follow the Agriculture Department's advisories."
+   }
+  },
+  {
+   "id": "favarni",
+   "icon": "🧪",
+   "title": {
+    "mr": "औषध फवारणी — सुरक्षित व योग्य पद्धत",
+    "en": "Spraying pesticides — safely and correctly"
+   },
+   "intro": {
+    "mr": "कीटकनाशक हे विष आहे. योग्य औषध, योग्य मात्रा, योग्य वेळ आणि स्वतःची सुरक्षा.",
+    "en": "Pesticides are poison. Right product, right dose, right time and your own safety."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "फवारणीपूर्वी",
+      "en": "Before spraying"
+     },
+     "steps": [
+      {
+       "mr": "कीड किंवा रोग नक्की ओळखा. शंका असल्यास पानाचा फोटो कृषी सहाय्यकांना किंवा किसान कॉल सेंटरला दाखवा.",
+       "en": "Identify the pest or disease first. If unsure, show a photo of the leaf to the agriculture assistant or Kisan Call Centre."
+      },
+      {
+       "mr": "बाटलीवरचे लेबल आणि माहितीपत्रक वाचा. त्या पिकासाठी आणि त्या किडीसाठी शिफारस केलेले औषधच वापरा.",
+       "en": "Read the label and leaflet. Use only a product recommended for that crop and that pest."
+      },
+      {
+       "mr": "मात्रा मोजपात्राने मोजा. 'जास्त टाकले तर जास्त काम करेल' हा गैरसमज आहे; त्याने पिकाला आणि आपल्याला अपाय होतो.",
+       "en": "Measure the dose with a measuring cup. More is not better; it harms the crop and you."
+      },
+      {
+       "mr": "दुकानदाराच्या सांगण्यावरून अनेक औषधे एकत्र मिसळू नका. मिश्रण लेबलवर सुचवले असेल तरच करा.",
+       "en": "Don't mix several products just because a shop says so. Mix only if the label allows it."
+      },
+      {
+       "mr": "पंप गळका नाही ना ते तपासा. नोझल तोंडाने फुंकून साफ करू नका.",
+       "en": "Check that the sprayer doesn't leak. Never blow a nozzle clean with your mouth."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "फवारणी करताना",
+      "en": "While spraying"
+     },
+     "steps": [
+      {
+       "mr": "मास्क, हातमोजे, पूर्ण बाह्यांचे कपडे, पायात बूट आणि डोळ्यांवर चष्मा घाला.",
+       "en": "Wear a mask, gloves, full-sleeved clothes, boots and goggles."
+      },
+      {
+       "mr": "सकाळी किंवा संध्याकाळी फवारा. जोराचा वारा, पाऊस किंवा भर दुपारच्या उन्हात फवारू नका.",
+       "en": "Spray in the morning or evening. Not in strong wind, rain or harsh midday sun."
+      },
+      {
+       "mr": "वाऱ्याच्या दिशेने चालत फवारा, म्हणजे फवारा अंगावर येणार नाही.",
+       "en": "Walk with the wind so the spray drifts away from you."
+      },
+      {
+       "mr": "फवारताना खाणे, पिणे, तंबाखू, धूम्रपान पूर्ण टाळा.",
+       "en": "No eating, drinking, tobacco or smoking while spraying."
+      },
+      {
+       "mr": "फुलोऱ्याच्या वेळी मधमाश्या फिरत असताना फवारणी टाळा. विहीर, ओढा आणि जनावरांपासून दूर राहा.",
+       "en": "Avoid spraying when bees are active on flowers. Keep away from wells, streams and animals."
+      },
+      {
+       "mr": "लहान मुले, गर्भवती महिला आणि आजारी व्यक्तींनी फवारणी करू नये.",
+       "en": "Children, pregnant women and sick people should not spray."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "फवारणीनंतर",
+      "en": "After spraying"
+     },
+     "steps": [
+      {
+       "mr": "साबणाने आंघोळ करा आणि कपडे वेगळे धुवा.",
+       "en": "Bathe with soap and wash the clothes separately."
+      },
+      {
+       "mr": "रिकाम्या बाटल्या पुन्हा कशासाठीही वापरू नका. फोडून घरापासून व पाण्यापासून दूर नष्ट करा.",
+       "en": "Never reuse empty containers. Puncture them and dispose of them away from homes and water."
+      },
+      {
+       "mr": "उरलेले औषध मूळ बाटलीतच, कुलूपबंद जागी आणि मुलांच्या हाताबाहेर ठेवा.",
+       "en": "Keep leftover pesticide in its original bottle, locked away and out of children's reach."
+      },
+      {
+       "mr": "लेबलवर दिलेला 'काढणीपूर्व प्रतीक्षा कालावधी' पाळा. त्याआधी भाजी किंवा फळे तोडू नका.",
+       "en": "Follow the pre-harvest waiting period on the label. Don't pick vegetables or fruit before it ends."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "⚠️ विषबाधेची लक्षणे दिसल्यास",
+      "en": "⚠️ Signs of poisoning"
+     },
+     "steps": [
+      {
+       "mr": "चक्कर, उलटी, खूप घाम, डोकेदुखी, धूसर दिसणे, श्वास घ्यायला त्रास.",
+       "en": "Dizziness, vomiting, heavy sweating, headache, blurred vision, difficulty breathing."
+      },
+      {
+       "mr": "लगेच फवारणी थांबवा. मोकळ्या हवेत न्या, कपडे काढून अंग साबणाने धुवा.",
+       "en": "Stop spraying at once. Move to fresh air, remove the clothes and wash the body with soap."
+      },
+      {
+       "mr": "108 ला कॉल करा. औषधाची बाटली किंवा लेबल दवाखान्यात सोबत न्या.",
+       "en": "Call 108. Take the pesticide bottle or label to the hospital."
+      }
+     ]
+    }
+   ],
+   "tips": [],
+   "phones": [
+    {
+     "label": {
+      "mr": "रुग्णवाहिका",
+      "en": "Ambulance"
+     },
+     "num": "108"
+    },
+    {
+     "label": {
+      "mr": "किसान कॉल सेंटर",
+      "en": "Kisan Call Centre"
+     },
+     "num": "18001801551"
+    }
+   ],
+   "links": [],
+   "note": {
+    "mr": "औषधाचे नाव व मात्रा नेहमी लेबल आणि कृषी विभाग किंवा कृषी विद्यापीठाच्या शिफारशीनुसारच ठरवा. ही माहिती डॉक्टरांच्या उपचाराला पर्याय नाही.",
+    "en": "Always decide the product and dose from the label and the recommendations of the Agriculture Department or agricultural university. This is not a substitute for medical treatment."
+   }
+  },
+  {
+   "id": "kid-rog",
+   "icon": "🐛",
+   "title": {
+    "mr": "कीड-रोग नियंत्रण — कमी खर्चात (एकात्मिक पद्धत)",
+    "en": "Pest and disease control at low cost (IPM)"
+   },
+   "intro": {
+    "mr": "प्रत्येक वेळी औषध नको. आधी निरीक्षण, मग सोपे उपाय, आणि गरज असेल तेव्हाच फवारणी.",
+    "en": "Not a spray every time. First observe, then simple measures, and spray only when really needed."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "निरीक्षण",
+      "en": "Watch the field"
+     },
+     "steps": [
+      {
+       "mr": "आठवड्यातून किमान दोनदा शेतात फेरी मारून पानांच्या खालच्या बाजू, कोंब आणि फुले तपासा.",
+       "en": "Walk through the field at least twice a week and check leaf undersides, shoots and flowers."
+      },
+      {
+       "mr": "थोडी कीड दिसली म्हणून लगेच फवारू नका. नुकसान वाढत असेल तेव्हाच तज्ज्ञांचा सल्ला घेऊन उपाय करा.",
+       "en": "Don't spray at the first few insects. Act on expert advice only when damage is rising."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "सोपे व स्वस्त उपाय",
+      "en": "Simple, cheap measures"
+     },
+     "steps": [
+      {
+       "mr": "कामगंध (फेरोमोन) सापळे आणि पिवळे/निळे चिकट सापळे लावा.",
+       "en": "Use pheromone traps and yellow/blue sticky traps."
+      },
+      {
+       "mr": "पक्ष्यांना बसण्यासाठी शेतात 'T' आकाराचे थांबे लावा. पक्षी अळ्या खातात.",
+       "en": "Put up T-shaped bird perches; birds eat caterpillars."
+      },
+      {
+       "mr": "निंबोळी अर्कासारखे वनस्पतीजन्य उपाय सुरुवातीच्या अवस्थेत उपयोगी पडतात.",
+       "en": "Plant-based sprays such as neem seed extract help at the early stage."
+      },
+      {
+       "mr": "रोगट झाडे आणि अळ्या असलेले भाग उपटून नष्ट करा. शेत व बांध स्वच्छ ठेवा.",
+       "en": "Pull out and destroy diseased plants and infested parts. Keep fields and bunds clean."
+      },
+      {
+       "mr": "शेतातील मित्र कीटक (लेडीबर्ड, कोळी) जपा. अनावश्यक फवारणीने ते मरतात.",
+       "en": "Protect friendly insects such as ladybirds and spiders; unnecessary sprays kill them."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "पानाचा किंवा किडीचा स्पष्ट फोटो काढून किसान कॉल सेंटरला किंवा कृषी सहाय्यकांना विचारा.",
+     "en": "Take a clear photo of the leaf or pest and ask the Kisan Call Centre or the agriculture assistant."
+    }
+   ],
+   "phones": [
+    {
+     "label": {
+      "mr": "किसान कॉल सेंटर",
+      "en": "Kisan Call Centre"
+     },
+     "num": "18001801551"
+    }
+   ],
+   "links": [],
+   "note": {
+    "mr": "ही सर्वसाधारण माहिती आहे. पीक व किडीनुसार नेमका उपाय कृषी तज्ज्ञांकडून विचारा.",
+    "en": "This is general information. Ask an agriculture expert for the exact measure for your crop and pest."
+   }
+  },
+  {
+   "id": "mati-khat",
+   "icon": "🧑‍🌾",
+   "title": {
+    "mr": "माती परीक्षण व खतांचा योग्य वापर",
+    "en": "Soil testing and using fertiliser well"
+   },
+   "intro": {
+    "mr": "माती परीक्षण करून खत दिल्यास खर्च कमी आणि उत्पादन जास्त.",
+    "en": "Fertilise according to a soil test: lower cost, better yield."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "मातीचा नमुना कसा घ्यावा",
+      "en": "How to take a soil sample"
+     },
+     "steps": [
+      {
+       "mr": "काढणीनंतर आणि खत देण्यापूर्वी नमुना घ्या.",
+       "en": "Take the sample after harvest and before applying fertiliser."
+      },
+      {
+       "mr": "शेतात नागमोडी पद्धतीने ८–१० ठिकाणी 'V' आकाराचा सुमारे १५ सेंमी खोल खड्डा करून कडेची माती घ्या.",
+       "en": "At 8–10 places in a zigzag across the field, dig a V-shaped pit about 15 cm deep and take soil from its side."
+      },
+      {
+       "mr": "बांध, झाडाखालची जागा, खताचे ढीग आणि ओलसर कोपरे टाळा.",
+       "en": "Avoid bunds, spots under trees, manure heaps and wet corners."
+      },
+      {
+       "mr": "सगळी माती मिसळून सुमारे अर्धा किलो स्वच्छ पिशवीत भरा. नाव, गट नंबर आणि पुढचे पीक लिहून कृषी सहाय्यकांकडे द्या.",
+       "en": "Mix it all, fill about half a kilo in a clean bag, label it with your name, survey number and next crop, and hand it to the agriculture assistant."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "खते",
+      "en": "Fertilisers"
+     },
+     "steps": [
+      {
+       "mr": "मृदा आरोग्य पत्रिकेत (Soil Health Card) सांगितल्याप्रमाणे खत द्या.",
+       "en": "Apply fertiliser as the Soil Health Card advises."
+      },
+      {
+       "mr": "शेणखत, कंपोस्ट, गांडूळ खत आणि हिरवळीचे खत वापरल्याने जमिनीचा पोत सुधारतो.",
+       "en": "Farmyard manure, compost, vermicompost and green manure improve the soil."
+      },
+      {
+       "mr": "रासायनिक खत आधार क्रमांक देऊन, पक्क्या बिलासहच खरेदी करा.",
+       "en": "Buy chemical fertiliser with your Aadhaar number and a proper bill."
+      }
+     ]
+    }
+   ],
+   "tips": [],
+   "phones": [
+    {
+     "label": {
+      "mr": "किसान कॉल सेंटर",
+      "en": "Kisan Call Centre"
+     },
+     "num": "18001801551"
+    }
+   ],
+   "links": [
+    {
+     "name": {
+      "mr": "मृदा आरोग्य पत्रिका",
+      "en": "Soil Health Card"
+     },
+     "link": "https://soilhealth.dac.gov.in/"
+    }
+   ],
+   "note": {
+    "mr": "माती परीक्षणाची सोय व शुल्क याबद्दल कृषी सहाय्यक किंवा तालुका कृषी कार्यालयात विचारा.",
+    "en": "Ask the agriculture assistant or Taluka Agriculture Office about soil-testing facilities and fees."
+   }
+  }
+ ],
  "SCHEMES": [
   {
    "name": {

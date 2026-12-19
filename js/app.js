@@ -156,6 +156,8 @@
     $("#agriList").innerHTML = AGRI.map(a => newsCard(a, { color: "#2D6A4F" })).join("");
     renderMandi();
     $("#schemes").innerHTML = linkItems(SCHEMES);
+    $("#krushiGuides").innerHTML = guideList(KRUSHI, "🌱 " + t("krushi_title"));
+    bindGuideShare();
   }
 
   /* ---- Market rates: data/mandi.json (APMC rates from MSAMB, refreshed daily by tools/update-mandi.js) ---- */
@@ -833,12 +835,10 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     });
   }
 
-  function renderContact() {
-    $("#emergency").innerHTML = EMERGENCY.map(e =>
-      `<a class="em" href="tel:${e.num}"><span>${e.icon}</span><div><b>${e.num}</b><small>${esc(L(e.label))}</small></div></a>`).join("");
-    $("#panchayat").innerHTML = PANCHAYAT.map(p => `<li><b>${esc(L(p.role))}</b><span>${esc(L(p.name))}</span></li>`).join("");
-    $("#links").innerHTML = linkItems(LINKS);
-    $("#guides").innerHTML = GUIDES.length ? `<h3 class="guides-h">📋 ${t("guides_title")}</h3>` + GUIDES.map(g => `
+  /* Collapsible step-by-step guides (Contact: GUIDES, Farming: KRUSHI) */
+  const GUIDE_SEC = () => [[GUIDES, "contact"], [KRUSHI, "agri"]];
+  function guideList(list, heading) {
+    return list.length ? `<h3 class="guides-h">${esc(heading)}</h3>` + list.map(g => `
       <details class="card guide" id="guide-${esc(g.id || "")}">
         <summary><span class="guide-ic">${esc(g.icon || "📋")}</span><span><b>${esc(L(g.title))}</b>${L(g.intro) ? `<small>${esc(L(g.intro))}</small>` : ""}</span></summary>
         <div class="guide-body">
@@ -852,15 +852,30 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
           ${L(g.note) ? `<p class="muted guide-note">ℹ️ ${esc(L(g.note))}</p>` : ""}
         </div>
       </details>`).join("") : "";
+  }
+  function bindGuideShare() {
     $$("[data-guide-share]").forEach(btn => btn.onclick = () => {
-      const g = GUIDES.find(x => (x.id || "") === btn.dataset.guideShare); if (!g) return;
+      let g, sec;
+      for (const [list, s] of GUIDE_SEC()) { g = list.find(x => (x.id || "") === btn.dataset.guideShare); if (g) { sec = s; break; } }
+      if (!g) return;
       const lines = [`${g.icon || "📋"} *${L(g.title)}*`, ""];
       for (const p of g.parts || []) { lines.push(`*${L(p.title)}*`); (p.steps || []).forEach((s, i) => lines.push(`${i + 1}. ${L(s)}`)); lines.push(""); }
       for (const p of g.phones || []) lines.push(`📞 ${L(p.label)}: ${p.num}`);
-      lines.push(`🔗 ${siteUrl()}#contact`);
+      if (L(g.note)) lines.push(`ℹ️ ${L(g.note)}`);
+      lines.push(`🔗 ${siteUrl()}#${sec}`);
       waShare(lines.join("\n"));
     });
+  }
+
+  function renderContact() {
+    $("#emergency").innerHTML = EMERGENCY.map(e =>
+      `<a class="em" href="tel:${e.num}"><span>${e.icon}</span><div><b>${e.num}</b><small>${esc(L(e.label))}</small></div></a>`).join("");
+    $("#panchayat").innerHTML = PANCHAYAT.map(p => `<li><b>${esc(L(p.role))}</b><span>${esc(L(p.name))}</span></li>`).join("");
+    $("#links").innerHTML = linkItems(LINKS);
+    $("#guides").innerHTML = guideList(GUIDES, "📋 " + t("guides_title"));
+    bindGuideShare();
     $("#waChannelsBox").hidden = !WA_CHANNELS.length;
+
     $("#waChannels").innerHTML = WA_CHANNELS.filter(c => /^https:\/\/(www\.)?whatsapp\.com\/channel\//.test(c.link || "")).map(c => `
       <li><a href="${esc(c.link)}" target="_blank" rel="noopener"><span class="wa-ch-ic">${esc(c.icon || "📢")}</span>
         <span class="wa-ch-txt"><b>${esc(L(c.name))}</b>${L(c.desc) ? `<small>${esc(L(c.desc))}</small>` : ""}</span>
@@ -2179,6 +2194,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ...UPDATES.map(i => ({ i, sec: "updates", lbl: "nav_updates" })),
       ...JOBS.map(i => ({ i, sec: "career", lbl: "nav_career" })),
       ...AGRI.map(i => ({ i, sec: "agri", lbl: "nav_agri" })),
+      ...KRUSHI.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " शेती पीक बियाणे औषध फवारणी कीटकनाशक खत माती", en: (g.intro?.en || "") + " farming crop seed spray pesticide fertiliser soil" } }, sec: "agri", lbl: "nav_agri" })),
       ...EDU.map(i => ({ i, sec: "edu", lbl: "nav_edu" })),
       ...(TECH.blogs || []).map(b => ({ i: { title: b.title, desc: b.text }, sec: "tech", lbl: "nav_tech" })),
       ...(TECH.trends || []).map(x => ({ i: { title: x.title, desc: x.text }, sec: "tech", lbl: "nav_tech" })),
@@ -2804,7 +2820,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Admin content (data/content.json) ----------------
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
-  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
+  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, KRUSHI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {
