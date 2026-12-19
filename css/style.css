@@ -1433,3 +1433,17 @@ label.chk input { width: auto; margin-top: .2rem; }
 /* ↓ "go to the end" button, sits just above the ↑ back-to-top button */
 .to-end { position: fixed; right: 19px; bottom: 132px; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--saffron); background: #fff; color: var(--saffron); font-size: 1.1rem; font-weight: 700; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: .3s; z-index: 40; }
 .to-end.show { opacity: 1; pointer-events: auto; }
+
+/* village deity caption: "श्री भैरवनाथ जोगुबाई प्रसन्न" and the gajar "काशीनाथाचं चांगभलं!" take turns
+   in the same spot (both sit in one grid cell), so the hero never gets taller or wider */
+.portrait figcaption.god-cap { display: inline-grid; }
+.god-cap > span { grid-area: 1 / 1; white-space: nowrap; }
+.god-cap .gc-a { animation: gcA 8s ease-in-out infinite; }
+.god-cap .gc-b { opacity: 0; color: #FFD166; animation: gcB 8s ease-in-out infinite; }
+@keyframes gcA { 0%, 42% { opacity: 1; } 50%, 92% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes gcB { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .god-cap .gc-a, .god-cap .gc-b { animation-timing-function: steps(1, end); } }
+/* very narrow phones (≈320px): let the top-bar buttons wrap instead of pushing the page sideways */
+.topbar-actions { flex-wrap: wrap; }
+.ut-grid > * { min-width: 0; }
+.ut-list li { flex-wrap: wrap; }
