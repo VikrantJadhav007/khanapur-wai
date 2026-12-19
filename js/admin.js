@@ -16,7 +16,7 @@
   const DEMO = new URLSearchParams(location.search).has("demo");
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
-  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
+  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
@@ -166,6 +166,14 @@
         F.bi("fee", "सभासद शुल्क"), F.bi("timings", "वेळ"), F.bi("librarian", "ग्रंथपाल"), F.phone("phone"), F.list("services", "सुविधा", iconText)] }
     ] },
     { id: "tech", icon: "💻", name: "तंत्रज्ञान", help: "टेक ब्लॉग / माहिती लेख, सध्याचे ट्रेंड, सायबर सुरक्षा टिप्स, उपयोगी ॲप्स, मोफत कोर्स आणि 'आजचा टेक शब्द'. ताज्या टेक बातम्या दिवसातून ४ वेळा आपोआप येतात — त्यासाठी काही करायची गरज नाही.", sections: [
+      { key: "TECH_GUIDES", title: "📚 डिजिटल मार्गदर्शन (लेख)", sum: (x) => `${x.icon || "📚"} ${txt(x.title)} • ${({ mobile: "मोबाईल", seva: "सेवा", suraksha: "सुरक्षा" })[x.group] || "मोबाईल"}`,
+        add: () => ({ id: uid("tg"), icon: "📚", group: "mobile", title: bi(), intro: bi() }),
+        f: [F.bi("title", "शीर्षक", { req: true }), F.sel("group", "गट (tab)", [["mobile", "📱 मोबाईल वापर"], ["seva", "🏛️ सरकारी सेवा"], ["suraksha", "🛡️ सुरक्षितता"]]), F.emoji("icon"), F.biText("intro", "थोडक्यात माहिती"),
+          F.list("parts", "टप्पे (प्रत्येक भागाला शीर्षक व पायऱ्या)", [F.bi("title", "भागाचे शीर्षक", { req: true }), F.biList("steps", "पायऱ्या (एक ओळ = एक पायरी)", { long: true })]),
+          F.biList("tips", "लक्षात ठेवा (मुद्दे)", { long: true }),
+          F.list("phones", "हेल्पलाइन / फोन", [F.bi("label", "नाव", { req: true }), F.text("num", "नंबर (उदा. 14555)", { req: true })]),
+          F.list("links", "लिंक", [F.bi("name", "नाव", { req: true }), F.url("link")]),
+          F.biText("note", "टीप (खाली लहान अक्षरांत)")] },
       { key: "TECH", path: ["blogs"], title: "✍️ टेक ब्लॉग व माहिती लेख", addTop: true, sum: (x) => `${x.date || ""} • ${txt(x.title)}`,
         add: () => ({ id: uid("tb"), date: today(), tag: bi(), title: bi(), author: bi(), text: bi() }),
         f: [F.bi("title", "शीर्षक", { req: true }), F.bi("tag", "विषय (उदा. AI, सायबर सुरक्षा, मोबाइल टिप्स)"), F.date("date", "दिनांक"), F.bi("author", "लेखक"),

@@ -42,7 +42,7 @@ const I18N = {
     live_now: "आत्ता थेट पहा", live_soon: "YouTube वर थेट प्रक्षेपण होईल", live_rec: "रेकॉर्डिंग पहा", live_open_yt: "YouTube वर उघडा",
     live_today: "आज थेट प्रक्षेपण", live_share: "शेअर करा", live_watch: "पहा",
     map_pin: "श्री भैरवनाथ मंदिर, खानापूर", map_open: "नकाशात उघडा", map_dir: "मार्ग", guides_title: "उपयोगी मार्गदर्शन", guide_call: "फोन",
-    guide_share: "शेअर करा", guide_tips: "लक्षात ठेवा", krushi_title: "शेती व पूरक व्यवसाय मार्गदर्शन", km_title: "या महिन्यातील शेतीकामे", kg_pike: "पिके", career_guides: "करिअर मार्गदर्शन", edu_guides: "शिक्षण मार्गदर्शन", eg_shala: "शालेय (१ली–१०वी)", eg_pudhe: "१०वी/१२वी नंतर", eg_shishyavrutti: "शिष्यवृत्ती व दाखले", cg_bharti: "भरती", cg_kaushalya: "कौशल्य व स्वयंरोजगार", cg_tayari: "तयारी व सावधानता", career_links: "रोजगार पोर्टल", career_courses: "मोफत ऑनलाइन कोर्स व अभ्यास साहित्य:", kg_pashu: "पशुपालन व जोडधंदे", kg_yojana: "योजना व कागदपत्रे", km_now: "चालू महिना", km_prev: "मागील महिना", km_next: "पुढील महिना", km_back: "चालू महिन्यावर परत", sk_title: "यशस्वी शेतकरी", sk_sub: "आपल्या गावातील प्रयोगशील शेतकरी — त्यांच्याकडून शिकूया.", sk_suggest: "शेतकऱ्याचे नाव सुचवा",
+    guide_share: "शेअर करा", guide_tips: "लक्षात ठेवा", krushi_title: "शेती व पूरक व्यवसाय मार्गदर्शन", km_title: "या महिन्यातील शेतीकामे", kg_pike: "पिके", career_guides: "करिअर मार्गदर्शन", edu_guides: "शिक्षण मार्गदर्शन", tech_guides: "डिजिटल मार्गदर्शन", tg_mobile: "मोबाईल वापर", tg_seva: "सरकारी सेवा", tg_suraksha: "सुरक्षितता", eg_shala: "शालेय (१ली–१०वी)", eg_pudhe: "१०वी/१२वी नंतर", eg_shishyavrutti: "शिष्यवृत्ती व दाखले", cg_bharti: "भरती", cg_kaushalya: "कौशल्य व स्वयंरोजगार", cg_tayari: "तयारी व सावधानता", career_links: "रोजगार पोर्टल", career_courses: "मोफत ऑनलाइन कोर्स व अभ्यास साहित्य:", kg_pashu: "पशुपालन व जोडधंदे", kg_yojana: "योजना व कागदपत्रे", km_now: "चालू महिना", km_prev: "मागील महिना", km_next: "पुढील महिना", km_back: "चालू महिन्यावर परत", sk_title: "यशस्वी शेतकरी", sk_sub: "आपल्या गावातील प्रयोगशील शेतकरी — त्यांच्याकडून शिकूया.", sk_suggest: "शेतकऱ्याचे नाव सुचवा",
     news_title: "गावातील महत्त्वाच्या सूचना फोनवर", news_sub: "वीज/पाणी बंद, ग्रामसभा, तातडीची बातमी — थेट फोनवर सूचना (SOS पेक्षा वेगळी, कधीही बंद करता येते).",
     news_enable: "सूचना चालू करा", news_on: "✅ महत्त्वाच्या सूचना चालू आहेत.", news_enabled: "सूचना चालू झाल्या ✅", news_turned_off: "सूचना बंद केल्या.",
     nav_services: "सेवा", svc_section: "गाव सेवा", svc_section_sub: "बस, डॉक्टर, कारागीर व रक्तदाते — गरजेची माहिती एका ठिकाणी",
@@ -207,7 +207,7 @@ const I18N = {
     live_now: "Watch live now", live_soon: "Will be streamed live on YouTube", live_rec: "Watch recording", live_open_yt: "Open in YouTube",
     live_today: "Live today", live_share: "Share", live_watch: "Watch",
     map_pin: "Shri Bhairavnath Mandir, Khanapur", map_open: "Open in Maps", map_dir: "Directions", guides_title: "Useful guides", guide_call: "Call",
-    guide_share: "Share", guide_tips: "Keep in mind", krushi_title: "Guide to farming and allied businesses", km_title: "Farm work this month", kg_pike: "Crops", career_guides: "Career guide", edu_guides: "Education guide", eg_shala: "School (1st–10th)", eg_pudhe: "After 10th/12th", eg_shishyavrutti: "Scholarships & certificates", cg_bharti: "Recruitment", cg_kaushalya: "Skills & self-employment", cg_tayari: "Preparation & safety", career_links: "Job portals", career_courses: "Free online courses and study material:", kg_pashu: "Livestock & allied", kg_yojana: "Schemes & papers", km_now: "This month", km_prev: "Previous month", km_next: "Next month", km_back: "Back to this month", sk_title: "Successful farmers", sk_sub: "Innovative farmers of our village — let's learn from them.", sk_suggest: "Suggest a farmer",
+    guide_share: "Share", guide_tips: "Keep in mind", krushi_title: "Guide to farming and allied businesses", km_title: "Farm work this month", kg_pike: "Crops", career_guides: "Career guide", edu_guides: "Education guide", tech_guides: "Digital how-to guides", tg_mobile: "Using your phone", tg_seva: "Government services", tg_suraksha: "Staying safe", eg_shala: "School (1st–10th)", eg_pudhe: "After 10th/12th", eg_shishyavrutti: "Scholarships & certificates", cg_bharti: "Recruitment", cg_kaushalya: "Skills & self-employment", cg_tayari: "Preparation & safety", career_links: "Job portals", career_courses: "Free online courses and study material:", kg_pashu: "Livestock & allied", kg_yojana: "Schemes & papers", km_now: "This month", km_prev: "Previous month", km_next: "Next month", km_back: "Back to this month", sk_title: "Successful farmers", sk_sub: "Innovative farmers of our village — let's learn from them.", sk_suggest: "Suggest a farmer",
     news_title: "Important village updates on your phone", news_sub: "Power/water cuts, Gram Sabha, urgent news — straight to your phone (separate from SOS; turn off any time).",
     news_enable: "Turn on updates", news_on: "✅ Village updates are on.", news_enabled: "Updates turned on ✅", news_turned_off: "Updates turned off.",
     nav_services: "Services", svc_section: "Village services", svc_section_sub: "Buses, doctors, local services and blood donors — in one place",
@@ -819,6 +819,522 @@ const MANDI = [
 ];
 
 /* Farming guides (collapsible) shown in the Farming section; editable in Admin → शेती */
+/* 📚 Digital how-to guides (tabs by group: mobile / seva / suraksha); editable in Admin → तंत्रज्ञान */
+const TECH_GUIDES = [
+  {
+    "id": "smartphone",
+    "icon": "👴",
+    "group": "mobile",
+    "title": {
+      "mr": "स्मार्टफोन सुरुवात — ज्येष्ठांसाठी सोपे मार्गदर्शन",
+      "en": "Getting started with a smartphone — simple guide for elders"
+    },
+    "intro": {
+      "mr": "अक्षरे मोठी करणे, WhatsApp व्हिडिओ कॉल, मराठीत बोलून टाइप करणे, फोटो पाठवणे आणि नकाशा.",
+      "en": "Bigger text, WhatsApp video calls, typing by speaking Marathi, sending photos and maps."
+    },
+    "parts": [
+      {
+        "title": {
+          "mr": "फोन वापरायला सोपा करा",
+          "en": "Make the phone easier to use"
+        },
+        "steps": [
+          {
+            "mr": "Settings → Display (डिस्प्ले) → Font size मध्ये अक्षरे मोठी करा. Display size वाढवल्यास बटणेही मोठी दिसतात.",
+            "en": "Settings → Display → Font size to make text bigger. Increasing Display size makes buttons bigger too."
+          },
+          {
+            "mr": "फोनची भाषा मराठी करता येते: Settings → System → Languages.",
+            "en": "You can switch the phone to Marathi: Settings → System → Languages."
+          },
+          {
+            "mr": "घरच्यांचे नंबर नावासह सेव्ह करा आणि महत्त्वाचे नंबर 'Favourites' मध्ये ठेवा.",
+            "en": "Save family numbers with names and keep important ones in 'Favourites'."
+          },
+          {
+            "mr": "(फोनच्या कंपनीनुसार मेनूची नावे थोडी वेगळी असू शकतात.)",
+            "en": "(Menu names can differ slightly between phone brands.)"
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "WhatsApp",
+          "en": "WhatsApp"
+        },
+        "steps": [
+          {
+            "mr": "व्हिडिओ कॉल: व्यक्तीचे चॅट उघडा → वरचे 📹 कॅमेरा चिन्ह दाबा.",
+            "en": "Video call: open the person's chat → tap the 📹 camera icon at the top."
+          },
+          {
+            "mr": "फोटो पाठवा: चॅटमध्ये 📎 किंवा ➕ → Gallery → फोटो निवडा → पाठवा (➤).",
+            "en": "Send a photo: in the chat tap 📎 or ➕ → Gallery → choose the photo → send (➤)."
+          },
+          {
+            "mr": "बोलून संदेश: 🎤 माईक बटण दाबून धरून बोला, सोडल्यावर संदेश जातो.",
+            "en": "Voice message: press and hold the 🎤 mic, speak, and release to send."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "मराठीत बोलून टाइप करा",
+          "en": "Type by speaking Marathi"
+        },
+        "steps": [
+          {
+            "mr": "कीबोर्डवरील 🎤 माईक दाबा आणि बोला; शब्द आपोआप लिहिले जातात.",
+            "en": "Tap the 🎤 mic on the keyboard and speak; the words are typed for you."
+          },
+          {
+            "mr": "मराठीसाठी कीबोर्ड सेटिंगमध्ये मराठी भाषा जोडा (उदा. Gboard → Languages → मराठी).",
+            "en": "Add Marathi in your keyboard settings (e.g. Gboard → Languages → Marathi)."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "नकाशा व इतर उपयोगी गोष्टी",
+          "en": "Maps and other useful things"
+        },
+        "steps": [
+          {
+            "mr": "Google Maps मध्ये ठिकाणाचे नाव बोलून शोधा आणि 'Directions' दाबून रस्ता पाहा.",
+            "en": "In Google Maps, search a place by voice and tap 'Directions' to see the route."
+          },
+          {
+            "mr": "आपले ठिकाण पाठवायचे असल्यास WhatsApp मध्ये 📎 → Location → Send current location.",
+            "en": "To share where you are: WhatsApp 📎 → Location → Send current location."
+          },
+          {
+            "mr": "ही वेबसाइट फोनवर ॲप म्हणून ठेवा: खाली दिसणारे '📲 इंस्टॉल करा' बटण दाबा.",
+            "en": "Keep this website as an app: tap the '📲 Install' button at the bottom."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "⚠️ काळजी घ्या",
+          "en": "⚠️ Be careful"
+        },
+        "steps": [
+          {
+            "mr": "ॲप्स फक्त Play Store मधूनच घ्या. WhatsApp वर आलेली '.apk' फाईल कधीही उघडू नका.",
+            "en": "Install apps only from the Play Store. Never open an '.apk' file received on WhatsApp."
+          },
+          {
+            "mr": "कोणालाही OTP, PIN किंवा पासवर्ड सांगू नका, मग तो बँकेचा माणूस असल्याचे सांगो.",
+            "en": "Never tell anyone your OTP, PIN or password, even if they claim to be from the bank."
+          },
+          {
+            "mr": "काही समजले नाही तर घरातील तरुणांना किंवा विश्वासू व्यक्तीला विचारा; अनोळखी व्यक्तीला फोन देऊ नका.",
+            "en": "If something is unclear, ask the young people at home or someone you trust; don't hand your phone to strangers."
+          }
+        ]
+      }
+    ],
+    "tips": [
+      {
+        "mr": "रोज थोडा वेळ वापरल्याने फोन लवकर सवयीचा होतो. चुका झाल्या तरी घाबरू नका.",
+        "en": "A little use every day makes the phone familiar quickly. Don't worry about making mistakes."
+      }
+    ],
+    "phones": [],
+    "links": [],
+    "note": {
+      "mr": "घरातील मुलांनी आजी-आजोबांसोबत बसून हे एकदा प्रत्यक्ष करून दाखवावे.",
+      "en": "Children at home could sit with their grandparents and show this once in person."
+    }
+  },
+  {
+    "id": "digilocker-aadhaar",
+    "icon": "📂",
+    "group": "seva",
+    "title": {
+      "mr": "DigiLocker, आधार व आपले सरकार — कसे वापरायचे",
+      "en": "DigiLocker, Aadhaar and Aaple Sarkar — how to use them"
+    },
+    "intro": {
+      "mr": "दाखले मोबाईलवर ठेवणे, आधारमध्ये पत्ता बदलणे आणि ऑनलाइन दाखल्यांसाठी अर्ज.",
+      "en": "Keeping documents on your phone, updating your Aadhaar address and applying for certificates online."
+    },
+    "parts": [
+      {
+        "title": {
+          "mr": "📂 DigiLocker",
+          "en": "📂 DigiLocker"
+        },
+        "steps": [
+          {
+            "mr": "DigiLocker ॲप Play Store मधून घ्या किंवा digilocker.gov.in उघडा. मोबाईल नंबर व आधारने खाते उघडा.",
+            "en": "Get the DigiLocker app from the Play Store or open digilocker.gov.in. Sign up with your mobile number and Aadhaar."
+          },
+          {
+            "mr": "'Issued Documents' मध्ये आधार, पॅन, वाहन परवाना, वाहन RC, बोर्डाची गुणपत्रके यांसारखी कागदपत्रे थेट सरकारी विभागांकडून मिळतात.",
+            "en": "Under 'Issued Documents' you get papers such as Aadhaar, PAN, driving licence, vehicle RC and board mark sheets straight from the departments."
+          },
+          {
+            "mr": "DigiLocker मधील कागदपत्रे अधिकृत मानली जातात; अनेक ठिकाणी मूळ प्रत सोबत ठेवण्याची गरज कमी होते.",
+            "en": "Documents in DigiLocker are treated as official, so you often don't need to carry the originals."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "🆔 आधार",
+          "en": "🆔 Aadhaar"
+        },
+        "steps": [
+          {
+            "mr": "पत्ता बदलणे: myAadhaar पोर्टलवर (uidai.gov.in) आधार क्रमांक व OTP ने लॉगिन करून पत्त्याचा पुरावा अपलोड करता येतो.",
+            "en": "Address change: log in to the myAadhaar portal (uidai.gov.in) with your Aadhaar number and OTP and upload address proof."
+          },
+          {
+            "mr": "आधारशी जोडलेला मोबाईल नंबर बदलणे किंवा फोटो/बायोमेट्रिक अपडेटसाठी जवळच्या आधार केंद्रात जावे लागते.",
+            "en": "To change the linked mobile number or update photo/biometrics, you must visit an Aadhaar centre."
+          },
+          {
+            "mr": "मुलांचे बायोमेट्रिक ठरावीक वयात (५ व १५ वर्षे) अपडेट करणे आवश्यक असते.",
+            "en": "Children's biometrics must be updated at set ages (5 and 15)."
+          },
+          {
+            "mr": "mAadhaar ॲपमधून आधार डाउनलोड करता येतो; आधार बायोमेट्रिक 'लॉक' करून गैरवापर टाळता येतो.",
+            "en": "You can download Aadhaar in the mAadhaar app, and 'lock' your biometrics to prevent misuse."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "🏛️ आपले सरकार",
+          "en": "🏛️ Aaple Sarkar"
+        },
+        "steps": [
+          {
+            "mr": "aaplesarkar.mahaonline.gov.in वर नोंदणी करा (मोबाईल नंबर व OTP).",
+            "en": "Register on aaplesarkar.mahaonline.gov.in (mobile number and OTP)."
+          },
+          {
+            "mr": "उत्पन्न, जात, अधिवास, रहिवासी यांसारख्या दाखल्यांसाठी ऑनलाइन अर्ज करा, कागदपत्रे अपलोड करा व शुल्क भरा.",
+            "en": "Apply online for certificates such as income, caste, domicile and residence; upload documents and pay the fee."
+          },
+          {
+            "mr": "अर्ज क्रमांकाने स्थिती तपासा; दाखला तयार झाल्यावर ऑनलाइन डाउनलोड करता येतो.",
+            "en": "Track the status with the application number; download the certificate once it's ready."
+          },
+          {
+            "mr": "स्वतः जमत नसेल तर जवळच्या सेतू / CSC केंद्रात मदत मिळते.",
+            "en": "If you can't do it yourself, the nearest Setu / CSC centre can help."
+          }
+        ]
+      }
+    ],
+    "tips": [
+      {
+        "mr": "⚠️ फक्त .gov.in ने संपणाऱ्या अधिकृत संकेतस्थळांचाच वापर करा. 'आधार अपडेट' च्या नावाने आलेल्या लिंक उघडू नका.",
+        "en": "⚠️ Use only official websites ending in .gov.in. Don't open links that arrive in the name of 'Aadhaar update'."
+      }
+    ],
+    "phones": [
+      {
+        "label": {
+          "mr": "आधार हेल्पलाइन",
+          "en": "Aadhaar helpline"
+        },
+        "num": "1947"
+      }
+    ],
+    "links": [
+      {
+        "name": {
+          "mr": "DigiLocker",
+          "en": "DigiLocker"
+        },
+        "link": "https://www.digilocker.gov.in/"
+      },
+      {
+        "name": {
+          "mr": "आधार (UIDAI)",
+          "en": "Aadhaar (UIDAI)"
+        },
+        "link": "https://uidai.gov.in/"
+      },
+      {
+        "name": {
+          "mr": "आपले सरकार",
+          "en": "Aaple Sarkar"
+        },
+        "link": "https://aaplesarkar.mahaonline.gov.in/"
+      }
+    ],
+    "note": {
+      "mr": "प्रक्रिया, शुल्क व सेवा वेळोवेळी बदलू शकतात; अधिकृत संकेतस्थळावर खात्री करा.",
+      "en": "Processes, fees and services may change from time to time; confirm on the official website."
+    }
+  },
+  {
+    "id": "navi-fasavnuk",
+    "icon": "🚨",
+    "group": "suraksha",
+    "title": {
+      "mr": "सायबर फसवणुकीचे नवे प्रकार — ओळखा व वाचा",
+      "en": "New kinds of cyber fraud — spot them and stay safe"
+    },
+    "intro": {
+      "mr": "'डिजिटल अरेस्ट', KYC/वीजबिलाचे मेसेज, .apk फाईल, खोटे कर्ज ॲप, ब्लॅकमेल: कसे ओळखायचे आणि काय करायचे.",
+      "en": "'Digital arrest', KYC/electricity-bill messages, .apk files, fake loan apps, blackmail: how to spot them and what to do."
+    },
+    "parts": [
+      {
+        "title": {
+          "mr": "🎭 'डिजिटल अरेस्ट'",
+          "en": "🎭 'Digital arrest'"
+        },
+        "steps": [
+          {
+            "mr": "पोलीस, CBI, कस्टम्स किंवा कुरिअर कंपनीचा माणूस असल्याचे सांगून 'तुमच्या नावाने ड्रग्ज/बेकायदा पार्सल सापडले' असे घाबरवतात आणि व्हिडिओ कॉलवर 'अटक' केल्याचे सांगतात.",
+            "en": "Callers pose as police, CBI, customs or a courier firm, claim 'drugs or an illegal parcel was found in your name' and say you are 'under arrest' on a video call."
+          },
+          {
+            "mr": "लक्षात ठेवा: 'डिजिटल अरेस्ट' असे काहीही कायद्यात नाही. कोणतीही सरकारी यंत्रणा व्हिडिओ कॉलवर अटक करत नाही किंवा पैसे मागत नाही.",
+            "en": "Remember: there is no such thing as a 'digital arrest' in law. No agency arrests anyone on a video call or asks for money."
+          },
+          {
+            "mr": "लगेच फोन कट करा आणि घरच्यांना सांगा.",
+            "en": "Hang up at once and tell your family."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "📩 KYC, वीजबिल, बक्षीस मेसेज",
+          "en": "📩 KYC, electricity-bill and prize messages"
+        },
+        "steps": [
+          {
+            "mr": "'आज रात्री वीज कापली जाईल', 'KYC अपडेट करा नाहीतर खाते बंद', 'तुम्हाला लॉटरी लागली' असे मेसेज व लिंक बहुतेक फसवणूक असतात.",
+            "en": "Messages like 'your power will be cut tonight', 'update KYC or your account closes' or 'you won a lottery' are almost always fraud."
+          },
+          {
+            "mr": "मेसेजमधील नंबरवर कॉल करू नका आणि लिंक उघडू नका. शंका असल्यास थेट बँकेत किंवा महावितरण कार्यालयात विचारा.",
+            "en": "Don't call the number in the message or open the link; if in doubt, ask your bank or MSEDCL office directly."
+          },
+          {
+            "mr": "Google वर सापडलेले 'कस्टमर केअर' नंबर अनेकदा खोटे असतात; अधिकृत ॲप/संकेतस्थळावरील नंबरच वापरा.",
+            "en": "'Customer care' numbers found on Google are often fake; use only the number in the official app or website."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "📎 .apk फाईल व स्क्रीन शेअरिंग",
+          "en": "📎 .apk files and screen sharing"
+        },
+        "steps": [
+          {
+            "mr": "WhatsApp वर 'RTO चलन', 'लग्नपत्रिका', 'बँक अपडेट' नावाने आलेली .apk फाईल उघडल्यास फोनचा ताबा फसवणूक करणाऱ्याकडे जाऊ शकतो.",
+            "en": "Opening an .apk file sent on WhatsApp as an 'RTO challan', 'wedding invitation' or 'bank update' can hand your phone to the fraudster."
+          },
+          {
+            "mr": "कोणाच्या सांगण्यावरून AnyDesk, TeamViewer सारखे स्क्रीन शेअरिंग ॲप टाकू नका.",
+            "en": "Never install screen-sharing apps such as AnyDesk or TeamViewer because someone told you to."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "💸 खोटे कर्ज ॲप, गुंतवणूक व ब्लॅकमेल",
+          "en": "💸 Fake loan apps, investments and blackmail"
+        },
+        "steps": [
+          {
+            "mr": "झटपट कर्ज देणारी अनोळखी ॲप्स संपर्क व फोटो चोरून नंतर धमकावतात. कर्ज फक्त बँक किंवा RBI-नोंदणीकृत संस्थेकडूनच घ्या.",
+            "en": "Unknown instant-loan apps steal contacts and photos and later threaten you. Borrow only from banks or RBI-registered lenders."
+          },
+          {
+            "mr": "'शेअर बाजारात रोज दुप्पट' असे सांगणारे WhatsApp/Telegram गट फसवे असतात.",
+            "en": "WhatsApp/Telegram groups promising 'double money daily in the stock market' are scams."
+          },
+          {
+            "mr": "अनोळखी व्हिडिओ कॉल उचलू नका. ब्लॅकमेल झाल्यास घाबरू नका, पैसे देऊ नका; लगेच पोलीस व 1930 ला कळवा.",
+            "en": "Don't take unknown video calls. If you are blackmailed, don't panic and don't pay; tell the police and 1930 at once."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "✅ फसवणूक झाली तर",
+          "en": "✅ If you've been cheated"
+        },
+        "steps": [
+          {
+            "mr": "लगेच 1930 वर कॉल करा. पहिल्या काही तासांत कळवल्यास पैसे थांबवण्याची शक्यता जास्त असते.",
+            "en": "Call 1930 immediately. Reporting within the first few hours gives the best chance of stopping the money."
+          },
+          {
+            "mr": "बँकेला कळवून कार्ड/UPI बंद करा आणि cybercrime.gov.in वर तक्रार नोंदवा.",
+            "en": "Tell your bank to block your card/UPI, and file a complaint at cybercrime.gov.in."
+          },
+          {
+            "mr": "संशयित कॉल/मेसेज 'संचार साथी' पोर्टलवरील 'चक्षु' सुविधेत नोंदवता येतात.",
+            "en": "Suspicious calls and messages can be reported through 'Chakshu' on the Sanchar Saathi portal."
+          },
+          {
+            "mr": "स्क्रीनशॉट, नंबर, व्यवहार क्रमांक (UTR) जपून ठेवा.",
+            "en": "Keep screenshots, phone numbers and transaction numbers (UTR)."
+          }
+        ]
+      }
+    ],
+    "tips": [
+      {
+        "mr": "घाई करायला लावणे आणि घाबरवणे ही फसवणुकीची मुख्य लक्षणे आहेत. थांबा, विचार करा, मग निर्णय घ्या.",
+        "en": "Rushing you and frightening you are the main signs of fraud. Stop, think, then decide."
+      }
+    ],
+    "phones": [
+      {
+        "label": {
+          "mr": "सायबर फसवणूक",
+          "en": "Cyber fraud"
+        },
+        "num": "1930"
+      },
+      {
+        "label": {
+          "mr": "पोलीस",
+          "en": "Police"
+        },
+        "num": "112"
+      }
+    ],
+    "links": [
+      {
+        "name": {
+          "mr": "सायबर तक्रार",
+          "en": "Cyber complaint"
+        },
+        "link": "https://cybercrime.gov.in/"
+      },
+      {
+        "name": {
+          "mr": "संचार साथी",
+          "en": "Sanchar Saathi"
+        },
+        "link": "https://sancharsaathi.gov.in/"
+      }
+    ],
+    "note": {
+      "mr": "फसवणुकीचे प्रकार सतत बदलतात. ही माहिती घरातील ज्येष्ठ व्यक्तींना नक्की सांगा.",
+      "en": "Fraud tricks keep changing. Be sure to share this with the elders at home."
+    }
+  },
+  {
+    "id": "khotya-batmya",
+    "icon": "📰",
+    "group": "suraksha",
+    "title": {
+      "mr": "खोट्या बातम्या (Fake News) ओळखा",
+      "en": "Spot fake news"
+    },
+    "intro": {
+      "mr": "WhatsApp फॉरवर्ड, बनावट फोटो-व्हिडिओ आणि AI ने बनवलेले खोटे व्हिडिओ: पुढे पाठवण्याआधी खात्री कशी करायची.",
+      "en": "WhatsApp forwards, doctored photos and videos, and AI-made fake videos: how to check before you forward."
+    },
+    "parts": [
+      {
+        "title": {
+          "mr": "धोक्याची लक्षणे",
+          "en": "Warning signs"
+        },
+        "steps": [
+          {
+            "mr": "'लगेच सर्वांना पाठवा', 'मीडिया दाखवणार नाही' असे लिहिलेले संदेश.",
+            "en": "Messages that say 'forward to everyone now' or 'the media won't show this'."
+          },
+          {
+            "mr": "स्रोत, तारीख किंवा ठिकाण नसलेली माहिती; खूप राग किंवा भीती वाटायला लावणारी भाषा.",
+            "en": "No source, date or place; language meant to make you very angry or afraid."
+          },
+          {
+            "mr": "सरकारी योजनांचे 'मोफत मोबाईल/पैसे' असे संदेश आणि त्यासोबत लिंक.",
+            "en": "'Free phone/money' government-scheme messages with a link."
+          },
+          {
+            "mr": "प्रसिद्ध व्यक्तींचे विचित्र व्हिडिओ: ते AI ने बनवलेले (डीपफेक) असू शकतात. ओठ व आवाज जुळत नाहीत, चेहरा विचित्र हालतो.",
+            "en": "Odd videos of famous people may be AI-made (deepfakes): lips and voice don't match, the face moves strangely."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "खात्री कशी करायची",
+          "en": "How to check"
+        },
+        "steps": [
+          {
+            "mr": "तीच बातमी विश्वसनीय वर्तमानपत्र किंवा वृत्तवाहिनीवर आहे का ते पाहा.",
+            "en": "See whether a trusted newspaper or news channel carries the same story."
+          },
+          {
+            "mr": "फोटो खरा आहे का हे Google Lens ने शोधा; तो जुना किंवा दुसऱ्या ठिकाणचा असू शकतो.",
+            "en": "Check a photo with Google Lens; it may be old or from somewhere else."
+          },
+          {
+            "mr": "सरकारी योजनांबद्दलचे दावे PIB Fact Check किंवा संबंधित अधिकृत संकेतस्थळावर तपासा.",
+            "en": "Check claims about government schemes on PIB Fact Check or the official website."
+          },
+          {
+            "mr": "गावाबद्दलच्या बातमीची खात्री ग्रामपंचायत किंवा आपल्या वेबसाइटवरील अधिकृत सूचनांमधून करा.",
+            "en": "Check village news with the Gram Panchayat or the official notices on our website."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "आपली जबाबदारी",
+          "en": "Our responsibility"
+        },
+        "steps": [
+          {
+            "mr": "खात्री नसलेला संदेश पुढे पाठवू नका. 'फक्त फॉरवर्ड केला' हे कारण पुरेसे नसते.",
+            "en": "Don't forward what you haven't checked. 'I only forwarded it' is no excuse."
+          },
+          {
+            "mr": "जाती-धर्मात तेढ निर्माण करणारे, अफवा पसरवणारे संदेश पाठवणे हा गुन्हा ठरू शकतो.",
+            "en": "Sending messages that spread rumours or stir up caste or religious hatred can be a crime."
+          },
+          {
+            "mr": "गटात खोटा संदेश दिसल्यास नम्रपणे खरी माहिती सांगा.",
+            "en": "If a false message appears in a group, politely share the correct information."
+          }
+        ]
+      }
+    ],
+    "tips": [
+      {
+        "mr": "शंका असेल तर पाठवू नका: 'थांबा, तपासा, मगच पाठवा'.",
+        "en": "When in doubt, don't send: 'stop, check, then share'."
+      }
+    ],
+    "phones": [],
+    "links": [
+      {
+        "name": {
+          "mr": "PIB Fact Check",
+          "en": "PIB Fact Check"
+        },
+        "link": "https://factcheck.pib.gov.in/"
+      }
+    ],
+    "note": {
+      "mr": "अफवांमुळे गावात तणाव व नुकसान होऊ शकते. जबाबदारीने शेअर करूया.",
+      "en": "Rumours can cause tension and harm in the village. Let's share responsibly."
+    }
+  }
+];
+
 /* 📚 Education guides (tabs by group: shala / pudhe / shishyavrutti); editable in Admin → शिक्षण */
 const EDU_GUIDES = [
   {
