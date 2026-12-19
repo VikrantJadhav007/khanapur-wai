@@ -17,7 +17,7 @@
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
   const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
-    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
+    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
   const pending = new Map();   // image path -> base64 JPEG, uploaded on the next save
@@ -291,6 +291,11 @@
         f: [F.bi("role", "पद", { req: true }), F.bi("name", "नाव", { req: true })] },
       { key: "EMERGENCY", title: "आपत्कालीन नंबर", sum: (x) => `${x.icon || ""} ${txt(x.label)} — ${x.num || ""}`, add: () => ({ icon: "📞", label: bi(), num: "" }),
         f: [F.emoji("icon"), F.bi("label", "नाव", { req: true }), F.text("num", "नंबर", { req: true })] },
+      { key: "RIDES", title: "🚗 आपत्कालीन वाहन मदतनीस (क्रमाने — पहिला आधी कॉल होईल)", sum: (x) => `${({ car: "🚗", jeep: "🚙", rickshaw: "🛺", tempo: "🛻", bike: "🏍️" })[x.vehicle] || "🚗"} ${txt(x.name)} — ${x.phone || ""}${x.consent ? "" : " ⚠️ संमती?"}`,
+        add: () => ({ name: bi(), vehicle: "car", phone: "", area: bi(), time: "any", note: bi(), consent: false }),
+        f: [F.bi("name", "नाव", { req: true }), F.sel("vehicle", "वाहन", [["car", "🚗 कार"], ["jeep", "🚙 जीप"], ["rickshaw", "🛺 रिक्षा"], ["tempo", "🛻 टेम्पो / पिकअप"], ["bike", "🏍️ दुचाकी"]]),
+          F.phone("phone", undefined, { req: true }), F.bi("area", "आळी / वाडी"), F.sel("time", "कधी उपलब्ध", [["any", "कधीही"], ["day", "दिवसा"], ["night", "रात्रीही"]]),
+          F.bi("note", "टीप (उदा. ४ जण बसू शकतात)"), F.bool("consent", "✅ नाव व नंबर वेबसाइटवर दाखवण्यास या व्यक्तीची संमती घेतली आहे")] },
       { key: "GUIDES", title: "📋 उपयोगी मार्गदर्शन (उदा. आरोग्य कार्ड)", sum: (x) => `${x.icon || "📋"} ${txt(x.title)}`,
         add: () => ({ id: uid("gd"), icon: "📋", title: bi(), intro: bi() }),
         f: [F.bi("title", "शीर्षक", { req: true }), F.emoji("icon"), F.biText("intro", "थोडक्यात माहिती"),

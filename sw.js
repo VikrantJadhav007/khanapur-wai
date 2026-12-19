@@ -2,7 +2,7 @@
    The page, code, styles and photos come from the saved copy, so BUMP CACHE ON EVERY DEPLOY that
    changes index.html, css/, js/ or images/ — otherwise phones keep the old files.
    (Admin edits to data/*.json need no bump: those are always fetched fresh.) */
-const CACHE = "village-v123";
+const CACHE = "village-v124";
 const ASSETS = [
   "./", "./index.html", "./css/style.css",
   "./js/boot.js", "./js/config.js", "./js/data.js", "./js/app.js",

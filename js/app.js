@@ -928,7 +928,33 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     });
   }
 
+  /* 🚗 Emergency rides: villagers with a vehicle who agreed to take a patient to hospital (Admin → संपर्क).
+     Call them in the listed order; 108 stays the first choice. */
+  const RIDE_V = { car: "🚗", jeep: "🚙", rickshaw: "🛺", tempo: "🛻", bike: "🏍️" };
+  function renderRides() {
+    const box = $("#ridesBox"); if (!box) return;
+    const list = RIDES.filter(r => r.phone && r.consent);   // shown only after the person agreed (Admin tick)
+    const waMsg = encodeURIComponent(`🚑 ${t("rides_wa")}\n📍 ${t("rides_wa_addr")}: \n🤒 ${t("rides_wa_who")}: \n🏥 ${t("rides_wa_to")}: `);
+    const maps = [["Wai", "rides_wai"], ["Ozarde, Wai", "rides_ozarde"]];
+    box.innerHTML = `
+      <h3>🚗 ${t("rides_title")}</h3>
+      <p class="muted">${t("rides_sub")}</p>
+      <a class="rides-108" href="tel:108"><span>🚑</span><div><b>108</b><small>${t("rides_108")}</small></div></a>
+      <p class="rides-warn">⚠️ ${t("rides_warn")}</p>
+      ${list.length ? `<p class="rides-order">${t("rides_order")}</p><ol class="rides-list">${list.map(r => `<li>
+          <span class="rides-ic">${RIDE_V[r.vehicle] || "🚗"}</span>
+          <div class="rides-txt"><b>${esc(L(r.name))}</b><small>${[L(r.area), r.time === "day" ? t("rides_day") : r.time === "night" ? t("rides_night") : t("rides_any"), L(r.note)].filter(Boolean).map(esc).join(" • ")}</small></div>
+          <a class="btn btn-sm rides-call" href="tel:+${esc(telOf(r.phone))}">📞 ${t("rides_call")}</a>
+          <a class="btn btn-sm btn-wa" target="_blank" rel="noopener" href="https://wa.me/${esc(telOf(r.phone))}?text=${waMsg}">💬</a>
+        </li>`).join("")}</ol>` : `<p class="rides-empty">${t("rides_empty")}</p>`}
+      <div class="rides-hosp"><b>🏥 ${t("rides_hosp")}</b>${maps.map(([q, k]) => `<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent("hospital near " + q + ", Satara")}">🗺️ ${t(k)}</a>`).join("")}</div>
+      <button class="btn btn-outline btn-sm rides-join" type="button" id="ridesJoin">🙋 ${t("rides_join")}</button>
+      <p class="muted rides-note">${t("rides_note")}</p>`;
+    $("#ridesJoin").onclick = () => window.open(`https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(t("rides_form"))}`, "_blank", "noopener");
+  }
+
   function renderContact() {
+    renderRides();
     $("#emergency").innerHTML = EMERGENCY.map(e =>
       `<a class="em" href="tel:${e.num}"><span>${e.icon}</span><div><b>${e.num}</b><small>${esc(L(e.label))}</small></div></a>`).join("");
     $("#panchayat").innerHTML = PANCHAYAT.map(p => `<li><b>${esc(L(p.role))}</b><span>${esc(L(p.name))}</span></li>`).join("");
@@ -2926,7 +2952,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
   const CONTENT = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
-    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
+    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {
       const src = data[k];

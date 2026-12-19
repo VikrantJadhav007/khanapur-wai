@@ -1463,3 +1463,20 @@ label.chk input { width: auto; margin-top: .2rem; }
   50% { box-shadow: 0 0 0 4px rgba(255,255,255,.3), 0 0 55px rgba(255,214,102,.95); }
 }
 @media (prefers-reduced-motion: reduce) { .hero-portraits .portrait-frame { animation: none; } }
+
+/* 🚗 emergency rides card (Contact) */
+.rides { margin: 1rem 0; }
+.rides h3 { margin-bottom: .3rem; }
+.rides-108 { display: flex; align-items: center; gap: .7rem; margin: .7rem 0 .5rem; padding: .7rem .9rem; border-radius: 12px; background: #fde8e8; border: 1px solid #f5b5b5; color: #8a1010; text-decoration: none; }
+.rides-108 span { font-size: 1.6rem; } .rides-108 b { font-size: 1.3rem; display: block; } .rides-108 small { font-size: .85rem; }
+.rides-warn { font-size: .82rem; line-height: 1.5; background: var(--bg-alt); border-left: 3px solid #d00000; padding: .45rem .7rem; border-radius: 8px; }
+.rides-order { margin: .8rem 0 .3rem; font-weight: 700; font-size: .9rem; }
+.rides-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; counter-reset: ride; }
+.rides-list li { display: flex; align-items: center; gap: .55rem; padding: .5rem .6rem; border-radius: 12px; background: var(--bg-alt); counter-increment: ride; }
+.rides-list li::before { content: counter(ride); font-weight: 800; color: var(--saffron); min-width: 1.1rem; text-align: center; }
+.rides-ic { font-size: 1.3rem; } .rides-txt { flex: 1; min-width: 0; } .rides-txt b { display: block; } .rides-txt small { color: var(--muted); font-size: .78rem; }
+.rides-call { background: #d00000; color: #fff; white-space: nowrap; }
+.rides-empty { margin: .7rem 0; font-size: .88rem; color: var(--muted); }
+.rides-hosp { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin: .8rem 0; font-size: .88rem; }
+.rides-hosp a { padding: .2rem .7rem; border-radius: 999px; background: #1a73e8; color: #fff; font-weight: 700; font-size: .8rem; }
+.rides-note { font-size: .75rem; margin-top: .6rem; line-height: 1.5; }
