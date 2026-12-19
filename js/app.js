@@ -150,6 +150,10 @@
     const colors = { govt: "#3A0CA3", private: "#0F766E", training: "#7B2CBF" };
     const sorted = [...JOBS].sort((a, b) => (daysUntil(a.lastDate) < 0) - (daysUntil(b.lastDate) < 0) || a.lastDate.localeCompare(b.lastDate));
     $("#jobList").innerHTML = sorted.map(j => newsCard(j, { color: colors[j.type] })).join("");
+    renderTabbedGuides("#careerGuides", CAREER, CG, "📚 " + t("career_guides"), "cg");
+    $("#careerLinks").hidden = !CAREER_LINKS.length;
+    $("#careerLinks").innerHTML = `<h3>🔗 ${t("career_links")}</h3><ul class="link-list">${linkItems(CAREER_LINKS)}</ul>
+      <p class="muted cl-more">${t("career_courses")} <a href="#tech">💻 ${t("nav_tech")}</a> • <a href="#edu">🎓 ${t("nav_edu")}</a></p>`;
   }
 
   /* 📅 This month's farm work (KRUSHI_MONTHS: one entry per month, editable in Admin) */
@@ -174,18 +178,21 @@
 
   /* 🌱 Farming guides in three tabs (group: pike / pashu / yojana; missing = pike) */
   const KG = [["pike", "🌾"], ["pashu", "🐄"], ["yojana", "📄"]];
-  let kgTab = "pike";
-  function renderKrushiGuides() {
-    const box = $("#krushiGuides"); if (!box) return;
-    const gOf = g => KG.some(k => k[0] === g.group) ? g.group : "pike";
-    const tabs = KG.map(([k, ic]) => [k, ic, KRUSHI.filter(g => gOf(g) === k).length]).filter(x => x[2]);
-    if (!tabs.some(x => x[0] === kgTab)) kgTab = (tabs[0] || ["pike"])[0];
-    box.innerHTML = KRUSHI.length ? `<h3 class="guides-h">🌱 ${t("krushi_title")}</h3>
-      <div class="mandi-tabs kg-tabs" role="tablist">${tabs.map(([k, ic, n]) => `<button type="button" role="tab" aria-selected="${k === kgTab}" class="${k === kgTab ? "on" : ""}" data-kg="${k}">${ic} ${t("kg_" + k)} <small>(${num(n)})</small></button>`).join("")}</div>
-      ${guideList(KRUSHI.filter(g => gOf(g) === kgTab), "")}` : "";
-    $$("[data-kg]", box).forEach(b => b.onclick = () => { kgTab = b.dataset.kg; renderKrushiGuides(); });
+  const CG = [["bharti", "🏛️"], ["kaushalya", "🔧"], ["tayari", "📝"]];
+  /* Guides split into tabs by their "group" (missing/unknown = first tab). key = text prefix (kg_*, cg_*) */
+  const tabState = {};
+  function renderTabbedGuides(sel, list, tabs, heading, key) {
+    const box = $(sel); if (!box) return;
+    const def = tabs[0][0], gOf = g => tabs.some(k => k[0] === g.group) ? g.group : def;
+    const tb = tabs.map(([k, ic]) => [k, ic, list.filter(g => gOf(g) === k).length]).filter(x => x[2]);
+    let cur = tabState[key] || def; if (!tb.some(x => x[0] === cur)) cur = (tb[0] || [def])[0]; tabState[key] = cur;
+    box.innerHTML = list.length ? `<h3 class="guides-h">${esc(heading)}</h3>
+      <div class="mandi-tabs kg-tabs" role="tablist">${tb.map(([k, ic, n]) => `<button type="button" role="tab" aria-selected="${k === cur}" class="${k === cur ? "on" : ""}" data-tg="${k}">${ic} ${t(key + "_" + k)} <small>(${num(n)})</small></button>`).join("")}</div>
+      ${guideList(list.filter(g => gOf(g) === cur), "")}` : "";
+    $$("[data-tg]", box).forEach(b => b.onclick = () => { tabState[key] = b.dataset.tg; renderTabbedGuides(sel, list, tabs, heading, key); });
     bindGuideShare();
   }
+  const renderKrushiGuides = () => renderTabbedGuides("#krushiGuides", KRUSHI, KG, "🌱 " + t("krushi_title"), "kg");
 
   function renderAgri() {
     $("#agriList").innerHTML = AGRI.map(a => newsCard(a, { color: "#2D6A4F" })).join("");
@@ -878,7 +885,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
   }
 
   /* Collapsible step-by-step guides (Contact: GUIDES, Farming: KRUSHI) */
-  const GUIDE_SEC = () => [[GUIDES, "contact"], [KRUSHI, "agri"]];
+  const GUIDE_SEC = () => [[GUIDES, "contact"], [KRUSHI, "agri"], [CAREER, "career"]];
   function guideList(list, heading) {
     return list.length ? (heading ? `<h3 class="guides-h">${esc(heading)}</h3>` : "") + list.map(g => `
       <details class="card guide" id="guide-${esc(g.id || "")}">
@@ -2261,6 +2268,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ...UPDATES.map(i => ({ i, sec: "updates", lbl: "nav_updates" })),
       ...JOBS.map(i => ({ i, sec: "career", lbl: "nav_career" })),
       ...AGRI.map(i => ({ i, sec: "agri", lbl: "nav_agri" })),
+      ...CAREER.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " नोकरी भरती करिअर रोजगार", en: (g.intro?.en || "") + " job recruitment career employment" } }, sec: "career", lbl: "nav_career" })),
       ...SHETKARI.map(p => ({ i: { title: p.name, desc: { mr: (L(p.crop) || "") + " यशस्वी शेतकरी", en: (p.crop?.en || "") + " successful farmer" } }, sec: "agri", lbl: "nav_agri" })),
       ...KRUSHI.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " शेती पीक बियाणे औषध फवारणी कीटकनाशक खत माती", en: (g.intro?.en || "") + " farming crop seed spray pesticide fertiliser soil" } }, sec: "agri", lbl: "nav_agri" })),
       ...EDU.map(i => ({ i, sec: "edu", lbl: "nav_edu" })),
@@ -2888,7 +2896,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Admin content (data/content.json) ----------------
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
-  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
+  const CONTENT = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {

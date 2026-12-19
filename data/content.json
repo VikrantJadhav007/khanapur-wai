@@ -223,6 +223,703 @@
    }
   }
  ],
+ "CAREER": [
+  {
+   "id": "sainya-police",
+   "icon": "🪖",
+   "group": "bharti",
+   "title": {
+    "mr": "सैन्य, अग्निवीर व पोलीस भरती — तयारी",
+    "en": "Army, Agniveer and police recruitment — preparation"
+   },
+   "intro": {
+    "mr": "शारीरिक तयारी, लेखी परीक्षा, कागदपत्रे आणि दलालांपासून सावधानता.",
+    "en": "Physical preparation, written exam, documents, and staying away from touts."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "अग्निवीर / सैन्य भरती",
+      "en": "Agniveer / army recruitment"
+     },
+     "steps": [
+      {
+       "mr": "भूदल, नौदल व वायुदलात 'अग्निपथ' योजनेतून अग्निवीर म्हणून भरती होते. वयोमर्यादा, शिक्षण व उंची प्रत्येक जाहिरातीत दिलेली असते; ती नीट वाचा.",
+       "en": "The army, navy and air force recruit Agniveers under the Agnipath scheme. Age, education and height limits are in each notification; read them carefully."
+      },
+      {
+       "mr": "भूदलासाठी अर्ज joinindianarmy.nic.in वर. आधी ऑनलाइन लेखी परीक्षा, मग भरती मेळाव्यात शारीरिक चाचणी व वैद्यकीय तपासणी.",
+       "en": "Apply for the army at joinindianarmy.nic.in: first an online written exam, then a physical test and medical at the rally."
+      },
+      {
+       "mr": "NCC 'C' प्रमाणपत्र, खेळातील प्रमाणपत्रे असल्यास जपून ठेवा; काही भरतींमध्ये त्याचा फायदा होतो.",
+       "en": "Keep NCC 'C' and sports certificates safe; they help in some recruitments."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "पोलीस भरती",
+      "en": "Police recruitment"
+     },
+     "steps": [
+      {
+       "mr": "महाराष्ट्र पोलीस भरतीत शारीरिक चाचणी (धावणे, गोळाफेक) आणि लेखी परीक्षा असते. जाहिरात व अर्ज फक्त अधिकृत संकेतस्थळावर.",
+       "en": "Maharashtra Police recruitment has a physical test (running, shot put) and a written exam. Notification and form only on the official website."
+      },
+      {
+       "mr": "लेखी परीक्षेसाठी अंकगणित, बुद्धिमत्ता, मराठी व्याकरण, सामान्य ज्ञान व चालू घडामोडी यांचा सराव करा.",
+       "en": "For the written test practise arithmetic, reasoning, Marathi grammar, general knowledge and current affairs."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "शारीरिक तयारी",
+      "en": "Physical preparation"
+     },
+     "steps": [
+      {
+       "mr": "भरतीच्या किमान ६–८ महिने आधीपासून रोज सकाळी धावणे, जोर-बैठका, पुल-अप्स यांचा सराव करा. हळूहळू वेग व अंतर वाढवा.",
+       "en": "Start at least 6–8 months ahead: daily running, push-ups, squats and pull-ups, increasing speed and distance gradually."
+      },
+      {
+       "mr": "घरचे पौष्टिक जेवण, पुरेशी झोप आणि भरपूर पाणी. व्यसनांपासून दूर राहा.",
+       "en": "Eat nourishing home food, sleep enough and drink plenty of water. Stay away from addictions."
+      },
+      {
+       "mr": "⚠️ ताकद वाढवण्यासाठी कोणतीही इंजेक्शने किंवा 'पावडर-गोळ्या' घेऊ नका. आरोग्याला धोका असतो आणि वैद्यकीय तपासणीत अपात्र ठरू शकता.",
+       "en": "⚠️ Never take injections or 'powders and pills' to build strength. They endanger your health and can disqualify you at the medical."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "कागदपत्रे आधीच तयार ठेवा",
+      "en": "Keep documents ready"
+     },
+     "steps": [
+      {
+       "mr": "दहावी/बारावी गुणपत्रके, शाळा सोडल्याचा दाखला, अधिवास (डोमिसाईल), जातीचा दाखला व नॉन-क्रिमीलेयर (लागू असल्यास), आधार, पासपोर्ट फोटो.",
+       "en": "10th/12th mark sheets, school leaving certificate, domicile, caste and non-creamy-layer certificates (if applicable), Aadhaar, passport photos."
+      },
+      {
+       "mr": "दाखले काढायला वेळ लागतो; ते भरतीच्या जाहिरातीची वाट न पाहता आधीच काढा.",
+       "en": "Certificates take time; get them made before the notification comes."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "⚠️ 'पैसे द्या, भरती नक्की' असे सांगणारे दलाल फसवणूक करतात. सैन्य व पोलीस भरती पूर्णपणे गुणवत्तेवर होते.",
+     "en": "⚠️ Touts who say 'pay and you will be selected' are frauds. Army and police recruitment is purely on merit."
+    }
+   ],
+   "phones": [
+    {
+     "label": {
+      "mr": "सायबर फसवणूक",
+      "en": "Cyber fraud"
+     },
+     "num": "1930"
+    }
+   ],
+   "links": [
+    {
+     "name": {
+      "mr": "भारतीय सैन्य भरती",
+      "en": "Join Indian Army"
+     },
+     "link": "https://joinindianarmy.nic.in/"
+    },
+    {
+     "name": {
+      "mr": "महाराष्ट्र पोलीस",
+      "en": "Maharashtra Police"
+     },
+     "link": "https://mahapolice.gov.in/"
+    }
+   ],
+   "note": {
+    "mr": "वयोमर्यादा, उंची, शारीरिक चाचणीचे निकष व तारखा प्रत्येक भरतीत बदलतात. नेहमी अधिकृत जाहिरात वाचा.",
+    "en": "Age, height, physical standards and dates change with every recruitment. Always read the official notification."
+   }
+  },
+  {
+   "id": "sarkari-bharti",
+   "icon": "🏛️",
+   "group": "bharti",
+   "title": {
+    "mr": "सरकारी भरती — MPSC, सरळसेवा, तलाठी, जिल्हा परिषद",
+    "en": "Government jobs — MPSC, direct recruitment, Talathi, Zilla Parishad"
+   },
+   "intro": {
+    "mr": "जाहिराती कुठे पाहायच्या, अर्ज कसा भरायचा आणि अभ्यासाचे नियोजन.",
+    "en": "Where to find notifications, how to apply and how to plan your study."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "जाहिराती व अर्ज",
+      "en": "Notifications and applying"
+     },
+     "steps": [
+      {
+       "mr": "MPSC च्या परीक्षा (राज्यसेवा, गट-ब, गट-क) mpsc.gov.in वर जाहीर होतात. जिल्हा परिषद, तलाठी व इतर विभागांच्या सरळसेवा भरती त्या त्या विभागाच्या किंवा जिल्ह्याच्या अधिकृत संकेतस्थळावर येतात.",
+       "en": "MPSC exams (State Services, Group B, Group C) are announced on mpsc.gov.in. Zilla Parishad, Talathi and other direct recruitments appear on the department's or district's official website."
+      },
+      {
+       "mr": "जाहिरात पूर्ण वाचा: पात्रता, वयोमर्यादा, आरक्षण, शुल्क व शेवटची तारीख.",
+       "en": "Read the whole notification: eligibility, age limit, reservation, fee and last date."
+      },
+      {
+       "mr": "अर्ज शेवटच्या दिवसाची वाट न पाहता भरा; शेवटी संकेतस्थळ मंद होते. भरलेल्या अर्जाची व शुल्काच्या पावतीची प्रत जपून ठेवा.",
+       "en": "Don't wait for the last day; websites slow down. Keep a copy of the submitted form and fee receipt."
+      },
+      {
+       "mr": "आपल्या वेबसाइटच्या 'नोकरी' विभागात नवीन जाहिराती दिल्या जातात; तिथे नियमित पाहा.",
+       "en": "New notifications are posted in the Jobs section of our website; check it regularly."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "अभ्यासाचे नियोजन",
+      "en": "Planning your study"
+     },
+     "steps": [
+      {
+       "mr": "आधी अभ्यासक्रम (सिलॅबस) व मागील वर्षांच्या प्रश्नपत्रिका नीट समजून घ्या.",
+       "en": "First understand the syllabus and previous years' question papers."
+      },
+      {
+       "mr": "रोज ठरलेल्या वेळी अभ्यास, दर आठवड्याला सराव परीक्षा आणि चुकांची वही.",
+       "en": "Study at a fixed time daily, take a mock test every week and keep a notebook of mistakes."
+      },
+      {
+       "mr": "रोज वर्तमानपत्र वाचून चालू घडामोडींच्या नोंदी करा.",
+       "en": "Read a newspaper daily and note current affairs."
+      },
+      {
+       "mr": "गावातील महर्षी वेदव्यास सार्वजनिक ग्रंथालयात स्पर्धा परीक्षेची पुस्तके व अभ्यासिका आहे; तिचा उपयोग करा.",
+       "en": "Use the village's Maharshi Vedvyas public library, which has competitive-exam books and a study room."
+      },
+      {
+       "mr": "मित्रांसोबत अभ्यासगट केल्यास सातत्य टिकते.",
+       "en": "A study group with friends helps you stay consistent."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "⚠️ पेपर फुटल्याचे किंवा 'सेटिंग'चे दावे करणाऱ्यांपासून दूर राहा; त्यात पैसे जातात आणि कायदेशीर कारवाईही होऊ शकते.",
+     "en": "⚠️ Stay away from anyone claiming leaked papers or 'settings'; you lose money and may face legal action."
+    }
+   ],
+   "phones": [],
+   "links": [
+    {
+     "name": {
+      "mr": "MPSC",
+      "en": "MPSC"
+     },
+     "link": "https://mpsc.gov.in/"
+    }
+   ],
+   "note": {
+    "mr": "परीक्षेचे स्वरूप व नियम बदलू शकतात; नेहमी अधिकृत जाहिरात व संकेतस्थळ पाहा.",
+    "en": "Exam patterns and rules may change; always check the official notification and website."
+   }
+  },
+  {
+   "id": "bank-railway-ssc",
+   "icon": "🏦",
+   "group": "bharti",
+   "title": {
+    "mr": "बँक, रेल्वे व SSC भरती",
+    "en": "Bank, railway and SSC recruitment"
+   },
+   "intro": {
+    "mr": "केंद्र सरकारच्या आणि बँकांच्या देशभरातील भरती: कोणत्या परीक्षा, कुठे अर्ज आणि तयारी.",
+    "en": "Nationwide central-government and bank recruitment: which exams, where to apply and how to prepare."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "प्रमुख परीक्षा",
+      "en": "Main exams"
+     },
+     "steps": [
+      {
+       "mr": "बँक: IBPS (सरकारी बँकांतील लिपिक व अधिकारी) आणि SBI च्या स्वतंत्र भरती.",
+       "en": "Banks: IBPS (clerks and officers in public-sector banks) and SBI's own recruitment."
+      },
+      {
+       "mr": "रेल्वे: रेल्वे भरती बोर्डाच्या (RRB) परीक्षा: तांत्रिक, लिपिक व ग्रुप-डी पदे.",
+       "en": "Railways: Railway Recruitment Board (RRB) exams for technical, clerical and Group D posts."
+      },
+      {
+       "mr": "SSC: केंद्र सरकारच्या विविध विभागांतील पदे (उदा. CGL, CHSL, MTS, GD कॉन्स्टेबल).",
+       "en": "SSC: posts across central-government departments (e.g. CGL, CHSL, MTS, GD Constable)."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "तयारी",
+      "en": "Preparation"
+     },
+     "steps": [
+      {
+       "mr": "बहुतेक परीक्षांमध्ये गणित, बुद्धिमत्ता, इंग्रजी व सामान्य ज्ञान असते; या चार विषयांचा पाया पक्का करा.",
+       "en": "Most exams test maths, reasoning, English and general knowledge; build a strong base in these four."
+      },
+      {
+       "mr": "परीक्षा संगणकावर होतात. वेळ लावून ऑनलाइन सराव परीक्षा द्या.",
+       "en": "Exams are computer-based; practise timed online mock tests."
+      },
+      {
+       "mr": "अनेक परीक्षा देशभरात होतात आणि नियुक्ती राज्याबाहेरही होऊ शकते; त्याची मानसिक तयारी ठेवा.",
+       "en": "Many exams are national and postings can be outside Maharashtra; be prepared for that."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "अर्ज व प्रवेशपत्र फक्त अधिकृत संकेतस्थळावरून घ्या; बनावट संकेतस्थळे सारखीच दिसतात.",
+     "en": "Apply and download admit cards only from official websites; fake sites look very similar."
+    }
+   ],
+   "phones": [],
+   "links": [
+    {
+     "name": {
+      "mr": "IBPS (बँक)",
+      "en": "IBPS (banks)"
+     },
+     "link": "https://www.ibps.in/"
+    },
+    {
+     "name": {
+      "mr": "SSC",
+      "en": "SSC"
+     },
+     "link": "https://ssc.gov.in/"
+    }
+   ],
+   "note": {
+    "mr": "पदे, पात्रता व परीक्षेचे स्वरूप दरवर्षी बदलू शकते; अधिकृत जाहिरात पाहा.",
+    "en": "Posts, eligibility and exam patterns may change every year; read the official notification."
+   }
+  },
+  {
+   "id": "iti-apprentice",
+   "icon": "🔧",
+   "group": "kaushalya",
+   "title": {
+    "mr": "ITI, अप्रेंटिसशिप व MIDC नोकऱ्या",
+    "en": "ITI, apprenticeships and MIDC jobs"
+   },
+   "intro": {
+    "mr": "कमी कालावधीत कौशल्य, प्रशिक्षणासोबत मानधन आणि जवळच्या औद्योगिक वसाहतींमध्ये नोकरी.",
+    "en": "Skills in a short time, a stipend while training, and jobs in nearby industrial areas."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "ITI",
+      "en": "ITI"
+     },
+     "steps": [
+      {
+       "mr": "दहावीनंतर ITI मध्ये फिटर, इलेक्ट्रिशियन, वेल्डर, मोटार मेकॅनिक, कॉम्प्युटर ऑपरेटर यांसारखे ट्रेड शिकता येतात.",
+       "en": "After 10th, ITI offers trades such as fitter, electrician, welder, motor mechanic and computer operator."
+      },
+      {
+       "mr": "प्रवेश प्रक्रिया दरवर्षी साधारण उन्हाळ्यात ऑनलाइन होते (व्यवसाय शिक्षण व प्रशिक्षण संचालनालय).",
+       "en": "Admission is online, usually in summer each year (Directorate of Vocational Education and Training)."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "अप्रेंटिसशिप",
+      "en": "Apprenticeship"
+     },
+     "steps": [
+      {
+       "mr": "ITI, पदविका किंवा पदवीनंतर कंपन्यांमध्ये प्रत्यक्ष कामावर प्रशिक्षण मिळते आणि दरमहा मानधनही मिळते.",
+       "en": "After ITI, diploma or degree you train on the job in companies and get a monthly stipend."
+      },
+      {
+       "mr": "नोंदणी व जागा apprenticeshipindia.gov.in वर. प्रशिक्षणानंतरचे प्रमाणपत्र नोकरीसाठी उपयोगी पडते.",
+       "en": "Register and find openings on apprenticeshipindia.gov.in. The certificate helps when applying for jobs."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "जवळच्या MIDC मधील संधी",
+      "en": "Openings in nearby MIDCs"
+     },
+     "steps": [
+      {
+       "mr": "शिरवळ-खंडाळा, सातारा व परिसरातील औद्योगिक वसाहतींमध्ये ऑपरेटर, तंत्रज्ञ, गुणवत्ता तपासणी, स्टोअर व सुरक्षा पदांवर भरती होते.",
+       "en": "Industrial areas around Shirwal–Khandala and Satara hire operators, technicians, quality inspectors, store staff and security."
+      },
+      {
+       "mr": "बायोडाटा, प्रमाणपत्रांच्या प्रती व फोटो घेऊन कंपन्यांच्या मानव संसाधन (HR) विभागात थेट संपर्क करा किंवा रोजगार मेळाव्यात जा.",
+       "en": "Take your CV, copies of certificates and photos straight to company HR departments, or attend job fairs."
+      },
+      {
+       "mr": "नियुक्तीपत्र, पगार, PF व ESIC याबद्दल लेखी माहिती घ्या.",
+       "en": "Get the appointment letter, salary, PF and ESIC details in writing."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "कंत्राटदार किंवा एजंट 'नोकरी लावून देतो' म्हणून पैसे मागत असेल तर सावध राहा.",
+     "en": "Be careful if a contractor or agent asks for money to 'get you a job'."
+    }
+   ],
+   "phones": [],
+   "links": [
+    {
+     "name": {
+      "mr": "अप्रेंटिसशिप पोर्टल",
+      "en": "Apprenticeship portal"
+     },
+     "link": "https://www.apprenticeshipindia.gov.in/"
+    }
+   ],
+   "note": {
+    "mr": "प्रवेशाच्या तारखा, मानधन व पात्रता बदलू शकते; अधिकृत संकेतस्थळ पाहा.",
+    "en": "Admission dates, stipends and eligibility may change; check the official website."
+   }
+  },
+  {
+   "id": "svayamrojgar",
+   "icon": "💼",
+   "group": "kaushalya",
+   "title": {
+    "mr": "स्वयंरोजगार व कर्ज योजना",
+    "en": "Self-employment and loan schemes"
+   },
+   "intro": {
+    "mr": "स्वतःचा व्यवसाय सुरू करायचा आहे? योजना, कर्ज, नोंदणी आणि सुरुवात कशी करायची.",
+    "en": "Want to start your own business? Schemes, loans, registration and how to begin."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "सुरुवात",
+      "en": "Getting started"
+     },
+     "steps": [
+      {
+       "mr": "गावात व परिसरात कशाची गरज आहे ते पाहा: दुरुस्ती सेवा, अन्नप्रक्रिया, दुग्धव्यवसाय, शिलाई, मोबाईल-इलेक्ट्रॉनिक्स, वाहतूक, CSC केंद्र वगैरे.",
+       "en": "See what the village and area need: repair services, food processing, dairy, tailoring, mobile/electronics, transport, a CSC centre and so on."
+      },
+      {
+       "mr": "सुरुवातीला लहान प्रमाणात व्यवसाय करून अनुभव घ्या आणि मग वाढवा.",
+       "en": "Start small, gain experience, then grow."
+      },
+      {
+       "mr": "साधा व्यवसाय आराखडा लिहा: खर्च, अपेक्षित विक्री, नफा आणि कर्ज परतफेड.",
+       "en": "Write a simple business plan: costs, expected sales, profit and loan repayment."
+      },
+      {
+       "mr": "उद्यम नोंदणी (udyamregistration.gov.in) मोफत आहे; त्यामुळे कर्ज व योजनांसाठी फायदा होतो.",
+       "en": "Udyam registration (udyamregistration.gov.in) is free and helps with loans and schemes."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "प्रमुख योजना",
+      "en": "Main schemes"
+     },
+     "steps": [
+      {
+       "mr": "प्रधानमंत्री मुद्रा योजना: लहान व्यवसायांसाठी तारणाशिवाय कर्ज (शिशु, किशोर, तरुण या टप्प्यांत). अर्ज आपल्या बँकेत.",
+       "en": "PM Mudra Yojana: collateral-free loans for small businesses (Shishu, Kishor, Tarun). Apply at your bank."
+      },
+      {
+       "mr": "PMEGP (खादी व ग्रामोद्योग आयोग): नवीन उद्योगासाठी प्रकल्प खर्चावर अनुदान.",
+       "en": "PMEGP (Khadi and Village Industries Commission): subsidy on project cost for new units."
+      },
+      {
+       "mr": "मुख्यमंत्री रोजगार निर्मिती कार्यक्रम (CMEGP): राज्य सरकारची स्वयंरोजगार योजना; जिल्हा उद्योग केंद्रामार्फत.",
+       "en": "Chief Minister's Employment Generation Programme (CMEGP): the state's self-employment scheme, through the District Industries Centre."
+      },
+      {
+       "mr": "अण्णासाहेब पाटील आर्थिक मागास विकास महामंडळ: पात्र तरुणांना व्यवसाय कर्जावर व्याज परतावा.",
+       "en": "Annasaheb Patil Economically Backward Development Corporation: interest refund on business loans for eligible youth."
+      },
+      {
+       "mr": "माहिती व मार्गदर्शनासाठी जिल्हा उद्योग केंद्र, सातारा येथे संपर्क करा.",
+       "en": "For details and guidance, contact the District Industries Centre, Satara."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "⚠️ कर्ज 'मंजूर करून देतो' म्हणून आधी पैसे मागणाऱ्या एजंटांपासून सावध राहा. अर्ज थेट बँक किंवा अधिकृत पोर्टलवर करा.",
+     "en": "⚠️ Beware of agents who ask for money upfront to 'get your loan sanctioned'. Apply directly at the bank or official portal."
+    },
+    {
+     "mr": "कर्ज घेतल्यावर हप्ते वेळेवर भरा; चांगला क्रेडिट स्कोअर पुढच्या कर्जासाठी उपयोगी पडतो.",
+     "en": "Repay instalments on time; a good credit score helps with future loans."
+    }
+   ],
+   "phones": [],
+   "links": [
+    {
+     "name": {
+      "mr": "उद्यम नोंदणी",
+      "en": "Udyam registration"
+     },
+     "link": "https://udyamregistration.gov.in/"
+    },
+    {
+     "name": {
+      "mr": "मुद्रा योजना",
+      "en": "Mudra Yojana"
+     },
+     "link": "https://www.mudra.org.in/"
+    }
+   ],
+   "note": {
+    "mr": "कर्ज मर्यादा, अनुदान व पात्रता बदलू शकतात; बँक किंवा जिल्हा उद्योग केंद्राकडून खात्री करा. ही आर्थिक सल्ल्याला पर्यायी माहिती नाही.",
+    "en": "Loan limits, subsidies and eligibility may change; confirm with your bank or the District Industries Centre. This is not a substitute for financial advice."
+   }
+  },
+  {
+   "id": "biodata-mulakhat",
+   "icon": "📝",
+   "group": "tayari",
+   "title": {
+    "mr": "बायोडाटा व मुलाखत",
+    "en": "CV and interviews"
+   },
+   "intro": {
+    "mr": "साधा, स्पष्ट बायोडाटा आणि मुलाखतीत आत्मविश्वासाने कसे बोलायचे.",
+    "en": "A simple, clear CV and how to speak with confidence in an interview."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "बायोडाटा (रेझ्युमे)",
+      "en": "CV (resume)"
+     },
+     "steps": [
+      {
+       "mr": "एक-दोन पानांतच ठेवा: नाव, संपर्क, शिक्षण, कौशल्ये, अनुभव/प्रशिक्षण, प्रमाणपत्रे.",
+       "en": "Keep it to one or two pages: name, contact, education, skills, experience or training, certificates."
+      },
+      {
+       "mr": "प्रत्येक नोकरीनुसार त्या कामाशी संबंधित कौशल्ये आधी लिहा.",
+       "en": "For each job, list the most relevant skills first."
+      },
+      {
+       "mr": "खरी माहितीच लिहा; खोटे प्रमाणपत्र किंवा अनुभव लिहिल्यास नोकरी जाऊ शकते.",
+       "en": "Write only true information; fake certificates or experience can cost you the job."
+      },
+      {
+       "mr": "स्पेलिंग तपासा, साधा फॉन्ट वापरा आणि PDF म्हणून पाठवा. ईमेल पत्ता व्यवस्थित असावा.",
+       "en": "Check spelling, use a plain font and send it as a PDF. Use a sensible email address."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "मुलाखत",
+      "en": "Interview"
+     },
+     "steps": [
+      {
+       "mr": "कंपनी व पदाची माहिती आधी वाचा.",
+       "en": "Read about the company and the post beforehand."
+      },
+      {
+       "mr": "'स्वतःबद्दल सांगा', 'ही नोकरी का हवी?', 'तुमची ताकद काय?' यांसारख्या प्रश्नांची उत्तरे आधी मोठ्याने सराव करा.",
+       "en": "Practise answers aloud to questions like 'Tell me about yourself', 'Why this job?' and 'What are your strengths?'."
+      },
+      {
+       "mr": "स्वच्छ कपडे, वेळेआधी पोहोचणे, मूळ प्रमाणपत्रे व प्रती सोबत.",
+       "en": "Clean clothes, arrive early, carry original certificates and copies."
+      },
+      {
+       "mr": "माहीत नसलेल्या प्रश्नावर प्रामाणिकपणे 'माहीत नाही, शिकेन' असे सांगा.",
+       "en": "If you don't know an answer, say honestly that you don't know but will learn."
+      },
+      {
+       "mr": "ऑनलाइन मुलाखत असल्यास शांत जागा, पुरेसा प्रकाश व नेट आधी तपासा.",
+       "en": "For online interviews, check for a quiet place, good light and a working connection beforehand."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "इंग्रजी बोलण्याची भीती वाटत असेल तर रोज १५ मिनिटे मोठ्याने वाचन व बोलण्याचा सराव करा.",
+     "en": "If you're nervous about spoken English, practise reading and speaking aloud for 15 minutes a day."
+    }
+   ],
+   "phones": [],
+   "links": [],
+   "note": {
+    "mr": "गावातील नोकरी करणाऱ्या व्यक्तींसोबत सराव मुलाखत घेतल्यास खूप फायदा होतो.",
+    "en": "Mock interviews with working people from the village help a lot."
+   }
+  },
+  {
+   "id": "naukri-fasavnuk",
+   "icon": "⚠️",
+   "group": "tayari",
+   "title": {
+    "mr": "नोकरीच्या नावाने फसवणूक — सावध राहा",
+    "en": "Job fraud — stay alert"
+   },
+   "intro": {
+    "mr": "'पैसे भरा, नोकरी मिळवा', खोटे ऑफर लेटर, घरबसल्या 'टास्क' कमाई: फसवणूक कशी ओळखायची आणि झाली तर काय करायचे.",
+    "en": "'Pay and get a job', fake offer letters, 'task' earnings from home: how to spot fraud and what to do if it happens."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "फसवणुकीची लक्षणे",
+      "en": "Warning signs"
+     },
+     "steps": [
+      {
+       "mr": "नोकरी देण्यासाठी नोंदणी शुल्क, प्रशिक्षण शुल्क, गणवेश किंवा 'सिक्युरिटी डिपॉझिट' मागणे. खरी कंपनी नोकरी देण्यासाठी पैसे मागत नाही.",
+       "en": "Asking for a registration fee, training fee, uniform charge or 'security deposit' to give a job. Real employers don't charge for jobs."
+      },
+      {
+       "mr": "मुलाखतीशिवाय थेट नियुक्ती, अवाजवी पगार आणि 'आजच पैसे भरा' अशी घाई.",
+       "en": "Appointment without an interview, unrealistic salary, and pressure to 'pay today'."
+      },
+      {
+       "mr": "Gmail/Yahoo सारख्या सामान्य ईमेलवरून आलेले 'ऑफर लेटर', चुकीचे स्पेलिंग आणि अधिकृत संकेतस्थळ नसणे.",
+       "en": "'Offer letters' from free email addresses like Gmail or Yahoo, spelling mistakes, and no official website."
+      },
+      {
+       "mr": "YouTube व्हिडिओ लाईक करणे, रिव्ह्यू देणे यांसारखी 'टास्क' करून कमाई, आधी थोडे पैसे देऊन मग मोठी रक्कम गुंतवायला लावणे.",
+       "en": "'Tasks' like liking YouTube videos or posting reviews that first pay a little, then ask you to invest a large sum."
+      },
+      {
+       "mr": "परदेशात नोकरीचे आमिष, पण कंपनी व एजंट नोंदणीकृत नसणे.",
+       "en": "Offers of jobs abroad where the company or agent isn't registered."
+      },
+      {
+       "mr": "'सरकारी नोकरी लावून देतो' म्हणणारे दलाल. सरकारी भरती फक्त अधिकृत परीक्षा व प्रक्रियेतून होते.",
+       "en": "Touts promising a government job. Government recruitment happens only through official exams and procedures."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "काय करावे",
+      "en": "What to do"
+     },
+     "steps": [
+      {
+       "mr": "कंपनीचे अधिकृत संकेतस्थळ, पत्ता व फोन स्वतः शोधून खात्री करा.",
+       "en": "Find the company's official website, address and phone yourself and verify."
+      },
+      {
+       "mr": "OTP, बँक तपशील, आधार/पॅनची प्रत अनोळखी व्यक्तीला देऊ नका.",
+       "en": "Never give OTPs, bank details or copies of Aadhaar/PAN to strangers."
+      },
+      {
+       "mr": "शंका आल्यास घरच्यांशी किंवा गावातील जाणकारांशी बोलूनच निर्णय घ्या.",
+       "en": "If in doubt, talk to your family or knowledgeable people in the village before deciding."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "फसवणूक झाली तर",
+      "en": "If you've been cheated"
+     },
+     "steps": [
+      {
+       "mr": "लगेच 1930 या सायबर हेल्पलाइनला कॉल करा. जितक्या लवकर कळवाल तितकी पैसे थांबवण्याची शक्यता जास्त.",
+       "en": "Call the cyber helpline 1930 at once. The sooner you report, the better the chance of stopping the money."
+      },
+      {
+       "mr": "cybercrime.gov.in वर तक्रार नोंदवा आणि जवळच्या पोलीस ठाण्यात कळवा.",
+       "en": "File a complaint on cybercrime.gov.in and inform the nearest police station."
+      },
+      {
+       "mr": "चॅट, कॉल, पैसे भरल्याच्या पावत्या व व्यवहार क्रमांक (UTR) जपून ठेवा.",
+       "en": "Keep chats, call records, payment receipts and transaction numbers (UTR)."
+      }
+     ]
+    }
+   ],
+   "tips": [],
+   "phones": [
+    {
+     "label": {
+      "mr": "सायबर फसवणूक",
+      "en": "Cyber fraud"
+     },
+     "num": "1930"
+    },
+    {
+     "label": {
+      "mr": "पोलीस",
+      "en": "Police"
+     },
+     "num": "112"
+    }
+   ],
+   "links": [
+    {
+     "name": {
+      "mr": "सायबर तक्रार",
+      "en": "Cyber complaint"
+     },
+     "link": "https://cybercrime.gov.in/"
+    }
+   ],
+   "note": {
+    "mr": "ही माहिती मित्रांना व विशेषतः नोकरी शोधणाऱ्या तरुणांना जरूर शेअर करा.",
+    "en": "Please share this with friends, especially young job seekers."
+   }
+  }
+ ],
+ "CAREER_LINKS": [
+  {
+   "name": {
+    "mr": "महास्वयं रोजगार (महाराष्ट्र)",
+    "en": "Mahaswayam Rojgar (Maharashtra)"
+   },
+   "link": "https://rojgar.mahaswayam.gov.in/"
+  },
+  {
+   "name": {
+    "mr": "राष्ट्रीय करिअर सेवा (NCS)",
+    "en": "National Career Service (NCS)"
+   },
+   "link": "https://www.ncs.gov.in/"
+  },
+  {
+   "name": {
+    "mr": "अप्रेंटिसशिप पोर्टल",
+    "en": "Apprenticeship portal"
+   },
+   "link": "https://www.apprenticeshipindia.gov.in/"
+  }
+ ],
  "AGRI": [
   {
    "date": "2026-12-06",
@@ -5132,13 +5829,6 @@
     "en": "IMD Weather"
    },
    "link": "https://mausam.imd.gov.in/"
-  },
-  {
-   "name": {
-    "mr": "राष्ट्रीय करिअर सेवा",
-    "en": "National Career Service"
-   },
-   "link": "https://www.ncs.gov.in/"
   }
  ],
  "WA_CHANNELS": [

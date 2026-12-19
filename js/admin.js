@@ -16,7 +16,7 @@
   const DEMO = new URLSearchParams(location.search).has("demo");
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
-  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
+  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
@@ -114,7 +114,17 @@
       { key: "JOBS", title: "नोकरी संधी", addTop: true, sum: (x) => `${x.lastDate || ""} • ${txt(x.title)}`, end: (x) => x.lastDate,
         add: () => ({ type: "govt", lastDate: addDays(today(), 30), title: bi(), desc: bi(), link: "" }),
         f: [F.bi("title", "पदाचे नाव", { req: true }), F.biText("desc", "माहिती"), F.sel("type", "प्रकार", [["govt", "सरकारी"], ["private", "खाजगी"], ["training", "प्रशिक्षण"]]),
-          F.date("lastDate", "अर्जाची शेवटची तारीख"), F.url("link", "अर्जाची लिंक")] }
+          F.date("lastDate", "अर्जाची शेवटची तारीख"), F.url("link", "अर्जाची लिंक")] },
+      { key: "CAREER", title: "📚 करिअर मार्गदर्शन (लेख)", sum: (x) => `${x.icon || "📚"} ${txt(x.title)} • ${({ bharti: "भरती", kaushalya: "कौशल्य", tayari: "तयारी" })[x.group] || "भरती"}`,
+        add: () => ({ id: uid("cr"), icon: "📚", group: "bharti", title: bi(), intro: bi() }),
+        f: [F.bi("title", "शीर्षक", { req: true }), F.sel("group", "गट (tab)", [["bharti", "🏛️ भरती"], ["kaushalya", "🔧 कौशल्य व स्वयंरोजगार"], ["tayari", "📝 तयारी व सावधानता"]]), F.emoji("icon"), F.biText("intro", "थोडक्यात माहिती"),
+          F.list("parts", "टप्पे (प्रत्येक भागाला शीर्षक व पायऱ्या)", [F.bi("title", "भागाचे शीर्षक", { req: true }), F.biList("steps", "पायऱ्या (एक ओळ = एक पायरी)", { long: true })]),
+          F.biList("tips", "लक्षात ठेवा (मुद्दे)", { long: true }),
+          F.list("phones", "हेल्पलाइन / फोन", [F.bi("label", "नाव", { req: true }), F.text("num", "नंबर (उदा. 14555)", { req: true })]),
+          F.list("links", "लिंक", [F.bi("name", "नाव", { req: true }), F.url("link")]),
+          F.biText("note", "टीप (खाली लहान अक्षरांत)")] },
+      { key: "CAREER_LINKS", title: "🔗 रोजगार पोर्टल लिंक", sum: (x) => txt(x.name), add: () => ({ name: bi(), link: "" }),
+        f: [F.bi("name", "नाव", { req: true }), F.url("link", undefined, { req: true })] }
     ] },
     { id: "agri", icon: "🌾", name: "शेती", help: "शेती सल्ला, योजना, हवामान सूचना व सरकारी योजनांच्या लिंक. बाजारभाव रोज आपोआप येतात.", sections: [
       { key: "AGRI", title: "शेती बातम्या व सल्ला", addTop: true, sum: (x) => `${x.date || ""} • ${txt(x.title)}`,
