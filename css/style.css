@@ -1487,3 +1487,9 @@ label.chk input { width: auto; margin-top: .2rem; }
 
 /* "ता. वाई • जि. सातारा • महाराष्ट्र" on the plain hero background, like the village name (same height as before) */
 .village-sub { background: none; border-color: transparent; text-shadow: 0 2px 4px rgba(0,0,0,.45); }
+
+/* 🔔 Sunday aarti: shown only when the phone needs a tap before playing sound */
+.aarti-ask { text-align: center; padding: .4rem .2rem .2rem; }
+.aarti-ask .aa-big { font-size: 3rem; animation: glow 2s ease-in-out infinite; }
+.aarti-ask p { margin: .5rem 0 1rem; line-height: 1.6; }
+.aarti-ask .btn { font-size: 1.1rem; padding: .7rem 1.6rem; }

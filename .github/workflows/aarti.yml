@@ -1,0 +1,30 @@
+# 🔔 Every Sunday at 8:00 PM IST: a notification to every phone that turned on village news notifications;
+# tapping it opens the site and plays Shri Bhairavnath's aarti (tools/send-sos.js aarti).
+# GitHub often starts scheduled runs late or skips some, so three start times are set (7:00, 7:20, 7:40 PM IST):
+# the first run that starts waits until 8:00 PM and sends; the others see it was sent and stop.
+# Switch it off in Admin → 🔔 आरती ("दर रविवारी रात्री ८ वाजता…" untick). Needs the FIREBASE_SERVICE_ACCOUNT secret.
+name: Sunday aarti
+on:
+  schedule:
+    - cron: "30 13 * * 0"     # 7:00 PM IST, Sunday
+    - cron: "50 13 * * 0"     # 7:20 PM IST
+    - cron: "10 14 * * 0"     # 7:40 PM IST
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency: { group: sunday-aarti, cancel-in-progress: false }
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            tools
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/send-sos.js aarti
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

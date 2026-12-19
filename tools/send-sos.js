@@ -9,8 +9,8 @@
 const fs = require("fs");
 const crypto = require("crypto");
 
-const MODE = ["test", "notify"].includes(process.argv[2]) ? process.argv[2] : "sos";
-const FILE = { test: "data/sos-test.json", notify: "data/notify.json", sos: "data/sos.json" }[MODE];
+const MODE = ["test", "notify", "aarti"].includes(process.argv[2]) ? process.argv[2] : "sos";
+const FILE = { test: "data/sos-test.json", notify: "data/notify.json", sos: "data/sos.json", aarti: "data/content.json" }[MODE];
 const FRESH_MS = 30 * 60e3;          // never re-send alerts older than this (e.g. a manual re-run days later)
 
 const log = (...a) => console.log(...a);
@@ -25,6 +25,7 @@ async function main() {
   const content = JSON.parse(fs.readFileSync("data/content.json", "utf8"));
   const DB = String(content.CHAT?.databaseURL || "").trim().replace(/\/+$/, "");
   if (!DB) return warn("No Firebase Realtime Database URL in Admin → 💬 गप्पा — cannot find subscribed phones.");
+  if (MODE === "aarti") return sendAarti(cred, content, DB, siteUrl());
   const s = JSON.parse(fs.readFileSync(FILE, "utf8"));
   const site = siteUrl();
 
@@ -110,6 +111,43 @@ async function main() {
     }));
   }
   await db("sos", { method: "PATCH", body: JSON.stringify({ sent: true, n: ok }) });
+  log(`Delivered to ${ok}, removed ${gone} old phone(s), ${failed} failed.`);
+}
+
+/* ---- 🔔 Sunday aarti (.github/workflows/aarti.yml): every Sunday at 8:00 PM IST a notification goes to
+   every phone that turned on village news notifications (/newsTokens). Tapping it opens the site and
+   starts the aarti. A run may start early (GitHub delays scheduled runs), so it waits until 8:00 PM;
+   /aartiSent stops a second run from sending again the same day. Admin → 🔔 आरती can switch it off. ---- */
+async function sendAarti(cred, content, DB, site) {
+  const A = content.AARTI || {};
+  if (!A.src || A.sunday === false) return log("Sunday aarti is switched off or has no audio — nothing to send.");
+  const IST = 5.5 * 3600e3, n = new Date(Date.now() + IST);
+  if (n.getUTCDay() !== 0) return log("Today is not Sunday in India — nothing to send.");
+  const day = n.toISOString().slice(0, 10);
+  const eight = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate(), 20, 0) - IST;
+  if (Date.now() > eight + 40 * 60e3) return log("It is past 8:40 PM IST — too late to send today's aarti.");
+  if (eight > Date.now()) { log(`Waiting ${Math.ceil((eight - Date.now()) / 60e3)} min until 8:00 PM IST…`); await new Promise(r => setTimeout(r, eight - Date.now())); }
+  const token = await accessToken(cred);          // signed in after the wait, so it cannot expire mid-run
+  const db = (path, opts = {}) => fetch(`${DB}/${path}.json?access_token=${token}`, { ...opts, headers: { "Content-Type": "application/json" } })
+    .then(async r => { if (!r.ok) throw new Error(`Database ${opts.method || "GET"} ${path}: ${r.status} ${await r.text()}`); return r.json(); });
+  const prev = await db("aartiSent").catch(() => null);
+  if (prev && prev.day === day) return log("Today's aarti notification was already sent.");
+  await db("aartiSent", { method: "PUT", body: JSON.stringify({ day, at: Date.now() }) });
+  const tokens = Object.entries(await db("newsTokens") || {}).filter(([, v]) => v && typeof v.t === "string");
+  const T = { mr: ["🔔 रविवारची आरती", "श्री भैरवनाथाची आरती सुरू होत आहे — ऐकण्यासाठी येथे टॅप करा. काशीनाथाचं चांगभलं!"],
+              en: ["🔔 Sunday aarti", "Shri Bhairavnath's aarti is starting — tap here to listen."] };
+  log(`Aarti → ${tokens.length} phone(s)`);
+  let ok = 0, gone = 0, failed = 0;
+  for (let i = 0; i < tokens.length; i += 25) {
+    await Promise.all(tokens.slice(i, i + 25).map(async ([key, rec]) => {
+      const [title, body] = T[rec.lang === "en" ? "en" : "mr"];
+      const res = await send(cred, token, rec.t, { kind: "aarti", id: "aarti-" + day, tag: "aarti-" + day, title, body, url: site + "#aarti" }, 30 * 60);
+      if (res === "ok") ok++;
+      else if (res === "gone") { gone++; await db(`newsTokens/${key}`, { method: "DELETE" }).catch(() => {}); }
+      else { failed++; if (failed <= 3) log(`  ${res}`); }
+    }));
+  }
+  await db("aartiSent", { method: "PATCH", body: JSON.stringify({ n: ok }) });
   log(`Delivered to ${ok}, removed ${gone} old phone(s), ${failed} failed.`);
 }
 

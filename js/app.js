@@ -1438,11 +1438,38 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     if ("mediaSession" in navigator && window.MediaMetadata) {
       try { navigator.mediaSession.metadata = new MediaMetadata({ title: L(AARTI.title) || t("aarti_play"), artist: L(CONFIG.villageGod), album: L(CONFIG.villageName), artwork: [{ src: "images/village-god.jpg", sizes: "512x512", type: "image/jpeg" }] }); } catch {}
     }
-    try { await a.play(); } catch (e) { if (e && e.name !== "AbortError") { aartiStop(); toast(t("aarti_err")); } return; }
+    try { await a.play(); } catch (e) {
+      if (e && e.name === "NotAllowedError" && aarti.auto) { aartiStop(); return "blocked"; }   // the phone wants a tap first
+      if (e && e.name !== "AbortError") { aartiStop(); toast(t("aarti_err")); } return;
+    }
     clearInterval(aarti.timer); aarti.timer = setInterval(aartiTick, 250); aartiLabel();
     const f = $(".portrait-center .portrait-frame"); if (f) flowerRain({ frames: [f], n: 30, spread: 1.4 });
   }
   $("#aartiBtn")?.addEventListener("click", (e) => { e.stopPropagation(); aartiOn() ? aartiStop() : aartiPlay(); });
+
+  /* 🔔 Sunday aarti: every Sunday at 8:00 PM (India time) the aarti starts by itself on any phone that has
+     the site open, and a notification (tools/send-sos.js aarti) brings others here with #aarti.
+     If the phone blocks sound until a tap, a big "▶ आरती सुरू करा" button appears instead.
+     Pause any time with the 🔔 button on the deity photo (or the phone's media controls). */
+  const istNow = () => new Date(Date.now() + 5.5 * 3600e3);
+  const aartiDay = () => istNow().toISOString().slice(0, 10);
+  const aartiSunday = () => { const n = istNow(); return n.getUTCDay() === 0 && n.getUTCHours() === 20 && n.getUTCMinutes() < 30; };
+  async function aartiAuto(fromTap) {
+    if (!AARTI.src || AARTI.sunday === false || aartiOn()) return;
+    store.set("aarti-auto", aartiDay());
+    aarti.auto = true; const r = await aartiPlay(); aarti.auto = false;
+    if (r === "blocked") openModal(`<div class="aarti-ask"><div class="aa-big">🔔</div><h3>${t("aarti_sun_t")}</h3>
+        <p>${t("aarti_sun_p")}</p><button class="btn btn-primary" type="button" id="aartiGo">▶ ${t("aarti_sun_go")}</button></div>`);
+    const go = $("#aartiGo"); if (go) go.onclick = () => { closeModal(); aartiPlay(); };
+    if (fromTap && location.hash === "#aarti") history.replaceState(null, "", location.pathname + location.search);
+  }
+  const aartiCheck = () => { if (aartiSunday() && store.get("aarti-auto", "") !== aartiDay()) aartiAuto(); };
+  setInterval(aartiCheck, 20e3);
+  setTimeout(() => { if (location.hash === "#aarti") aartiAuto(true); else aartiCheck(); }, 1500);
+  window.addEventListener("hashchange", () => { if (location.hash === "#aarti") aartiAuto(true); });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", (e) => {
+    const m = e.data || {}; if (m.type === "sos-open" && /#aarti/.test(m.url || "")) aartiAuto(true);
+  });
 
   /* ---------- 🛡️ Women's safety: one tap to call 112 / 1091 / 181, a help message with the phone's
      location to trusted people by SMS (works without internet) or WhatsApp, and a loud alarm.
@@ -2805,7 +2832,8 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     setInterval(renderSosBar, 60e3);                     // hides the bar once the alert expires
     if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", (e) => {
       const m = e.data || {};
-      if (m.type === "sos-push") { if (m.kind === "test") openSos(true); else if (m.kind !== "news") loadSos(); }
+      if (m.type === "sos-push") { if (m.kind === "test") openSos(true); else if (m.kind !== "news" && m.kind !== "aarti") loadSos(); }
+      if (m.type === "sos-open" && /#aarti/.test(m.url || "")) return;
       if (m.type === "sos-open") { if (/sostest=1/.test(m.url || "")) openSos(true); else if (sosOn(sosCur)) openSos(); else loadSos(); }
     });
     window.addEventListener("hashchange", () => { if (location.hash === "#sos") openSos(); });
