@@ -1,7 +1,7 @@
 /* Names of the editable data sections in js/data.js that data/content.json can override.
    Used by the website (app.js), the Admin panel (admin.js) and tools/export-content.js. */
 var CONTENT_KEYS = [
-  "UPDATES", "TRIBUTES", "JOBS", "CAREER", "CAREER_LINKS", "EDU_GUIDES", "TECH_GUIDES", "AGRI", "KRUSHI", "KRUSHI_MONTHS", "SHETKARI", "SCHEMES", "EDU", "STUDY", "LIBRARY",
+  "UPDATES", "TRIBUTES", "JOBS", "CAREER", "CAREER_LINKS", "EDU_GUIDES", "TECH_GUIDES", "TOUR_GUIDES", "AGRI", "KRUSHI", "KRUSHI_MONTHS", "SHETKARI", "SCHEMES", "EDU", "STUDY", "LIBRARY",
   "HISTORY_INTRO", "HISTORY", "HISTORY_ARTICLES", "FACTS", "LIFE", "BIRTHDAYS", "TALENT", "FUN", "QUIZ",
   "EVENTS", "POLL", "GALLERY", "ADS", "BAZAR", "FUND", "NOTICES", "PANCHAYAT",
   "EMERGENCY", "GUIDES", "LINKS", "WA_CHANNELS", "EPAPERS", "TOURISM", "MATRIMONY",

@@ -42,7 +42,7 @@ const I18N = {
     live_now: "आत्ता थेट पहा", live_soon: "YouTube वर थेट प्रक्षेपण होईल", live_rec: "रेकॉर्डिंग पहा", live_open_yt: "YouTube वर उघडा",
     live_today: "आज थेट प्रक्षेपण", live_share: "शेअर करा", live_watch: "पहा",
     map_pin: "श्री भैरवनाथ मंदिर, खानापूर", map_open: "नकाशात उघडा", map_dir: "मार्ग", guides_title: "उपयोगी मार्गदर्शन", guide_call: "फोन",
-    guide_share: "शेअर करा", guide_tips: "लक्षात ठेवा", krushi_title: "शेती व पूरक व्यवसाय मार्गदर्शन", km_title: "या महिन्यातील शेतीकामे", kg_pike: "पिके", career_guides: "करिअर मार्गदर्शन", edu_guides: "शिक्षण मार्गदर्शन", tech_guides: "डिजिटल मार्गदर्शन", tg_mobile: "मोबाईल वापर", tg_seva: "सरकारी सेवा", tg_suraksha: "सुरक्षितता", eg_shala: "शालेय (१ली–१०वी)", eg_pudhe: "१०वी/१२वी नंतर", eg_shishyavrutti: "शिष्यवृत्ती व दाखले", cg_bharti: "भरती", cg_kaushalya: "कौशल्य व स्वयंरोजगार", cg_tayari: "तयारी व सावधानता", career_links: "रोजगार पोर्टल", career_courses: "मोफत ऑनलाइन कोर्स व अभ्यास साहित्य:", kg_pashu: "पशुपालन व जोडधंदे", kg_yojana: "योजना व कागदपत्रे", km_now: "चालू महिना", km_prev: "मागील महिना", km_next: "पुढील महिना", km_back: "चालू महिन्यावर परत", sk_title: "यशस्वी शेतकरी", sk_sub: "आपल्या गावातील प्रयोगशील शेतकरी — त्यांच्याकडून शिकूया.", sk_suggest: "शेतकऱ्याचे नाव सुचवा",
+    guide_share: "शेअर करा", guide_tips: "लक्षात ठेवा", krushi_title: "शेती व पूरक व्यवसाय मार्गदर्शन", km_title: "या महिन्यातील शेतीकामे", kg_pike: "पिके", career_guides: "करिअर मार्गदर्शन", edu_guides: "शिक्षण मार्गदर्शन", tech_guides: "डिजिटल मार्गदर्शन", tour_guides: "पर्यटकांसाठी मार्गदर्शन", pg_sahal: "एक दिवसाच्या सहली", pg_suraksha: "सुरक्षा", pg_pohoch: "कसे पोहोचाल", tc_all: "सर्व", tc_mandir: "मंदिरे", tc_killa: "किल्ले", tc_nisarg: "निसर्ग व थंड हवा", tc_jal: "धरणे व नदीकाठ", tg_mobile: "मोबाईल वापर", tg_seva: "सरकारी सेवा", tg_suraksha: "सुरक्षितता", eg_shala: "शालेय (१ली–१०वी)", eg_pudhe: "१०वी/१२वी नंतर", eg_shishyavrutti: "शिष्यवृत्ती व दाखले", cg_bharti: "भरती", cg_kaushalya: "कौशल्य व स्वयंरोजगार", cg_tayari: "तयारी व सावधानता", career_links: "रोजगार पोर्टल", career_courses: "मोफत ऑनलाइन कोर्स व अभ्यास साहित्य:", kg_pashu: "पशुपालन व जोडधंदे", kg_yojana: "योजना व कागदपत्रे", km_now: "चालू महिना", km_prev: "मागील महिना", km_next: "पुढील महिना", km_back: "चालू महिन्यावर परत", sk_title: "यशस्वी शेतकरी", sk_sub: "आपल्या गावातील प्रयोगशील शेतकरी — त्यांच्याकडून शिकूया.", sk_suggest: "शेतकऱ्याचे नाव सुचवा",
     news_title: "गावातील महत्त्वाच्या सूचना फोनवर", news_sub: "वीज/पाणी बंद, ग्रामसभा, तातडीची बातमी — थेट फोनवर सूचना (SOS पेक्षा वेगळी, कधीही बंद करता येते).",
     news_enable: "सूचना चालू करा", news_on: "✅ महत्त्वाच्या सूचना चालू आहेत.", news_enabled: "सूचना चालू झाल्या ✅", news_turned_off: "सूचना बंद केल्या.",
     nav_services: "सेवा", svc_section: "गाव सेवा", svc_section_sub: "बस, डॉक्टर, कारागीर व रक्तदाते — गरजेची माहिती एका ठिकाणी",
@@ -207,7 +207,7 @@ const I18N = {
     live_now: "Watch live now", live_soon: "Will be streamed live on YouTube", live_rec: "Watch recording", live_open_yt: "Open in YouTube",
     live_today: "Live today", live_share: "Share", live_watch: "Watch",
     map_pin: "Shri Bhairavnath Mandir, Khanapur", map_open: "Open in Maps", map_dir: "Directions", guides_title: "Useful guides", guide_call: "Call",
-    guide_share: "Share", guide_tips: "Keep in mind", krushi_title: "Guide to farming and allied businesses", km_title: "Farm work this month", kg_pike: "Crops", career_guides: "Career guide", edu_guides: "Education guide", tech_guides: "Digital how-to guides", tg_mobile: "Using your phone", tg_seva: "Government services", tg_suraksha: "Staying safe", eg_shala: "School (1st–10th)", eg_pudhe: "After 10th/12th", eg_shishyavrutti: "Scholarships & certificates", cg_bharti: "Recruitment", cg_kaushalya: "Skills & self-employment", cg_tayari: "Preparation & safety", career_links: "Job portals", career_courses: "Free online courses and study material:", kg_pashu: "Livestock & allied", kg_yojana: "Schemes & papers", km_now: "This month", km_prev: "Previous month", km_next: "Next month", km_back: "Back to this month", sk_title: "Successful farmers", sk_sub: "Innovative farmers of our village — let's learn from them.", sk_suggest: "Suggest a farmer",
+    guide_share: "Share", guide_tips: "Keep in mind", krushi_title: "Guide to farming and allied businesses", km_title: "Farm work this month", kg_pike: "Crops", career_guides: "Career guide", edu_guides: "Education guide", tech_guides: "Digital how-to guides", tour_guides: "Visitor guide", pg_sahal: "Day trips", pg_suraksha: "Safety", pg_pohoch: "How to reach", tc_all: "All", tc_mandir: "Temples", tc_killa: "Forts", tc_nisarg: "Nature & hill stations", tc_jal: "Dams & riverside", tg_mobile: "Using your phone", tg_seva: "Government services", tg_suraksha: "Staying safe", eg_shala: "School (1st–10th)", eg_pudhe: "After 10th/12th", eg_shishyavrutti: "Scholarships & certificates", cg_bharti: "Recruitment", cg_kaushalya: "Skills & self-employment", cg_tayari: "Preparation & safety", career_links: "Job portals", career_courses: "Free online courses and study material:", kg_pashu: "Livestock & allied", kg_yojana: "Schemes & papers", km_now: "This month", km_prev: "Previous month", km_next: "Next month", km_back: "Back to this month", sk_title: "Successful farmers", sk_sub: "Innovative farmers of our village — let's learn from them.", sk_suggest: "Suggest a farmer",
     news_title: "Important village updates on your phone", news_sub: "Power/water cuts, Gram Sabha, urgent news — straight to your phone (separate from SOS; turn off any time).",
     news_enable: "Turn on updates", news_on: "✅ Village updates are on.", news_enabled: "Updates turned on ✅", news_turned_off: "Updates turned off.",
     nav_services: "Services", svc_section: "Village services", svc_section_sub: "Buses, doctors, local services and blood donors — in one place",
@@ -819,6 +819,481 @@ const MANDI = [
 ];
 
 /* Farming guides (collapsible) shown in the Farming section; editable in Admin → शेती */
+/* 🧭 Tourism guides (tabs: sahal / suraksha / pohoch); editable in Admin → इतिहास (पर्यटन) */
+const TOUR_GUIDES = [
+  {
+    "id": "sahal-wai",
+    "icon": "🛕",
+    "group": "sahal",
+    "title": {
+      "mr": "वाई – मेणवली – धोम: मंदिरे व कृष्णाकाठ",
+      "en": "Wai – Menavali – Dhom: temples and the Krishna riverside"
+    },
+    "intro": {
+      "mr": "गावाजवळची, कमी प्रवासाची कौटुंबिक सहल. ज्येष्ठ व लहान मुलांसाठीही सोपी.",
+      "en": "A short family trip close to the village, easy for elders and children too."
+    },
+    "parts": [
+      {
+        "title": {
+          "mr": "मार्ग (क्रमाने)",
+          "en": "Route (in order)"
+        },
+        "steps": [
+          {
+            "mr": "वाई: ढोल्या गणपती मंदिर आणि कृष्णा नदीवरील घाट. सकाळी लवकर गेल्यास गर्दी कमी असते.",
+            "en": "Wai: Dholya Ganpati temple and the ghats on the Krishna. Go early to avoid crowds."
+          },
+          {
+            "mr": "मेणवली: कृष्णा घाट, नाना फडणवीसांचा वाडा आणि घाटावरील मोठी घंटा.",
+            "en": "Menavali: the Krishna ghat, Nana Phadnavis's wada and the big bell on the ghat."
+          },
+          {
+            "mr": "धोम: कृष्णाकाठचे श्री नृसिंह मंदिर आणि धोम धरणाचा जलाशय.",
+            "en": "Dhom: the Shri Narsinh temple on the Krishna and the Dhom dam reservoir."
+          },
+          {
+            "mr": "वेळ असल्यास: मांढरदेव (श्री काळूबाई मंदिर, डोंगरावर). यात्रेच्या दिवसांत खूप गर्दी असते.",
+            "en": "If time allows: Mandhardev (Shri Kalubai temple, on a hill). It is very crowded during the yatra."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "नियोजन",
+          "en": "Planning"
+        },
+        "steps": [
+          {
+            "mr": "अर्धा ते पूर्ण दिवस पुरेसा. जेवण वाईत करता येते.",
+            "en": "Half a day to a full day is enough; you can eat in Wai."
+          },
+          {
+            "mr": "मंदिरांत साजेसा पेहराव ठेवा आणि दर्शनाच्या वेळा स्थानिक पातळीवर तपासा.",
+            "en": "Dress suitably for temples and check darshan timings locally."
+          }
+        ]
+      }
+    ],
+    "tips": [
+      {
+        "mr": "घाटावर पायऱ्या निसरड्या असतात आणि पावसाळ्यात नदीचे पाणी वाढते; मुलांना पाण्याजवळ एकटे सोडू नका.",
+        "en": "Ghat steps are slippery and the river rises in the monsoon; don't leave children alone near the water."
+      }
+    ],
+    "phones": [],
+    "links": [
+      {
+        "name": {
+          "mr": "🗺️ मार्ग नकाशावर",
+          "en": "🗺️ Route on the map"
+        },
+        "link": "https://www.google.com/maps/dir/?api=1&origin=17.9365672,73.9414255&destination=Dhom%20Dam%2C%20Wai%2C%20Satara&waypoints=Dholya%20Ganpati%20Temple%2C%20Wai%7CMenavali%20Ghat%2C%20Wai&travelmode=driving"
+      }
+    ],
+    "note": {
+      "mr": "मार्ग गावापासून सुरू होतो. नकाशात वेळ व अंतर दिसेल.",
+      "en": "The route starts from the village; the map shows time and distance."
+    }
+  },
+  {
+    "id": "sahal-mahabaleshwar",
+    "icon": "⛰️",
+    "group": "sahal",
+    "title": {
+      "mr": "पाचगणी – महाबळेश्वर – प्रतापगड: थंड हवा व शिवकालीन किल्ला",
+      "en": "Panchgani – Mahabaleshwar – Pratapgad: hill stations and a Shivaji-era fort"
+    },
+    "intro": {
+      "mr": "निसर्ग, इतिहास आणि थंड हवा एकाच दिवसात. घाट रस्ता असल्याने लवकर निघा.",
+      "en": "Nature, history and cool air in one day. Start early; it's a ghat road."
+    },
+    "parts": [
+      {
+        "title": {
+          "mr": "मार्ग (क्रमाने)",
+          "en": "Route (in order)"
+        },
+        "steps": [
+          {
+            "mr": "पाचगणी: टेबल लँड पठार आणि दरीचे दृश्य.",
+            "en": "Panchgani: the Table Land plateau and valley views."
+          },
+          {
+            "mr": "महाबळेश्वर: वेण्णा तलाव, जुने महाबळेश्वर (कृष्णा नदीचे उगमस्थान) आणि बाजारपेठ.",
+            "en": "Mahabaleshwar: Venna Lake, Old Mahabaleshwar (source of the Krishna) and the market."
+          },
+          {
+            "mr": "प्रतापगड: शिवकालीन किल्ला, श्री भवानी मातेचे मंदिर. किल्ल्यावर पायऱ्या चढाव्या लागतात.",
+            "en": "Pratapgad: the Shivaji-era fort and the Bhavani temple. There are steps to climb."
+          },
+          {
+            "mr": "पर्याय: प्रतापगडाऐवजी तापोळा येथे शिवसागर जलाशयावर नौकाविहार.",
+            "en": "Alternative: boating on the Shivsagar reservoir at Tapola instead of Pratapgad."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "नियोजन",
+          "en": "Planning"
+        },
+        "steps": [
+          {
+            "mr": "पूर्ण दिवस लागतो. शनिवार-रविवार व सुट्ट्यांत वाहतूक कोंडी असते; शक्य असल्यास आठवड्याच्या दिवशी जा.",
+            "en": "It takes a full day. Weekends and holidays bring traffic jams; go on a weekday if you can."
+          },
+          {
+            "mr": "थंडीत गरम कपडे आणि पावसाळ्यात रेनकोट सोबत ठेवा.",
+            "en": "Carry warm clothes in winter and a raincoat in the monsoon."
+          },
+          {
+            "mr": "स्ट्रॉबेरी साधारण हिवाळा ते उन्हाळ्याच्या सुरुवातीपर्यंत मिळते.",
+            "en": "Strawberries are usually available from winter to early summer."
+          }
+        ]
+      }
+    ],
+    "tips": [
+      {
+        "mr": "घाटात धुके असल्यास दिवे लावा, हळू चालवा आणि ओव्हरटेक टाळा.",
+        "en": "In fog on the ghat, switch on lights, drive slowly and avoid overtaking."
+      }
+    ],
+    "phones": [],
+    "links": [
+      {
+        "name": {
+          "mr": "🗺️ मार्ग नकाशावर",
+          "en": "🗺️ Route on the map"
+        },
+        "link": "https://www.google.com/maps/dir/?api=1&origin=17.9365672,73.9414255&destination=Pratapgad%20Fort%2C%20Satara&waypoints=Table%20Land%2C%20Panchgani%7CVenna%20Lake%2C%20Mahabaleshwar&travelmode=driving"
+      }
+    ],
+    "note": {
+      "mr": "प्रवेश शुल्क, नौकाविहार व पार्किंगचे दर ठिकाणी तपासा.",
+      "en": "Check entry, boating and parking charges on site."
+    }
+  },
+  {
+    "id": "sahal-kas",
+    "icon": "🌸",
+    "group": "sahal",
+    "title": {
+      "mr": "कास पठार – सज्जनगड – ठोसेघर: पावसाळी निसर्ग सहल",
+      "en": "Kaas Plateau – Sajjangad – Thoseghar: a monsoon nature trip"
+    },
+    "intro": {
+      "mr": "फुलांचे पठार, समर्थांचा गड आणि उंच धबधबा. पावसाळा व त्यानंतरचे महिने सर्वोत्तम.",
+      "en": "A plateau of flowers, Samarth Ramdas's fort and a tall waterfall. Best in and just after the monsoon."
+    },
+    "parts": [
+      {
+        "title": {
+          "mr": "मार्ग (क्रमाने)",
+          "en": "Route (in order)"
+        },
+        "steps": [
+          {
+            "mr": "कास पठार: रानफुलांचा हंगाम साधारण ऑगस्ट ते ऑक्टोबर. सकाळी लवकर पोहोचा.",
+            "en": "Kaas Plateau: the wildflower season is roughly August to October. Arrive early."
+          },
+          {
+            "mr": "सज्जनगड: समर्थ रामदास स्वामींची समाधी असलेला किल्ला.",
+            "en": "Sajjangad: the fort with Samarth Ramdas Swami's samadhi."
+          },
+          {
+            "mr": "ठोसेघर धबधबा: पावसाळ्यात सर्वात सुंदर. पाहण्यासाठी केलेल्या जागेतूनच (गॅलरीतून) पाहा.",
+            "en": "Thoseghar waterfall: best in the monsoon. View it only from the viewing area."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "नियोजन",
+          "en": "Planning"
+        },
+        "steps": [
+          {
+            "mr": "फुलांच्या हंगामात कास पठारावर प्रवेश मर्यादित असतो व आधी नोंदणी/बुकिंग लागू शकते; जाण्यापूर्वी अधिकृत माहिती तपासा.",
+            "en": "During the flower season entry to Kaas is limited and advance booking may be needed; check official information before going."
+          },
+          {
+            "mr": "सातारा शहरातून जेवणाची सोय होते; पठारावर दुकाने कमी असतात, पाणी सोबत ठेवा.",
+            "en": "You can eat in Satara city; there are few shops on the plateau, so carry water."
+          }
+        ]
+      }
+    ],
+    "tips": [
+      {
+        "mr": "कास पठारावर फुले तोडू नका, ठरलेल्या वाटेवरूनच चाला; हे जागतिक वारसा स्थळाचा भाग आहे.",
+        "en": "Don't pick flowers at Kaas and stay on the marked paths; it is part of a World Heritage Site."
+      }
+    ],
+    "phones": [],
+    "links": [
+      {
+        "name": {
+          "mr": "🗺️ मार्ग नकाशावर",
+          "en": "🗺️ Route on the map"
+        },
+        "link": "https://www.google.com/maps/dir/?api=1&origin=17.9365672,73.9414255&destination=Thoseghar%20Waterfall%2C%20Satara&waypoints=Kaas%20Plateau%2C%20Satara%7CSajjangad%2C%20Satara&travelmode=driving"
+      }
+    ],
+    "note": {
+      "mr": "जोरदार पावसाचा इशारा असल्यास ही सहल पुढे ढकला.",
+      "en": "Postpone this trip if heavy rain is forecast."
+    }
+  },
+  {
+    "id": "paryatan-suraksha",
+    "icon": "⚠️",
+    "group": "suraksha",
+    "title": {
+      "mr": "पर्यटन करताना सुरक्षा व नियम",
+      "en": "Safety and rules while travelling"
+    },
+    "intro": {
+      "mr": "धबधबे, धरणे, घाट रस्ते आणि किल्ल्यांवर दरवर्षी अपघात होतात. थोडी काळजी घेतली तर सहल आनंदाची राहते.",
+      "en": "Accidents happen every year at waterfalls, dams, ghat roads and forts. A little care keeps the trip happy."
+    },
+    "parts": [
+      {
+        "title": {
+          "mr": "💧 धबधबे, धरणे व नदी",
+          "en": "💧 Waterfalls, dams and rivers"
+        },
+        "steps": [
+          {
+            "mr": "धबधब्याखाली किंवा धरणाच्या पाण्यात उतरू नका; पाण्याचा जोर व खोली अचानक वाढू शकते.",
+            "en": "Don't go under waterfalls or into dam water; the force and depth can rise suddenly."
+          },
+          {
+            "mr": "पोहता येत असले तरी अनोळखी पाण्यात उतरू नका.",
+            "en": "Don't enter unfamiliar water even if you can swim."
+          },
+          {
+            "mr": "प्रशासनाने बंदी घातलेल्या ठिकाणी जाऊ नका; पावसाळ्यात काही ठिकाणे बंद ठेवली जातात.",
+            "en": "Don't go where the authorities have banned entry; some spots are closed in the monsoon."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "🏰 किल्ले, कडे व सेल्फी",
+          "en": "🏰 Forts, cliffs and selfies"
+        },
+        "steps": [
+          {
+            "mr": "कड्याच्या टोकावर, कठड्यापलीकडे जाऊन सेल्फी किंवा फोटो काढू नका.",
+            "en": "Never take selfies or photos at a cliff edge or beyond the railing."
+          },
+          {
+            "mr": "किल्ल्यावर चांगली पकड असलेले बूट घाला; पावसाळ्यात दगड निसरडे असतात.",
+            "en": "Wear shoes with a good grip on forts; stones are slippery in the monsoon."
+          },
+          {
+            "mr": "अंधार पडण्यापूर्वी खाली उतरा.",
+            "en": "Come down before dark."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "🚗 घाट रस्ते व वाहन",
+          "en": "🚗 Ghat roads and vehicles"
+        },
+        "steps": [
+          {
+            "mr": "घाटात वेग कमी ठेवा, वळणावर ओव्हरटेक करू नका, उतारावर लोअर गिअर वापरा.",
+            "en": "Keep speed low on ghats, don't overtake on bends, use a low gear downhill."
+          },
+          {
+            "mr": "मद्यपान करून वाहन चालवू नका. दुचाकीवर दोघांनीही हेल्मेट घाला.",
+            "en": "Never drink and drive. Both riders on a two-wheeler should wear helmets."
+          },
+          {
+            "mr": "पावसाळ्यात दरड कोसळण्याचा धोका असतो; हवामान इशारा पाहूनच निघा.",
+            "en": "Landslides are a risk in the monsoon; check weather warnings before leaving."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "🌿 निसर्ग व स्वच्छता",
+          "en": "🌿 Nature and cleanliness"
+        },
+        "steps": [
+          {
+            "mr": "प्लास्टिक व कचरा परत आणा; पठार, जंगल व पाण्यात टाकू नका.",
+            "en": "Bring plastic and litter back; don't leave it on plateaus, in forests or in water."
+          },
+          {
+            "mr": "फुले, रोपे तोडू नका; वन्यप्राण्यांना खाऊ घालू नका.",
+            "en": "Don't pick flowers or plants, and don't feed wild animals."
+          },
+          {
+            "mr": "मंदिर व किल्ल्यांचे पावित्र्य जपा; मोठ्याने गाणी लावू नका.",
+            "en": "Respect temples and forts; don't play loud music."
+          }
+        ]
+      }
+    ],
+    "tips": [
+      {
+        "mr": "सहलीला निघताना घरी कुठे जाणार व कधी परत येणार हे सांगून जा, आणि मोबाईल चार्ज ठेवा.",
+        "en": "Before leaving, tell someone at home where you're going and when you'll be back, and keep your phone charged."
+      }
+    ],
+    "phones": [
+      {
+        "label": {
+          "mr": "आपत्कालीन (पोलीस)",
+          "en": "Emergency (police)"
+        },
+        "num": "112"
+      },
+      {
+        "label": {
+          "mr": "रुग्णवाहिका",
+          "en": "Ambulance"
+        },
+        "num": "108"
+      }
+    ],
+    "links": [],
+    "note": {
+      "mr": "स्थानिक प्रशासन, वन विभाग व पोलिसांच्या सूचनांचे पालन करा.",
+      "en": "Follow the instructions of the local administration, forest department and police."
+    }
+  },
+  {
+    "id": "kase-pohochal",
+    "icon": "🚌",
+    "group": "pohoch",
+    "title": {
+      "mr": "खानापूरला कसे पोहोचाल",
+      "en": "How to reach Khanapur"
+    },
+    "intro": {
+      "mr": "खानापूर हे वाई तालुक्यातील गाव आहे. बाहेरून येणाऱ्या पाहुण्यांसाठी रस्ता, बस, रेल्वे व विमानाची माहिती.",
+      "en": "Khanapur is a village in Wai taluka. Road, bus, rail and air options for visitors."
+    },
+    "parts": [
+      {
+        "title": {
+          "mr": "🚗 रस्त्याने",
+          "en": "🚗 By road"
+        },
+        "steps": [
+          {
+            "mr": "पुणे किंवा साताऱ्याकडून पुणे–बंगळुरू महामार्गाने येऊन वाईकडे जाणारा रस्ता घ्या.",
+            "en": "From Pune or Satara, take the Pune–Bengaluru highway and turn off towards Wai."
+          },
+          {
+            "mr": "वाईहून पुढे गावात येण्यासाठी खालील 'गावाचे ठिकाण' लिंक उघडा; नकाशा थेट गावापर्यंत रस्ता दाखवेल.",
+            "en": "From Wai, open the 'Village location' link below; the map guides you right to the village."
+          },
+          {
+            "mr": "सावधान: महाराष्ट्रात 'खानापूर' नावाची अनेक गावे आहेत; नकाशात 'Khanapur, Wai, Satara' असेच शोधा.",
+            "en": "Note: Maharashtra has several villages called 'Khanapur'; search for 'Khanapur, Wai, Satara'."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "🚌 एसटी बसने",
+          "en": "🚌 By ST bus"
+        },
+        "steps": [
+          {
+            "mr": "पुणे, मुंबई, सातारा येथून वाई बसस्थानकापर्यंत एसटी बस मिळतात.",
+            "en": "ST buses run to Wai bus stand from Pune, Mumbai and Satara."
+          },
+          {
+            "mr": "वाईहून गावापर्यंतच्या बस किंवा वाहनाबद्दल वाई बसस्थानकात किंवा गावातील ओळखीच्या व्यक्तीकडे चौकशी करा.",
+            "en": "Ask at Wai bus stand or a contact in the village about buses or vehicles from Wai to the village."
+          },
+          {
+            "mr": "तिकीट आरक्षण एसटीच्या अधिकृत संकेतस्थळ/ॲपवरून करता येते.",
+            "en": "Tickets can be booked on MSRTC's official website or app."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "🚆 रेल्वेने",
+          "en": "🚆 By train"
+        },
+        "steps": [
+          {
+            "mr": "जवळची मोठी स्थानके: सातारा व पुणे. तेथून बस किंवा टॅक्सीने वाईमार्गे गावात येता येते.",
+            "en": "Nearest major stations: Satara and Pune. From there, come via Wai by bus or taxi."
+          },
+          {
+            "mr": "पुणे–मिरज मार्गावरील वाठार हे लहान स्थानकही परिसरात आहे; तेथे थांबणाऱ्या गाड्या आधी तपासा.",
+            "en": "Wathar, a small station on the Pune–Miraj line, is also in the area; check which trains stop there."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "✈️ विमानाने",
+          "en": "✈️ By air"
+        },
+        "steps": [
+          {
+            "mr": "जवळचे विमानतळ: पुणे. तेथून रस्त्याने सातारा/वाईमार्गे गावात यावे.",
+            "en": "Nearest airport: Pune. From there, come by road via Satara/Wai."
+          }
+        ]
+      }
+    ],
+    "tips": [
+      {
+        "mr": "पहिल्यांदा येणार असाल तर गावातील ओळखीच्या व्यक्तीला आधी कळवा.",
+        "en": "If it's your first visit, let a contact in the village know in advance."
+      }
+    ],
+    "phones": [],
+    "links": [
+      {
+        "name": {
+          "mr": "📍 गावाचे ठिकाण (नकाशा)",
+          "en": "📍 Village location (map)"
+        },
+        "link": "https://www.google.com/maps/search/?api=1&query=17.9365672,73.9414255"
+      },
+      {
+        "name": {
+          "mr": "एसटी (MSRTC) आरक्षण",
+          "en": "ST (MSRTC) booking"
+        },
+        "link": "https://msrtc.maharashtra.gov.in/"
+      },
+      {
+        "name": {
+          "mr": "रेल्वे आरक्षण (IRCTC)",
+          "en": "Rail booking (IRCTC)"
+        },
+        "link": "https://www.irctc.co.in/"
+      },
+      {
+        "name": {
+          "mr": "महाराष्ट्र पर्यटन",
+          "en": "Maharashtra Tourism"
+        },
+        "link": "https://www.maharashtratourism.gov.in/"
+      }
+    ],
+    "note": {
+      "mr": "बस व रेल्वेच्या वेळा बदलू शकतात; प्रवासापूर्वी अधिकृत संकेतस्थळावर तपासा.",
+      "en": "Bus and train timings can change; check the official website before travelling."
+    }
+  }
+];
+
 /* 📚 Digital how-to guides (tabs by group: mobile / seva / suraksha); editable in Admin → तंत्रज्ञान */
 const TECH_GUIDES = [
   {

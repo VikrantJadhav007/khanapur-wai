@@ -16,7 +16,7 @@
   const DEMO = new URLSearchParams(location.search).has("demo");
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
-  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
+  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
@@ -198,9 +198,18 @@
           F.biText("note", "टीप / लेखकाची सूचना (ऐच्छिक, लेखाच्या शेवटी लहान अक्षरात)")] },
       { key: "HISTORY", title: "इतिहासातील घटना", sum: (x) => `${x.year || ""} • ${txt(x.title)}`, add: () => ({ year: "", title: bi(), desc: bi() }),
         f: [F.text("year", "वर्ष / काळ", { req: true }), F.bi("title", "शीर्षक", { req: true }), F.biText("desc", "माहिती")] },
-      { key: "TOURISM", title: "🏞️ सातारा जिल्ह्यातील पर्यटन स्थळे", sum: (x) => `${x.icon || "📍"} ${txt(x.name)}`, add: () => ({ icon: "📍", name: bi(), place: bi(), info: bi(), map: "" }),
+      { key: "TOURISM", title: "🏞️ सातारा जिल्ह्यातील पर्यटन स्थळे", sum: (x) => `${x.icon || "📍"} ${txt(x.name)}`, add: () => ({ icon: "📍", name: bi(), place: bi(), info: bi(), map: "", cat: "mandir" }),
         f: [F.bi("name", "ठिकाणाचे नाव", { req: true }), F.emoji("icon"), F.bi("place", "तालुका (उदा. ता. वाई)"), F.bi("info", "एका ओळीत माहिती", { req: true }),
-          F.text("map", "नकाशा: ठिकाणाचे नाव इंग्रजीत (उदा. Pratapgad Fort, Satara) किंवा Google Maps लिंक")] },
+          F.text("map", "नकाशा: ठिकाणाचे नाव इंग्रजीत (उदा. Pratapgad Fort, Satara) किंवा Google Maps लिंक"),
+          F.sel("cat", "प्रकार (tab)", [["mandir", "🛕 मंदिरे"], ["killa", "🏰 किल्ले"], ["nisarg", "⛰️ निसर्ग व थंड हवा"], ["jal", "🌊 धरणे व नदीकाठ"]])] },
+      { key: "TOUR_GUIDES", title: "🧭 पर्यटकांसाठी मार्गदर्शन (सहली, सुरक्षा, कसे पोहोचाल)", sum: (x) => `${x.icon || "🧭"} ${txt(x.title)} • ${({ sahal: "सहल", suraksha: "सुरक्षा", pohoch: "पोहोच" })[x.group] || "सहल"}`,
+        add: () => ({ id: uid("pg"), icon: "🚗", group: "sahal", title: bi(), intro: bi() }),
+        f: [F.bi("title", "शीर्षक", { req: true }), F.sel("group", "गट (tab)", [["sahal", "🚗 एक दिवसाच्या सहली"], ["suraksha", "⚠️ सुरक्षा"], ["pohoch", "🚌 कसे पोहोचाल"]]), F.emoji("icon"), F.biText("intro", "थोडक्यात माहिती"),
+          F.list("parts", "टप्पे (प्रत्येक भागाला शीर्षक व पायऱ्या)", [F.bi("title", "भागाचे शीर्षक", { req: true }), F.biList("steps", "पायऱ्या (एक ओळ = एक पायरी)", { long: true })]),
+          F.biList("tips", "लक्षात ठेवा (मुद्दे)", { long: true }),
+          F.list("phones", "हेल्पलाइन / फोन", [F.bi("label", "नाव", { req: true }), F.text("num", "नंबर (उदा. 14555)", { req: true })]),
+          F.list("links", "लिंक", [F.bi("name", "नाव", { req: true }), F.url("link")]),
+          F.biText("note", "टीप (खाली लहान अक्षरांत)")] },
       { key: "FACTS", title: "तुम्हाला माहीत आहे का?", type: "biList" },
       { key: "STATS", title: "गावाची आकडेवारी", f: [F.num("population", "लोकसंख्या"), F.num("households", "घरे / कुटुंबे"), F.num("literacy", "साक्षरता (%)"), F.num("farmland", "शेती क्षेत्र (हेक्टर)")] }
     ] },
