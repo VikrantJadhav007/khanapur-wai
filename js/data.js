@@ -888,7 +888,7 @@ const TOUR_GUIDES = [
           "mr": "🗺️ मार्ग नकाशावर",
           "en": "🗺️ Route on the map"
         },
-        "link": "https://www.google.com/maps/dir/?api=1&origin=17.9365672,73.9414255&destination=Dhom%20Dam%2C%20Wai%2C%20Satara&waypoints=Dholya%20Ganpati%20Temple%2C%20Wai%7CMenavali%20Ghat%2C%20Wai&travelmode=driving"
+        "link": "https://www.google.com/maps/dir/?api=1&origin=17.9365672,73.9414255&destination=17.9832655%2C73.8187259&waypoints=17.9525985%2C73.8861774%7C17.9686616%2C73.8660972&travelmode=driving"
       }
     ],
     "note": {
@@ -967,7 +967,7 @@ const TOUR_GUIDES = [
           "mr": "🗺️ मार्ग नकाशावर",
           "en": "🗺️ Route on the map"
         },
-        "link": "https://www.google.com/maps/dir/?api=1&origin=17.9365672,73.9414255&destination=Pratapgad%20Fort%2C%20Satara&waypoints=Table%20Land%2C%20Panchgani%7CVenna%20Lake%2C%20Mahabaleshwar&travelmode=driving"
+        "link": "https://www.google.com/maps/dir/?api=1&origin=17.9365672,73.9414255&destination=17.9359602%2C73.5783543&waypoints=17.9224156%2C73.8019438%7C17.9341625%2C73.6648232&travelmode=driving"
       }
     ],
     "note": {
@@ -1038,7 +1038,7 @@ const TOUR_GUIDES = [
           "mr": "🗺️ मार्ग नकाशावर",
           "en": "🗺️ Route on the map"
         },
-        "link": "https://www.google.com/maps/dir/?api=1&origin=17.9365672,73.9414255&destination=Thoseghar%20Waterfall%2C%20Satara&waypoints=Kaas%20Plateau%2C%20Satara%7CSajjangad%2C%20Satara&travelmode=driving"
+        "link": "https://www.google.com/maps/dir/?api=1&origin=17.9365672,73.9414255&destination=Thoseghar%20Waterfall%2C%20Satara&waypoints=Kaas%20Plateau%2C%20Satara%7C17.6496480%2C73.9117952&travelmode=driving"
       }
     ],
     "note": {
@@ -6638,7 +6638,7 @@ const TOURISM = [
       "mr": "कृष्णा नदीकाठचे 'दक्षिण काशी' — घाट, ढोल्या गणपती व अनेक प्राचीन मंदिरे.",
       "en": "'Dakshin Kashi' on the Krishna — ghats, Dholya Ganpati and many old temples."
     },
-    "map": "Dholya Ganpati Temple, Wai, Satara"
+    "map": "17.9525985,73.8861774"
   },
   {
     "icon": "🔔",
@@ -6654,7 +6654,7 @@ const TOURISM = [
       "mr": "कृष्णा घाट, नाना फडणवीसांचा वाडा व घाटावरील मोठी घंटा; अनेक चित्रपटांचे चित्रीकरण येथे झाले.",
       "en": "Krishna ghat, Nana Phadnavis's wada and the big bell; many films have been shot here."
     },
-    "map": "Menavali Ghat, Wai, Satara"
+    "map": "17.9686616,73.8660972"
   },
   {
     "icon": "🛕",
@@ -6670,7 +6670,7 @@ const TOURISM = [
       "mr": "कृष्णा काठचे प्राचीन श्री नृसिंह मंदिर व धोम धरणाचा जलाशय.",
       "en": "Old Shri Narasimha temple on the Krishna and the Dhom dam lake."
     },
-    "map": "Narsinh Mandir, Dhom, Wai, Satara"
+    "map": "17.9832655,73.8187259"
   },
   {
     "icon": "🙏",
@@ -6702,7 +6702,7 @@ const TOURISM = [
       "mr": "पाच डोंगरांवरील थंड हवेचे ठिकाण; टेबल लँड पठार.",
       "en": "Hill station on five hills; the Table Land plateau."
     },
-    "map": "Table Land, Panchgani, Satara"
+    "map": "17.9224156,73.8019438"
   },
   {
     "icon": "🍓",
@@ -6734,7 +6734,7 @@ const TOURISM = [
       "mr": "शिवकालीन किल्ला; याच्या पायथ्याशी १६५९ मध्ये अफझलखान वध झाला. श्री भवानी मातेचे मंदिर.",
       "en": "Shivaji Maharaj's fort; Afzal Khan was killed at its foot in 1659. Shri Bhavani temple."
     },
-    "map": "Pratapgad Fort, Satara"
+    "map": "17.9359602,73.5783543"
   },
   {
     "icon": "🚤",
@@ -6798,7 +6798,7 @@ const TOURISM = [
       "mr": "समर्थ रामदास स्वामींची समाधी असलेला किल्ला.",
       "en": "Fort with the samadhi of Samarth Ramdas Swami."
     },
-    "map": "Sajjangad, Satara"
+    "map": "17.6496480,73.9117952"
   },
   {
     "icon": "🏰",
