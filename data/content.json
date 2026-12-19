@@ -378,7 +378,8 @@
    "note": {
     "mr": "ही सर्वसाधारण माहिती आहे. वाण आणि मात्रा आपल्या भागासाठी कृषी विभाग किंवा कृषी विद्यापीठाच्या शिफारशीनुसारच निवडा.",
     "en": "This is general information. Choose varieties and doses as recommended for our area by the Agriculture Department or the agricultural university."
-   }
+   },
+   "group": "pike"
   },
   {
    "id": "hangam",
@@ -480,7 +481,8 @@
    "note": {
     "mr": "पेरणीच्या तारखा दरवर्षी पावसानुसार बदलतात. कृषी विभागाच्या सूचनेकडे लक्ष ठेवा.",
     "en": "Sowing dates change every year with the rain. Follow the Agriculture Department's advisories."
-   }
+   },
+   "group": "pike"
   },
   {
    "id": "favarni",
@@ -620,7 +622,8 @@
    "note": {
     "mr": "औषधाचे नाव व मात्रा नेहमी लेबल आणि कृषी विभाग किंवा कृषी विद्यापीठाच्या शिफारशीनुसारच ठरवा. ही माहिती डॉक्टरांच्या उपचाराला पर्याय नाही.",
     "en": "Always decide the product and dose from the label and the recommendations of the Agriculture Department or agricultural university. This is not a substitute for medical treatment."
-   }
+   },
+   "group": "pike"
   },
   {
    "id": "kid-rog",
@@ -698,7 +701,8 @@
    "note": {
     "mr": "ही सर्वसाधारण माहिती आहे. पीक व किडीनुसार नेमका उपाय कृषी तज्ज्ञांकडून विचारा.",
     "en": "This is general information. Ask an agriculture expert for the exact measure for your crop and pest."
-   }
+   },
+   "group": "pike"
   },
   {
    "id": "mati-khat",
@@ -779,7 +783,8 @@
    "note": {
     "mr": "माती परीक्षणाची सोय व शुल्क याबद्दल कृषी सहाय्यक किंवा तालुका कृषी कार्यालयात विचारा.",
     "en": "Ask the agriculture assistant or Taluka Agriculture Office about soil-testing facilities and fees."
-   }
+   },
+   "group": "pike"
   },
   {
    "id": "us",
@@ -949,7 +954,8 @@
    "note": {
     "mr": "ही सर्वसाधारण माहिती आहे. वाण, खत व औषधांची मात्रा कारखान्याचा शेती विभाग, कृषी विभाग किंवा कृषी विद्यापीठाच्या शिफारशीनुसारच ठरवा.",
     "en": "This is general information. Decide variety, fertiliser and pesticide doses as recommended by the factory's cane department, the Agriculture Department or the agricultural university."
-   }
+   },
+   "group": "pike"
   },
   {
    "id": "strawberry",
@@ -1067,7 +1073,421 @@
    "note": {
     "mr": "ही सर्वसाधारण माहिती आहे. वाण, खत व औषधांबद्दल कृषी विभाग, कृषी विद्यापीठ किंवा अनुभवी स्ट्रॉबेरी उत्पादकांचा सल्ला घ्या.",
     "en": "This is general information. For varieties, fertiliser and pesticides, ask the Agriculture Department, the agricultural university or experienced strawberry growers."
-   }
+   },
+   "group": "pike"
+  },
+  {
+   "id": "sendriya",
+   "icon": "🌿",
+   "title": {
+    "mr": "सेंद्रिय व नैसर्गिक शेती",
+    "en": "Organic and natural farming"
+   },
+   "intro": {
+    "mr": "जीवामृत, गांडूळ खत, कंपोस्ट व हिरवळीचे खत. जमिनीचा पोत सुधारून खर्च कमी करण्याचे मार्ग.",
+    "en": "Jeevamrut, vermicompost, compost and green manure: ways to improve the soil and cut costs."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "जीवामृत",
+      "en": "Jeevamrut"
+     },
+     "steps": [
+      {
+       "mr": "प्रचलित पद्धत: २०० लिटर पाण्यात साधारण १० किलो देशी गाईचे शेण, ५–१० लिटर गोमूत्र, १–२ किलो गूळ, १–२ किलो डाळीचे पीठ आणि मूठभर बांधावरची माती मिसळतात.",
+       "en": "Common method: in 200 litres of water, mix about 10 kg desi cow dung, 5–10 litres cow urine, 1–2 kg jaggery, 1–2 kg pulse flour and a handful of soil from the bund."
+      },
+      {
+       "mr": "मिश्रण सावलीत ठेवून दिवसातून दोनदा काठीने ढवळा. काही दिवसांत ते वापरण्यायोग्य होते.",
+       "en": "Keep it in the shade and stir with a stick twice a day; it is ready in a few days."
+      },
+      {
+       "mr": "पाण्यासोबत किंवा ठिबकमधून गाळून पिकाला द्या. तयार झाल्यावर लवकर वापरा.",
+       "en": "Give it to the crop with irrigation water or strained through drip, and use it soon after it is ready."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "गांडूळ खत व कंपोस्ट",
+      "en": "Vermicompost and compost"
+     },
+     "steps": [
+      {
+       "mr": "सावलीत खड्डा किंवा बेड करून त्यात शेण, पालापाचोळा व पिकांचे अवशेष थरांनी भरा.",
+       "en": "Make a pit or bed in the shade and fill it in layers with dung, leaves and crop residue."
+      },
+      {
+       "mr": "गांडूळ खतासाठी आयसेनिया फेटिडा सारखी गांडुळे सोडा. ढीग ओलसर ठेवा पण पाणी साचू देऊ नका.",
+       "en": "For vermicompost add earthworms such as Eisenia fetida. Keep the heap moist but not waterlogged."
+      },
+      {
+       "mr": "मुंग्या, उंदीर व कडक उन्हापासून बेड वाचवा. साधारण २–३ महिन्यांत खत तयार होते.",
+       "en": "Protect the bed from ants, rats and hot sun. Compost is ready in about 2–3 months."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "जमिनीची काळजी",
+      "en": "Caring for the soil"
+     },
+     "steps": [
+      {
+       "mr": "ताग, धैंचा यांसारखी हिरवळीची पिके घेऊन फुलोऱ्यापूर्वी जमिनीत गाडा.",
+       "en": "Grow green-manure crops such as sunn hemp or dhaincha and plough them in before flowering."
+      },
+      {
+       "mr": "पिकांचे अवशेष जाळू नका; आच्छादन म्हणून वापरा किंवा कुजवा.",
+       "en": "Don't burn crop residue; use it as mulch or compost it."
+      },
+      {
+       "mr": "कडधान्य पिके फेरपालटीत घ्या; ती जमिनीत नत्र वाढवतात.",
+       "en": "Include pulses in rotation; they add nitrogen to the soil."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "प्रमाणपत्र व विक्री",
+      "en": "Certification and selling"
+     },
+     "steps": [
+      {
+       "mr": "सेंद्रिय माल म्हणून चांगला दर हवा असेल तर गटाने प्रमाणपत्र (उदा. पीजीएस-इंडिया) घेता येते. माहितीसाठी कृषी विभागात विचारा.",
+       "en": "For a premium as organic produce, groups can get certified (e.g. PGS-India); ask the Agriculture Department."
+      },
+      {
+       "mr": "सेंद्रियकडे वळताना पहिली २–३ वर्षे उत्पादन थोडे कमी येऊ शकते; हळूहळू क्षेत्र वाढवा.",
+       "en": "Yields may dip for the first 2–3 years while converting; expand the area gradually."
+      }
+     ]
+    }
+   ],
+   "tips": [],
+   "phones": [
+    {
+     "label": {
+      "mr": "किसान कॉल सेंटर",
+      "en": "Kisan Call Centre"
+     },
+     "num": "18001801551"
+    }
+   ],
+   "links": [],
+   "note": {
+    "mr": "ही प्रचलित पद्धतींची सर्वसाधारण माहिती आहे. आपल्या पिकासाठी नेमके प्रमाण कृषी विभाग किंवा अनुभवी सेंद्रिय शेतकऱ्यांकडून समजून घ्या.",
+    "en": "This is general information on common practice. Learn the exact amounts for your crop from the Agriculture Department or experienced organic farmers."
+   },
+   "group": "pike"
+  },
+  {
+   "id": "bhajipala",
+   "icon": "🍅",
+   "title": {
+    "mr": "भाजीपाला लागवड — टोमॅटो, कांदा, मिरची, वांगी",
+    "en": "Vegetables — tomato, onion, chilli, brinjal"
+   },
+   "intro": {
+    "mr": "रोपवाटिका, पुनर्लागवड, आधार, ठिबक-आच्छादन, कीड आणि विक्रीचे नियोजन.",
+    "en": "Nursery, transplanting, staking, drip and mulch, pests and planning sales."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "रोपवाटिका",
+      "en": "Nursery"
+     },
+     "steps": [
+      {
+       "mr": "गादीवाफ्यावर किंवा प्रो-ट्रेमध्ये रोपे तयार करा. प्रो-ट्रेमधील रोपे निरोगी व एकसारखी येतात.",
+       "en": "Raise seedlings on raised beds or in pro-trays; pro-tray seedlings are healthier and more even."
+      },
+      {
+       "mr": "विश्वासू रोपवाटिकेतून रोपे घेत असाल तर ती रोगमुक्त व योग्य वयाची असल्याची खात्री करा.",
+       "en": "If you buy seedlings, make sure they come from a trusted nursery, are disease-free and of the right age."
+      },
+      {
+       "mr": "रोपवाटिकेवर नायलॉन जाळी लावल्यास रस शोषणाऱ्या किडी व त्यांच्यामुळे पसरणारे विषाणू रोग कमी होतात.",
+       "en": "Covering the nursery with insect net keeps out sucking pests and the virus diseases they spread."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "लागवड व निगा",
+      "en": "Planting and care"
+     },
+     "steps": [
+      {
+       "mr": "पुनर्लागवड संध्याकाळी करा आणि लगेच पाणी द्या.",
+       "en": "Transplant in the evening and water at once."
+      },
+      {
+       "mr": "ठिबक व प्लास्टिक आच्छादनामुळे पाणी वाचते, तण कमी होते आणि फळे स्वच्छ राहतात.",
+       "en": "Drip and plastic mulch save water, reduce weeds and keep fruit clean."
+      },
+      {
+       "mr": "टोमॅटोला बांबू-तारांचा आधार द्या, म्हणजे फळे मातीला लागून सडत नाहीत.",
+       "en": "Stake tomatoes with bamboo and wire so fruit doesn't touch the soil and rot."
+      },
+      {
+       "mr": "फळ पोखरणाऱ्या अळीसाठी कामगंध सापळे आणि रस शोषणाऱ्या किडींसाठी चिकट सापळे लावा.",
+       "en": "Use pheromone traps for fruit borers and sticky traps for sucking pests."
+      },
+      {
+       "mr": "विषाणूग्रस्त (पाने आकसलेली, चट्टे असलेली) झाडे लवकर उपटून नष्ट करा.",
+       "en": "Pull out and destroy virus-affected plants (curled or mottled leaves) early."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "काढणी व विक्री",
+      "en": "Harvest and sale"
+     },
+     "steps": [
+      {
+       "mr": "सगळी लागवड एकाच वेळी न करता १५–२० दिवसांच्या अंतराने टप्प्याटप्प्याने करा, म्हणजे सर्व माल एकदम बाजारात येऊन दर पडत नाहीत.",
+       "en": "Plant in batches 15–20 days apart instead of all at once, so your whole crop doesn't hit the market together and crash the price."
+      },
+      {
+       "mr": "सकाळी काढणी करून प्रतवारी (मोठा, मध्यम, लहान) करा आणि स्वच्छ क्रेटमध्ये भरा.",
+       "en": "Harvest in the morning, grade into large, medium and small, and pack in clean crates."
+      },
+      {
+       "mr": "फवारणीनंतर लेबलवरचा प्रतीक्षा कालावधी संपल्याशिवाय भाजी तोडू नका.",
+       "en": "Don't pick vegetables before the label's waiting period after spraying is over."
+      },
+      {
+       "mr": "कांदा साठवणुकीसाठी हवेशीर कांदा चाळ वापरा; त्यासाठी अनुदान योजना महाडीबीटीवर पाहा.",
+       "en": "Store onions in a ventilated onion shed; check MahaDBT for subsidy."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "आजचे दर शेती विभागातील बाजारभाव तक्त्यात पाहून काढणी व विक्रीचे नियोजन करा.",
+     "en": "Plan harvest and sale using today's rates in the market prices table."
+    }
+   ],
+   "phones": [
+    {
+     "label": {
+      "mr": "किसान कॉल सेंटर",
+      "en": "Kisan Call Centre"
+     },
+     "num": "18001801551"
+    }
+   ],
+   "links": [
+    {
+     "name": {
+      "mr": "महाडीबीटी शेतकरी योजना",
+      "en": "MahaDBT farmer schemes"
+     },
+     "link": "https://mahadbt.maharashtra.gov.in/"
+    }
+   ],
+   "note": {
+    "mr": "ही सर्वसाधारण माहिती आहे. वाण, खत व औषधे कृषी विभाग किंवा कृषी विद्यापीठाच्या शिफारशीनुसारच ठरवा.",
+    "en": "This is general information. Choose varieties, fertiliser and pesticides as recommended by the Agriculture Department or agricultural university."
+   },
+   "group": "pike"
+  },
+  {
+   "id": "halad-ale",
+   "icon": "🟡",
+   "title": {
+    "mr": "हळद व आले लागवड",
+    "en": "Turmeric and ginger"
+   },
+   "intro": {
+    "mr": "बेणे निवड, गादीवाफे, आच्छादन, काढणी आणि हळदीवरील प्रक्रिया.",
+    "en": "Choosing seed rhizomes, raised beds, mulching, harvest and turmeric processing."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "लागवड",
+      "en": "Planting"
+     },
+     "steps": [
+      {
+       "mr": "लागवड साधारण मे–जूनमध्ये होते. पाण्याचा उत्तम निचरा होणारी, भुसभुशीत जमीन निवडा; पाणी साचल्यास कंद कुजतात.",
+       "en": "Planting is usually in May–June. Choose loose, well-drained soil; standing water rots the rhizomes."
+      },
+      {
+       "mr": "निरोगी, कीड-रोगमुक्त, ठसठशीत कंद बेण्यासाठी निवडा आणि लागवडीपूर्वी बेणेप्रक्रिया करा (मात्रा पाकिटाप्रमाणे).",
+       "en": "Use healthy, plump, disease-free rhizomes as seed and treat them before planting (dose as on the packet)."
+      },
+      {
+       "mr": "रुंद गादीवाफ्यावर लागवड करून ठिबकने पाणी द्या.",
+       "en": "Plant on broad raised beds and irrigate by drip."
+      },
+      {
+       "mr": "लागवडीनंतर पालापाचोळा किंवा उसाच्या पाचटाचे आच्छादन करा; ओल टिकते व उगवण चांगली होते.",
+       "en": "Mulch with leaves or sugarcane trash after planting; it keeps moisture and helps sprouting."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "निगा",
+      "en": "Care"
+     },
+     "steps": [
+      {
+       "mr": "वेळेवर खुरपणी करा आणि कंदांवर मातीची भर द्या.",
+       "en": "Weed on time and earth up over the rhizomes."
+      },
+      {
+       "mr": "कंदकूज (पाने पिवळी पडून झाड कोलमडणे) दिसल्यास रोगट झाडे काढून टाका आणि निचरा सुधारा; उपायासाठी कृषी सहाय्यकांना विचारा.",
+       "en": "If you see rhizome rot (yellowing, collapsing plants), remove them and improve drainage; ask the agriculture assistant about treatment."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "काढणी व प्रक्रिया",
+      "en": "Harvest and processing"
+     },
+     "steps": [
+      {
+       "mr": "हळद साधारण ८–९ महिन्यांत पाने पिवळी पडून वाळल्यावर काढणीला येते.",
+       "en": "Turmeric is ready in about 8–9 months, when the leaves turn yellow and dry."
+      },
+      {
+       "mr": "हिरव्या आल्याची काढणी लवकर करता येते; सुंठेसाठी पूर्ण पक्व आले काढा.",
+       "en": "Green ginger can be harvested earlier; for dry ginger (sunth) harvest fully mature rhizomes."
+      },
+      {
+       "mr": "हळद उकडणे, चांगली वाळवणे आणि पॉलिश करणे यावर दर अवलंबून असतो. वाळवताना माल ओला होणार नाही याची काळजी घ्या.",
+       "en": "Price depends on boiling, thorough drying and polishing. Don't let the produce get wet while drying."
+      },
+      {
+       "mr": "पुढच्या वर्षीचे बेणे निरोगी कंदांतून निवडून थंड, हवेशीर जागी साठवा.",
+       "en": "Keep healthy rhizomes for next year's seed and store them in a cool, airy place."
+      }
+     ]
+    }
+   ],
+   "tips": [],
+   "phones": [
+    {
+     "label": {
+      "mr": "किसान कॉल सेंटर",
+      "en": "Kisan Call Centre"
+     },
+     "num": "18001801551"
+    }
+   ],
+   "links": [],
+   "note": {
+    "mr": "ही सर्वसाधारण माहिती आहे. वाण, खत व औषधे कृषी विभाग किंवा कृषी विद्यापीठाच्या शिफारशीनुसारच ठरवा.",
+    "en": "This is general information. Choose varieties, fertiliser and pesticides as recommended by the Agriculture Department or agricultural university."
+   },
+   "group": "pike"
+  },
+  {
+   "id": "phalbag",
+   "icon": "🥭",
+   "title": {
+    "mr": "फळबाग लागवड — आंबा, पेरू, डाळिंब, सीताफळ",
+    "en": "Fruit orchards — mango, guava, pomegranate, custard apple"
+   },
+   "intro": {
+    "mr": "एकदा लावलेली बाग अनेक वर्षे उत्पन्न देते. कलमे, खड्डे, पाणी, छाटणी आणि योजना.",
+    "en": "An orchard pays for many years. Grafts, pits, water, pruning and schemes."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "लागवडीपूर्वी",
+      "en": "Before planting"
+     },
+     "steps": [
+      {
+       "mr": "जमीन, पाणी आणि बाजाराचा विचार करून फळपीक निवडा. कमी पाण्यात सीताफळ, आवळा, चिंच चांगले येतात.",
+       "en": "Choose the fruit crop considering soil, water and market. Custard apple, amla and tamarind do well with little water."
+      },
+      {
+       "mr": "कलमे-रोपे शासकीय किंवा मान्यताप्राप्त रोपवाटिकेतूनच, बिलासह घ्या.",
+       "en": "Buy grafts only from government or accredited nurseries, with a bill."
+      },
+      {
+       "mr": "उन्हाळ्यात खड्डे खोदून उन्हात तापू द्या. पावसाळ्याआधी माती, शेणखत व कंपोस्टने भरा.",
+       "en": "Dig pits in summer and let them bake in the sun; fill with soil, manure and compost before the monsoon."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "लागवड व निगा",
+      "en": "Planting and care"
+     },
+     "steps": [
+      {
+       "mr": "पहिल्या चांगल्या पावसानंतर लागवड करा. कलमाचा जोड जमिनीच्या वर राहील याची काळजी घ्या.",
+       "en": "Plant after the first good rains, keeping the graft union above the soil."
+      },
+      {
+       "mr": "लहान रोपांना आधार द्या आणि उन्हाळ्यात सावली व आच्छादन करा.",
+       "en": "Stake young plants and give shade and mulch in summer."
+      },
+      {
+       "mr": "ठिबक सिंचनाने पाणी वाचते. झाडाभोवती आळे ठेवा.",
+       "en": "Drip saves water; keep a basin around each tree."
+      },
+      {
+       "mr": "सुरुवातीच्या वर्षांत झाडांना योग्य आकार येण्यासाठी छाटणी करा; रोगट फांद्या काढा.",
+       "en": "Prune in the early years to shape the trees; remove diseased branches."
+      },
+      {
+       "mr": "बागेत सुरुवातीला भाजीपाला किंवा कडधान्यांचे आंतरपीक घेऊन उत्पन्न मिळवता येते.",
+       "en": "In the first years, intercrop with vegetables or pulses for income."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "योजना",
+      "en": "Schemes"
+     },
+     "steps": [
+      {
+       "mr": "फळबाग लागवडीसाठी भाऊसाहेब फुंडकर फळबाग लागवड योजना आणि रोजगार हमी योजनेतून मदत मिळू शकते. पात्रता व अर्जासाठी कृषी सहाय्यक किंवा ग्रामपंचायतीत विचारा.",
+       "en": "Support may be available under the Bhausaheb Fundkar orchard scheme and the employment guarantee scheme; ask the agriculture assistant or Gram Panchayat about eligibility."
+      }
+     ]
+    }
+   ],
+   "tips": [],
+   "phones": [
+    {
+     "label": {
+      "mr": "किसान कॉल सेंटर",
+      "en": "Kisan Call Centre"
+     },
+     "num": "18001801551"
+    }
+   ],
+   "links": [
+    {
+     "name": {
+      "mr": "महाडीबीटी शेतकरी योजना",
+      "en": "MahaDBT farmer schemes"
+     },
+     "link": "https://mahadbt.maharashtra.gov.in/"
+    }
+   ],
+   "note": {
+    "mr": "ही सर्वसाधारण माहिती आहे. वाण, अंतर, खत व औषधे कृषी विभाग किंवा कृषी विद्यापीठाच्या शिफारशीनुसारच ठरवा.",
+    "en": "This is general information. Decide varieties, spacing, fertiliser and pesticides as recommended by the Agriculture Department or agricultural university."
+   },
+   "group": "pike"
   },
   {
    "id": "dudh",
@@ -1232,7 +1652,8 @@
    "note": {
     "mr": "ही सर्वसाधारण माहिती आहे. आहाराचे प्रमाण, औषधे व उपचार नेहमी पशुवैद्यकांच्या सल्ल्यानेच ठरवा.",
     "en": "This is general information. Always decide feed quantities, medicines and treatment with a vet."
-   }
+   },
+   "group": "pashu"
   },
   {
    "id": "pashupalan",
@@ -1381,7 +1802,8 @@
    "note": {
     "mr": "लसीकरणाचे नेमके वेळापत्रक आणि औषधे जवळच्या सरकारी पशुवैद्यकीय दवाखान्यातून ठरवून घ्या. ही माहिती पशुवैद्यकांच्या उपचाराला पर्याय नाही.",
     "en": "Get the exact vaccination schedule and medicines from the nearest government veterinary clinic. This is not a substitute for a vet's treatment."
-   }
+   },
+   "group": "pashu"
   },
   {
    "id": "kukutpalan",
@@ -1534,7 +1956,8 @@
    "note": {
     "mr": "ही सर्वसाधारण माहिती आहे. लसीकरणाचे वेळापत्रक, खाद्य व औषधे पशुवैद्यकांच्या सल्ल्यानेच ठरवा.",
     "en": "This is general information. Decide the vaccination schedule, feed and medicines with a vet."
-   }
+   },
+   "group": "pashu"
   },
   {
    "id": "sheli",
@@ -1691,7 +2114,8 @@
    "note": {
     "mr": "ही सर्वसाधारण माहिती आहे. लसीकरण, जंतनाशक व औषधे जवळच्या सरकारी पशुवैद्यकीय दवाखान्याच्या सल्ल्यानेच ठरवा.",
     "en": "This is general information. Decide vaccination, deworming and medicines with the nearest government veterinary clinic."
-   }
+   },
+   "group": "pashu"
   },
   {
    "id": "matsya",
@@ -1817,7 +2241,8 @@
    "note": {
     "mr": "ही सर्वसाधारण माहिती आहे. बीजाचे प्रमाण, खाद्य व चुना-खताची मात्रा मत्स्यव्यवसाय विभागाच्या सल्ल्यानेच ठरवा.",
     "en": "This is general information. Decide stocking numbers, feed and lime/manure doses with the Fisheries Department."
-   }
+   },
+   "group": "pashu"
   },
   {
    "id": "madhumakshi",
@@ -1970,416 +2395,8 @@
    "note": {
     "mr": "ही सर्वसाधारण माहिती आहे. पेट्या, वसाहती व योजनांबद्दल मध संचालनालय (महाबळेश्वर) किंवा खादी व ग्रामोद्योग मंडळाकडे चौकशी करा.",
     "en": "This is general information. For boxes, colonies and schemes, ask the Honey Directorate (Mahabaleshwar) or the Khadi and Village Industries Board."
-   }
-  },
-  {
-   "id": "sendriya",
-   "icon": "🌿",
-   "title": {
-    "mr": "सेंद्रिय व नैसर्गिक शेती",
-    "en": "Organic and natural farming"
    },
-   "intro": {
-    "mr": "जीवामृत, गांडूळ खत, कंपोस्ट व हिरवळीचे खत. जमिनीचा पोत सुधारून खर्च कमी करण्याचे मार्ग.",
-    "en": "Jeevamrut, vermicompost, compost and green manure: ways to improve the soil and cut costs."
-   },
-   "parts": [
-    {
-     "title": {
-      "mr": "जीवामृत",
-      "en": "Jeevamrut"
-     },
-     "steps": [
-      {
-       "mr": "प्रचलित पद्धत: २०० लिटर पाण्यात साधारण १० किलो देशी गाईचे शेण, ५–१० लिटर गोमूत्र, १–२ किलो गूळ, १–२ किलो डाळीचे पीठ आणि मूठभर बांधावरची माती मिसळतात.",
-       "en": "Common method: in 200 litres of water, mix about 10 kg desi cow dung, 5–10 litres cow urine, 1–2 kg jaggery, 1–2 kg pulse flour and a handful of soil from the bund."
-      },
-      {
-       "mr": "मिश्रण सावलीत ठेवून दिवसातून दोनदा काठीने ढवळा. काही दिवसांत ते वापरण्यायोग्य होते.",
-       "en": "Keep it in the shade and stir with a stick twice a day; it is ready in a few days."
-      },
-      {
-       "mr": "पाण्यासोबत किंवा ठिबकमधून गाळून पिकाला द्या. तयार झाल्यावर लवकर वापरा.",
-       "en": "Give it to the crop with irrigation water or strained through drip, and use it soon after it is ready."
-      }
-     ]
-    },
-    {
-     "title": {
-      "mr": "गांडूळ खत व कंपोस्ट",
-      "en": "Vermicompost and compost"
-     },
-     "steps": [
-      {
-       "mr": "सावलीत खड्डा किंवा बेड करून त्यात शेण, पालापाचोळा व पिकांचे अवशेष थरांनी भरा.",
-       "en": "Make a pit or bed in the shade and fill it in layers with dung, leaves and crop residue."
-      },
-      {
-       "mr": "गांडूळ खतासाठी आयसेनिया फेटिडा सारखी गांडुळे सोडा. ढीग ओलसर ठेवा पण पाणी साचू देऊ नका.",
-       "en": "For vermicompost add earthworms such as Eisenia fetida. Keep the heap moist but not waterlogged."
-      },
-      {
-       "mr": "मुंग्या, उंदीर व कडक उन्हापासून बेड वाचवा. साधारण २–३ महिन्यांत खत तयार होते.",
-       "en": "Protect the bed from ants, rats and hot sun. Compost is ready in about 2–3 months."
-      }
-     ]
-    },
-    {
-     "title": {
-      "mr": "जमिनीची काळजी",
-      "en": "Caring for the soil"
-     },
-     "steps": [
-      {
-       "mr": "ताग, धैंचा यांसारखी हिरवळीची पिके घेऊन फुलोऱ्यापूर्वी जमिनीत गाडा.",
-       "en": "Grow green-manure crops such as sunn hemp or dhaincha and plough them in before flowering."
-      },
-      {
-       "mr": "पिकांचे अवशेष जाळू नका; आच्छादन म्हणून वापरा किंवा कुजवा.",
-       "en": "Don't burn crop residue; use it as mulch or compost it."
-      },
-      {
-       "mr": "कडधान्य पिके फेरपालटीत घ्या; ती जमिनीत नत्र वाढवतात.",
-       "en": "Include pulses in rotation; they add nitrogen to the soil."
-      }
-     ]
-    },
-    {
-     "title": {
-      "mr": "प्रमाणपत्र व विक्री",
-      "en": "Certification and selling"
-     },
-     "steps": [
-      {
-       "mr": "सेंद्रिय माल म्हणून चांगला दर हवा असेल तर गटाने प्रमाणपत्र (उदा. पीजीएस-इंडिया) घेता येते. माहितीसाठी कृषी विभागात विचारा.",
-       "en": "For a premium as organic produce, groups can get certified (e.g. PGS-India); ask the Agriculture Department."
-      },
-      {
-       "mr": "सेंद्रियकडे वळताना पहिली २–३ वर्षे उत्पादन थोडे कमी येऊ शकते; हळूहळू क्षेत्र वाढवा.",
-       "en": "Yields may dip for the first 2–3 years while converting; expand the area gradually."
-      }
-     ]
-    }
-   ],
-   "tips": [],
-   "phones": [
-    {
-     "label": {
-      "mr": "किसान कॉल सेंटर",
-      "en": "Kisan Call Centre"
-     },
-     "num": "18001801551"
-    }
-   ],
-   "links": [],
-   "note": {
-    "mr": "ही प्रचलित पद्धतींची सर्वसाधारण माहिती आहे. आपल्या पिकासाठी नेमके प्रमाण कृषी विभाग किंवा अनुभवी सेंद्रिय शेतकऱ्यांकडून समजून घ्या.",
-    "en": "This is general information on common practice. Learn the exact amounts for your crop from the Agriculture Department or experienced organic farmers."
-   }
-  },
-  {
-   "id": "bhajipala",
-   "icon": "🍅",
-   "title": {
-    "mr": "भाजीपाला लागवड — टोमॅटो, कांदा, मिरची, वांगी",
-    "en": "Vegetables — tomato, onion, chilli, brinjal"
-   },
-   "intro": {
-    "mr": "रोपवाटिका, पुनर्लागवड, आधार, ठिबक-आच्छादन, कीड आणि विक्रीचे नियोजन.",
-    "en": "Nursery, transplanting, staking, drip and mulch, pests and planning sales."
-   },
-   "parts": [
-    {
-     "title": {
-      "mr": "रोपवाटिका",
-      "en": "Nursery"
-     },
-     "steps": [
-      {
-       "mr": "गादीवाफ्यावर किंवा प्रो-ट्रेमध्ये रोपे तयार करा. प्रो-ट्रेमधील रोपे निरोगी व एकसारखी येतात.",
-       "en": "Raise seedlings on raised beds or in pro-trays; pro-tray seedlings are healthier and more even."
-      },
-      {
-       "mr": "विश्वासू रोपवाटिकेतून रोपे घेत असाल तर ती रोगमुक्त व योग्य वयाची असल्याची खात्री करा.",
-       "en": "If you buy seedlings, make sure they come from a trusted nursery, are disease-free and of the right age."
-      },
-      {
-       "mr": "रोपवाटिकेवर नायलॉन जाळी लावल्यास रस शोषणाऱ्या किडी व त्यांच्यामुळे पसरणारे विषाणू रोग कमी होतात.",
-       "en": "Covering the nursery with insect net keeps out sucking pests and the virus diseases they spread."
-      }
-     ]
-    },
-    {
-     "title": {
-      "mr": "लागवड व निगा",
-      "en": "Planting and care"
-     },
-     "steps": [
-      {
-       "mr": "पुनर्लागवड संध्याकाळी करा आणि लगेच पाणी द्या.",
-       "en": "Transplant in the evening and water at once."
-      },
-      {
-       "mr": "ठिबक व प्लास्टिक आच्छादनामुळे पाणी वाचते, तण कमी होते आणि फळे स्वच्छ राहतात.",
-       "en": "Drip and plastic mulch save water, reduce weeds and keep fruit clean."
-      },
-      {
-       "mr": "टोमॅटोला बांबू-तारांचा आधार द्या, म्हणजे फळे मातीला लागून सडत नाहीत.",
-       "en": "Stake tomatoes with bamboo and wire so fruit doesn't touch the soil and rot."
-      },
-      {
-       "mr": "फळ पोखरणाऱ्या अळीसाठी कामगंध सापळे आणि रस शोषणाऱ्या किडींसाठी चिकट सापळे लावा.",
-       "en": "Use pheromone traps for fruit borers and sticky traps for sucking pests."
-      },
-      {
-       "mr": "विषाणूग्रस्त (पाने आकसलेली, चट्टे असलेली) झाडे लवकर उपटून नष्ट करा.",
-       "en": "Pull out and destroy virus-affected plants (curled or mottled leaves) early."
-      }
-     ]
-    },
-    {
-     "title": {
-      "mr": "काढणी व विक्री",
-      "en": "Harvest and sale"
-     },
-     "steps": [
-      {
-       "mr": "सगळी लागवड एकाच वेळी न करता १५–२० दिवसांच्या अंतराने टप्प्याटप्प्याने करा, म्हणजे सर्व माल एकदम बाजारात येऊन दर पडत नाहीत.",
-       "en": "Plant in batches 15–20 days apart instead of all at once, so your whole crop doesn't hit the market together and crash the price."
-      },
-      {
-       "mr": "सकाळी काढणी करून प्रतवारी (मोठा, मध्यम, लहान) करा आणि स्वच्छ क्रेटमध्ये भरा.",
-       "en": "Harvest in the morning, grade into large, medium and small, and pack in clean crates."
-      },
-      {
-       "mr": "फवारणीनंतर लेबलवरचा प्रतीक्षा कालावधी संपल्याशिवाय भाजी तोडू नका.",
-       "en": "Don't pick vegetables before the label's waiting period after spraying is over."
-      },
-      {
-       "mr": "कांदा साठवणुकीसाठी हवेशीर कांदा चाळ वापरा; त्यासाठी अनुदान योजना महाडीबीटीवर पाहा.",
-       "en": "Store onions in a ventilated onion shed; check MahaDBT for subsidy."
-      }
-     ]
-    }
-   ],
-   "tips": [
-    {
-     "mr": "आजचे दर शेती विभागातील बाजारभाव तक्त्यात पाहून काढणी व विक्रीचे नियोजन करा.",
-     "en": "Plan harvest and sale using today's rates in the market prices table."
-    }
-   ],
-   "phones": [
-    {
-     "label": {
-      "mr": "किसान कॉल सेंटर",
-      "en": "Kisan Call Centre"
-     },
-     "num": "18001801551"
-    }
-   ],
-   "links": [
-    {
-     "name": {
-      "mr": "महाडीबीटी शेतकरी योजना",
-      "en": "MahaDBT farmer schemes"
-     },
-     "link": "https://mahadbt.maharashtra.gov.in/"
-    }
-   ],
-   "note": {
-    "mr": "ही सर्वसाधारण माहिती आहे. वाण, खत व औषधे कृषी विभाग किंवा कृषी विद्यापीठाच्या शिफारशीनुसारच ठरवा.",
-    "en": "This is general information. Choose varieties, fertiliser and pesticides as recommended by the Agriculture Department or agricultural university."
-   }
-  },
-  {
-   "id": "halad-ale",
-   "icon": "🟡",
-   "title": {
-    "mr": "हळद व आले लागवड",
-    "en": "Turmeric and ginger"
-   },
-   "intro": {
-    "mr": "बेणे निवड, गादीवाफे, आच्छादन, काढणी आणि हळदीवरील प्रक्रिया.",
-    "en": "Choosing seed rhizomes, raised beds, mulching, harvest and turmeric processing."
-   },
-   "parts": [
-    {
-     "title": {
-      "mr": "लागवड",
-      "en": "Planting"
-     },
-     "steps": [
-      {
-       "mr": "लागवड साधारण मे–जूनमध्ये होते. पाण्याचा उत्तम निचरा होणारी, भुसभुशीत जमीन निवडा; पाणी साचल्यास कंद कुजतात.",
-       "en": "Planting is usually in May–June. Choose loose, well-drained soil; standing water rots the rhizomes."
-      },
-      {
-       "mr": "निरोगी, कीड-रोगमुक्त, ठसठशीत कंद बेण्यासाठी निवडा आणि लागवडीपूर्वी बेणेप्रक्रिया करा (मात्रा पाकिटाप्रमाणे).",
-       "en": "Use healthy, plump, disease-free rhizomes as seed and treat them before planting (dose as on the packet)."
-      },
-      {
-       "mr": "रुंद गादीवाफ्यावर लागवड करून ठिबकने पाणी द्या.",
-       "en": "Plant on broad raised beds and irrigate by drip."
-      },
-      {
-       "mr": "लागवडीनंतर पालापाचोळा किंवा उसाच्या पाचटाचे आच्छादन करा; ओल टिकते व उगवण चांगली होते.",
-       "en": "Mulch with leaves or sugarcane trash after planting; it keeps moisture and helps sprouting."
-      }
-     ]
-    },
-    {
-     "title": {
-      "mr": "निगा",
-      "en": "Care"
-     },
-     "steps": [
-      {
-       "mr": "वेळेवर खुरपणी करा आणि कंदांवर मातीची भर द्या.",
-       "en": "Weed on time and earth up over the rhizomes."
-      },
-      {
-       "mr": "कंदकूज (पाने पिवळी पडून झाड कोलमडणे) दिसल्यास रोगट झाडे काढून टाका आणि निचरा सुधारा; उपायासाठी कृषी सहाय्यकांना विचारा.",
-       "en": "If you see rhizome rot (yellowing, collapsing plants), remove them and improve drainage; ask the agriculture assistant about treatment."
-      }
-     ]
-    },
-    {
-     "title": {
-      "mr": "काढणी व प्रक्रिया",
-      "en": "Harvest and processing"
-     },
-     "steps": [
-      {
-       "mr": "हळद साधारण ८–९ महिन्यांत पाने पिवळी पडून वाळल्यावर काढणीला येते.",
-       "en": "Turmeric is ready in about 8–9 months, when the leaves turn yellow and dry."
-      },
-      {
-       "mr": "हिरव्या आल्याची काढणी लवकर करता येते; सुंठेसाठी पूर्ण पक्व आले काढा.",
-       "en": "Green ginger can be harvested earlier; for dry ginger (sunth) harvest fully mature rhizomes."
-      },
-      {
-       "mr": "हळद उकडणे, चांगली वाळवणे आणि पॉलिश करणे यावर दर अवलंबून असतो. वाळवताना माल ओला होणार नाही याची काळजी घ्या.",
-       "en": "Price depends on boiling, thorough drying and polishing. Don't let the produce get wet while drying."
-      },
-      {
-       "mr": "पुढच्या वर्षीचे बेणे निरोगी कंदांतून निवडून थंड, हवेशीर जागी साठवा.",
-       "en": "Keep healthy rhizomes for next year's seed and store them in a cool, airy place."
-      }
-     ]
-    }
-   ],
-   "tips": [],
-   "phones": [
-    {
-     "label": {
-      "mr": "किसान कॉल सेंटर",
-      "en": "Kisan Call Centre"
-     },
-     "num": "18001801551"
-    }
-   ],
-   "links": [],
-   "note": {
-    "mr": "ही सर्वसाधारण माहिती आहे. वाण, खत व औषधे कृषी विभाग किंवा कृषी विद्यापीठाच्या शिफारशीनुसारच ठरवा.",
-    "en": "This is general information. Choose varieties, fertiliser and pesticides as recommended by the Agriculture Department or agricultural university."
-   }
-  },
-  {
-   "id": "phalbag",
-   "icon": "🥭",
-   "title": {
-    "mr": "फळबाग लागवड — आंबा, पेरू, डाळिंब, सीताफळ",
-    "en": "Fruit orchards — mango, guava, pomegranate, custard apple"
-   },
-   "intro": {
-    "mr": "एकदा लावलेली बाग अनेक वर्षे उत्पन्न देते. कलमे, खड्डे, पाणी, छाटणी आणि योजना.",
-    "en": "An orchard pays for many years. Grafts, pits, water, pruning and schemes."
-   },
-   "parts": [
-    {
-     "title": {
-      "mr": "लागवडीपूर्वी",
-      "en": "Before planting"
-     },
-     "steps": [
-      {
-       "mr": "जमीन, पाणी आणि बाजाराचा विचार करून फळपीक निवडा. कमी पाण्यात सीताफळ, आवळा, चिंच चांगले येतात.",
-       "en": "Choose the fruit crop considering soil, water and market. Custard apple, amla and tamarind do well with little water."
-      },
-      {
-       "mr": "कलमे-रोपे शासकीय किंवा मान्यताप्राप्त रोपवाटिकेतूनच, बिलासह घ्या.",
-       "en": "Buy grafts only from government or accredited nurseries, with a bill."
-      },
-      {
-       "mr": "उन्हाळ्यात खड्डे खोदून उन्हात तापू द्या. पावसाळ्याआधी माती, शेणखत व कंपोस्टने भरा.",
-       "en": "Dig pits in summer and let them bake in the sun; fill with soil, manure and compost before the monsoon."
-      }
-     ]
-    },
-    {
-     "title": {
-      "mr": "लागवड व निगा",
-      "en": "Planting and care"
-     },
-     "steps": [
-      {
-       "mr": "पहिल्या चांगल्या पावसानंतर लागवड करा. कलमाचा जोड जमिनीच्या वर राहील याची काळजी घ्या.",
-       "en": "Plant after the first good rains, keeping the graft union above the soil."
-      },
-      {
-       "mr": "लहान रोपांना आधार द्या आणि उन्हाळ्यात सावली व आच्छादन करा.",
-       "en": "Stake young plants and give shade and mulch in summer."
-      },
-      {
-       "mr": "ठिबक सिंचनाने पाणी वाचते. झाडाभोवती आळे ठेवा.",
-       "en": "Drip saves water; keep a basin around each tree."
-      },
-      {
-       "mr": "सुरुवातीच्या वर्षांत झाडांना योग्य आकार येण्यासाठी छाटणी करा; रोगट फांद्या काढा.",
-       "en": "Prune in the early years to shape the trees; remove diseased branches."
-      },
-      {
-       "mr": "बागेत सुरुवातीला भाजीपाला किंवा कडधान्यांचे आंतरपीक घेऊन उत्पन्न मिळवता येते.",
-       "en": "In the first years, intercrop with vegetables or pulses for income."
-      }
-     ]
-    },
-    {
-     "title": {
-      "mr": "योजना",
-      "en": "Schemes"
-     },
-     "steps": [
-      {
-       "mr": "फळबाग लागवडीसाठी भाऊसाहेब फुंडकर फळबाग लागवड योजना आणि रोजगार हमी योजनेतून मदत मिळू शकते. पात्रता व अर्जासाठी कृषी सहाय्यक किंवा ग्रामपंचायतीत विचारा.",
-       "en": "Support may be available under the Bhausaheb Fundkar orchard scheme and the employment guarantee scheme; ask the agriculture assistant or Gram Panchayat about eligibility."
-      }
-     ]
-    }
-   ],
-   "tips": [],
-   "phones": [
-    {
-     "label": {
-      "mr": "किसान कॉल सेंटर",
-      "en": "Kisan Call Centre"
-     },
-     "num": "18001801551"
-    }
-   ],
-   "links": [
-    {
-     "name": {
-      "mr": "महाडीबीटी शेतकरी योजना",
-      "en": "MahaDBT farmer schemes"
-     },
-     "link": "https://mahadbt.maharashtra.gov.in/"
-    }
-   ],
-   "note": {
-    "mr": "ही सर्वसाधारण माहिती आहे. वाण, अंतर, खत व औषधे कृषी विभाग किंवा कृषी विद्यापीठाच्या शिफारशीनुसारच ठरवा.",
-    "en": "This is general information. Decide varieties, spacing, fertiliser and pesticides as recommended by the Agriculture Department or agricultural university."
-   }
+   "group": "pashu"
   },
   {
    "id": "pikvima",
@@ -2492,7 +2509,8 @@
    "note": {
     "mr": "विमा योजनेचे नियम, अंतिम तारखा व हप्ता दरवर्षी बदलू शकतात. नेमकी माहिती कृषी विभाग, बँक किंवा विमा कंपनीकडून खात्री करून घ्या.",
     "en": "Scheme rules, deadlines and premiums may change every year. Confirm the details with the Agriculture Department, your bank or the insurer."
-   }
+   },
+   "group": "yojana"
   },
   {
    "id": "saur-pani",
@@ -2582,7 +2600,8 @@
    "note": {
     "mr": "योजना, अनुदान व पात्रता बदलू शकतात. अर्ज करण्यापूर्वी महावितरण किंवा कृषी विभागाकडून सध्याची माहिती खात्री करून घ्या.",
     "en": "Schemes, subsidies and eligibility may change. Check the current details with MSEDCL or the Agriculture Department before applying."
-   }
+   },
+   "group": "yojana"
   },
   {
    "id": "gat-sheti",
@@ -2664,7 +2683,8 @@
    "note": {
     "mr": "नोंदणीचे नियम व योजना बदलू शकतात. तालुका कृषी कार्यालयाकडून सध्याची माहिती घ्या.",
     "en": "Registration rules and schemes may change; get current details from the Taluka Agriculture Office."
-   }
+   },
+   "group": "yojana"
   }
  ],
  "KRUSHI_MONTHS": [

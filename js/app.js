@@ -172,12 +172,27 @@
     const sh = $("#kmShare"); if (sh) sh.onclick = () => waShare([`📅 *${t("km_title")}: ${name}*`, "", ...items.map(i => "• " + L(i)), "", `🔗 ${siteUrl()}#agri`].join("\n"));
   }
 
+  /* 🌱 Farming guides in three tabs (group: pike / pashu / yojana; missing = pike) */
+  const KG = [["pike", "🌾"], ["pashu", "🐄"], ["yojana", "📄"]];
+  let kgTab = "pike";
+  function renderKrushiGuides() {
+    const box = $("#krushiGuides"); if (!box) return;
+    const gOf = g => KG.some(k => k[0] === g.group) ? g.group : "pike";
+    const tabs = KG.map(([k, ic]) => [k, ic, KRUSHI.filter(g => gOf(g) === k).length]).filter(x => x[2]);
+    if (!tabs.some(x => x[0] === kgTab)) kgTab = (tabs[0] || ["pike"])[0];
+    box.innerHTML = KRUSHI.length ? `<h3 class="guides-h">🌱 ${t("krushi_title")}</h3>
+      <div class="mandi-tabs kg-tabs" role="tablist">${tabs.map(([k, ic, n]) => `<button type="button" role="tab" aria-selected="${k === kgTab}" class="${k === kgTab ? "on" : ""}" data-kg="${k}">${ic} ${t("kg_" + k)} <small>(${num(n)})</small></button>`).join("")}</div>
+      ${guideList(KRUSHI.filter(g => gOf(g) === kgTab), "")}` : "";
+    $$("[data-kg]", box).forEach(b => b.onclick = () => { kgTab = b.dataset.kg; renderKrushiGuides(); });
+    bindGuideShare();
+  }
+
   function renderAgri() {
     $("#agriList").innerHTML = AGRI.map(a => newsCard(a, { color: "#2D6A4F" })).join("");
     renderMandi();
     $("#schemes").innerHTML = linkItems(SCHEMES);
     renderKrushiMonth();
-    $("#krushiGuides").innerHTML = guideList(KRUSHI, "🌱 " + t("krushi_title"));
+    renderKrushiGuides();
     $("#shetkariBox").innerHTML = `<h3 class="guides-h">🌟 ${t("sk_title")}</h3><p class="muted sk-sub">${t("sk_sub")}</p>
       <div class="pride-grid">${SHETKARI.length ? SHETKARI.map(p => `<div class="pride-card">
         <div class="pride-pic">${personPic(p, "🧑‍🌾")}</div>
@@ -865,7 +880,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
   /* Collapsible step-by-step guides (Contact: GUIDES, Farming: KRUSHI) */
   const GUIDE_SEC = () => [[GUIDES, "contact"], [KRUSHI, "agri"]];
   function guideList(list, heading) {
-    return list.length ? `<h3 class="guides-h">${esc(heading)}</h3>` + list.map(g => `
+    return list.length ? (heading ? `<h3 class="guides-h">${esc(heading)}</h3>` : "") + list.map(g => `
       <details class="card guide" id="guide-${esc(g.id || "")}">
         <summary><span class="guide-ic">${esc(g.icon || "📋")}</span><span><b>${esc(L(g.title))}</b>${L(g.intro) ? `<small>${esc(L(g.intro))}</small>` : ""}</span></summary>
         <div class="guide-body">
