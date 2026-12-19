@@ -1484,3 +1484,6 @@ label.chk input { width: auto; margin-top: .2rem; }
 }
 /* keep the deity name on one line (as before); the side names then fit on one line on most phones */
 .hero-portraits .portrait-center figcaption { white-space: nowrap; }
+
+/* "ता. वाई • जि. सातारा • महाराष्ट्र" on the plain hero background, like the village name (same height as before) */
+.village-sub { background: none; border-color: transparent; text-shadow: 0 2px 4px rgba(0,0,0,.45); }
