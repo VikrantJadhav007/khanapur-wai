@@ -1928,6 +1928,316 @@ const KRUSHI = [
       "mr": "लसीकरणाचे नेमके वेळापत्रक आणि औषधे जवळच्या सरकारी पशुवैद्यकीय दवाखान्यातून ठरवून घ्या. ही माहिती पशुवैद्यकांच्या उपचाराला पर्याय नाही.",
       "en": "Get the exact vaccination schedule and medicines from the nearest government veterinary clinic. This is not a substitute for a vet's treatment."
     }
+  },
+  {
+    "id": "kukutpalan",
+    "icon": "🐔",
+    "title": {
+      "mr": "कुक्कुटपालन — परसबाग व व्यावसायिक",
+      "en": "Poultry — backyard and commercial"
+    },
+    "intro": {
+      "mr": "जाती, शेड, पिल्लांची ऊब, खाद्य-पाणी, लसीकरण आणि रोगापासून बचाव (जैवसुरक्षा).",
+      "en": "Breeds, shed, brooding chicks, feed and water, vaccination and keeping disease out (biosecurity)."
+    },
+    "parts": [
+      {
+        "title": {
+          "mr": "सुरुवात",
+          "en": "Getting started"
+        },
+        "steps": [
+          {
+            "mr": "परसबागेसाठी गिरिराज, वनराज, कडकनाथ यांसारख्या देशी/सुधारित जाती काटक असतात आणि कमी खर्चात पाळता येतात.",
+            "en": "For backyard rearing, hardy desi or improved breeds such as Giriraja, Vanaraja and Kadaknath need little expense."
+          },
+          {
+            "mr": "मांसासाठी ब्रॉयलर किंवा अंड्यांसाठी लेयर व्यवसाय करायचा असेल तर आधी बाजार, खाद्याचा खर्च आणि विक्रीची सोय पाहा.",
+            "en": "For broilers (meat) or layers (eggs), first check the market, feed cost and how you will sell."
+          },
+          {
+            "mr": "कंपनीसोबत करार (कॉन्ट्रॅक्ट) पद्धतीने करत असाल तर करार नीट वाचा: पिल्ले, खाद्य, औषधे कोण देणार आणि दर कसा ठरणार.",
+            "en": "In contract farming, read the contract carefully: who supplies chicks, feed and medicine, and how the rate is fixed."
+          },
+          {
+            "mr": "पिल्ले शासकीय किंवा विश्वासू हॅचरीतूनच, लसीकरणाच्या नोंदीसह घ्या.",
+            "en": "Buy chicks only from a government or trusted hatchery, with their vaccination record."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "शेड",
+          "en": "The shed"
+        },
+        "steps": [
+          {
+            "mr": "शेडची लांबी पूर्व-पश्चिम ठेवा, म्हणजे ऊन थेट आत येत नाही.",
+            "en": "Keep the shed's length east–west so direct sun doesn't come in."
+          },
+          {
+            "mr": "हवा खेळती ठेवा पण पावसाचे पाणी आणि थंड वारा आत येणार नाही असे पडदे लावा.",
+            "en": "Keep it airy, with curtains to stop rain and cold wind."
+          },
+          {
+            "mr": "जमिनीवर भुसा किंवा तूस अंथरा आणि ते कोरडे ठेवा. ओले झालेले लगेच बदला.",
+            "en": "Spread sawdust or husk on the floor and keep it dry; change wet patches at once."
+          },
+          {
+            "mr": "उंदीर, कुत्री, मांजरी आणि रानपक्षी शेडमध्ये येणार नाहीत यासाठी जाळी लावा.",
+            "en": "Use mesh to keep out rats, dogs, cats and wild birds."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "पिल्लांची ऊब (ब्रूडिंग)",
+          "en": "Brooding chicks"
+        },
+        "steps": [
+          {
+            "mr": "पहिले काही आठवडे पिल्लांना बल्ब किंवा ब्रूडरने ऊब द्या.",
+            "en": "Give chicks warmth with a bulb or brooder for the first few weeks."
+          },
+          {
+            "mr": "पिल्ले बल्बखाली एकत्र गर्दी करत असतील तर थंडी आहे; बल्बपासून दूर पसरली असतील तर जास्त गरम आहे. समान पसरली तर ऊब योग्य आहे.",
+            "en": "Chicks crowding under the bulb means cold; chicks moving far away means too hot; evenly spread means just right."
+          },
+          {
+            "mr": "पहिल्या दिवसापासून स्वच्छ पाणी आणि पिल्लांचे खाद्य द्या.",
+            "en": "Give clean water and chick feed from day one."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "खाद्य, पाणी व लसीकरण",
+          "en": "Feed, water and vaccination"
+        },
+        "steps": [
+          {
+            "mr": "वयानुसार योग्य खाद्य द्या आणि भांडी रोज धुवा. पाणी कधीही संपू देऊ नका.",
+            "en": "Give feed suited to the birds' age and wash the feeders and drinkers daily. Never let water run out."
+          },
+          {
+            "mr": "राणीखेत (मानमोडी), गंबोरो, देवी (फाऊल पॉक्स) यांचे लसीकरण पशुवैद्यकांच्या वेळापत्रकाप्रमाणे करा. परसबागेतील कोंबड्यांनाही लस द्या.",
+            "en": "Vaccinate against Ranikhet (Newcastle disease), Gumboro and fowl pox on the vet's schedule, backyard birds included."
+          },
+          {
+            "mr": "लस थंड ठेवा आणि पशुवैद्यक सांगतील त्या पद्धतीने व वेळेतच द्या.",
+            "en": "Keep vaccines cool and give them exactly as and when the vet says."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "जैवसुरक्षा — रोग आत येऊ देऊ नका",
+          "en": "Biosecurity — keep disease out"
+        },
+        "steps": [
+          {
+            "mr": "शेडच्या दारात चुना किंवा जंतुनाशकाचे पायपाणी ठेवा. बाहेरच्या लोकांना आत येऊ देऊ नका.",
+            "en": "Keep a lime or disinfectant footbath at the door. Don't let outsiders in."
+          },
+          {
+            "mr": "एक बॅच पूर्ण विकल्यानंतरच शेड साफ करून, जंतुनाशक फवारून आणि काही दिवस रिकामे ठेवून नवीन पिल्ले आणा.",
+            "en": "Bring a new batch only after selling the whole old one, cleaning and disinfecting the shed and leaving it empty for some days."
+          },
+          {
+            "mr": "मेलेले पक्षी उघड्यावर टाकू नका; खोल खड्ड्यात चुना टाकून पुरा.",
+            "en": "Don't throw dead birds in the open; bury them deep with lime."
+          },
+          {
+            "mr": "अचानक अनेक पक्षी मेले तर ते विकू नका, खाऊ नका; लगेच पशुवैद्यकांना किंवा 1962 ला कळवा.",
+            "en": "If many birds die suddenly, don't sell or eat them; inform the vet or 1962 at once."
+          }
+        ]
+      }
+    ],
+    "tips": [
+      {
+        "mr": "कोंबडीखत उत्तम सेंद्रिय खत आहे. ते कुजवून शेतात वापरा किंवा विका.",
+        "en": "Poultry manure is an excellent organic fertiliser; compost it for your fields or sell it."
+      }
+    ],
+    "phones": [
+      {
+        "label": {
+          "mr": "पशुवैद्यकीय मदत",
+          "en": "Veterinary help"
+        },
+        "num": "1962"
+      },
+      {
+        "label": {
+          "mr": "किसान कॉल सेंटर",
+          "en": "Kisan Call Centre"
+        },
+        "num": "18001801551"
+      }
+    ],
+    "links": [],
+    "note": {
+      "mr": "ही सर्वसाधारण माहिती आहे. लसीकरणाचे वेळापत्रक, खाद्य व औषधे पशुवैद्यकांच्या सल्ल्यानेच ठरवा.",
+      "en": "This is general information. Decide the vaccination schedule, feed and medicines with a vet."
+    }
+  },
+  {
+    "id": "sheli",
+    "icon": "🐐",
+    "title": {
+      "mr": "शेळीपालन — कमी भांडवलात चांगला जोडधंदा",
+      "en": "Goat farming — a good side business with little capital"
+    },
+    "intro": {
+      "mr": "जाती, निवारा, चारा, पैदास, करडांची काळजी, आरोग्य आणि विक्री.",
+      "en": "Breeds, housing, feeding, breeding, kid care, health and selling."
+    },
+    "parts": [
+      {
+        "title": {
+          "mr": "जाती व खरेदी",
+          "en": "Breeds and buying"
+        },
+        "steps": [
+          {
+            "mr": "उस्मानाबादी आणि संगमनेरी या आपल्या महाराष्ट्रातील काटक जाती आहेत.",
+            "en": "Osmanabadi and Sangamneri are hardy breeds from our own Maharashtra."
+          },
+          {
+            "mr": "निरोगी, चपळ, चमकदार केस आणि स्वच्छ डोळे-नाक असलेल्या शेळ्या घ्या. कानाला ओळख टॅग असलेल्या जनावरांना प्राधान्य द्या.",
+            "en": "Buy healthy, active goats with a shiny coat and clean eyes and nose. Prefer animals with an ear tag."
+          },
+          {
+            "mr": "आणलेल्या नवीन शेळ्या काही दिवस कळपापासून वेगळ्या ठेवा.",
+            "en": "Keep newly bought goats apart from the flock for some days."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "निवारा",
+          "en": "Housing"
+        },
+        "steps": [
+          {
+            "mr": "शेळ्यांना ओलावा सहन होत नाही. निवारा कोरडा, उंचावर आणि हवेशीर ठेवा.",
+            "en": "Goats can't bear damp. Keep the house dry, raised and airy."
+          },
+          {
+            "mr": "जमिनीपासून उंच लाकडी मचाण केल्यास लेंड्या-मूत्र खाली पडते आणि रोग कमी होतात.",
+            "en": "A raised wooden slatted floor lets droppings and urine fall through and cuts disease."
+          },
+          {
+            "mr": "करडे, गाभण शेळ्या आणि बोकड यांना वेगवेगळे कप्पे ठेवा.",
+            "en": "Keep separate pens for kids, pregnant does and bucks."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "चारा व पाणी",
+          "en": "Feed and water"
+        },
+        "steps": [
+          {
+            "mr": "शेळ्यांना झाडपाला आवडतो: सुबाभूळ, शेवरी, अंजन यांसारखा पाला, सोबत हिरवा व कोरडा चारा द्या. एकाच पाल्यावर जास्त अवलंबून राहू नका.",
+            "en": "Goats love tree leaves such as subabul, shevari and anjan; give these with green and dry fodder, and don't rely on one kind of leaf alone."
+          },
+          {
+            "mr": "गाभण व दूध देणाऱ्या शेळ्या आणि वाढणाऱ्या करडांना थोडे पशुखाद्य आणि खनिज मिश्रण द्या.",
+            "en": "Give some concentrate and mineral mixture to pregnant and milking does and growing kids."
+          },
+          {
+            "mr": "स्वच्छ पाणी दिवसभर उपलब्ध ठेवा. ओला, दवाने भिजलेला चारा कमी द्या.",
+            "en": "Keep clean water available all day. Limit wet, dew-soaked fodder."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "पैदास व करडे",
+          "en": "Breeding and kids"
+        },
+        "steps": [
+          {
+            "mr": "उत्तम जातीचा, दुसऱ्या कळपातील बोकड वापरा आणि काही वर्षांनी बोकड बदला, म्हणजे जवळच्या नात्यात पैदास होत नाही.",
+            "en": "Use a good buck from another flock and change it every few years to avoid inbreeding."
+          },
+          {
+            "mr": "शेळी पुरेशी वाढल्यानंतरच भरवा. फार लहान वयात भरवल्यास करडे कमजोर होतात.",
+            "en": "Breed a doe only when she is fully grown; breeding too young gives weak kids."
+          },
+          {
+            "mr": "जन्मानंतर तासाभरात करडाला चीक पाजा, नाळ स्वच्छ ठेवा आणि करडाला उबदार ठेवा.",
+            "en": "Feed the kid colostrum within an hour of birth, keep the navel clean and keep it warm."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "आरोग्य",
+          "en": "Health"
+        },
+        "steps": [
+          {
+            "mr": "पीपीआर, आंत्रविषार (एन्टेरोटॉक्सिमिया) व देवी (गोट पॉक्स) यांचे लसीकरण पशुवैद्यकांच्या वेळापत्रकाप्रमाणे करा.",
+            "en": "Vaccinate against PPR, enterotoxaemia and goat pox on the vet's schedule."
+          },
+          {
+            "mr": "पावसाळ्यापूर्वी व नंतर जंतनाशक देण्याबद्दल पशुवैद्यकांचा सल्ला घ्या. ओल्या कुरणात जंत जास्त होतात.",
+            "en": "Ask the vet about deworming before and after the monsoon; wet pastures bring more worms."
+          },
+          {
+            "mr": "धोक्याची लक्षणे: चारा न खाणे, ताप, जुलाब, नाक-डोळ्यांतून स्राव, पोट फुगणे, लंगडणे. आजारी शेळी वेगळी करून लगेच 1962 ला कळवा.",
+            "en": "Warning signs: not eating, fever, diarrhoea, discharge from nose or eyes, bloat, limping. Separate the sick goat and call 1962 at once."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "विक्री व योजना",
+          "en": "Selling and schemes"
+        },
+        "steps": [
+          {
+            "mr": "शक्यतो वजन करून विका, म्हणजे योग्य दर मिळतो. सणांच्या काळात मागणी जास्त असते, त्याप्रमाणे नियोजन करा.",
+            "en": "Sell by weight where possible for a fair price. Demand rises around festivals; plan for it."
+          },
+          {
+            "mr": "शेळी गट वाटप व इतर योजनांसाठी पंचायत समितीचा पशुसंवर्धन विभाग किंवा पशुवैद्यकीय दवाखान्यात विचारा. विमा उतरवायला विसरू नका.",
+            "en": "Ask the Panchayat Samiti's animal husbandry office or the vet clinic about goat-unit and other schemes, and don't forget insurance."
+          }
+        ]
+      }
+    ],
+    "tips": [
+      {
+        "mr": "प्रत्येक शेळीची नोंद ठेवा: जन्म, भरवण्याची तारीख, विणे, लसीकरण व वजन.",
+        "en": "Keep a record for each goat: birth, mating date, kidding, vaccination and weight."
+      }
+    ],
+    "phones": [
+      {
+        "label": {
+          "mr": "पशुवैद्यकीय मदत",
+          "en": "Veterinary help"
+        },
+        "num": "1962"
+      },
+      {
+        "label": {
+          "mr": "किसान कॉल सेंटर",
+          "en": "Kisan Call Centre"
+        },
+        "num": "18001801551"
+      }
+    ],
+    "links": [],
+    "note": {
+      "mr": "ही सर्वसाधारण माहिती आहे. लसीकरण, जंतनाशक व औषधे जवळच्या सरकारी पशुवैद्यकीय दवाखान्याच्या सल्ल्यानेच ठरवा.",
+      "en": "This is general information. Decide vaccination, deworming and medicines with the nearest government veterinary clinic."
+    }
   }
 ];
 
