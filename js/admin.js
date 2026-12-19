@@ -260,7 +260,7 @@
       { key: "LINKS", title: "उपयोगी लिंक", sum: (x) => txt(x.name), add: () => ({ name: bi(), link: "" }),
         f: [F.bi("name", "नाव", { req: true }), F.url("link", undefined, { req: true })] }
     ] },
-    { id: "about", icon: "👤", name: "माझ्याबद्दल", super: true, help: "वेबसाइट बनवणाऱ्यांचा फोटो, पद, परिचय व उद्देश.", sections: [
+    { id: "about", icon: "👤", name: "वेबसाइटबद्दल", super: true, help: "संकल्पना व निर्मिती (नाव), विचार, परिचय व उद्देश.", sections: [
       { key: "ABOUT", title: "वेबसाइटबद्दल", f: [F.bi("name", "नाव (संकल्पना व निर्मिती)"), F.biText("quote", "विचार"), F.biList("bio", "परिचय (परिच्छेद)", { long: true }), F.list("mission", "उद्देश", iconText)] }
     ] }
   ];
@@ -1136,11 +1136,11 @@
     } finally { btn.disabled = false; btn.textContent = "💾 जतन करा"; changed(); }
   }
 
-  /* ---------------- Admins (super admin + up to 5 admins) & audit history ----------------
+  /* ---------------- Admins (super admin + up to 15 admins, one per village mandal) & audit history ----------------
      The real lock is GitHub: only repository collaborators can save. data/admins.json is the
      list of who may use this portal; the repository owner is always the Super Admin. Every save
      is a commit under the saver's own GitHub account, so the commit history is the audit log. */
-  const ADMINS_FILE = "data/admins.json", MAX_ADMINS = 5;
+  const ADMINS_FILE = "data/admins.json", MAX_ADMINS = 15;
   let admins = { admins: [] }, role = "";
   const isSuper = () => role === "super";
   // settings only the Super Admin may change (Firebase database, web config, push key)
