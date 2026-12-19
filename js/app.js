@@ -2254,11 +2254,17 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     },
     render() {
       const box = $("#chatMessages"), cutoff = Date.now() - CHAT_TTL, hidden = new Set(CHAT.hidden || []);
-      box.innerHTML = this.msgs.filter(m => m.ts > cutoff && !hidden.has(m.id)).map(m => `
+      const shown = this.shown = this.msgs.filter(m => m.ts > cutoff && !hidden.has(m.id));
+      const when = (m) => new Date(m.ts).toLocaleString(locale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+      box.innerHTML = shown.map((m, i) => `
         <div class="msg ${m.name === this.name ? "me" : ""}">
           <b>${esc(m.name)}</b>${esc(m.text)}
-          <time>${new Date(m.ts).toLocaleString(locale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</time>
+          <time>${m.name === this.name ? "" : `<button type="button" class="msg-flag" data-flag="${i}" title="${t("chat_report")}" aria-label="${t("chat_report")}">🚩</button>`}${when(m)}</time>
         </div>`).join("");
+      box.onclick = (e) => {
+        const b = e.target.closest("[data-flag]"), m = b && this.shown[b.dataset.flag]; if (!m) return;
+        window.open(`https://wa.me/${CONFIG.adminWhatsApp}?text=` + encodeURIComponent(`🚩 ${t("chat_report_msg")}\n👤 ${m.name}\n🕒 ${when(m)}${m.id ? " (ID: " + m.id + ")" : ""}\n💬 "${m.text}"\n\n${t("chat_report_why")}: `), "_blank", "noopener");
+      };
       box.scrollTop = box.scrollHeight;
     }
   };
