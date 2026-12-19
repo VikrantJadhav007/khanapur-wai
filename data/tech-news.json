@@ -1,6 +1,90 @@
 {
- "updated": "2026-12-18T16:45:29.519Z",
+ "updated": "2026-12-19T06:09:20.921Z",
  "items": [
+  {
+   "t": "Nvidia board consulted U.S. national security officials before Jensen Huang's return",
+   "l": "https://www.thehindu.com/sci-tech/technology/nvidia-board-consulted-us-national-security-officials-before-jensen-huangs-return/article71833963.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-19T05:20:36.000Z"
+  },
+  {
+   "t": "FAA officials push for AI to take some air traffic control duties, NYT reports",
+   "l": "https://www.livemint.com/technology/faa-officials-push-for-ai-to-take-some-air-traffic-control-duties-nyt-reports-11797657547317.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-19T05:19:06.000Z"
+  },
+  {
+   "t": "OpenAI says its researchers often can't tell what their AI tools decided, even on key choices",
+   "l": "https://www.thehindu.com/sci-tech/technology/openai-says-its-researchers-often-cant-tell-what-their-ai-tools-decided-even-on-key-choices/article71833971.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-19T04:57:54.000Z"
+  },
+  {
+   "t": "Chinese tech company DJI's India arm announces price revision for select products: Here's why",
+   "l": "https://www.livemint.com/technology/tech-news/chinese-tech-company-djis-india-arm-announces-price-revision-for-select-products-heres-why-11797654827528.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-19T04:48:43.000Z"
+  },
+  {
+   "t": "US data center power capacity likely to rise by 28 GW in 2027: Goldman Sachs",
+   "l": "https://economictimes.indiatimes.com/tech/technology/us-data-center-power-capacity-likely-to-rise-by-28-gw-in-2027-goldman-sachs/articleshow/136868895.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-19T04:44:59.000Z"
+  },
+  {
+   "t": "Anthropic expands Claude safeguards, to block pretraining research",
+   "l": "https://www.thehindu.com/sci-tech/technology/anthropic-expands-claude-safeguards-to-block-pretraining-research/article71833973.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-19T04:35:47.000Z"
+  },
+  {
+   "t": "Second Google engineer resigns publicly amid AI concerns",
+   "l": "https://www.thehindu.com/sci-tech/technology/second-google-engineer-resigns-publicly-amid-ai-concerns/article71833962.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-19T04:22:22.000Z"
+  },
+  {
+   "t": "Second Google engineer resigns, warns AI safety research is falling behind",
+   "l": "https://www.business-standard.com/technology/tech-news/second-google-engineer-resigns-warns-ai-safety-research-is-falling-behind-126121900075_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-19T04:16:30.000Z"
+  },
+  {
+   "t": "Google DeepMind interpretability lead resigns, warns AI safety work is falling behind",
+   "l": "https://economictimes.indiatimes.com/tech/startups/second-google-engineer-resigns-publicly-amid-ai-concerns/articleshow/136867919.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-19T03:30:22.000Z"
+  },
+  {
+   "t": "Chuck Schumer says putting guardrails on AI will top Democrats' agenda in new Congress",
+   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/chuck-schumer-says-putting-guardrails-on-ai-will-top-democrats-agenda-in-new-congress/articleshow/136867818.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-19T03:27:19.000Z"
+  },
+  {
+   "t": "Who is using Nvidia’s AI chips? How the China diversion row is forcing tougher checks | Explained",
+   "l": "https://www.livemint.com/technology/tech-news/who-is-using-nvidia-s-ai-chips-how-the-china-diversion-row-is-forcing-tougher-checks-explained-11797646008453.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-19T02:46:45.000Z"
+  },
+  {
+   "t": "iPhone 17 Pro vs iPhone 18 Pro: Check camera, battery, performance and price to see if Apple's new model is worth buying",
+   "l": "https://www.livemint.com/technology/iphone-17-pro-vs-iphone-18-pro-check-camera-battery-performance-and-price-to-see-if-apples-new-model-is-worth-buying-11797611237071.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-18T17:02:58.000Z"
+  },
   {
    "t": "WhatsApp rolls out SIM binding in India, warns users about service deactivation",
    "l": "https://www.livemint.com/technology/whatsapp-rolls-out-sim-binding-in-india-warns-users-about-service-deactivation-11797611613857.html",
@@ -9,11 +93,11 @@
    "d": "2026-12-18T16:33:33.000Z"
   },
   {
-   "t": "Just 5,000 people globally can develop frontier AI models: Vishal Sikka",
+   "t": "Only 5K people globally can build frontier AI models: Vishal Sikka",
    "l": "https://www.business-standard.com/technology/tech-news/just-5-000-people-globally-can-develop-frontier-ai-models-vishal-sikka-126121801285_1.html",
    "s": "Business Standard",
    "c": "biz",
-   "d": "2026-12-18T15:21:49.000Z"
+   "d": "2026-12-18T15:21:30.000Z"
   },
   {
    "t": "Only around 5,000 people globally can build frontier AI models, urgent need to bridge skills gap: Hang Ten Systems CEO Vishal Sikka",
@@ -51,67 +135,11 @@
    "d": "2026-12-18T10:47:12.000Z"
   },
   {
-   "t": "OnePlus Pad Go 2r review: Big-screen Android tablet with limited ambitions",
-   "l": "https://www.business-standard.com/technology/tech-reviews/oneplus-pad-go-2r-review-big-screen-android-tablet-with-limited-ambitions-126121800630_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-18T10:02:31.000Z"
-  },
-  {
-   "t": "Social media apps rethink engagement amid scrutiny over addictive design",
-   "l": "https://www.business-standard.com/technology/tech-news/social-media-apps-rethink-engagement-amid-scrutiny-over-addictive-design-126121800628_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-18T10:00:54.000Z"
-  },
-  {
-   "t": "Anthropics Claude adds voice support in Tamil, Telugu, Marathi, Kannada and Urdu",
-   "l": "https://www.livemint.com/technology/anthropics-claude-adds-voice-support-in-tamil-telugu-marathi-kannada-and-urdu-11797587307620.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-18T09:48:27.000Z"
-  },
-  {
-   "t": "India seeks affordable, indigenous cybersecurity solutions for enterprises, MSMEs",
-   "l": "https://www.livemint.com/technology/india-seeks-affordable-indigenous-cybersecurity-solutions-for-enterprises-msmes-11797586503640.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-18T09:35:03.000Z"
-  },
-  {
-   "t": "South Korea eyes AI exports as foreign interest grows, deputy PM says",
-   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/south-korea-eyes-ai-exports-as-foreign-interest-grows-deputy-pm-says/articleshow/136846997.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-18T09:28:33.000Z"
-  },
-  {
-   "t": "Beyond app stores: How AI could change the way people use smartphones",
-   "l": "https://www.business-standard.com/technology/tech-news/ai-made-apps-widgets-agents-changing-smartphone-experience-126121800541_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-18T09:05:24.000Z"
-  },
-  {
-   "t": "Samsung Galaxy S27 Ultra may have bigger camera bump than S27 Pro, leaked CAD renders reveal",
-   "l": "https://www.livemint.com/technology/gadgets/samsung-galaxy-s27-ultra-may-have-bigger-camera-bump-than-s27-pro-leaked-cad-renders-reveal-11797580579751.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-18T08:26:54.000Z"
-  },
-  {
    "t": "EU’s record fine on TikTok over its ‘addictive design’ | Explained",
    "l": "https://www.thehindu.com/sci-tech/technology/eus-record-fine-on-tik-tok-over-its-addictive-design-explained/article71830380.ece",
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-18T08:25:12.000Z"
-  },
-  {
-   "t": "India’s Tech Roundtable | Will Phones and Laptops Cost More in 2027?",
-   "l": "https://economictimes.indiatimes.com/tech/tech-and-gadgets/indias-tech-roundtable-will-phones-and-laptops-cost-more-in-2027/videoshow/136843407.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-18T07:33:02.000Z"
   },
   {
    "t": "Artificial Intelligence data centres are getting digital twins before they are built",
@@ -182,34 +210,6 @@
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-17T15:53:37.000Z"
-  },
-  {
-   "t": "Anna’s Archive says it is locked out of servers and likely to “end”",
-   "l": "https://www.thehindu.com/sci-tech/technology/piracy-database-annas-archive-says-it-is-locked-out-of-servers-and-likely-to-end/article71825510.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-17T10:53:11.000Z"
-  },
-  {
-   "t": "Vivo launches V80 FE in India with Dimensity processor and Sony sensor",
-   "l": "https://www.thehindu.com/sci-tech/technology/gadgets/vivo-launches-v80-fe-in-india-with-dimensity-processor-and-sony-sensor/article71826551.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-17T09:27:31.000Z"
-  },
-  {
-   "t": "Trump says Amazon, Microsoft will be allowed to sign White House Accord",
-   "l": "https://www.thehindu.com/sci-tech/technology/trump-says-amazon-microsoft-will-be-allowed-to-sign-white-house-accord/article71826489.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-17T09:17:48.000Z"
-  },
-  {
-   "t": "How SIM-binding will change the way India messages",
-   "l": "https://www.thehindu.com/sci-tech/technology/how-sim-binding-will-change-the-way-india-messages/article71813230.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-17T06:09:16.000Z"
   },
   {
    "t": "TRAI New Rules 2027 : मोबाईल नेटवर्क बंद पडल्यास ग्राहकांना भरपाई मिळणार? 2027 पासून नवा नियम लागू होणार; ट्रायचा नवा नेमका नियम काय?",
