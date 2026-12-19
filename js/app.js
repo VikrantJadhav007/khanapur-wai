@@ -152,11 +152,37 @@
     $("#jobList").innerHTML = sorted.map(j => newsCard(j, { color: colors[j.type] })).join("");
   }
 
+  /* 📅 This month's farm work (KRUSHI_MONTHS: one entry per month, editable in Admin) */
+  let kmOff = 0;
+  function renderKrushiMonth() {
+    const box = $("#krushiMonth"); if (!box) return;
+    const m = ((new Date().getMonth() + kmOff) % 12 + 12) % 12 + 1;
+    const e = KRUSHI_MONTHS.find(x => +x.m === m), items = (e && e.items) || [];
+    if (!KRUSHI_MONTHS.length) { box.hidden = true; return; }
+    box.hidden = false;
+    const name = new Date(2000, m - 1, 1).toLocaleDateString(locale(), { month: "long" });
+    box.innerHTML = `<div class="km-head">
+        <button class="km-nav" type="button" data-km="-1" aria-label="${t("km_prev")}">‹</button>
+        <h3>📅 ${t("km_title")}: <span>${esc(name)}</span>${kmOff ? "" : ` <em class="km-now">${t("km_now")}</em>`}</h3>
+        <button class="km-nav" type="button" data-km="1" aria-label="${t("km_next")}">›</button></div>
+      ${items.length ? `<ul class="km-list">${items.map(i => `<li>${esc(L(i))}</li>`).join("")}</ul>` : `<p class="muted">${t("svc_soon")}</p>`}
+      <div class="km-foot">${kmOff ? `<button class="link-btn" type="button" data-km="0">↩ ${t("km_back")}</button>` : "<span></span>"}
+        ${items.length ? `<button class="btn btn-sm btn-wa" type="button" id="kmShare">🟢 ${t("guide_share")}</button>` : ""}</div>`;
+    $$("[data-km]", box).forEach(b => b.onclick = () => { kmOff = b.dataset.km === "0" ? 0 : kmOff + +b.dataset.km; renderKrushiMonth(); });
+    const sh = $("#kmShare"); if (sh) sh.onclick = () => waShare([`📅 *${t("km_title")}: ${name}*`, "", ...items.map(i => "• " + L(i)), "", `🔗 ${siteUrl()}#agri`].join("\n"));
+  }
+
   function renderAgri() {
     $("#agriList").innerHTML = AGRI.map(a => newsCard(a, { color: "#2D6A4F" })).join("");
     renderMandi();
     $("#schemes").innerHTML = linkItems(SCHEMES);
+    renderKrushiMonth();
     $("#krushiGuides").innerHTML = guideList(KRUSHI, "🌱 " + t("krushi_title"));
+    $("#shetkariBox").innerHTML = `<h3 class="guides-h">🌟 ${t("sk_title")}</h3><p class="muted sk-sub">${t("sk_sub")}</p>
+      <div class="pride-grid">${SHETKARI.length ? SHETKARI.map(p => `<div class="pride-card">
+        <div class="pride-pic">${personPic(p, "🧑‍🌾")}</div>
+        <div class="pride-txt"><b>${esc(L(p.name))}</b><small>🌾 ${esc(L(p.crop))}${p.year ? " • " + esc(p.year) : ""}</small>${L(p.story) ? `<p>${esc(L(p.story))}</p>` : ""}</div></div>`).join("") : emptyNote("farmer")}</div>
+      ${SHETKARI.length ? `<p class="svc-foot"><button class="link-btn" type="button" data-svc-send="farmer">➕ ${t("sk_suggest")}</button></p>` : ""}`;
     bindGuideShare();
   }
 
@@ -315,6 +341,7 @@
     svc: { mr: "🧰 *गावातील सेवा — माहिती*\nसेवा (प्लंबर, इलेक्ट्रिशियन, ट्रॅक्टर…): \nनाव: \nफोन: \n✅ त्यांची संमती घेतली आहे", en: "🧰 *Village service — info*\nService (plumber, electrician, tractor…): \nName: \nPhone: \n✅ They have agreed to be listed" },
     vet: { mr: "🐄 *पशुवैद्यकीय — माहिती*\nदवाखाना / डॉक्टर: \nठिकाण: \nफोन: \nलसीकरण शिबिर (असल्यास) दिनांक: ", en: "🐄 *Veterinary — info*\nClinic / doctor: \nPlace: \nPhone: \nVaccination camp date (if any): " },
     pride: { mr: "🎖️ *गावाचा अभिमान — नाव सुचवा*\nनाव: \nपद / यश (उदा. सरकारी नोकरी, डॉक्टर): \nवर्ष: \n(फोटो सोबत पाठवा; कुटुंबाची संमती घ्या)", en: "🎖️ *Village pride — suggest a name*\nName: \nPost / achievement: \nYear: \n(Send a photo; take the family's consent)" },
+    farmer: { mr: "🌟 *यशस्वी शेतकरी — नाव सुचवा*\nशेतकऱ्याचे नाव: \nपीक / प्रयोग: \nकाय वेगळे केले व काय यश मिळाले: \nसंपर्क (त्यांच्या परवानगीने): \n(📷 फोटो सोबत पाठवा)", en: "🌟 *Successful farmer — suggest a name*\nFarmer's name: \nCrop / experiment: \nWhat they did differently and the result: \nContact (with their permission): \n(📷 send a photo too)" },
     soldier: { mr: "🪖 *आमचे जवान — माहिती*\nनाव: \nसेवा (सैन्य / नौदल / वायुदल / निमलष्करी): \nसध्या सेवेत / माजी सैनिक / शहीद: \nवर्षे: \n(फोटो सोबत पाठवा; कुटुंबाची संमती घ्या)", en: "🪖 *Our soldiers — info*\nName: \nService (Army / Navy / Air Force / CAPF): \nServing / ex-serviceman / martyr: \nYears: \n(Send a photo; take the family's consent)" }
   };
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-svc-send]"); if (b) waAdmin(L(SVC_TEMPLATES[b.dataset.svcSend] || SVC_TEMPLATES.svc)); });
@@ -2194,6 +2221,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ...UPDATES.map(i => ({ i, sec: "updates", lbl: "nav_updates" })),
       ...JOBS.map(i => ({ i, sec: "career", lbl: "nav_career" })),
       ...AGRI.map(i => ({ i, sec: "agri", lbl: "nav_agri" })),
+      ...SHETKARI.map(p => ({ i: { title: p.name, desc: { mr: (L(p.crop) || "") + " यशस्वी शेतकरी", en: (p.crop?.en || "") + " successful farmer" } }, sec: "agri", lbl: "nav_agri" })),
       ...KRUSHI.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " शेती पीक बियाणे औषध फवारणी कीटकनाशक खत माती", en: (g.intro?.en || "") + " farming crop seed spray pesticide fertiliser soil" } }, sec: "agri", lbl: "nav_agri" })),
       ...EDU.map(i => ({ i, sec: "edu", lbl: "nav_edu" })),
       ...(TECH.blogs || []).map(b => ({ i: { title: b.title, desc: b.text }, sec: "tech", lbl: "nav_tech" })),
@@ -2820,7 +2848,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Admin content (data/content.json) ----------------
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
-  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, KRUSHI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
+  const CONTENT = { UPDATES, TRIBUTES, JOBS, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {

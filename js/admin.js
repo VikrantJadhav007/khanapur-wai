@@ -16,7 +16,7 @@
   const DEMO = new URLSearchParams(location.search).has("demo");
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
-  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, KRUSHI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
+  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
@@ -123,6 +123,11 @@
           F.bi("title", "शीर्षक", { req: true }), F.biText("desc", "माहिती")] },
       { key: "SCHEMES", title: "सरकारी योजना लिंक", sum: (x) => txt(x.name), add: () => ({ name: bi(), link: "" }),
         f: [F.bi("name", "योजनेचे नाव", { req: true }), F.url("link", undefined, { req: true })] },
+      { key: "KRUSHI_MONTHS", title: "📅 या महिन्यातील शेतीकामे (प्रत्येक महिन्यासाठी एक)", sum: (x) => `${([["1","जानेवारी"],["2","फेब्रुवारी"],["3","मार्च"],["4","एप्रिल"],["5","मे"],["6","जून"],["7","जुलै"],["8","ऑगस्ट"],["9","सप्टेंबर"],["10","ऑक्टोबर"],["11","नोव्हेंबर"],["12","डिसेंबर"]].find(m => m[0] === String(x.m)) || ["", "?"])[1]} — ${(x.items || []).length} कामे`,
+        add: () => ({ m: "1", items: [] }), f: [F.sel("m", "महिना", [["1","जानेवारी"],["2","फेब्रुवारी"],["3","मार्च"],["4","एप्रिल"],["5","मे"],["6","जून"],["7","जुलै"],["8","ऑगस्ट"],["9","सप्टेंबर"],["10","ऑक्टोबर"],["11","नोव्हेंबर"],["12","डिसेंबर"]]), F.biList("items", "कामे (एक ओळ = एक काम)", { long: true })] },
+      { key: "SHETKARI", title: "🌟 यशस्वी शेतकरी (त्यांच्या परवानगीनेच)", sum: (x) => `${txt(x.name)} — ${txt(x.crop)}`,
+        add: () => ({ id: uid("sk"), name: bi(), crop: bi(), story: bi(), year: "" }),
+        f: [F.bi("name", "नाव", { req: true }), F.bi("crop", "पीक / प्रयोग (उदा. स्ट्रॉबेरी, सेंद्रिय गूळ)", { req: true }), F.img("photo", "फोटो (ऐच्छिक)"), F.biText("story", "यशोगाथा (काय वेगळे केले, काय यश मिळाले)"), F.text("year", "वर्ष")] },
       { key: "KRUSHI", title: "🌱 शेती मार्गदर्शन (पिके, बियाणे, फवारणी…)", sum: (x) => `${x.icon || "🌱"} ${txt(x.title)}`,
         add: () => ({ id: uid("kr"), icon: "🌱", title: bi(), intro: bi() }),
         f: [F.bi("title", "शीर्षक", { req: true }), F.emoji("icon"), F.biText("intro", "थोडक्यात माहिती"),
