@@ -3059,6 +3059,162 @@ const KRUSHI = [
     "group": "yojana"
   },
   {
+    "id": "saur-yojana",
+    "icon": "🔆",
+    "group": "yojana",
+    "title": {
+      "mr": "सौर ऊर्जा योजना व अनुदान — घर व शेतीसाठी",
+      "en": "Solar schemes and subsidies — for homes and farms"
+    },
+    "intro": {
+      "mr": "घराच्या छतावर सौर पॅनेल, शेतीसाठी सौर पंप आणि सौर प्रकल्पासाठी जमीन भाड्याने: कोणती योजना, किती अनुदान आणि अर्ज कुठे करायचा.",
+      "en": "Rooftop solar for homes, solar pumps for farms and leasing land for solar plants: which scheme, how much subsidy and where to apply."
+    },
+    "parts": [
+      {
+        "title": {
+          "mr": "🏠 घरासाठी: प्रधानमंत्री सूर्य घर मोफत वीज योजना",
+          "en": "🏠 For homes: PM Surya Ghar Muft Bijli Yojana"
+        },
+        "steps": [
+          {
+            "mr": "घराच्या छतावर सौर पॅनेल बसवल्यास दरमहा ठरावीक वीज मोफत मिळू शकते आणि वीजबिल मोठ्या प्रमाणात कमी होते.",
+            "en": "With solar panels on your roof you can get a set amount of free power each month and cut the electricity bill sharply."
+          },
+          {
+            "mr": "केंद्र सरकारचे अनुदान (जाहीर झाल्याप्रमाणे): पहिल्या २ किलोवॅटसाठी प्रति किलोवॅट ₹३०,०००, तिसऱ्या किलोवॅटसाठी ₹१८,०००. म्हणजे १ kW ला ₹३०,०००, २ kW ला ₹६०,००० आणि ३ kW किंवा जास्त क्षमतेला कमाल ₹७८,०००.",
+            "en": "Central subsidy (as announced): ₹30,000 per kW for the first 2 kW and ₹18,000 for the third kW, i.e. ₹30,000 for 1 kW, ₹60,000 for 2 kW and at most ₹78,000 for 3 kW or more."
+          },
+          {
+            "mr": "घराचे स्वतःचे वीज कनेक्शन (महावितरण) आणि पॅनेलसाठी छतावर जागा असावी.",
+            "en": "You need your own household electricity connection (MSEDCL) and roof space for the panels."
+          },
+          {
+            "mr": "अर्ज: pmsuryaghar.gov.in वर नोंदणी → नोंदणीकृत विक्रेता (वेंडर) निवडा → बसवणी व नेट-मीटर → तपासणीनंतर अनुदान थेट बँक खात्यात.",
+            "en": "Apply: register on pmsuryaghar.gov.in → choose a registered vendor → installation and net meter → after inspection the subsidy goes straight to your bank account."
+          },
+          {
+            "mr": "घरातील वीज वापरानुसार किती kW लागेल ते आधी विक्रेत्याकडून व महावितरणकडून समजून घ्या.",
+            "en": "Work out how many kW you need from your usage, with the vendor and MSEDCL, before you order."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "🌾 शेतीसाठी: मागेल त्याला सौर कृषी पंप योजना",
+          "en": "🌾 For farms: Magel Tyala Saur Krushi Pump Yojana"
+        },
+        "steps": [
+          {
+            "mr": "दिवसा सिंचनासाठी सौर पंप. महावितरणच्या माहितीनुसार शेतकऱ्याचा हिस्सा साधारण १०% (अनुसूचित जाती/जमातीसाठी ५%); बाकी खर्च शासन अनुदानातून.",
+            "en": "Solar pumps for daytime irrigation. As per MSEDCL, the farmer pays about 10% (5% for SC/ST) and the government covers the rest."
+          },
+          {
+            "mr": "पंपाची क्षमता जमिनीनुसार: २.५ एकरपर्यंत ३ HP, २.५१ ते ५ एकर ५ HP, त्यापेक्षा जास्त जमिनीसाठी ७.५ HP.",
+            "en": "Pump size by land: up to 2.5 acres 3 HP, 2.51–5 acres 5 HP, above that 7.5 HP."
+          },
+          {
+            "mr": "विहीर, बोअरवेल किंवा शेततळ्यासारखा पाण्याचा शाश्वत स्रोत असावा. अर्ज महावितरणच्या अधिकृत पोर्टलवरूनच करा.",
+            "en": "You need a reliable water source such as a well, borewell or farm pond. Apply only on MSEDCL's official portal."
+          },
+          {
+            "mr": "केंद्र सरकारची पीएम-कुसुम योजनाही सौर पंप व सौर प्रकल्पांसाठी आहे; महाराष्ट्रात ती महावितरण/महाऊर्जामार्फत राबवली जाते.",
+            "en": "The central PM-KUSUM scheme also supports solar pumps and plants; in Maharashtra it is run through MSEDCL/MEDA."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "🔆 जमीन भाड्याने देऊन उत्पन्न: मुख्यमंत्री सौर कृषी वाहिनी योजना २.०",
+          "en": "🔆 Income from leasing land: Mukhyamantri Saur Krushi Vahini Yojana 2.0"
+        },
+        "steps": [
+          {
+            "mr": "या योजनेत शेतीला दिवसा वीज देण्यासाठी उपकेंद्राजवळ सौर प्रकल्प उभारले जातात.",
+            "en": "Under this scheme solar plants are built near sub-stations to give farms daytime power."
+          },
+          {
+            "mr": "पडीक किंवा कमी उत्पादक खासगी जमीन प्रकल्पासाठी भाड्याने देता येते. महावितरणनुसार भाडे दरवर्षी प्रति हेक्टर ₹१,२५,००० किंवा रेडी रेकनर दराच्या ६% (जे जास्त असेल), आणि दरवर्षी ३% वाढ.",
+            "en": "Barren or low-yield private land can be leased for a plant. As per MSEDCL the rent is ₹1,25,000 per hectare per year or 6% of the ready-reckoner rate, whichever is higher, rising 3% a year."
+          },
+          {
+            "mr": "करार दीर्घ मुदतीचा असतो. सही करण्यापूर्वी अटी नीट वाचा आणि जाणकार व्यक्ती किंवा वकिलांचा सल्ला घ्या.",
+            "en": "The lease is long-term. Read the terms carefully and take advice from a knowledgeable person or lawyer before signing."
+          }
+        ]
+      },
+      {
+        "title": {
+          "mr": "⚠️ फसवणुकीपासून सावध",
+          "en": "⚠️ Beware of fraud"
+        },
+        "steps": [
+          {
+            "mr": "सौर योजनांच्या नावाने 'नोंदणी शुल्क' मागणारे फोन, मेसेज, बनावट वेबसाइट आणि एजंटांपासून सावध राहा.",
+            "en": "Beware of calls, messages, fake websites and agents asking for a 'registration fee' in the name of solar schemes."
+          },
+          {
+            "mr": "अर्ज फक्त अधिकृत सरकारी पोर्टलवरूनच करा. पैसे भरताना अधिकृत पावती घ्या.",
+            "en": "Apply only on official government portals, and get an official receipt for any payment."
+          },
+          {
+            "mr": "OTP, बँक तपशील किंवा आधार क्रमांक अनोळखी व्यक्तीला देऊ नका. फसवणूक झाल्यास 1930 वर कॉल करा.",
+            "en": "Never share OTPs, bank details or Aadhaar with strangers. If you are cheated, call 1930."
+          }
+        ]
+      }
+    ],
+    "tips": [
+      {
+        "mr": "अर्जासाठी साधारणपणे आधार, ७/१२ (शेतीसाठी), वीजबिल, बँक पासबुक व फोटो लागतात. नेमकी यादी पोर्टलवर पाहा.",
+        "en": "You usually need Aadhaar, 7/12 (for farms), an electricity bill, bank passbook and a photo; check the exact list on the portal."
+      }
+    ],
+    "phones": [
+      {
+        "label": {
+          "mr": "सायबर फसवणूक",
+          "en": "Cyber fraud"
+        },
+        "num": "1930"
+      },
+      {
+        "label": {
+          "mr": "किसान कॉल सेंटर",
+          "en": "Kisan Call Centre"
+        },
+        "num": "18001801551"
+      }
+    ],
+    "links": [
+      {
+        "name": {
+          "mr": "सूर्य घर योजना (घरासाठी)",
+          "en": "PM Surya Ghar (homes)"
+        },
+        "link": "https://pmsuryaghar.gov.in/"
+      },
+      {
+        "name": {
+          "mr": "मागेल त्याला सौर कृषी पंप",
+          "en": "Magel Tyala solar pump"
+        },
+        "link": "https://www.mahadiscom.in/solar_MTSKPY/scheme_info.php"
+      },
+      {
+        "name": {
+          "mr": "सौर कृषी वाहिनी २.०",
+          "en": "Saur Krushi Vahini 2.0"
+        },
+        "link": "https://mahadiscom.in/solar-mskvy/"
+      }
+    ],
+    "note": {
+      "mr": "अनुदान, शेतकरी हिस्सा व पात्रता यांचे आकडे शासनाने जाहीर केल्याप्रमाणे (डिसेंबर २०२६ पर्यंतची माहिती) दिले आहेत; ते बदलू शकतात. अर्ज करण्यापूर्वी अधिकृत पोर्टल किंवा महावितरण कार्यालयात खात्री करा.",
+      "en": "Subsidy, farmer-share and eligibility figures are as announced by the government (information up to December 2026) and may change. Confirm on the official portal or at the MSEDCL office before applying."
+    }
+  },
+  {
     "id": "saur-pani",
     "icon": "☀️",
     "title": {
