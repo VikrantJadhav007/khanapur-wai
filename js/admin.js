@@ -261,7 +261,7 @@
         f: [F.bi("name", "नाव", { req: true }), F.url("link", undefined, { req: true })] }
     ] },
     { id: "about", icon: "👤", name: "माझ्याबद्दल", super: true, help: "वेबसाइट बनवणाऱ्यांचा फोटो, पद, परिचय व उद्देश.", sections: [
-      { key: "ABOUT", title: "वेबसाइटबद्दल", f: [F.img("photo"), F.bi("name", "नाव"), F.bi("role", "पद"), F.biText("quote", "विचार"), F.biList("bio", "परिचय (परिच्छेद)", { long: true }), F.list("mission", "उद्देश", iconText)] }
+      { key: "ABOUT", title: "वेबसाइटबद्दल", f: [F.bi("name", "नाव (संकल्पना व निर्मिती)"), F.biText("quote", "विचार"), F.biList("bio", "परिचय (परिच्छेद)", { long: true }), F.list("mission", "उद्देश", iconText)] }
     ] }
   ];
 

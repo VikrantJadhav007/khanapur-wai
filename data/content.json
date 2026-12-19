@@ -2357,14 +2357,9 @@
   "farmland": 950
  },
  "ABOUT": {
-  "photo": "images/vikrant-jadhav.jpg",
   "name": {
    "mr": "विक्रांत कल्याण जाधव",
    "en": "Vikrant Kalyan Jadhav"
-  },
-  "role": {
-   "mr": "सिनियर डायरेक्टर",
-   "en": "Senior Director"
   },
   "quote": {
    "mr": "गाव जोडले तर विकास घडतो.",
@@ -2372,8 +2367,8 @@
   },
   "bio": [
    {
-    "mr": "मी विक्रांत कल्याण जाधव, खानापूरचा सुपुत्र. सॉफ्टवेअर क्षेत्रात १५ वर्षांहून अधिक काळ काम करत असून सध्या सिनियर डायरेक्टर म्हणून कार्यरत आहे. या प्रवासात तंत्रज्ञानामुळे शहरांमध्ये माहिती, संधी आणि सुविधा किती सहज उपलब्ध होतात हे जवळून पाहिले. तीच सोय आपल्या गावालाही मिळावी, या भावनेतून ही वेबसाइट उभी राहिली.",
-    "en": "I am Vikrant Kalyan Jadhav, a son of Khanapur. I have spent more than 15 years in the software industry and currently work as a Senior Director. Along the way I have seen how easily technology brings information, opportunities and services to people in cities. This website was built so that our village gets the same."
+    "mr": "आपले खानापूर ही आपल्या गावाची स्वतःची वेबसाइट आहे. तंत्रज्ञानामुळे शहरांमध्ये माहिती, संधी आणि सुविधा जितक्या सहज मिळतात, तितक्याच सहज त्या आपल्या गावालाही मिळाव्यात, या भावनेतून ही वेबसाइट उभी राहिली.",
+    "en": "Apale Khanapur is our village's own website. Technology brings information, opportunities and services easily to people in cities; this website was built so that our village gets the same."
    },
    {
     "mr": "नोकरीच्या संधी, शेतमालाचे रोजचे बाजारभाव, विद्यार्थ्यांसाठी मार्गदर्शन, तंत्रज्ञानाच्या ताज्या बातम्या व सायबर सुरक्षेची माहिती, गावातील घडामोडी, सण-उत्सव आणि संकटात मदत — ही सर्व माहिती प्रत्येक गावकऱ्याला मोबाईलवर, एका टॅपवर आणि आपल्या मायबोली मराठीत मिळावी, हाच यामागचा उद्देश. ही वेबसाइट फोनवर ॲप म्हणूनही घेता येते, आणि गावातील ॲडमिन कोणतेही कोडिंग न करता माहिती कधीही अपडेट करू शकतात. कामानिमित्त गावाबाहेर असलेल्या खानापूरकरांना गावाशी जोडून ठेवणे आणि गावाचा इतिहास, परंपरा व अभिमान पुढच्या पिढीपर्यंत पोहोचवणे, हे या उपक्रमामागचे स्वप्न आहे.",

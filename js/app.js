@@ -1994,13 +1994,14 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     $("#aboutBox").innerHTML = `
       <article class="about-card reveal">
         <div class="about-person">
-          <div class="about-photo"><img src="${esc(A.photo)}" alt="${esc(L(A.name))}" loading="lazy"></div>
-          <small class="about-by">${t("about_by")}</small>
-          <h3>${esc(L(A.name))}</h3>
-          <p class="about-role">${esc(L(A.role))}</p>
-          <div class="about-exp"><b>${t("about_years")}</b><small>${t("about_exp")}</small></div>
+          <img class="about-logo" src="images/icon-192.png" alt="" width="96" height="96" loading="lazy">
+          <h3>${t("about_site")}</h3>
+          <p class="about-role">${t("about_site_sub")}</p>
+          <small class="about-by">${t("about_by")}: <b>${esc(L(A.name))}</b></small>
+          <div class="about-exp"><b>💬 ${t("about_contact")}</b><small>${t("about_contact_sub")}</small></div>
           <a class="btn btn-wa btn-sm" target="_blank" rel="noopener"
-             href="https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(`🙏 ${L(A.name)},\n${L(CONFIG.villageName)} ${t("about_contact")}:\n`)}">💬 ${t("about_contact")}</a>
+             href="https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(`🙏 ${t("about_site")} — ${t("about_contact")}:\n`)}">💬 WhatsApp</a>
+          <button class="btn btn-outline light btn-sm" type="button" id="aboutIdea">💡 ${t("idea_title")}</button>
         </div>
         <div class="about-text">
           <blockquote>“${esc(L(A.quote))}”</blockquote>
@@ -2011,6 +2012,13 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
         </div>
       </article>`;
   }
+
+  document.addEventListener("click", e => {
+    if (!e.target.closest("#aboutIdea")) return;
+    const box = $(".idea-card"); if (!box) return;
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => $("#ideaText")?.focus({ preventScroll: true }), 600);
+  });
 
   /* ---------------- Village Emergency Fund ---------------- */
   function renderFund() {
