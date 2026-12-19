@@ -1109,12 +1109,28 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     const day = a.date === td || (a.date < td && td <= (a.until || a.date)) ? t("today") : a.date === tm ? t("tomorrow") : fmtDate(a.date);
     return `${day}${a.from ? `, ${hm(a.from)}${a.to ? ` – ${hm(a.to)}` : ""}` : ""}`;
   };
+  /* Top strip shows only the water slot running now or the next one today (the full timetable is in the
+     water & power box), so the same list isn't repeated twice on the page. Gone once today's supply is over. */
+  function waterStrip(wt) {
+    const d = new Date(), now = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    const slots = (list) => [...new Set(list.map(w => w.from + "|" + (w.to || "")))].map(k => { const [f, to] = k.split("|");
+      return `${hm(f)}${to ? `–${hm(to)}` : ""}: ${list.filter(w => w.from === f && (w.to || "") === to).map(w => esc(LM(w.area))).join(", ")}`; }).join(" • ");
+    const running = wt.filter(w => w.from <= now && now < (w.to || w.from));
+    const nextFrom = wt.map(w => w.from).filter(f => f > now).sort()[0];
+    const upcoming = nextFrom ? wt.filter(w => w.from === nextFrom) : [];
+    if (!running.length && !upcoming.length) return [];
+    const parts = [];
+    if (running.length) parts.push(`<b>${t("water_now")}</b> (${slots(running)})`);
+    if (upcoming.length) parts.push(`<b>${t("water_next")}</b> (${slots(upcoming)})`);
+    return [`<div class="nt-item nt-water"><span class="nt-ic">💧</span><div>${parts.join("<br>")} <a class="nt-more" href="#utilityBox">${t("water_full")} ↓</a></div></div>`];
+  }
+  setInterval(() => { try { renderNotices(); } catch {} }, 5 * 60 * 1000);
   function renderNotices() {
     const al = activeAlerts(), wt = waterToday();
     const strip = $("#noticeStrip");
     const items = [
       ...al.map(a => `<div class="nt-item nt-${esc(a.type || "other")}"><span class="nt-ic">${alertIcon(a)}</span><div><b>${alertWhen(a)}</b> — ${esc(LM(a.text))}${a.by ? ` <small>(${esc(LM(a.by))})</small>` : ""}</div></div>`),
-      ...(wt.length ? [`<div class="nt-item nt-water"><span class="nt-ic">💧</span><div><b>${t("water_today")}:</b> ${wt.map(w => `${esc(LM(w.area))} ${hm(w.from)}${w.to ? `–${hm(w.to)}` : ""}`).join(" • ")}</div></div>`] : [])
+      ...waterStrip(wt)
     ];
     strip.hidden = !items.length;
     strip.innerHTML = items.length ? `<div class="nt-head">📢 ${t("notices_today")}</div>${items.join("")}` : "";

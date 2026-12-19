@@ -752,6 +752,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--saffron); }
 .nt-item { display: flex; gap: .6rem; align-items: flex-start; padding: .5rem .7rem; border-radius: 10px; background: var(--card); border-left: 4px solid #F59E0B; }
 .nt-item.nt-power { border-left-color: #EAB308; }
 .nt-item.nt-water { border-left-color: #0EA5E9; }
+.nt-more { font-size: .85rem; font-weight: 700; white-space: nowrap; }
 .nt-ic { font-size: 1.3rem; line-height: 1.2; }
 .card.utility { margin: 1.2rem 0; }
 .ut-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: .6rem 0 1rem; }
