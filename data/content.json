@@ -3905,6 +3905,827 @@
    }
   }
  ],
+ "EDU_GUIDES": [
+  {
+   "id": "abhyas",
+   "icon": "📖",
+   "group": "shala",
+   "title": {
+    "mr": "अभ्यास कसा करावा — विद्यार्थी व पालकांसाठी",
+    "en": "How to study — for students and parents"
+   },
+   "intro": {
+    "mr": "रोजचे वेळापत्रक, उजळणी, मोबाईलचा योग्य वापर आणि पालकांनी काय करावे.",
+    "en": "A daily routine, revision, using the phone wisely, and what parents can do."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "रोजची सवय",
+      "en": "Daily habits"
+     },
+     "steps": [
+      {
+       "mr": "रोज ठरलेल्या वेळी, ठरलेल्या जागी अभ्यास करा. सकाळची वेळ पाठांतरासाठी चांगली.",
+       "en": "Study at the same time and place every day; mornings are good for memorising."
+      },
+      {
+       "mr": "४०–४५ मिनिटे अभ्यास, मग ५–१० मिनिटे विश्रांती.",
+       "en": "Study for 40–45 minutes, then rest for 5–10."
+      },
+      {
+       "mr": "शाळेत शिकवलेले त्याच दिवशी एकदा वाचा; गृहपाठ वेळेवर करा.",
+       "en": "Read what was taught at school the same day, and do homework on time."
+      },
+      {
+       "mr": "महत्त्वाचे मुद्दे स्वतःच्या शब्दांत छोट्या नोट्समध्ये लिहा.",
+       "en": "Write key points in short notes in your own words."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "उजळणी व सराव",
+      "en": "Revision and practice"
+     },
+     "steps": [
+      {
+       "mr": "आठवड्याच्या शेवटी त्या आठवड्याची उजळणी करा.",
+       "en": "Revise the week's work at the weekend."
+      },
+      {
+       "mr": "गणित व विज्ञानात उदाहरणे स्वतः सोडवा; फक्त वाचून चालत नाही.",
+       "en": "Solve maths and science problems yourself; reading alone isn't enough."
+      },
+      {
+       "mr": "न समजलेले प्रश्न वहीत लिहून शिक्षकांना विचारा.",
+       "en": "Note down what you didn't understand and ask your teacher."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "मोबाईलचा योग्य वापर",
+      "en": "Using the phone wisely"
+     },
+     "steps": [
+      {
+       "mr": "दीक्षा, बालभारती ई-पुस्तके यांसारखी शैक्षणिक ॲप्स व व्हिडिओ अभ्यासासाठी वापरा.",
+       "en": "Use learning apps and videos such as DIKSHA and Balbharati e-books for study."
+      },
+      {
+       "mr": "अभ्यासाच्या वेळी सोशल मीडिया व गेम बंद ठेवा; मोबाईल दुसऱ्या खोलीत ठेवा.",
+       "en": "Keep social media and games off during study time; leave the phone in another room."
+      },
+      {
+       "mr": "रात्री उशिरापर्यंत स्क्रीन पाहू नका; पुरेशी झोप अभ्यासाइतकीच महत्त्वाची.",
+       "en": "Don't stay on screens late at night; enough sleep matters as much as study."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "पालकांसाठी",
+      "en": "For parents"
+     },
+     "steps": [
+      {
+       "mr": "मुलांच्या अभ्यासासाठी घरात शांत जागा व ठरलेली वेळ ठेवा.",
+       "en": "Give children a quiet place and fixed time to study at home."
+      },
+      {
+       "mr": "गुणांपेक्षा प्रयत्नांचे कौतुक करा; इतरांशी तुलना टाळा.",
+       "en": "Praise effort more than marks, and avoid comparing with others."
+      },
+      {
+       "mr": "शाळेतील पालक सभांना जा आणि शिक्षकांशी नियमित बोला.",
+       "en": "Attend parent meetings and talk to teachers regularly."
+      },
+      {
+       "mr": "मुलगा-मुलगी दोघांच्या शिक्षणाला सारखेच प्रोत्साहन द्या.",
+       "en": "Encourage boys' and girls' education equally."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "गावातील महर्षी वेदव्यास ग्रंथालयात अभ्यासिका व पुस्तके आहेत; त्याचा उपयोग करा.",
+     "en": "Use the study room and books at the village's Maharshi Vedvyas library."
+    }
+   ],
+   "phones": [],
+   "links": [
+    {
+     "name": {
+      "mr": "दीक्षा",
+      "en": "DIKSHA"
+     },
+     "link": "https://diksha.gov.in/"
+    }
+   ],
+   "note": {
+    "mr": "प्रत्येक मुलाची शिकण्याची पद्धत वेगळी असते; जे उपयोगी पडेल ते निवडा.",
+    "en": "Every child learns differently; use what works."
+   }
+  },
+  {
+   "id": "board-tayari",
+   "icon": "📝",
+   "group": "shala",
+   "title": {
+    "mr": "१०वी व १२वी बोर्ड परीक्षा तयारी",
+    "en": "Preparing for the 10th and 12th board exams"
+   },
+   "intro": {
+    "mr": "मागील प्रश्नपत्रिका, वेळेचे नियोजन, परीक्षेच्या दिवशीची काळजी आणि ताण कसा कमी करायचा.",
+    "en": "Past papers, time planning, exam-day care and handling stress."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "नियोजन",
+      "en": "Planning"
+     },
+     "steps": [
+      {
+       "mr": "परीक्षेच्या किमान ३–४ महिने आधी संपूर्ण अभ्यासक्रमाचे वेळापत्रक तयार करा.",
+       "en": "Make a plan for the whole syllabus at least 3–4 months before the exam."
+      },
+      {
+       "mr": "कठीण विषयांना जास्त वेळ द्या, पण सोपे विषय दुर्लक्षित करू नका.",
+       "en": "Give more time to hard subjects, but don't neglect easy ones."
+      },
+      {
+       "mr": "मंडळाच्या संकेतस्थळावरील नमुना व मागील वर्षांच्या प्रश्नपत्रिका सोडवा.",
+       "en": "Solve the board's sample and previous years' papers."
+      },
+      {
+       "mr": "घड्याळ लावून पूर्ण ३ तासांचा पेपर घरी लिहून सराव करा.",
+       "en": "Write full 3-hour papers at home against the clock."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "उत्तरपत्रिका लिहिताना",
+      "en": "Writing the answer paper"
+     },
+     "steps": [
+      {
+       "mr": "सुरुवातीची १०–१५ मिनिटे प्रश्नपत्रिका नीट वाचा.",
+       "en": "Spend the first 10–15 minutes reading the paper carefully."
+      },
+      {
+       "mr": "येणारे प्रश्न आधी सोडवा; प्रश्न क्रमांक नीट लिहा.",
+       "en": "Answer what you know first and write question numbers clearly."
+      },
+      {
+       "mr": "स्वच्छ अक्षर, मुद्देसूद उत्तरे, आकृत्या व महत्त्वाच्या शब्दांखाली रेघ.",
+       "en": "Neat handwriting, point-wise answers, diagrams, and underline key terms."
+      },
+      {
+       "mr": "शेवटची १० मिनिटे उत्तरपत्रिका तपासण्यासाठी ठेवा.",
+       "en": "Keep the last 10 minutes to check your answers."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "परीक्षेच्या दिवशी",
+      "en": "On exam day"
+     },
+     "steps": [
+      {
+       "mr": "प्रवेशपत्र (हॉल तिकीट), पेन, पेन्सिल, कंपास व पाण्याची बाटली आदल्या रात्रीच तयार ठेवा.",
+       "en": "Pack your hall ticket, pens, pencils, geometry box and water bottle the night before."
+      },
+      {
+       "mr": "परीक्षा केंद्रावर वेळेआधी पोहोचा.",
+       "en": "Reach the centre early."
+      },
+      {
+       "mr": "कॉपी किंवा गैरप्रकारापासून दूर राहा; त्याची शिक्षा कठोर असते.",
+       "en": "Stay away from copying or malpractice; the penalties are severe."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "ताण कमी करा",
+      "en": "Handling stress"
+     },
+     "steps": [
+      {
+       "mr": "रोज थोडा व्यायाम, पुरेशी झोप आणि वेळेवर जेवण.",
+       "en": "A little exercise, enough sleep and regular meals every day."
+      },
+      {
+       "mr": "भीती किंवा ताण वाटल्यास पालक, शिक्षक किंवा मित्रांशी बोला.",
+       "en": "If you feel scared or stressed, talk to parents, teachers or friends."
+      },
+      {
+       "mr": "एक परीक्षा म्हणजे आयुष्य नाही. निकाल काहीही आला तरी पुढे अनेक मार्ग असतात.",
+       "en": "One exam isn't your whole life; whatever the result, there are many paths ahead."
+      },
+      {
+       "mr": "खूप निराश वाटत असल्यास टेली-मानस हेल्पलाइन 14416 वर मोफत बोलता येते.",
+       "en": "If you feel very low, you can talk free of charge to the Tele-MANAS helpline on 14416."
+      }
+     ]
+    }
+   ],
+   "tips": [],
+   "phones": [
+    {
+     "label": {
+      "mr": "टेली-मानस (मानसिक आरोग्य)",
+      "en": "Tele-MANAS (mental health)"
+     },
+     "num": "14416"
+    }
+   ],
+   "links": [
+    {
+     "name": {
+      "mr": "महाराष्ट्र राज्य मंडळ",
+      "en": "Maharashtra State Board"
+     },
+     "link": "https://www.mahahsscboard.in/"
+    }
+   ],
+   "note": {
+    "mr": "वेळापत्रक व निकाल फक्त मंडळाच्या अधिकृत संकेतस्थळावरच पाहा.",
+    "en": "Check timetables and results only on the board's official website."
+   }
+  },
+  {
+   "id": "shishyavrutti-pariksha",
+   "icon": "🏆",
+   "group": "shala",
+   "title": {
+    "mr": "शिष्यवृत्ती व स्पर्धा परीक्षा (शालेय)",
+    "en": "Scholarship and talent exams (school)"
+   },
+   "intro": {
+    "mr": "५वी व ८वी शिष्यवृत्ती, NMMS, नवोदय विद्यालय प्रवेश: कोणती परीक्षा कधी आणि तयारी कशी.",
+    "en": "5th and 8th scholarships, NMMS and Navodaya admission: which exam, when, and how to prepare."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "प्रमुख परीक्षा",
+      "en": "Main exams"
+     },
+     "steps": [
+      {
+       "mr": "इयत्ता ५वी व ८वी शिष्यवृत्ती परीक्षा: महाराष्ट्र राज्य परीक्षा परिषद, पुणे. शाळेमार्फत अर्ज.",
+       "en": "Class 5 and Class 8 scholarship exams: Maharashtra State Council of Examination, Pune. Apply through the school."
+      },
+      {
+       "mr": "NMMS (राष्ट्रीय आर्थिक दुर्बल घटक शिष्यवृत्ती): इयत्ता ८वीत परीक्षा; पात्र विद्यार्थ्यांना ९वी ते १२वी पर्यंत दरवर्षी शिष्यवृत्ती. कुटुंबाच्या उत्पन्नाची मर्यादा असते.",
+       "en": "NMMS (National Means-cum-Merit Scholarship): exam in Class 8; qualifying students get a yearly scholarship from Class 9 to 12. There is a family income limit."
+      },
+      {
+       "mr": "जवाहर नवोदय विद्यालय: इयत्ता ६वी प्रवेशासाठी ५वीत असताना निवड परीक्षा. निवासी शिक्षण मोफत.",
+       "en": "Jawahar Navodaya Vidyalaya: selection test in Class 5 for admission to Class 6; free residential schooling."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "तयारी",
+      "en": "Preparation"
+     },
+     "steps": [
+      {
+       "mr": "परीक्षेत गणित, बुद्धिमत्ता व भाषा यांवर प्रश्न असतात; रोज थोडा सराव करा.",
+       "en": "These exams test maths, reasoning and language; practise a little every day."
+      },
+      {
+       "mr": "मागील वर्षांच्या प्रश्नपत्रिका सोडवा आणि वेळेचे भान ठेवा.",
+       "en": "Solve past papers and watch the time."
+      },
+      {
+       "mr": "अर्जाच्या तारखा शाळेकडून वेळेत समजून घ्या.",
+       "en": "Get the application dates from the school on time."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "शिष्यवृत्ती परीक्षांमुळे स्पर्धा परीक्षांचा पाया लहानपणीच पक्का होतो, पैसे मिळो वा न मिळो.",
+     "en": "Scholarship exams build a strong base for competitive exams early, whatever the money."
+    }
+   ],
+   "phones": [],
+   "links": [
+    {
+     "name": {
+      "mr": "राज्य परीक्षा परिषद",
+      "en": "State Council of Examination"
+     },
+     "link": "https://www.mscepune.in/"
+    },
+    {
+     "name": {
+      "mr": "नवोदय विद्यालय",
+      "en": "Navodaya Vidyalaya"
+     },
+     "link": "https://navodaya.gov.in/"
+    }
+   ],
+   "note": {
+    "mr": "पात्रता, उत्पन्न मर्यादा, रक्कम व तारखा दरवर्षी जाहीर होतात; अधिकृत सूचना पाहा.",
+    "en": "Eligibility, income limits, amounts and dates are announced every year; check the official notice."
+   }
+  },
+  {
+   "id": "dahavi-nantar",
+   "icon": "🧭",
+   "group": "pudhe",
+   "title": {
+    "mr": "१०वी नंतर काय?",
+    "en": "What after 10th?"
+   },
+   "intro": {
+    "mr": "विज्ञान, वाणिज्य, कला, ITI की पॉलिटेक्निक? आवड, क्षमता आणि पुढची संधी पाहून निवड.",
+    "en": "Science, commerce, arts, ITI or polytechnic? Choose by interest, ability and future scope."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "पर्याय",
+      "en": "Options"
+     },
+     "steps": [
+      {
+       "mr": "विज्ञान (११वी-१२वी): इंजिनिअरिंग, मेडिकल, कृषी, फार्मसी, संशोधन या दिशांसाठी.",
+       "en": "Science (11th–12th): towards engineering, medicine, agriculture, pharmacy and research."
+      },
+      {
+       "mr": "वाणिज्य: CA, बँकिंग, व्यवसाय, लेखा, B.Com/BBA.",
+       "en": "Commerce: CA, banking, business, accounts, B.Com/BBA."
+      },
+      {
+       "mr": "कला: शिक्षक, प्रशासकीय सेवा (MPSC/UPSC), पत्रकारिता, कायदा, भाषा.",
+       "en": "Arts: teaching, civil services (MPSC/UPSC), journalism, law, languages."
+      },
+      {
+       "mr": "पॉलिटेक्निक पदविका (३ वर्षे): नंतर थेट इंजिनिअरिंगच्या दुसऱ्या वर्षात प्रवेश किंवा नोकरी.",
+       "en": "Polytechnic diploma (3 years): then direct second-year engineering admission, or a job."
+      },
+      {
+       "mr": "ITI (१–२ वर्षे): लवकर कौशल्य व नोकरी; पुढे अप्रेंटिसशिप.",
+       "en": "ITI (1–2 years): skills and a job sooner, then an apprenticeship."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "निवड कशी करावी",
+      "en": "How to choose"
+     },
+     "steps": [
+      {
+       "mr": "मित्र कुठे जातात म्हणून नव्हे, तर स्वतःची आवड व गुण पाहून निवडा.",
+       "en": "Choose by your own interests and marks, not because friends are going somewhere."
+      },
+      {
+       "mr": "शिक्षक, कल चाचणी (ॲप्टिट्यूड टेस्ट) आणि त्या क्षेत्रात काम करणाऱ्यांचा सल्ला घ्या.",
+       "en": "Take advice from teachers, an aptitude test and people working in that field."
+      },
+      {
+       "mr": "अकरावी व पॉलिटेक्निक प्रवेश ऑनलाइन होतात; संकेतस्थळ व तारखांकडे लक्ष ठेवा.",
+       "en": "11th and polytechnic admissions are online; watch the website and dates."
+      },
+      {
+       "mr": "प्रवेशासाठी लागणारे दाखले (उत्पन्न, जात, अधिवास) १०वीच्या परीक्षेनंतर लगेच काढून ठेवा.",
+       "en": "Get admission certificates (income, caste, domicile) right after the 10th exam."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "कोणताही मार्ग कमी नाही. मेहनत आणि सातत्य असेल तर प्रत्येक क्षेत्रात यश मिळते.",
+     "en": "No path is lesser; with effort and consistency every field leads to success."
+    }
+   ],
+   "phones": [],
+   "links": [],
+   "note": {
+    "mr": "प्रवेश प्रक्रिया व तारखा दरवर्षी जाहीर होतात; शाळा व अधिकृत संकेतस्थळावरून खात्री करा.",
+    "en": "Admission processes and dates are announced every year; confirm with the school and official website."
+   }
+  },
+  {
+   "id": "baravi-nantar",
+   "icon": "🎯",
+   "group": "pudhe",
+   "title": {
+    "mr": "१२वी नंतर काय?",
+    "en": "What after 12th?"
+   },
+   "intro": {
+    "mr": "इंजिनिअरिंग, मेडिकल, कृषी, नर्सिंग, फार्मसी, पदवी, कायदा, शिक्षक, संरक्षण दल: कोणत्या शाखेतून कुठे जाता येते.",
+    "en": "Engineering, medicine, agriculture, nursing, pharmacy, degrees, law, teaching, defence: which stream leads where."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "विज्ञान शाखेनंतर",
+      "en": "After science"
+     },
+     "steps": [
+      {
+       "mr": "PCM: इंजिनिअरिंग (MHT-CET / JEE), B.Sc., आर्किटेक्चर, NDA.",
+       "en": "PCM: engineering (MHT-CET / JEE), B.Sc., architecture, NDA."
+      },
+      {
+       "mr": "PCB: MBBS, BDS, BAMS, BHMS (NEET); नर्सिंग, फिजिओथेरपी, फार्मसी, B.Sc. कृषी (MHT-CET).",
+       "en": "PCB: MBBS, BDS, BAMS, BHMS (NEET); nursing, physiotherapy, pharmacy, B.Sc. Agriculture (MHT-CET)."
+      },
+      {
+       "mr": "पशुवैद्यकीय, अन्नतंत्रज्ञान, कृषी अभियांत्रिकी यांसारखे पर्यायही आहेत.",
+       "en": "Veterinary science, food technology and agricultural engineering are other options."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "वाणिज्य व कला शाखेनंतर",
+      "en": "After commerce and arts"
+     },
+     "steps": [
+      {
+       "mr": "B.Com, BBA, BMS, CA / CS / CMA, बँकिंग.",
+       "en": "B.Com, BBA, BMS, CA / CS / CMA, banking."
+      },
+      {
+       "mr": "B.A., कायदा (५ वर्षांचा LLB), पत्रकारिता, सामाजिक कार्य (BSW), हॉटेल व्यवस्थापन.",
+       "en": "B.A., law (5-year LLB), journalism, social work (BSW), hotel management."
+      },
+      {
+       "mr": "शिक्षक व्हायचे असल्यास D.El.Ed. (१२वी नंतर) किंवा पदवीनंतर B.Ed.",
+       "en": "To become a teacher: D.El.Ed. after 12th, or B.Ed. after graduation."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "कोणत्याही शाखेनंतर",
+      "en": "After any stream"
+     },
+     "steps": [
+      {
+       "mr": "स्पर्धा परीक्षा (MPSC/UPSC/बँक/SSC) साठी कोणतीही पदवी चालते; पदवीसोबत तयारी सुरू करता येते.",
+       "en": "Any degree qualifies for competitive exams (MPSC/UPSC/bank/SSC); you can prepare alongside your degree."
+      },
+      {
+       "mr": "संरक्षण दल: NDA (१२वी नंतर), अग्निवीर; पदवीनंतर CDS व इतर प्रवेश.",
+       "en": "Defence: NDA (after 12th) and Agniveer; CDS and other entries after graduation."
+      },
+      {
+       "mr": "कौशल्याधारित पदविका: संगणक, डिझाइन, ॲनिमेशन, फॅशन, मेडिकल लॅब तंत्रज्ञ.",
+       "en": "Skill diplomas: computers, design, animation, fashion, medical lab technician."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "महाविद्यालय निवडताना मान्यता (AICTE/UGC/विद्यापीठ), शुल्क, वसतिगृह आणि नोकरीच्या संधी तपासा.",
+     "en": "When choosing a college, check its approval (AICTE/UGC/university), fees, hostel and placements."
+    }
+   ],
+   "phones": [],
+   "links": [],
+   "note": {
+    "mr": "पात्रता व प्रवेश परीक्षा अभ्यासक्रमानुसार बदलतात; अधिकृत माहितीपत्रक पाहा.",
+    "en": "Eligibility and entrance exams vary by course; read the official brochure."
+   }
+  },
+  {
+   "id": "pravesh-pariksha",
+   "icon": "📝",
+   "group": "pudhe",
+   "title": {
+    "mr": "प्रवेश परीक्षा — MHT-CET, NEET, JEE",
+    "en": "Entrance exams — MHT-CET, NEET, JEE"
+   },
+   "intro": {
+    "mr": "कोणत्या अभ्यासक्रमासाठी कोणती परीक्षा, अर्ज, तयारी आणि CAP प्रवेश प्रक्रिया.",
+    "en": "Which exam for which course, applying, preparation and the CAP admission process."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "परीक्षा",
+      "en": "The exams"
+     },
+     "steps": [
+      {
+       "mr": "MHT-CET (राज्य CET सेल): इंजिनिअरिंग, फार्मसी, कृषी व इतर अभ्यासक्रम.",
+       "en": "MHT-CET (State CET Cell): engineering, pharmacy, agriculture and other courses."
+      },
+      {
+       "mr": "NEET-UG (NTA): MBBS, BDS, आयुष (BAMS, BHMS) व काही नर्सिंग अभ्यासक्रम.",
+       "en": "NEET-UG (NTA): MBBS, BDS, AYUSH (BAMS, BHMS) and some nursing courses."
+      },
+      {
+       "mr": "JEE Main (NTA): NIT व इतर राष्ट्रीय संस्था; JEE Advanced: IIT.",
+       "en": "JEE Main (NTA): NITs and other national institutes; JEE Advanced: IITs."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "अर्ज व तयारी",
+      "en": "Applying and preparing"
+     },
+     "steps": [
+      {
+       "mr": "अर्ज साधारण १२वीच्या वर्षात भरले जातात; अधिकृत संकेतस्थळावरूनच अर्ज करा.",
+       "en": "Applications usually open during the 12th year; apply only on the official website."
+      },
+      {
+       "mr": "११वी पासूनच तयारी सुरू केल्यास फायदा होतो. NCERT व राज्य मंडळाची पुस्तके पक्की करा.",
+       "en": "Starting in 11th helps. Master the NCERT and state-board textbooks."
+      },
+      {
+       "mr": "दर आठवड्याला वेळ लावून सराव परीक्षा द्या आणि चुका सुधारा.",
+       "en": "Take a timed mock test every week and fix your mistakes."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "CAP प्रवेश प्रक्रिया",
+      "en": "CAP admission process"
+     },
+     "steps": [
+      {
+       "mr": "निकालानंतर CET सेलच्या संकेतस्थळावर नोंदणी, कागदपत्रे पडताळणी आणि महाविद्यालयांचे पर्याय (ऑप्शन फॉर्म).",
+       "en": "After results: register on the CET Cell website, get documents verified and fill college options."
+      },
+      {
+       "mr": "फेरीनिहाय जागावाटप होते; मिळालेली जागा वेळेत स्वीकारा.",
+       "en": "Seats are allotted round by round; accept your seat on time."
+      },
+      {
+       "mr": "जात वैधता प्रमाणपत्र व नॉन-क्रिमीलेयर यांसारखी कागदपत्रे वेळेत न दिल्यास आरक्षणाचा लाभ जाऊ शकतो; ती आधीच तयार ठेवा.",
+       "en": "Missing documents such as caste validity or non-creamy-layer certificates can cost you the reservation benefit; keep them ready."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "⚠️ 'मॅनेजमेंट कोट्यातून सीट लावून देतो' म्हणणाऱ्या एजंटांपासून सावध राहा.",
+     "en": "⚠️ Beware of agents promising a 'management quota seat'."
+    }
+   ],
+   "phones": [],
+   "links": [
+    {
+     "name": {
+      "mr": "राज्य CET सेल",
+      "en": "State CET Cell"
+     },
+     "link": "https://cetcell.mahacet.org/"
+    },
+    {
+     "name": {
+      "mr": "NTA (NEET / JEE)",
+      "en": "NTA (NEET / JEE)"
+     },
+     "link": "https://www.nta.ac.in/"
+    }
+   ],
+   "note": {
+    "mr": "परीक्षेचे स्वरूप, तारखा व प्रवेश नियम दरवर्षी बदलू शकतात; नेहमी अधिकृत माहितीपत्रक पाहा.",
+    "en": "Exam patterns, dates and admission rules may change every year; always read the official brochure."
+   }
+  },
+  {
+   "id": "shishyavrutti-margdarshak",
+   "icon": "💰",
+   "group": "shishyavrutti",
+   "title": {
+    "mr": "शिष्यवृत्ती व शैक्षणिक कर्ज",
+    "en": "Scholarships and education loans"
+   },
+   "intro": {
+    "mr": "महाडीबीटी, राष्ट्रीय शिष्यवृत्ती पोर्टल, शुल्क सवलती आणि शैक्षणिक कर्ज: पैशांअभावी शिक्षण थांबू नये.",
+    "en": "MahaDBT, the National Scholarship Portal, fee concessions and education loans, so money doesn't stop anyone's studies."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "प्रमुख पोर्टल",
+      "en": "Main portals"
+     },
+     "steps": [
+      {
+       "mr": "महाडीबीटी: राज्य शासनाच्या बहुतेक शिष्यवृत्ती व शुल्क प्रतिपूर्ती योजना (उदा. राजर्षी शाहू महाराज शिक्षण शुल्क शिष्यवृत्ती, जाती/प्रवर्गनिहाय योजना).",
+       "en": "MahaDBT: most state scholarships and fee-reimbursement schemes (e.g. Rajarshi Shahu Maharaj fee scholarship, category-wise schemes)."
+      },
+      {
+       "mr": "राष्ट्रीय शिष्यवृत्ती पोर्टल (NSP): केंद्र सरकारच्या शिष्यवृत्ती.",
+       "en": "National Scholarship Portal (NSP): central-government scholarships."
+      },
+      {
+       "mr": "पात्र मुलींसाठी उच्च शिक्षणात शुल्क सवलतीच्या योजना आहेत; उत्पन्न मर्यादा व अभ्यासक्रम तपासा.",
+       "en": "There are fee-concession schemes for eligible girls in higher education; check the income limit and courses."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "अर्ज करताना",
+      "en": "When applying"
+     },
+     "steps": [
+      {
+       "mr": "प्रवेश घेतल्यानंतर लगेच अर्ज करा; शेवटच्या तारखेची वाट पाहू नका.",
+       "en": "Apply right after admission; don't wait for the last date."
+      },
+      {
+       "mr": "बँक खाते आधारशी जोडलेले (आधार सीडिंग) असावे, म्हणजे रक्कम थेट खात्यात येते.",
+       "en": "Your bank account should be linked to Aadhaar so the money comes straight in."
+      },
+      {
+       "mr": "दरवर्षी नूतनीकरण (रिन्यूअल) अर्ज करायला विसरू नका.",
+       "en": "Don't forget to renew every year."
+      },
+      {
+       "mr": "अर्ज क्रमांक व पावती जपून ठेवा आणि अर्जाची स्थिती नियमित तपासा.",
+       "en": "Keep the application number and receipt, and check the status regularly."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "शैक्षणिक कर्ज",
+      "en": "Education loans"
+     },
+     "steps": [
+      {
+       "mr": "बँकांमधून शैक्षणिक कर्ज मिळते; केंद्र सरकारच्या विद्यालक्ष्मी पोर्टलवरून अनेक बँकांना एकाच ठिकाणी अर्ज करता येतो.",
+       "en": "Banks give education loans; through the central Vidya Lakshmi portal you can apply to many banks in one place."
+      },
+      {
+       "mr": "व्याजदर, परतफेडीची सुरुवात (शिक्षणानंतर) आणि व्याज अनुदान योजना आधी समजून घ्या.",
+       "en": "Understand the interest rate, when repayment starts (after studies) and any interest-subsidy scheme first."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "⚠️ शिष्यवृत्ती 'मंजूर करून देतो' म्हणून पैसे किंवा OTP मागणाऱ्यांपासून सावध राहा. अर्ज स्वतः किंवा महाविद्यालयामार्फतच करा.",
+     "en": "⚠️ Beware of anyone asking for money or OTPs to 'get your scholarship approved'. Apply yourself or through your college."
+    }
+   ],
+   "phones": [
+    {
+     "label": {
+      "mr": "सायबर फसवणूक",
+      "en": "Cyber fraud"
+     },
+     "num": "1930"
+    }
+   ],
+   "links": [
+    {
+     "name": {
+      "mr": "महाडीबीटी शिष्यवृत्ती",
+      "en": "MahaDBT scholarships"
+     },
+     "link": "https://mahadbt.maharashtra.gov.in/"
+    },
+    {
+     "name": {
+      "mr": "राष्ट्रीय शिष्यवृत्ती पोर्टल",
+      "en": "National Scholarship Portal"
+     },
+     "link": "https://scholarships.gov.in/"
+    },
+    {
+     "name": {
+      "mr": "विद्यालक्ष्मी (शैक्षणिक कर्ज)",
+      "en": "Vidya Lakshmi (education loans)"
+     },
+     "link": "https://www.vidyalakshmi.co.in/"
+    }
+   ],
+   "note": {
+    "mr": "योजना, पात्रता, उत्पन्न मर्यादा व रक्कम बदलू शकतात; महाविद्यालयाच्या शिष्यवृत्ती विभागाकडून खात्री करा. कर्जाबाबत निर्णयापूर्वी बँकेशी सविस्तर बोला.",
+    "en": "Schemes, eligibility, income limits and amounts may change; confirm with your college's scholarship desk. Discuss loans in detail with the bank before deciding."
+   }
+  },
+  {
+   "id": "shaikshanik-dakhle",
+   "icon": "📄",
+   "group": "shishyavrutti",
+   "title": {
+    "mr": "शैक्षणिक दाखले — उत्पन्न, जात, अधिवास, नॉन-क्रिमीलेयर",
+    "en": "Certificates for education — income, caste, domicile, non-creamy layer"
+   },
+   "intro": {
+    "mr": "प्रवेश व शिष्यवृत्तीसाठी लागणारे दाखले कुठे व कसे काढायचे, आणि ते आधीच का काढून ठेवायचे.",
+    "en": "Where and how to get the certificates needed for admission and scholarships, and why to get them early."
+   },
+   "parts": [
+    {
+     "title": {
+      "mr": "कोणते दाखले",
+      "en": "Which certificates"
+     },
+     "steps": [
+      {
+       "mr": "उत्पन्नाचा दाखला: शिष्यवृत्ती व शुल्क सवलतीसाठी.",
+       "en": "Income certificate: for scholarships and fee concessions."
+      },
+      {
+       "mr": "अधिवास (डोमिसाईल) व राष्ट्रीयत्व प्रमाणपत्र: राज्य कोट्यातील प्रवेशासाठी.",
+       "en": "Domicile and nationality certificate: for state-quota admissions."
+      },
+      {
+       "mr": "जातीचा दाखला आणि व्यावसायिक अभ्यासक्रमांसाठी जात वैधता प्रमाणपत्र.",
+       "en": "Caste certificate, and a caste validity certificate for professional courses."
+      },
+      {
+       "mr": "नॉन-क्रिमीलेयर (लागू प्रवर्गांसाठी) किंवा EWS प्रमाणपत्र. हे ठरावीक कालावधीसाठी वैध असते; मुदत तपासा.",
+       "en": "Non-creamy layer (for applicable categories) or EWS certificate. These are valid for a limited period; check the validity."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "कसे काढायचे",
+      "en": "How to get them"
+     },
+     "steps": [
+      {
+       "mr": "'आपले सरकार' पोर्टलवर ऑनलाइन किंवा जवळच्या सेतू / CSC केंद्रातून अर्ज करा.",
+       "en": "Apply online on the Aaple Sarkar portal, or at the nearest Setu / CSC centre."
+      },
+      {
+       "mr": "लागणारी कागदपत्रे: आधार, रेशन कार्ड, शाळा सोडल्याचा दाखला, वडिलांचे/कुटुंबाचे जुने पुरावे, उत्पन्नाचे पुरावे, फोटो. नेमकी यादी पोर्टलवर पाहा.",
+       "en": "Documents usually needed: Aadhaar, ration card, school leaving certificate, older family records, income proof, photos. See the exact list on the portal."
+      },
+      {
+       "mr": "अर्जाची पावती व क्रमांक जपून ठेवा आणि स्थिती ऑनलाइन तपासा.",
+       "en": "Keep the receipt and application number, and check the status online."
+      }
+     ]
+    },
+    {
+     "title": {
+      "mr": "वेळेचे नियोजन",
+      "en": "Plan the timing"
+     },
+     "steps": [
+      {
+       "mr": "दाखले मिळायला काही दिवस ते काही आठवडे लागतात; जात वैधतेला जास्त वेळ लागू शकतो.",
+       "en": "Certificates take a few days to a few weeks; caste validity can take longer."
+      },
+      {
+       "mr": "म्हणून १०वी किंवा ११वीतच दाखले काढायला सुरुवात करा; प्रवेशाच्या वेळी धावपळ होत नाही.",
+       "en": "So start in 10th or 11th; you avoid the rush at admission time."
+      },
+      {
+       "mr": "सर्व दाखल्यांच्या स्कॅन प्रती मोबाईल/ईमेलमध्ये व झेरॉक्स प्रती फाईलमध्ये ठेवा.",
+       "en": "Keep scanned copies on your phone/email and photocopies in a file."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "mr": "⚠️ दलालांमार्फत बनावट दाखले घेऊ नका; ते पडताळणीत पकडले जातात आणि प्रवेश रद्द होऊ शकतो.",
+     "en": "⚠️ Never get fake certificates through touts; they are caught at verification and admission can be cancelled."
+    }
+   ],
+   "phones": [],
+   "links": [
+    {
+     "name": {
+      "mr": "आपले सरकार",
+      "en": "Aaple Sarkar"
+     },
+     "link": "https://aaplesarkar.mahaonline.gov.in/"
+    }
+   ],
+   "note": {
+    "mr": "लागणारी कागदपत्रे, शुल्क व कालावधी बदलू शकतात; तहसील कार्यालय किंवा सेतू केंद्रात खात्री करा.",
+    "en": "Required documents, fees and timelines may change; confirm at the tehsil office or Setu centre."
+   }
+  }
+ ],
  "STUDY": [
   {
    "name": {

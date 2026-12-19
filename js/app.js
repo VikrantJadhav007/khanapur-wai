@@ -179,6 +179,7 @@
   /* 🌱 Farming guides in three tabs (group: pike / pashu / yojana; missing = pike) */
   const KG = [["pike", "🌾"], ["pashu", "🐄"], ["yojana", "📄"]];
   const CG = [["bharti", "🏛️"], ["kaushalya", "🔧"], ["tayari", "📝"]];
+  const EGT = [["shala", "🎒"], ["pudhe", "🎓"], ["shishyavrutti", "💰"]];
   /* Guides split into tabs by their "group" (missing/unknown = first tab). key = text prefix (kg_*, cg_*) */
   const tabState = {};
   function renderTabbedGuides(sel, list, tabs, heading, key) {
@@ -312,6 +313,7 @@
 
   function renderEdu() {
     $("#eduList").innerHTML = EDU.map(a => newsCard(a, { color: "#9D0208" })).join("");
+    renderTabbedGuides("#eduGuides", EDU_GUIDES, EGT, "📚 " + t("edu_guides"), "eg");
     $("#study").innerHTML = linkItems(STUDY);
     $("#library").innerHTML = `
       <div class="lib-head"><span>📖</span><div><small>${t("our_library")}</small><h3>${esc(L(LIBRARY.name))}</h3></div></div>
@@ -885,7 +887,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
   }
 
   /* Collapsible step-by-step guides (Contact: GUIDES, Farming: KRUSHI) */
-  const GUIDE_SEC = () => [[GUIDES, "contact"], [KRUSHI, "agri"], [CAREER, "career"]];
+  const GUIDE_SEC = () => [[GUIDES, "contact"], [KRUSHI, "agri"], [CAREER, "career"], [EDU_GUIDES, "edu"]];
   function guideList(list, heading) {
     return list.length ? (heading ? `<h3 class="guides-h">${esc(heading)}</h3>` : "") + list.map(g => `
       <details class="card guide" id="guide-${esc(g.id || "")}">
@@ -2268,6 +2270,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ...UPDATES.map(i => ({ i, sec: "updates", lbl: "nav_updates" })),
       ...JOBS.map(i => ({ i, sec: "career", lbl: "nav_career" })),
       ...AGRI.map(i => ({ i, sec: "agri", lbl: "nav_agri" })),
+      ...EDU_GUIDES.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " शिक्षण अभ्यास परीक्षा प्रवेश शिष्यवृत्ती दाखला", en: (g.intro?.en || "") + " education study exam admission scholarship certificate" } }, sec: "edu", lbl: "nav_edu" })),
       ...CAREER.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " नोकरी भरती करिअर रोजगार", en: (g.intro?.en || "") + " job recruitment career employment" } }, sec: "career", lbl: "nav_career" })),
       ...SHETKARI.map(p => ({ i: { title: p.name, desc: { mr: (L(p.crop) || "") + " यशस्वी शेतकरी", en: (p.crop?.en || "") + " successful farmer" } }, sec: "agri", lbl: "nav_agri" })),
       ...KRUSHI.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " शेती पीक बियाणे औषध फवारणी कीटकनाशक खत माती", en: (g.intro?.en || "") + " farming crop seed spray pesticide fertiliser soil" } }, sec: "agri", lbl: "nav_agri" })),
@@ -2896,7 +2899,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Admin content (data/content.json) ----------------
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
-  const CONTENT = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
+  const CONTENT = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {

@@ -16,7 +16,7 @@
   const DEMO = new URLSearchParams(location.search).has("demo");
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
-  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
+  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
@@ -152,6 +152,14 @@
         add: () => ({ date: today(), tag: "exam", title: bi(), desc: bi() }),
         f: [F.date("date", "दिनांक", { req: true }), F.sel("tag", "प्रकार", [["exam", "परीक्षा"], ["scholarship", "शिष्यवृत्ती"], ["career", "करिअर"]]),
           F.bi("title", "शीर्षक", { req: true }), F.biText("desc", "माहिती")] },
+      { key: "EDU_GUIDES", title: "📚 शिक्षण मार्गदर्शन (लेख)", sum: (x) => `${x.icon || "📚"} ${txt(x.title)} • ${({ shala: "शालेय", pudhe: "पुढे", shishyavrutti: "शिष्यवृत्ती" })[x.group] || "शालेय"}`,
+        add: () => ({ id: uid("eg"), icon: "📚", group: "shala", title: bi(), intro: bi() }),
+        f: [F.bi("title", "शीर्षक", { req: true }), F.sel("group", "गट (tab)", [["shala", "🎒 शालेय (१ली–१०वी)"], ["pudhe", "🎓 १०वी/१२वी नंतर"], ["shishyavrutti", "💰 शिष्यवृत्ती व दाखले"]]), F.emoji("icon"), F.biText("intro", "थोडक्यात माहिती"),
+          F.list("parts", "टप्पे (प्रत्येक भागाला शीर्षक व पायऱ्या)", [F.bi("title", "भागाचे शीर्षक", { req: true }), F.biList("steps", "पायऱ्या (एक ओळ = एक पायरी)", { long: true })]),
+          F.biList("tips", "लक्षात ठेवा (मुद्दे)", { long: true }),
+          F.list("phones", "हेल्पलाइन / फोन", [F.bi("label", "नाव", { req: true }), F.text("num", "नंबर (उदा. 14555)", { req: true })]),
+          F.list("links", "लिंक", [F.bi("name", "नाव", { req: true }), F.url("link")]),
+          F.biText("note", "टीप (खाली लहान अक्षरांत)")] },
       { key: "STUDY", title: "अभ्यासाच्या लिंक", sum: (x) => txt(x.name), add: () => ({ name: bi(), link: "" }),
         f: [F.bi("name", "नाव", { req: true }), F.url("link", undefined, { req: true })] },
       { key: "LIBRARY", title: "वाचनालय", f: [F.bi("name", "नाव"), F.biText("desc", "माहिती"), F.text("founded", "स्थापना वर्ष"), F.text("books", "पुस्तके (संख्या)"),
