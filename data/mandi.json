@@ -1,6 +1,6 @@
 {
  "source": "MSAMB (msamb.com)",
- "updated": "2026-12-20T06:09:40.206Z",
+ "updated": "2026-12-20T06:39:48.339Z",
  "markets": [
   {
    "code": "170",
@@ -84,6 +84,24 @@
     },
     {
      "crop": {
+      "mr": "टोमॅटो",
+      "en": "Tomato"
+     },
+     "variety": {
+      "mr": "लोकल",
+      "en": "Local"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 20,
+     "min": 1000,
+     "max": 2000,
+     "modal": 1500
+    },
+    {
+     "crop": {
       "mr": "मिरची (हिरवी)",
       "en": "Green Chili"
      },
@@ -99,6 +117,24 @@
      "min": 3000,
      "max": 4000,
      "modal": 3500
+    },
+    {
+     "crop": {
+      "mr": "भेडी",
+      "en": "Ladies Finger"
+     },
+     "variety": {
+      "mr": "लोकल",
+      "en": "Local"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 12,
+     "min": 5500,
+     "max": 6500,
+     "modal": 6000
     },
     {
      "crop": {
