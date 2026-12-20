@@ -2290,7 +2290,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
           ${A.bio.map(p => `<p>${esc(L(p))}</p>`).join("")}
           <h4>🎯 ${t("about_mission")}</h4>
           <div class="hl-grid">${A.mission.map(m => `<div><span>${m.icon}</span>${esc(L(m.text))}</div>`).join("")}</div>
-          <p class="about-sign">— ${esc(L(A.name))}</p>
+          <p class="about-sign">— ${t("about_site")}</p>
         </div>
       </article>`;
   }
