@@ -1,12 +1,26 @@
 {
- "updated": "2026-12-20T12:22:16.584Z",
+ "updated": "2026-12-20T19:17:28.113Z",
  "items": [
   {
-   "t": "India's first homegrown quantum chip to debut in Amaravati on Monday",
+   "t": "AI engineers cash in on salary premiums as global hiring slows down",
+   "l": "https://www.business-standard.com/technology/artificial-intelligence/ai-engineers-cash-in-on-salary-premiums-as-global-hiring-slows-down-126122000650_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-20T15:14:04.000Z"
+  },
+  {
+   "t": "'Not just a tick-box approach': Cyber expert flags AI risks following Bank of Maharashtra cyber breach",
+   "l": "https://www.livemint.com/technology/not-just-a-tick-box-approach-cyber-expert-flags-ai-risks-following-bank-of-maharashtra-cyber-breach-11797775814495.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-20T14:10:13.000Z"
+  },
+  {
+   "t": "India's quantum leap gets a Made-in-Amaravati tag as first chip debuts",
    "l": "https://www.business-standard.com/technology/tech-news/india-s-first-homegrown-quantum-chip-to-debut-in-amaravati-on-monday-126122000471_1.html",
    "s": "Business Standard",
    "c": "biz",
-   "d": "2026-12-20T11:38:45.000Z"
+   "d": "2026-12-20T11:38:52.000Z"
   },
   {
    "t": "Nvidia board consulted U.S. national security officials before Jensen Huang's return",
@@ -119,20 +133,6 @@
    "s": "Mint",
    "c": "biz",
    "d": "2026-12-19T07:18:02.000Z"
-  },
-  {
-   "t": "Microsoft sued over technology used in AI processing chips",
-   "l": "https://economictimes.indiatimes.com/tech/technology/microsoft-sued-over-technology-used-in-ai-processing-chips/articleshow/136870384.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-19T07:01:02.000Z"
-  },
-  {
-   "t": "FAA officials push for AI to take some air traffic control duties, NYT reports",
-   "l": "https://www.livemint.com/technology/faa-officials-push-for-ai-to-take-some-air-traffic-control-duties-nyt-reports-11797657547317.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-19T05:19:06.000Z"
   },
   {
    "t": "OpenAI says its researchers often can't tell what their AI tools decided, even on key choices",
