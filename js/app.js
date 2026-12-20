@@ -468,6 +468,23 @@
     const add = (src) => new Promise((r, j) => { const s = document.createElement("script"); s.src = src; s.onload = r; s.onerror = j; document.head.appendChild(s); });
     add("js/vendor/astronomy.min.js").then(() => add("js/panchang.js")).then(ok, bad);
   });
+  /* Good and bad periods of the day, from local sunrise and sunset (the usual Marathi panchang rules):
+     the day is split into 8 parts — Rahu kaal, Yamaganda and Gulika fall in a fixed part for each weekday;
+     Abhijit is the 8th of the 15 day-muhurtas (around midday); Brahma muhurta is 96 to 48 minutes before
+     sunrise; Vishti karana (Bhadra) is shown when it falls in the daytime-to-next-sunrise window. */
+  function pdKal(p, day) {
+    if (!p.sunrise || !p.sunset) return { good: [], bad: [] };
+    const r = p.sunrise.getTime(), s = p.sunset.getTime(), part = (s - r) / 8, mu = (s - r) / 15, wd = day.getDay();
+    const seg = (n) => [new Date(r + (n - 1) * part), new Date(r + n * part)];
+    const RAHU = [8, 2, 7, 5, 6, 4, 3], YAMA = [5, 4, 3, 2, 1, 7, 6], GULI = [7, 6, 5, 4, 3, 2, 1];
+    const now = Date.now(), mk = (k, ic, [a, b]) => ({ k, ic, a, b, now: pdOff === 0 && now >= a && now < b });
+    const good = [mk("pd_brahma", "🕉️", [new Date(r - 96 * 6e4), new Date(r - 48 * 6e4)]), mk("pd_abhijit", "☀️", [new Date(r + 7 * mu), new Date(r + 8 * mu)])];
+    const bad = [mk("pd_rahu", "🐍", seg(RAHU[wd])), mk("pd_yama", "⚠️", seg(YAMA[wd])), mk("pd_gulika", "🌑", seg(GULI[wd]))];
+    const [k1, k2] = p.karana;
+    if (k1.name === "vishti" && k1.end) bad.push(mk("pd_bhadra", "🚫", [p.sunrise, k1.end]));
+    else if (k2.name === "vishti" && k1.end && k2.end) bad.push(mk("pd_bhadra", "🚫", [k1.end, k2.end]));
+    return { good, bad };
+  }
   function renderPanDetail() {
     const el = $("#panDetail"); if (!el) return;
     if (!window.Panchang) {
@@ -485,6 +502,8 @@
     const row = (ic, label, val, sub) => `<div class="pd-row"><span class="pd-ic">${ic}</span><span class="pd-l">${label}</span><span class="pd-v"><b>${val}</b>${sub ? `<small>${sub}</small>` : ""}</span></div>`;
     const after = (txt) => txt ? ` • ${t("pd_then")} ${txt}` : "";
     const kar = p.karana.map(k => PD.karana[k.name][lang === "en" ? 1 : 0]);
+    const kal = pdKal(p, day);
+    const kalLi = (x) => `<li class="${x.now ? "now" : ""}"><span>${x.ic} ${t(x.k)}</span><b>${pdTime(x.a)} – ${pdTime(x.b)}</b>${x.now ? `<em>${t("pd_now")}</em>` : ""}${x.k === "pd_abhijit" && day.getDay() === 3 ? `<small>${t("pd_abhijit_wed")}</small>` : ""}</li>`;
     el.innerHTML = `
       <div class="pd-head"><h3>📿 ${t("pd_title")}</h3>
         <div class="pd-nav"><button type="button" data-pd="-1" aria-label="${t("pd_prev")}">‹</button>
@@ -505,6 +524,10 @@
         <div><span>🌕</span><small>${t("pd_moonrise")}</small><b>${pdTime(p.moonrise)}</b></div>
         <div><span>🌑</span><small>${t("pd_moonset")}</small><b>${pdTime(p.moonset)}</b></div>
       </div>
+      <div class="pd-kal">
+        <div class="pd-shubh"><h4>✅ ${t("pd_shubh")}</h4><ul>${kal.good.map(kalLi).join("")}</ul></div>
+        <div class="pd-ashubh"><h4>⛔ ${t("pd_ashubh")}</h4><ul>${kal.bad.map(kalLi).join("")}</ul></div>
+      </div>
       <div class="pd-foot"><button type="button" class="btn btn-wa btn-sm" id="pdShare">💬 ${t("pd_share")}</button><small>${t("pd_note")}</small></div>`;
     $$("#panDetail [data-pd]").forEach(b => b.onclick = () => { const v = +b.dataset.pd; pdOff = v ? Math.max(-366, Math.min(366, pdOff + v)) : 0; renderPanDetail(); });
     $("#pdShare").onclick = () => waShare([
@@ -515,6 +538,8 @@
       `🌙 ${t("pd_rashi")}: ${pdName("rashi", p.rashi.n)}`,
       `🧘 ${t("pd_yoga")}: ${pdName("yoga", p.yoga.n)} • 🔱 ${t("pd_karana")}: ${kar[0]}`,
       `🌅 ${pdTime(p.sunrise)} • 🌇 ${pdTime(p.sunset)} • 🌕 ${pdTime(p.moonrise)} • 🌑 ${pdTime(p.moonset)}`,
+      `✅ ${t("pd_shubh")}: ${kal.good.map(x => `${t(x.k)} ${pdTime(x.a)}–${pdTime(x.b)}`).join(", ")}`,
+      `⛔ ${t("pd_ashubh")}: ${kal.bad.map(x => `${t(x.k)} ${pdTime(x.a)}–${pdTime(x.b)}`).join(", ")}`,
       `📍 ${L(CONFIG.villageName)}`, `🔗 ${siteUrl()}#panchang`].join("\n"));
   }
 

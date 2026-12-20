@@ -1518,3 +1518,18 @@ label.chk input { width: auto; margin-top: .2rem; }
 .mk-widget .tradingview-widget-container { width: 100%; }
 .mk-links { margin-bottom: .6rem; }
 .mk-warn { font-size: .76rem; }
+
+/* 📿 good & bad times */
+.pd-kal { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .7rem; }
+.pd-kal > div { border-radius: 12px; padding: .55rem .65rem; }
+.pd-shubh { background: #ecfdf5; border: 1px solid #a7f3d0; } .pd-ashubh { background: #fef2f2; border: 1px solid #fecaca; }
+.pd-kal h4 { font-size: .92rem; margin-bottom: .35rem; } .pd-shubh h4 { color: #047857; } .pd-ashubh h4 { color: #b91c1c; }
+.pd-kal ul { list-style: none; display: grid; gap: .3rem; }
+.pd-kal li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .5rem; font-size: .85rem; padding: .25rem .35rem; border-radius: 8px; }
+.pd-kal li b { white-space: nowrap; } .pd-kal li small { flex-basis: 100%; color: var(--muted); font-size: .72rem; }
+.pd-kal li em { font-style: normal; font-size: .68rem; font-weight: 700; color: #fff; background: var(--saffron); border-radius: 999px; padding: 0 .45rem; }
+.pd-kal li.now { background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1.5px var(--saffron); }
+[data-theme="dark"] .pd-shubh { background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.35); }
+[data-theme="dark"] .pd-ashubh { background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.35); }
+[data-theme="dark"] .pd-kal li.now { background: rgba(0,0,0,.25); }
+@media (max-width: 560px) { .pd-kal { grid-template-columns: 1fr; } }
