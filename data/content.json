@@ -11090,5 +11090,63 @@
   },
   "credit": "",
   "sunday": true
- }
+ },
+ "BHAKTI": [
+  {
+   "icon": "🐘",
+   "title": {
+    "mr": "श्री गणपती अथर्वशीर्ष",
+    "en": "Shri Ganapati Atharvashirsha"
+   },
+   "src": "",
+   "yt": "",
+   "text": {
+    "mr": "",
+    "en": ""
+   },
+   "credit": ""
+  },
+  {
+   "icon": "🙏",
+   "title": {
+    "mr": "प्रार्थना",
+    "en": "Prayer"
+   },
+   "src": "",
+   "yt": "",
+   "text": {
+    "mr": "",
+    "en": ""
+   },
+   "credit": ""
+  },
+  {
+   "icon": "🪔",
+   "title": {
+    "mr": "शुभंकरोती",
+    "en": "Shubhankaroti"
+   },
+   "src": "",
+   "yt": "",
+   "text": {
+    "mr": "",
+    "en": ""
+   },
+   "credit": ""
+  },
+  {
+   "icon": "📿",
+   "title": {
+    "mr": "पसायदान",
+    "en": "Pasaydan"
+   },
+   "src": "",
+   "yt": "",
+   "text": {
+    "mr": "",
+    "en": ""
+   },
+   "credit": ""
+  }
+ ]
 }

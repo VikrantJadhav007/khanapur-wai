@@ -17,7 +17,7 @@
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
   const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
-    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
+    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
   const pending = new Map();   // image path -> base64 JPEG, uploaded on the next save
@@ -1581,6 +1581,12 @@
           check: (v) => { const m = String(v).trim().match(/^(\d{1,2}):([0-5]\d)$/); if (!m) return "मि:से अशा स्वरूपात लिहा, उदा. 03:15"; const s = +m[1] * 60 + +m[2]; return s < 10 ? "किमान 00:10" : s > 300 ? "जास्तीत जास्त 05:00 (५ मिनिटे)" : ""; } }),
           F.num("start", "सुरुवात — किती सेकंदांनंतर (ऐच्छिक)", { h: "रेकॉर्डिंगच्या सुरुवातीला शांतता / बोलणे असल्यास ते वगळण्यासाठी. रिकामे = सुरुवातीपासून." }),
           F.bi("title", "नाव (उदा. श्री भैरवनाथ आरती)"), F.text("credit", "श्रेय (कोणी गायली / रेकॉर्ड केली — ऐच्छिक)"), F.bool("sunday", "दर रविवारी रात्री ८ वाजता आरती आपोआप (वेबसाइट उघडी असल्यास) व सूचना पाठवा", { h: "बंद करायचे असल्यास untick करा. ज्यांनी 'महत्त्वाच्या सूचना फोनवर' चालू केल्या आहेत त्यांना सूचना जाते." })] },
+      { key: "BHAKTI", title: "🙏 भक्ती संग्रह — अथर्वशीर्ष, प्रार्थना, शुभंकरोती, पसायदान…",
+        help: "सण-उत्सव व पंचांग विभागात 'भक्ती संग्रह' मध्ये ▶ बटणाने ऐकता येते. प्रत्येकासाठी एकतर ऑडिओ फाइल (MP3 / M4A, ८ MB पर्यंत — मोठी असल्यास 64 kbps mono MP3 करा) किंवा YouTube लिंक टाका. दोन्ही नसल्यास ते वेबसाइटवर दिसत नाही. ⚠️ फक्त स्वतः रेकॉर्ड केलेले (उदा. गावातील भजनी मंडळ) किंवा वापरण्याची परवानगी असलेले ऑडिओ अपलोड करा; इतरांच्या रेकॉर्डिंगसाठी त्यांच्या अधिकृत YouTube व्हिडिओची लिंक द्या.",
+        sum: (x) => `${x.icon || "🙏"} ${txt(x.title)} — ${x.src ? "🎵 ऑडिओ" : x.yt ? "▶️ YouTube" : "⚠️ ऑडिओ / YouTube नाही (दिसणार नाही)"}`,
+        add: () => ({ icon: "🙏", title: bi(), src: "", yt: "", text: bi(), credit: "" }),
+        f: [F.emoji("icon"), F.bi("title", "नाव", { req: true }), F.audio("src", "ऑडिओ फाइल (MP3 / M4A, ८ MB पर्यंत)"),
+          F.url("yt", "किंवा YouTube लिंक (ऑडिओ नसल्यास)"), F.biText("text", "शब्द / पाठ (ऐच्छिक — 'शब्द' बटणाखाली दिसतील)"), F.text("credit", "श्रेय — गायक / मंडळ / चॅनेल (ऐच्छिक)")] },
       { key: "DINVISHESH", title: "📅 दिनविशेष (दरवर्षी त्याच तारखेला)", sum: (x) => `${x.d || ""} • ${x.icon || ""} ${txt(x.t)}`,
         help: "मुखपृष्ठावर 'आजचा दिनविशेष' मध्ये आजच्या तारखेच्या नोंदी आपोआप दिसतात (दररोज बदलतात). दिनांक MM-DD स्वरूपात लिहा — उदा. १९ फेब्रुवारीसाठी 02-19. जयंती/पुण्यतिथी व वर्ष खात्रीशीर असेल तरच जोडा. तिथीनुसार बदलणारे सण 'सण-उत्सव व पंचांग' मध्ये जोडा.",
         add: () => ({ d: today().slice(5), icon: "📌", t: bi() }), f: [F.text("d", "दिनांक (MM-DD, उदा. 02-19)", { req: true }), F.text("icon", "चिन्ह (emoji, उदा. 🚩)"), F.bi("t", "दिनविशेष", { req: true })] },

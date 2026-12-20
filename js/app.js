@@ -565,8 +565,71 @@
   }
   initMarkets();
 
+  /* 🙏 Bhakti sangrah: Atharvashirsha, prayers, Shubhankaroti, Pasaydan … — an uploaded recording plays here
+     (one at a time; the aarti stops it), a YouTube link opens a small player in place. Set in Admin. */
+  const bh = { el: null, i: -1 };
+  const bhFmt = (s) => isFinite(s) && s > 0 ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "";
+  function bhSync() {
+    $$("#bhakti [data-bp]").forEach(b => {
+      const on = +b.dataset.bp === bh.i && bh.el && !bh.el.paused;
+      b.textContent = on ? "⏸" : "▶"; b.classList.toggle("on", on);
+      b.setAttribute("aria-label", t(on ? "bh_pause" : "bh_play"));
+      const li = b.closest("li"), bar = li && li.querySelector(".bh-prog i"), tm = li && li.querySelector(".bh-time");
+      const mine = +b.dataset.bp === bh.i && bh.el;
+      if (bar) bar.style.width = mine && bh.el.duration ? `${(bh.el.currentTime / bh.el.duration) * 100}%` : "0";
+      if (tm) tm.textContent = mine ? `${bhFmt(bh.el.currentTime)} / ${bhFmt(bh.el.duration)}` : "";
+    });
+  }
+  function bhStop() { if (bh.el) bh.el.pause(); bhSync(); }
+  function bhYtClose() { $$("#bhakti .bh-yt").forEach(d => { d.innerHTML = ""; d.hidden = true; }); }
+  async function bhToggle(i) {
+    const b = BHAKTI[i]; if (!b || !b.src) return;
+    if (bh.i === i && bh.el && !bh.el.paused) { bh.el.pause(); return; }
+    if (typeof aartiOn === "function" && aartiOn()) aartiStop();
+    bhYtClose();
+    if (bh.i !== i || !bh.el || bh.el.dataset.src !== b.src) {
+      if (bh.el) bh.el.pause();
+      const a = new Audio(b.src); a.dataset.src = b.src; a.preload = "auto";
+      ["play", "pause", "timeupdate", "loadedmetadata"].forEach(ev => a.addEventListener(ev, bhSync));
+      a.addEventListener("ended", () => { a.currentTime = 0; bhSync(); });
+      a.addEventListener("error", () => { toast(t("aarti_err")); bhSync(); });
+      bh.el = a; bh.i = i;
+    }
+    if ("mediaSession" in navigator && window.MediaMetadata) {
+      try { navigator.mediaSession.metadata = new MediaMetadata({ title: L(b.title), artist: b.credit || L(CONFIG.villageName), album: t("bh_title"), artwork: [{ src: "images/village-god.jpg", sizes: "512x512", type: "image/jpeg" }] }); } catch {}
+    }
+    try { await bh.el.play(); } catch (e) { if (e && e.name !== "AbortError") toast(t("aarti_err")); }
+    bhSync();
+  }
+  function renderBhakti() {
+    const box = $("#bhakti"); if (!box) return;
+    const list = BHAKTI.map((b, i) => ({ b, i })).filter(({ b }) => b && L(b.title) && (b.src || liveId(b.yt)));
+    box.hidden = !list.length; if (!list.length) return;
+    box.innerHTML = `<h3>🙏 ${t("bh_title")}</h3><p class="muted bh-sub">${t("bh_sub")}</p>
+      <ul class="bh-list">${list.map(({ b, i }) => `<li>
+        <div class="bh-row"><span class="bh-ic">${esc(b.icon || "🙏")}</span>
+          <div class="bh-t"><b>${esc(L(b.title))}</b><small>${b.credit ? esc(b.credit) : b.src ? "" : "▶️ YouTube"}</small>
+            ${b.src ? `<div class="bh-prog"><i></i></div><small class="bh-time"></small>` : ""}</div>
+          ${b.src ? `<button type="button" class="bh-play" data-bp="${i}" aria-label="${t("bh_play")}">▶</button>`
+                  : `<button type="button" class="bh-play yt" data-by="${i}" aria-label="${t("bh_play")}">▶</button>`}</div>
+        ${L(b.text) ? `<details class="bh-text"><summary>📜 ${t("bh_words")}</summary><p>${esc(L(b.text))}</p></details>` : ""}
+        <div class="bh-yt" hidden></div></li>`).join("")}</ul>
+      <p class="svc-foot">${t("bh_note")}</p>`;
+    $$("#bhakti [data-bp]").forEach(btn => btn.onclick = () => bhToggle(+btn.dataset.bp));
+    $$("#bhakti [data-by]").forEach(btn => btn.onclick = () => {
+      const d = btn.closest("li").querySelector(".bh-yt"), open = !d.hidden;
+      bhStop(); if (typeof aartiOn === "function" && aartiOn()) aartiStop(); bhYtClose();
+      if (open) return;
+      const id = liveId(BHAKTI[+btn.dataset.by].yt);
+      d.innerHTML = `<div class="live-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+      d.hidden = false;
+    });
+    bhSync();
+  }
+  document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("#aartiBtn")) bhStop(); }, true);
+
   function renderPanchang() {
-    renderPanDetail();
+    renderPanDetail(); renderBhakti();
     const el = $("#panchang"); if (!el) return;
     const all = PANCHANG.filter(p => /^\d{4}-\d{2}-\d{2}$/.test(p.date || "")).sort((a, b) => a.date.localeCompare(b.date));
     const todays = all.filter(p => daysUntil(p.date) === 0);
@@ -3123,7 +3186,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
   const CONTENT = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
-    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
+    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {
       const src = data[k];
