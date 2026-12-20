@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-20T17:22:52.841Z",
+  "updated": "2026-12-20T17:51:52.543Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -11099,26 +11099,26 @@
     "en": "Shri Ganapati Atharvashirsha"
    },
    "src": "",
-   "yt": "",
+   "yt": "https://youtu.be/Tssx17scqO4",
    "text": {
     "mr": "",
     "en": ""
    },
-   "credit": ""
+   "credit": "@NovaMarathiBhakti"
   },
   {
    "icon": "🙏",
    "title": {
-    "mr": "प्रार्थना",
-    "en": "Prayer"
+    "mr": "संध्याकाळचे श्लोक",
+    "en": ""
    },
    "src": "",
-   "yt": "",
+   "yt": "https://youtu.be/POVFMDz2TeQ",
    "text": {
     "mr": "",
     "en": ""
    },
-   "credit": ""
+   "credit": "@BhaktiMarathi"
   },
   {
    "icon": "🪔",
@@ -11127,12 +11127,12 @@
     "en": "Shubhankaroti"
    },
    "src": "",
-   "yt": "",
+   "yt": "https://youtu.be/zCP5Ojk7AdI",
    "text": {
     "mr": "",
     "en": ""
    },
-   "credit": ""
+   "credit": "@BhaktiMarathi"
   },
   {
    "icon": "📿",
@@ -11141,12 +11141,26 @@
     "en": "Pasaydan"
    },
    "src": "",
-   "yt": "",
+   "yt": "https://youtu.be/Np8pqUNaYgo",
    "text": {
     "mr": "",
     "en": ""
    },
-   "credit": ""
+   "credit": "@BhaktiMarathi"
+  },
+  {
+   "icon": "🙏",
+   "title": {
+    "mr": "रामरक्षास्तोत्र",
+    "en": "Ramrakshastotra"
+   },
+   "src": "",
+   "yt": "https://youtu.be/7Pjl1EFIW6E",
+   "text": {
+    "mr": "",
+    "en": ""
+   },
+   "credit": "@SoniOctavesShraddha"
   }
  ]
 }
