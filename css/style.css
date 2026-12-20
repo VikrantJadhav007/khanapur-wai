@@ -1493,3 +1493,22 @@ label.chk input { width: auto; margin-top: .2rem; }
 .aarti-ask .aa-big { font-size: 3rem; animation: glow 2s ease-in-out infinite; }
 .aarti-ask p { margin: .5rem 0 1rem; line-height: 1.6; }
 .aarti-ask .btn { font-size: 1.1rem; padding: .7rem 1.6rem; }
+
+/* 📿 detailed panchang card */
+.pd-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+.pd-nav { display: flex; gap: .3rem; }
+.pd-nav button { border: 1.5px solid var(--border); background: var(--bg); color: var(--text); border-radius: 999px; min-width: 2.2rem; padding: .2rem .7rem; font-weight: 700; cursor: pointer; }
+.pd-nav button.on { background: var(--saffron); border-color: var(--saffron); color: #fff; }
+.pd-date { margin: .6rem 0 .8rem; padding: .6rem .8rem; border-radius: 12px; background: linear-gradient(90deg, #fff7ed, #fef3c7); border: 1px solid #fcd34d; color: #7c2d12; display: grid; gap: .15rem; }
+.pd-date span { font-size: .9rem; font-weight: 600; }
+.pd-grid { display: grid; gap: .4rem; }
+.pd-row { display: grid; grid-template-columns: 1.6rem 6.2rem 1fr; align-items: start; gap: .4rem; padding: .5rem .6rem; border-radius: 12px; background: var(--bg-alt); }
+.pd-ic { font-size: 1.1rem; } .pd-l { font-weight: 700; color: var(--saffron); font-size: .9rem; padding-top: .05rem; }
+.pd-v { min-width: 0; display: grid; } .pd-v b { font-size: 1rem; } .pd-v small { color: var(--muted); font-size: .78rem; line-height: 1.4; }
+.pd-v .pd-pada { display: inline; font-weight: 500; }
+.pd-times { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin-top: .7rem; }
+.pd-times div { text-align: center; padding: .5rem .2rem; border-radius: 12px; background: var(--bg-alt); display: grid; gap: .1rem; }
+.pd-times span { font-size: 1.3rem; } .pd-times small { font-size: .72rem; color: var(--muted); } .pd-times b { font-size: .95rem; }
+.pd-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin-top: .8rem; }
+.pd-foot small { flex: 1 1 240px; color: var(--muted); font-size: .74rem; line-height: 1.45; }
+@media (max-width: 420px) { .pd-times { grid-template-columns: repeat(2, 1fr); } .pd-row { grid-template-columns: 1.4rem 5.2rem 1fr; } }

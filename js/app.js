@@ -438,7 +438,88 @@
   const PAN_TYPES = { festival: ["🎉", "सण-उत्सव", "Festivals"], ekadashi: ["🪔", "एकादशी", "Ekadashi"], sankashti: ["🌺", "संकष्टी", "Sankashti"],
     purnima: ["🌕", "पौर्णिमा", "Purnima"], amavasya: ["🌑", "अमावास्या", "Amavasya"], village: ["🚩", "गावातील यात्रा", "Village yatra"] };
   let panFilter = "";
+  /* 📿 Detailed panchang for any day (tithi, nakshatra, moon sign, yoga, karana, sun & moon times),
+     calculated on the phone by js/panchang.js. The two scripts load only when this card comes into view. */
+  const PD = {
+    tithi: { mr: ["प्रतिपदा", "द्वितीया", "तृतीया", "चतुर्थी", "पंचमी", "षष्ठी", "सप्तमी", "अष्टमी", "नवमी", "दशमी", "एकादशी", "द्वादशी", "त्रयोदशी", "चतुर्दशी", "पौर्णिमा", "अमावास्या"],
+             en: ["Pratipada", "Dwitiya", "Tritiya", "Chaturthi", "Panchami", "Shashthi", "Saptami", "Ashtami", "Navami", "Dashami", "Ekadashi", "Dwadashi", "Trayodashi", "Chaturdashi", "Purnima", "Amavasya"] },
+    nak: { mr: ["अश्विनी", "भरणी", "कृत्तिका", "रोहिणी", "मृग", "आर्द्रा", "पुनर्वसू", "पुष्य", "आश्लेषा", "मघा", "पूर्वा फाल्गुनी", "उत्तरा फाल्गुनी", "हस्त", "चित्रा", "स्वाती", "विशाखा", "अनुराधा", "ज्येष्ठा", "मूळ", "पूर्वाषाढा", "उत्तराषाढा", "श्रवण", "धनिष्ठा", "शततारका", "पूर्वा भाद्रपदा", "उत्तरा भाद्रपदा", "रेवती"],
+           en: ["Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra", "Punarvasu", "Pushya", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni", "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha", "Mula", "Purva Ashadha", "Uttara Ashadha", "Shravana", "Dhanishtha", "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"] },
+    rashi: { mr: ["मेष", "वृषभ", "मिथुन", "कर्क", "सिंह", "कन्या", "तूळ", "वृश्चिक", "धनु", "मकर", "कुंभ", "मीन"],
+             en: ["Mesha (Aries)", "Vrishabha (Taurus)", "Mithuna (Gemini)", "Karka (Cancer)", "Simha (Leo)", "Kanya (Virgo)", "Tula (Libra)", "Vrishchika (Scorpio)", "Dhanu (Sagittarius)", "Makara (Capricorn)", "Kumbha (Aquarius)", "Meena (Pisces)"] },
+    yoga: { mr: ["विष्कंभ", "प्रीती", "आयुष्मान", "सौभाग्य", "शोभन", "अतिगंड", "सुकर्मा", "धृती", "शूल", "गंड", "वृद्धी", "ध्रुव", "व्याघात", "हर्षण", "वज्र", "सिद्धी", "व्यतिपात", "वरीयान", "परिघ", "शिव", "सिद्ध", "साध्य", "शुभ", "शुक्ल", "ब्रह्म", "ऐंद्र", "वैधृती"],
+            en: ["Vishkambha", "Priti", "Ayushman", "Saubhagya", "Shobhana", "Atiganda", "Sukarma", "Dhriti", "Shula", "Ganda", "Vriddhi", "Dhruva", "Vyaghata", "Harshana", "Vajra", "Siddhi", "Vyatipata", "Variyan", "Parigha", "Shiva", "Siddha", "Sadhya", "Shubha", "Shukla", "Brahma", "Indra", "Vaidhriti"] },
+    karana: { bava: ["बव", "Bava"], balava: ["बालव", "Balava"], kaulava: ["कौलव", "Kaulava"], taitila: ["तैतिल", "Taitila"], gara: ["गर", "Gara"], vanija: ["वणिज", "Vanija"],
+              vishti: ["विष्टी (भद्रा)", "Vishti (Bhadra)"], shakuni: ["शकुनी", "Shakuni"], chatushpada: ["चतुष्पाद", "Chatushpada"], naga: ["नाग", "Naga"], kimstughna: ["किंस्तुघ्न", "Kimstughna"] },
+    month: { mr: ["चैत्र", "वैशाख", "ज्येष्ठ", "आषाढ", "श्रावण", "भाद्रपद", "आश्विन", "कार्तिक", "मार्गशीर्ष", "पौष", "माघ", "फाल्गुन"],
+             en: ["Chaitra", "Vaishakha", "Jyeshtha", "Ashadha", "Shravana", "Bhadrapada", "Ashwin", "Kartika", "Margashirsha", "Pausha", "Magha", "Phalguna"] }
+  };
+  let pdOff = 0, pdLoading = null;
+  const pdName = (k, n) => (PD[k][lang] || PD[k].mr)[n - 1];
+  const pdTithi = (n) => pdName("tithi", n === 30 ? 16 : n > 15 ? n - 15 : n);
+  const pdTime = (d) => d ? d.toLocaleTimeString(locale(), { hour: "numeric", minute: "2-digit" }) : "—";
+  function pdUntil(end, day) {
+    if (!end) return "";
+    const dd = Math.round((new Date(end).setHours(0, 0, 0, 0) - day.getTime()) / 864e5);
+    const w = `${dd === 1 ? t("pd_next_day") + " " : dd > 1 ? end.toLocaleDateString(locale(), { day: "numeric", month: "short" }) + " " : ""}${pdTime(end)}`;
+    return lang === "en" ? `${t("pd_till")} ${w}` : `${w} ${t("pd_till")}`;
+  }
+  const pdLoad = () => pdLoading ||= new Promise((ok, bad) => {
+    const add = (src) => new Promise((r, j) => { const s = document.createElement("script"); s.src = src; s.onload = r; s.onerror = j; document.head.appendChild(s); });
+    add("js/vendor/astronomy.min.js").then(() => add("js/panchang.js")).then(ok, bad);
+  });
+  function renderPanDetail() {
+    const el = $("#panDetail"); if (!el) return;
+    if (!window.Panchang) {
+      el.innerHTML = `<h3>📿 ${t("pd_title")}</h3><p class="muted">⏳ ${t("pd_loading")}</p>`;
+      const go = () => pdLoad().then(renderPanDetail, () => { el.querySelector("p").textContent = "⚠️ " + t("pd_fail"); pdLoading = null; });
+      if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "300px" }); io.observe(el); }
+      else go();
+      return;
+    }
+    const day = today(); day.setDate(day.getDate() + pdOff); day.setHours(0, 0, 0, 0);
+    let p; try { p = Panchang.compute(day, CONFIG.lat, CONFIG.lon, 700); } catch (e) { el.innerHTML = `<h3>📿 ${t("pd_title")}</h3><p class="muted">⚠️ ${t("pd_fail")}</p>`; return; }
+    const paksha = p.tithi.paksha === "shukla" ? t("pd_shukla") : t("pd_krishna");
+    const m = p.month, mName = (m.adhik ? t("pd_adhik") + " " : "") + pdName("month", m.month + 1);
+    const shaka = day.getFullYear() - (m.month >= 9 && day.getMonth() <= 3 ? 79 : 78);
+    const row = (ic, label, val, sub) => `<div class="pd-row"><span class="pd-ic">${ic}</span><span class="pd-l">${label}</span><span class="pd-v"><b>${val}</b>${sub ? `<small>${sub}</small>` : ""}</span></div>`;
+    const after = (txt) => txt ? ` • ${t("pd_then")} ${txt}` : "";
+    const kar = p.karana.map(k => PD.karana[k.name][lang === "en" ? 1 : 0]);
+    el.innerHTML = `
+      <div class="pd-head"><h3>📿 ${t("pd_title")}</h3>
+        <div class="pd-nav"><button type="button" data-pd="-1" aria-label="${t("pd_prev")}">‹</button>
+          <button type="button" data-pd="0" class="${pdOff ? "" : "on"}">${t("pd_today")}</button>
+          <button type="button" data-pd="1" aria-label="${t("pd_next")}">›</button></div></div>
+      <div class="pd-date"><b>${day.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</b>
+        <span>${mName} ${paksha} ${pdTithi(p.tithi.n)} • ${t("pd_shaka")} ${shaka.toLocaleString(locale(), { useGrouping: false })}</span></div>
+      <div class="pd-grid">
+        ${row("🌗", t("pd_tithi"), `${paksha} ${pdTithi(p.tithi.n)}`, pdUntil(p.tithi.end, day) + after(p.tithi.next && pdTithi(p.tithi.next)))}
+        ${row("✨", t("pd_nak"), `${pdName("nak", p.nakshatra.n)} <small class="pd-pada">(${t("pd_pada")} ${num(p.nakshatra.pada)})</small>`, pdUntil(p.nakshatra.end, day) + after(p.nakshatra.next && pdName("nak", p.nakshatra.next)))}
+        ${row("🌙", t("pd_rashi"), pdName("rashi", p.rashi.n), pdUntil(p.rashi.end, day) + after(p.rashi.end && pdName("rashi", p.rashi.n % 12 + 1)))}
+        ${row("🧘", t("pd_yoga"), pdName("yoga", p.yoga.n), pdUntil(p.yoga.end, day) + after(p.yoga.end && pdName("yoga", p.yoga.n % 27 + 1)))}
+        ${row("🔱", t("pd_karana"), kar[0], pdUntil(p.karana[0].end, day) + after(kar[1]))}
+      </div>
+      <div class="pd-times">
+        <div><span>🌅</span><small>${t("pd_sunrise")}</small><b>${pdTime(p.sunrise)}</b></div>
+        <div><span>🌇</span><small>${t("pd_sunset")}</small><b>${pdTime(p.sunset)}</b></div>
+        <div><span>🌕</span><small>${t("pd_moonrise")}</small><b>${pdTime(p.moonrise)}</b></div>
+        <div><span>🌑</span><small>${t("pd_moonset")}</small><b>${pdTime(p.moonset)}</b></div>
+      </div>
+      <div class="pd-foot"><button type="button" class="btn btn-wa btn-sm" id="pdShare">💬 ${t("pd_share")}</button><small>${t("pd_note")}</small></div>`;
+    $$("#panDetail [data-pd]").forEach(b => b.onclick = () => { const v = +b.dataset.pd; pdOff = v ? Math.max(-366, Math.min(366, pdOff + v)) : 0; renderPanDetail(); });
+    $("#pdShare").onclick = () => waShare([
+      `📿 ${t("pd_title")} — ${day.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long", year: "numeric" })}`,
+      `🗓️ ${mName} ${paksha} ${pdTithi(p.tithi.n)}, ${t("pd_shaka")} ${shaka.toLocaleString(locale(), { useGrouping: false })}`,
+      `🌗 ${t("pd_tithi")}: ${pdTithi(p.tithi.n)} (${pdUntil(p.tithi.end, day)})`,
+      `✨ ${t("pd_nak")}: ${pdName("nak", p.nakshatra.n)} (${pdUntil(p.nakshatra.end, day)})`,
+      `🌙 ${t("pd_rashi")}: ${pdName("rashi", p.rashi.n)}`,
+      `🧘 ${t("pd_yoga")}: ${pdName("yoga", p.yoga.n)} • 🔱 ${t("pd_karana")}: ${kar[0]}`,
+      `🌅 ${pdTime(p.sunrise)} • 🌇 ${pdTime(p.sunset)} • 🌕 ${pdTime(p.moonrise)} • 🌑 ${pdTime(p.moonset)}`,
+      `📍 ${L(CONFIG.villageName)}`, `🔗 ${siteUrl()}#panchang`].join("\n"));
+  }
+
   function renderPanchang() {
+    renderPanDetail();
     const el = $("#panchang"); if (!el) return;
     const all = PANCHANG.filter(p => /^\d{4}-\d{2}-\d{2}$/.test(p.date || "")).sort((a, b) => a.date.localeCompare(b.date));
     const todays = all.filter(p => daysUntil(p.date) === 0);
