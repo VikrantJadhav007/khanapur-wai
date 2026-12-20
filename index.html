@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <!-- Security: only these sources may load code / content (no inline scripts). Adding a new outside
        service (script, API, video, map) means adding its address here too. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://abacus.jasoncameron.dev https://api.open-meteo.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://fcm.googleapis.com https://www.gstatic.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://maps.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://s3.tradingview.com https://www.gstatic.com https://*.firebasedatabase.app https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://abacus.jasoncameron.dev https://api.open-meteo.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://fcm.googleapis.com https://www.gstatic.com; frame-src https://www.tradingview-widget.com https://s.tradingview.com https://www.youtube-nocookie.com https://www.youtube.com https://maps.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>खानापूर, ता. वाई, जि. सातारा | Khanapur Village</title>
   <meta name="description" content="Khanapur, Taluka Wai, District Satara — village news, jobs, agriculture, education, history and community chat. खानापूर गावाचे अधिकृत संकेतस्थळ.">
@@ -279,6 +279,16 @@
           <h3>📊 <span data-i18n="mandi"></span></h3>
           <div id="mandiTabs"></div>
           <table class="mandi" id="mandi"></table>
+        </div>
+        <div class="card mk-card" id="mkBox">
+          <h3>📈 <span data-i18n="mk_title"></span></h3>
+          <div class="mk-widget" id="mkWidget"><p class="muted">⏳ <span data-i18n="mk_loading"></span></p></div>
+          <ul class="link-list mk-links">
+            <li><a href="https://www.nseindia.com/" target="_blank" rel="noopener">📊 <span data-i18n="mk_nifty"></span></a></li>
+            <li><a href="https://www.bseindia.com/" target="_blank" rel="noopener">🏛️ <span data-i18n="mk_bse"></span></a></li>
+            <li><a href="https://www.mcxindia.com/" target="_blank" rel="noopener">🪙 <span data-i18n="mk_mcx"></span></a></li>
+          </ul>
+          <p class="vv-warn mk-warn" data-i18n="mk_note"></p>
         </div>
         <div class="card">
           <h3>🏛️ <span data-i18n="schemes"></span></h3>

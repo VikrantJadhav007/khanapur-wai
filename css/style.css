@@ -1512,3 +1512,9 @@ label.chk input { width: auto; margin-top: .2rem; }
 .pd-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin-top: .8rem; }
 .pd-foot small { flex: 1 1 240px; color: var(--muted); font-size: .74rem; line-height: 1.45; }
 @media (max-width: 420px) { .pd-times { grid-template-columns: repeat(2, 1fr); } .pd-row { grid-template-columns: 1.4rem 5.2rem 1fr; } }
+
+/* 📈 share market & gold-silver card */
+.mk-widget { min-height: 200px; margin: .3rem 0 .6rem; display: grid; gap: .3rem; }
+.mk-widget .tradingview-widget-container { width: 100%; }
+.mk-links { margin-bottom: .6rem; }
+.mk-warn { font-size: .76rem; }

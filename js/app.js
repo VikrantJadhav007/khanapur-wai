@@ -518,6 +518,28 @@
       `📍 ${L(CONFIG.villageName)}`, `🔗 ${siteUrl()}#panchang`].join("\n"));
   }
 
+  /* 📈 Sensex, gold & silver figures from TradingView's free widget (Nifty 50 and MCX futures are not
+     offered in free widgets, so those are links to the official NSE / BSE / MCX sites).
+     The widget loads only when the card scrolls into view. */
+  function initMarkets() {
+    const box = $("#mkWidget"); if (!box || box.dataset.on) return;
+    const go = () => {
+      box.dataset.on = "1";
+      const one = (symbol) => {
+        const wrap = document.createElement("div"); wrap.className = "tradingview-widget-container";
+        const inner = document.createElement("div"); inner.className = "tradingview-widget-container__widget";
+        const sc = document.createElement("script"); sc.async = true;
+        sc.src = "https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js";
+        sc.textContent = JSON.stringify({ symbol, width: "100%", locale: "in", colorTheme: "light", isTransparent: true });
+        wrap.append(inner, sc); return wrap;
+      };
+      box.replaceChildren(...["BSE:SENSEX", "FX_IDC:XAUINRG", "FX_IDC:XAGINRG"].map(one));
+    };
+    if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "300px" }); io.observe(box); }
+    else go();
+  }
+  initMarkets();
+
   function renderPanchang() {
     renderPanDetail();
     const el = $("#panchang"); if (!el) return;
