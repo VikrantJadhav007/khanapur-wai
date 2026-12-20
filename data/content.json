@@ -6359,7 +6359,9 @@
    "name": {
     "mr": "प्रशासक",
     "en": "Prashasak"
-   }
+   },
+   "group": "gp",
+   "phone": ""
   },
   {
    "role": {
@@ -6369,7 +6371,21 @@
    "name": {
     "mr": "प्रशासक",
     "en": "Prashasak"
-   }
+   },
+   "group": "gp",
+   "phone": ""
+  },
+  {
+   "group": "gp",
+   "role": {
+    "mr": "ग्रामपंचायत सदस्य",
+    "en": "Gram Panchayat Member"
+   },
+   "name": {
+    "mr": "",
+    "en": ""
+   },
+   "phone": ""
   },
   {
    "role": {
@@ -6379,7 +6395,57 @@
    "name": {
     "mr": "श्री. संजय पुंडलिकराव खामकर",
     "en": "Shri Sanjay Pundalikrao Khamkar"
-   }
+   },
+   "group": "gp",
+   "phone": ""
+  },
+  {
+   "group": "society",
+   "role": {
+    "mr": "चेअरमन",
+    "en": "Chairman"
+   },
+   "name": {
+    "mr": "",
+    "en": ""
+   },
+   "phone": ""
+  },
+  {
+   "group": "society",
+   "role": {
+    "mr": "व्हाइस चेअरमन",
+    "en": "Vice Chairman"
+   },
+   "name": {
+    "mr": "",
+    "en": ""
+   },
+   "phone": ""
+  },
+  {
+   "group": "society",
+   "role": {
+    "mr": "संचालक",
+    "en": "Director"
+   },
+   "name": {
+    "mr": "",
+    "en": ""
+   },
+   "phone": ""
+  },
+  {
+   "group": "society",
+   "role": {
+    "mr": "सचिव",
+    "en": "Secretary"
+   },
+   "name": {
+    "mr": "",
+    "en": ""
+   },
+   "phone": ""
   },
   {
    "role": {
@@ -6389,7 +6455,93 @@
    "name": {
     "mr": "श्री. वैभव बाळू सूर्यवंशी",
     "en": "Shri Vaibhav Balu Suryavanshi"
-   }
+   },
+   "group": "sarkari",
+   "phone": ""
+  },
+  {
+   "group": "sarkari",
+   "role": {
+    "mr": "कोतवाल",
+    "en": "Kotwal"
+   },
+   "name": {
+    "mr": "",
+    "en": ""
+   },
+   "phone": ""
+  },
+  {
+   "group": "sarkari",
+   "role": {
+    "mr": "तलाठी",
+    "en": "Talathi"
+   },
+   "name": {
+    "mr": "",
+    "en": ""
+   },
+   "phone": ""
+  },
+  {
+   "group": "sarkari",
+   "role": {
+    "mr": "पोस्टमन",
+    "en": "Postman"
+   },
+   "name": {
+    "mr": "",
+    "en": ""
+   },
+   "phone": ""
+  },
+  {
+   "group": "arogya",
+   "role": {
+    "mr": "आरोग्य सेविका",
+    "en": "Health Worker (ANM)"
+   },
+   "name": {
+    "mr": "",
+    "en": ""
+   },
+   "phone": ""
+  },
+  {
+   "group": "arogya",
+   "role": {
+    "mr": "आशा सेविका",
+    "en": "ASHA Worker"
+   },
+   "name": {
+    "mr": "",
+    "en": ""
+   },
+   "phone": ""
+  },
+  {
+   "group": "arogya",
+   "role": {
+    "mr": "अंगणवाडी सेविका",
+    "en": "Anganwadi Worker"
+   },
+   "name": {
+    "mr": "",
+    "en": ""
+   },
+   "phone": ""
+  },
+  {
+   "group": "arogya",
+   "role": {
+    "mr": "अंगणवाडी मदतनीस",
+    "en": "Anganwadi Helper"
+   },
+   "name": {
+    "mr": "",
+    "en": ""
+   },
+   "phone": ""
   }
  ],
  "EMERGENCY": [

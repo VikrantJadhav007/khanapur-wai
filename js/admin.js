@@ -287,8 +287,12 @@
         f: [{ super: true, ...F.url("databaseURL", "Firebase Realtime Database URL", { h: "उदा. https://khanapur-chat-default-rtdb.asia-southeast1.firebasedatabase.app — रिकामे = गप्पा फक्त त्या डिव्हाइसवर" }) }] }
     ] },
     { id: "contact", icon: "☎️", name: "संपर्क", help: "ग्रामपंचायत पदाधिकारी, आपत्कालीन नंबर आणि उपयोगी सरकारी लिंक.", sections: [
-      { key: "PANCHAYAT", title: "ग्रामपंचायत", sum: (x) => `${txt(x.role)} — ${txt(x.name)}`, add: () => ({ role: bi(), name: bi() }),
-        f: [F.bi("role", "पद", { req: true }), F.bi("name", "नाव", { req: true })] },
+      { key: "PANCHAYAT", title: "ग्रामपंचायत व गावातील पदाधिकारी",
+        help: "वेबसाइटवर या क्रमाने वेगवेगळ्या कार्डमध्ये दिसतात: 🏛️ ग्रामपंचायत → 🌾 विकास सेवा सोसायटी → 🏢 शासकीय → 🤝 निमशासकीय → 🩺 आरोग्य व बालविकास. प्रत्येक गटात इथल्या क्रमानेच (वर-खाली हलवून क्रम बदला). नाव रिकामे असलेले पद वेबसाइटवर दिसत नाही. मोबाइल नंबर ऐच्छिक — फक्त त्या व्यक्तीच्या संमतीने टाका.",
+        sum: (x) => `${({ gp: "🏛️", society: "🌾", sarkari: "🏢", nimsarkari: "🤝", arogya: "🩺" })[x.group || "gp"] || "🏛️"} ${txt(x.role)} — ${txt(x.name) || "⚠️ नाव भरायचे"}`,
+        add: () => ({ group: "gp", role: bi(), name: bi(), phone: "" }),
+        f: [F.sel("group", "गट", [["gp", "🏛️ ग्रामपंचायत"], ["society", "🌾 विकास सेवा सोसायटी"], ["sarkari", "🏢 शासकीय"], ["nimsarkari", "🤝 निमशासकीय"], ["arogya", "🩺 आरोग्य व बालविकास"]]),
+          F.bi("role", "पद", { req: true }), F.bi("name", "नाव (रिकामे ठेवल्यास वेबसाइटवर दिसणार नाही)"), F.phone("phone", "मोबाइल नंबर (ऐच्छिक, संमतीने)")] },
       { key: "EMERGENCY", title: "आपत्कालीन नंबर", sum: (x) => `${x.icon || ""} ${txt(x.label)} — ${x.num || ""}`, add: () => ({ icon: "📞", label: bi(), num: "" }),
         f: [F.emoji("icon"), F.bi("label", "नाव", { req: true }), F.text("num", "नंबर", { req: true })] },
       { key: "RIDES", title: "🚗 आपत्कालीन वाहन मदतनीस (क्रमाने — पहिला आधी कॉल होईल)", sum: (x) => `${({ car: "🚗", jeep: "🚙", rickshaw: "🛺", tempo: "🛻", bike: "🏍️" })[x.vehicle] || "🚗"} ${txt(x.name)} — ${x.phone || ""}${x.consent ? "" : " ⚠️ संमती?"}`,

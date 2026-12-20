@@ -1533,3 +1533,12 @@ label.chk input { width: auto; margin-top: .2rem; }
 [data-theme="dark"] .pd-ashubh { background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.35); }
 [data-theme="dark"] .pd-kal li.now { background: rgba(0,0,0,.25); }
 @media (max-width: 560px) { .pd-kal { grid-template-columns: 1fr; } }
+
+/* 🏛️ village office-bearers by group: Gram Panchayat card first, then one card per group */
+.off-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin: 1.5rem 0 0; }
+.off-more { display: contents; }
+.people li { align-items: center; gap: .3rem .6rem; flex-wrap: wrap; }
+.people li > div { flex: 1 1 auto; display: flex; justify-content: space-between; gap: .3rem .8rem; flex-wrap: wrap; min-width: 0; }
+.people li .svc-acts { margin-left: auto; }
+.three-col.tc2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 640px) { .three-col.tc2 { grid-template-columns: 1fr; } }

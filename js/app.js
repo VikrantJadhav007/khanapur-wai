@@ -1081,11 +1081,26 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     $("#ridesJoin").onclick = () => window.open(`https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(t("rides_form"))}`, "_blank", "noopener");
   }
 
+  /* 🏛️ Village office-bearers and staff, grouped in a fixed order: Gram Panchayat (its own card, as before),
+     then cooperative society, government, semi-government, health & child care. Admin → संपर्क → ग्रामपंचायत
+     व गावातील पदाधिकारी. Entries without a name are skipped, so roles can be kept ready until filled in. */
+  const OFF_GROUPS = [["society", "🌾"], ["sarkari", "🏢"], ["nimsarkari", "🤝"], ["arogya", "🩺"]];
+  function renderOfficials() {
+    const named = PANCHAYAT.filter(p => p && L(p.name) && !/^(श्री\.?|Shri)?\s*_+$/.test(L(p.name).trim()));
+    const li = (p) => `<li><div><b>${esc(L(p.role))}</b><span>${esc(L(p.name))}</span></div>${telOf(p.phone) ? callBtns(p.phone, false) : ""}</li>`;
+    $("#panchayat").innerHTML = named.filter(p => !p.group || p.group === "gp").map(li).join("") || `<li><span>${t("off_soon")}</span></li>`;
+    const box = $("#officials"); if (!box) return;
+    box.innerHTML = OFF_GROUPS.map(([g, ic]) => {
+      const list = named.filter(p => p.group === g); if (!list.length) return "";
+      return `<div class="card off-card"><h3>${ic} ${t("off_" + g)}</h3><ul class="people">${list.map(li).join("")}</ul></div>`;
+    }).join("");
+  }
+
   function renderContact() {
     renderRides();
     $("#emergency").innerHTML = EMERGENCY.map(e =>
       `<a class="em" href="tel:${e.num}"><span>${e.icon}</span><div><b>${e.num}</b><small>${esc(L(e.label))}</small></div></a>`).join("");
-    $("#panchayat").innerHTML = PANCHAYAT.map(p => `<li><b>${esc(L(p.role))}</b><span>${esc(L(p.name))}</span></li>`).join("");
+    renderOfficials();
     $("#links").innerHTML = linkItems(LINKS);
     $("#guides").innerHTML = guideList(GUIDES, "📋 " + t("guides_title"));
     bindGuideShare();
