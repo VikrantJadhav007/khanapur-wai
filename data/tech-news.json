@@ -1,6 +1,48 @@
 {
- "updated": "2026-12-20T06:14:24.150Z",
+ "updated": "2026-12-20T12:22:16.584Z",
  "items": [
+  {
+   "t": "India's first homegrown quantum chip to debut in Amaravati on Monday",
+   "l": "https://www.business-standard.com/technology/tech-news/india-s-first-homegrown-quantum-chip-to-debut-in-amaravati-on-monday-126122000471_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-20T11:38:45.000Z"
+  },
+  {
+   "t": "Nvidia board consulted U.S. national security officials before Jensen Huang's return",
+   "l": "https://www.thehindu.com/sci-tech/technology/nvidia-board-consulted-us-national-security-officials-before-jensen-huangs-return/article71833963.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-20T10:19:46.000Z"
+  },
+  {
+   "t": "Google launches Gemini Helium, touting “best-in-class intelligence” for high volume workflows",
+   "l": "https://www.thehindu.com/sci-tech/technology/google-launches-gemini-helium-touting-best-in-class-intelligence-for-high-volume-workflows/article71834193.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-20T10:19:14.000Z"
+  },
+  {
+   "t": "Anthropic offers $100 million in grants to help prove hundreds of biology 'conjectures'",
+   "l": "https://www.thehindu.com/sci-tech/technology/anthropic-offers-100-million-in-grants-to-help-prove-hundreds-of-biology-conjectures/article71834299.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-20T10:18:24.000Z"
+  },
+  {
+   "t": "AI disruption could turn Indian IT firms into global AI deployment partners: Report",
+   "l": "https://www.livemint.com/technology/ai-disruption-could-turn-indian-it-firms-into-global-ai-deployment-partners-report-11797761755331.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-20T10:15:54.000Z"
+  },
+  {
+   "t": "AI needs measured regulation, not heavy-handed rules: Zscaler CEO",
+   "l": "https://www.business-standard.com/technology/artificial-intelligence/ai-needs-measured-regulation-not-heavy-handed-rules-zscaler-ceo-126122000282_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-20T08:51:52.000Z"
+  },
   {
    "t": "Vivo V80 FE, Oppo Reno 16c or Nothing 4a Pro: What do you get for your money? Price, camera and battery compared",
    "l": "https://www.livemint.com/technology/gadgets/vivo-v80-fe-oppo-reno-16c-or-nothing-4a-pro-what-do-you-get-for-your-money-price-camera-and-battery-compared-11797744033479.html",
@@ -86,27 +128,6 @@
    "d": "2026-12-19T07:01:02.000Z"
   },
   {
-   "t": "Google launches Gemini Helium, touting “best-in-class intelligence” for high volume workflows",
-   "l": "https://www.thehindu.com/sci-tech/technology/google-launches-gemini-helium-touting-best-in-class-intelligence-for-high-volume-workflows/article71834193.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-19T06:43:52.000Z"
-  },
-  {
-   "t": "Anthropic offers $100 million in grants to help prove hundreds of biology 'conjectures'",
-   "l": "https://www.thehindu.com/sci-tech/technology/anthropic-offers-100-million-in-grants-to-help-prove-hundreds-of-biology-conjectures/article71834299.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-19T06:43:52.000Z"
-  },
-  {
-   "t": "Nvidia board consulted U.S. national security officials before Jensen Huang's return",
-   "l": "https://www.thehindu.com/sci-tech/technology/nvidia-board-consulted-us-national-security-officials-before-jensen-huangs-return/article71833963.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-19T05:20:36.000Z"
-  },
-  {
    "t": "FAA officials push for AI to take some air traffic control duties, NYT reports",
    "l": "https://www.livemint.com/technology/faa-officials-push-for-ai-to-take-some-air-traffic-control-duties-nyt-reports-11797657547317.html",
    "s": "Mint",
@@ -121,20 +142,6 @@
    "d": "2026-12-19T04:57:54.000Z"
   },
   {
-   "t": "Chinese tech company DJI's India arm announces price revision for select products: Here's why",
-   "l": "https://www.livemint.com/technology/tech-news/chinese-tech-company-djis-india-arm-announces-price-revision-for-select-products-heres-why-11797654827528.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-19T04:48:43.000Z"
-  },
-  {
-   "t": "US data center power capacity likely to rise by 28 GW in 2027: Goldman Sachs",
-   "l": "https://economictimes.indiatimes.com/tech/technology/us-data-center-power-capacity-likely-to-rise-by-28-gw-in-2027-goldman-sachs/articleshow/136868895.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-19T04:44:59.000Z"
-  },
-  {
    "t": "Anthropic expands Claude safeguards, to block pretraining research",
    "l": "https://www.thehindu.com/sci-tech/technology/anthropic-expands-claude-safeguards-to-block-pretraining-research/article71833973.ece",
    "s": "The Hindu",
@@ -147,13 +154,6 @@
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-19T04:22:22.000Z"
-  },
-  {
-   "t": "Second Google engineer resigns, warns AI safety research is falling behind",
-   "l": "https://www.business-standard.com/technology/tech-news/second-google-engineer-resigns-warns-ai-safety-research-is-falling-behind-126121900075_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-19T04:16:30.000Z"
   },
   {
    "t": "EU’s record fine on TikTok over its ‘addictive design’ | Explained",
