@@ -1563,3 +1563,14 @@ label.chk input { width: auto; margin-top: .2rem; }
 .bh-dl li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; background: var(--bg-alt); border-radius: 12px; padding: .6rem .7rem; }
 .bh-dl .bh-t { flex: 1 1 180px; }
 .bh-dl-acts { display: flex; gap: .4rem; margin-left: auto; }
+
+/* ↑ ↓ scroll buttons: one matching pair at the bottom right — ↑ on top, ↓ below it.
+   When ↓ is hidden (near the end), ↑ slides down into its place. */
+.to-top, .to-end { right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--saffron);
+  background: rgba(255,255,255,.95); color: var(--saffron); font-size: 1.15rem; font-weight: 800; line-height: 1;
+  display: grid; place-items: center; padding: 0; box-shadow: 0 3px 10px rgba(0,0,0,.18); transition: opacity .3s, bottom .25s; }
+.to-end { bottom: calc(80px + env(safe-area-inset-bottom)); }
+.to-top { bottom: calc(80px + env(safe-area-inset-bottom)); }
+.to-end.show + .to-top { bottom: calc(128px + env(safe-area-inset-bottom)); }
+.to-top:hover, .to-end:hover { background: var(--saffron); color: #fff; }
+[data-theme="dark"] .to-top, [data-theme="dark"] .to-end { background: rgba(30,20,16,.92); }
