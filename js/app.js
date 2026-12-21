@@ -2528,6 +2528,15 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
        only when the chat / poll / survey part of the page comes near the screen (or someone votes or
        sends), and goes offline again when the visitor scrolls away or leaves the app. */
     fb: null, connecting: null, online: false, near: 0, idleTimer: 0,
+    /* conn = really connected to the server. When 100 phones are already connected, Firebase refuses the rest
+       without an error, so if we stay unconnected for 15 s while online we say the chat is crowded. */
+    conn: false, busy: false, busyTimer: 0,
+    armBusy() {
+      clearTimeout(this.busyTimer);
+      if (!this.online || this.conn || document.hidden) return;
+      this.busyTimer = setTimeout(() => { if (!this.conn && this.online && navigator.onLine && !document.hidden) { this.busy = true; this.status(); } }, 15e3);
+    },
+    retry() { if (!this.db) return; this.busy = false; this.status(); this.db.goOffline(); this.db.goOnline(); this.online = true; this.armBusy(); },
     async init() {
       $("#chatName").value = this.name;
       this.fb = chatFirebase();
@@ -2562,13 +2571,18 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     offline() { if (this.db && this.online) { this.db.goOffline(); this.online = false; } },
     connect() {
       if (!this.fb) return Promise.resolve();
-      if (this.db) { if (!this.online) { this.db.goOnline(); this.online = true; } return Promise.resolve(); }
+      if (this.db) { if (!this.online) { this.db.goOnline(); this.online = true; this.armBusy(); } return Promise.resolve(); }
       return this.connecting || (this.connecting = (async () => {
         try {
           await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
           await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js");
           firebase.initializeApp(this.fb);
           this.db = firebase.database(); this.live = true; this.online = true;
+          this.db.ref(".info/connected").on("value", s => {
+            this.conn = s.val() === true;
+            if (this.conn) { this.busy = false; clearTimeout(this.busyTimer); } else this.armBusy();
+            this.status();
+          });
           const ref = this.db.ref("chat"), cutoff = Date.now() - CHAT_TTL;
           const recent = ref.orderByChild("ts").startAt(cutoff).limitToLast(200);
           recent.on("child_added", s => { if (!this.msgs.some(m => m.id === s.key)) this.msgs.push({ ...s.val(), id: s.key }); this.render(); });
@@ -2586,11 +2600,17 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     },
     // a vote / message tapped before the connection is ready waits for it, so it is shared, not kept only on this phone
     ready(fn) { if (this.fb && !this.live) { this.connect().then(fn); return false; } return true; },
-    status() { $("#chatStatus").textContent = this.live ? t("chat_live") : this.fb ? t("chat_wait") : "ℹ️ " + t("chat_local"); },
+    status() {
+      const el = $("#chatStatus"); el.classList.toggle("busy", this.busy);
+      if (this.busy) { el.innerHTML = `${esc(t("chat_busy"))} <button type="button" class="btn btn-outline btn-sm" id="chatRetry">🔄 ${esc(t("chat_retry"))}</button>`; $("#chatRetry").onclick = () => this.retry(); return; }
+      el.textContent = this.live && this.conn ? t("chat_live") : this.fb ? t("chat_wait") : "ℹ️ " + t("chat_local");
+    },
     send(name, text) {
+      if (this.live && !this.conn) { toast(t(this.busy ? "chat_busy_send" : "chat_wait")); this.armBusy(); return false; }  // keep the text; nothing is sent while not connected
       const m = { name: name.slice(0, 30), text: text.slice(0, 500), ts: Date.now() };
       if (this.live) this.db.ref("chat").push({ ...m, ts: firebase.database.ServerValue.TIMESTAMP }).catch(() => toast(t("chat_fail")));
       else { this.msgs.push(m); this.msgs = this.msgs.slice(-200); store.set("chat-msgs", this.msgs); this.render(); }
+      return true;
     },
     render() {
       const box = $("#chatMessages"), cutoff = Date.now() - CHAT_TTL, hidden = new Set(CHAT.hidden || []);
@@ -2614,7 +2634,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     if (!name || !text) return;
     chat.name = name; store.set("chat-name", name);
     if (!chat.ready(() => $("#chatForm").requestSubmit())) return;
-    chat.send(name, text); $("#chatText").value = "";
+    if (chat.send(name, text)) $("#chatText").value = "";
   };
   function loadScript(src) {
     return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });

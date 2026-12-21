@@ -1627,3 +1627,8 @@ body.pdfv-open { overflow: hidden; }
 .sub-share:hover, .sub-share:focus-visible { opacity: 1; background: var(--wa); border-color: var(--wa); }
 .sub-flash { animation: subFlash 1.6s ease-out; }
 @keyframes subFlash { 0%, 35% { box-shadow: 0 0 0 4px var(--gold), var(--shadow); } 100% { box-shadow: var(--shadow); } }
+
+/* chat crowded (free plan: 100 phones at a time) */
+.chat-status.busy { color: var(--maroon-2); background: #FFF3CD; border: 1px solid var(--gold); border-radius: 12px; padding: .5rem .7rem; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.chat-status.busy .btn { margin-left: auto; }
+[data-theme="dark"] .chat-status.busy { background: rgba(255, 186, 8, .12); color: var(--gold); }
