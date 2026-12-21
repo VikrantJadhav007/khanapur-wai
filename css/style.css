@@ -1606,3 +1606,8 @@ body.pdfv-open { overflow: hidden; }
 
 /* 📖 booklets: share button on the reader bar */
 .pdfv-bar .pdfv-dl { background: var(--wa); border-color: #fff; }
+
+/* ⚡ Faster opening: the page is very long (about 30 sections), so the phone lays out only the sections near the screen;
+   the rest are laid out as they scroll close. "auto 1500px" is a first guess at a section's height — after a section has
+   been shown once the browser remembers its real height. js/app.js settleOn() keeps jumps to a section accurate. */
+.section { content-visibility: auto; contain-intrinsic-size: auto 1500px; }

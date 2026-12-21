@@ -2046,7 +2046,9 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   }
   // On every visit, once the portraits are in place; tap a portrait to offer flowers again
   Promise.race([Promise.all($$(".hero-portraits img").map(i => i.complete ? 0 : new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); }))), new Promise(r => setTimeout(r, 1800))])
-    .then(() => setTimeout(flowerRain, 350));
+    // start only after the page has finished opening and the phone is free, so the opening stays quick
+    .then(() => new Promise(r => document.readyState === "complete" ? r() : addEventListener("load", r, { once: true })))
+    .then(() => setTimeout(() => (window.requestIdleCallback || ((f) => setTimeout(f, 1)))(() => flowerRain(), { timeout: 1500 }), 600));
   $$(".hero-portraits .portrait-frame").forEach(f => { f.style.cursor = "pointer"; f.addEventListener("click", () => flowerRain({ frames: [f], n: 24, spread: 1.2 })); });
 
   /* ---------------- I ❤️ Khanapur: one heart per phone, counted on the free abacus counter ---------------- */
@@ -2731,6 +2733,36 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   $("#toTop").onclick = () => scrollTo({ top: 0 });
   // pictures/sections below may still be loading and make the page longer, so follow the end for a moment
   toEnd.onclick = () => { let n = 0; const go = () => { scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }); if (++n < 6) setTimeout(go, 250); }; go(); };
+
+  /* Jumping to a section (menu, tiles, #contact links): sections above are laid out only when they come near the
+     screen (css: content-visibility) and pictures load on the way, so the page can grow during the scroll.
+     When the scroll stops, put the section back at the top if it drifted. Stops as soon as the person scrolls. */
+  function settleOn(el) {
+    if (!el) return;
+    let n = 0, stop = false, timer = 0;
+    const quit = () => { stop = true; clearTimeout(timer); off(); };
+    const off = () => ["wheel", "touchstart", "keydown"].forEach(ev => removeEventListener(ev, quit));
+    ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, quit, { passive: true, once: true }));
+    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const fix = () => {
+      if (stop) return;
+      const d = el.getBoundingClientRect().top - pad;
+      if (Math.abs(d) > 6) scrollBy({ top: d, behavior: "instant" });
+      if (++n < 5) timer = setTimeout(fix, 400); else off();
+    };
+    let started = false;
+    const go = () => { if (started) return; started = true; removeEventListener("scrollend", go); fix(); };
+    if ("onscrollend" in window) addEventListener("scrollend", go, { once: true });
+    timer = setTimeout(go, 1200);
+  }
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button) return;
+    const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = decodeURIComponent(a.getAttribute("href").slice(1));
+    if (!id || !/^[\w-]+$/.test(id)) return;
+    const el = document.getElementById(id); if (el) settleOn(el);
+  });
+  if (/^#[\w-]+$/.test(location.hash)) { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => { el.scrollIntoView({ block: "start", behavior: "instant" }); settleOn(el); }, 300); }
 
   const secObs = new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
