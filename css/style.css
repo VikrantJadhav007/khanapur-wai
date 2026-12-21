@@ -1602,7 +1602,4 @@ body.pdfv-open { overflow: hidden; }
 
 /* 🛡️ women's safety — big button above din vishesh */
 .ws-top { margin-top: 1.2rem; }
-.ws-top .ws-big { flex-direction: row; justify-content: center; gap: .8rem; padding: 1.15rem 1rem; border: 2px solid #F9A8D4; }
-.ws-top .ws-big span { font-size: 2.2rem; }
-.ws-top .ws-big b { font-size: 1.2rem; }
 @media (min-width: 900px) { .quick { grid-template-columns: repeat(9, 1fr); gap: .8rem; } .quick .tile b { font-size: .9rem; } }
