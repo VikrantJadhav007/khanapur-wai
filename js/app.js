@@ -1152,7 +1152,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
   /* 🏛️ Village office-bearers and staff, grouped in a fixed order: Gram Panchayat (its own card, as before),
      then cooperative society, government, semi-government, health & child care. Admin → संपर्क → ग्रामपंचायत
      व गावातील पदाधिकारी. Entries without a name are skipped, so roles can be kept ready until filled in. */
-  const OFF_GROUPS = [["society", "🌾"], ["sarkari", "🏢"], ["nimsarkari", "🤝"], ["arogya", "🩺"]];
+  const OFF_GROUPS = [["society","🌾"],["mahsul","📜"],["mahavitaran","⚡"],["post","📮"],["gruh","👮"],["arogya","🩺"],["mbvikas","👩‍👧"],["tanta","🕊️"],["sarkari","🏢"],["nimsarkari","🤝"]];
   function renderOfficials() {
     const named = PANCHAYAT.filter(p => p && L(p.name) && !/^(श्री\.?|Shri)?\s*_+$/.test(L(p.name).trim()));
     const li = (p) => `<li><div><b>${esc(L(p.role))}</b><span>${esc(L(p.name))}</span></div>${telOf(p.phone) ? callBtns(p.phone, false) : ""}</li>`;

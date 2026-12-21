@@ -6351,51 +6351,75 @@
  },
  "PANCHAYAT": [
   {
+   "group": "gp",
    "role": {
     "mr": "सरपंच",
     "en": "Sarpanch"
    },
    "name": {
-    "mr": "प्रशासक",
-    "en": "Prashasak"
+    "mr": "पद रिक्त",
+    "en": "Vacant"
    },
-   "group": "gp",
    "phone": ""
   },
   {
+   "group": "gp",
    "role": {
     "mr": "उपसरपंच",
     "en": "Deputy Sarpanch"
    },
    "name": {
-    "mr": "प्रशासक",
-    "en": "Prashasak"
-   },
-   "group": "gp",
-   "phone": ""
-  },
-  {
-   "group": "gp",
-   "role": {
-    "mr": "ग्रामपंचायत सदस्य",
-    "en": "Gram Panchayat Member"
-   },
-   "name": {
-    "mr": "",
-    "en": ""
+    "mr": "पद रिक्त",
+    "en": "Vacant"
    },
    "phone": ""
   },
   {
+   "group": "gp",
    "role": {
     "mr": "ग्रामसेवक",
     "en": "Gram Sevak"
    },
    "name": {
-    "mr": "श्री. संजय पुंडलिकराव खामकर",
-    "en": "Shri Sanjay Pundalikrao Khamkar"
+    "mr": "संजय खामकर",
+    "en": "Sanjay Khamkar"
    },
+   "phone": ""
+  },
+  {
    "group": "gp",
+   "role": {
+    "mr": "लिपिक",
+    "en": "Clerk"
+   },
+   "name": {
+    "mr": "अमोल संजय जाधव",
+    "en": "Amol Sanjay Jadhav"
+   },
+   "phone": ""
+  },
+  {
+   "group": "gp",
+   "role": {
+    "mr": "संगणक परिचालक",
+    "en": "Computer Operator"
+   },
+   "name": {
+    "mr": "प्रिती कृष्णात गायकवाड",
+    "en": "Priti Krushnat Gaikwad"
+   },
+   "phone": ""
+  },
+  {
+   "group": "gp",
+   "role": {
+    "mr": "पाणीपुरवठा",
+    "en": "Water Supply"
+   },
+   "name": {
+    "mr": "बळवंत चव्हाण",
+    "en": "Balwant Chavan"
+   },
    "phone": ""
   },
   {
@@ -6405,8 +6429,8 @@
     "en": "Chairman"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "सचिन राजाराम जाधव",
+    "en": "Sachin Rajaram Jadhav"
    },
    "phone": ""
   },
@@ -6417,20 +6441,8 @@
     "en": "Vice Chairman"
    },
    "name": {
-    "mr": "",
-    "en": ""
-   },
-   "phone": ""
-  },
-  {
-   "group": "society",
-   "role": {
-    "mr": "संचालक",
-    "en": "Director"
-   },
-   "name": {
-    "mr": "",
-    "en": ""
+    "mr": "आशा राजेंद्र जाधव",
+    "en": "Asha Rajendra Jadhav"
    },
    "phone": ""
   },
@@ -6441,68 +6453,92 @@
     "en": "Secretary"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "अनुज अनिल जाधव",
+    "en": "Anuj Anil Jadhav"
    },
    "phone": ""
   },
   {
+   "group": "society",
    "role": {
-    "mr": "पोलीस पाटील",
-    "en": "Police Patil"
+    "mr": "लिपिक",
+    "en": "Clerk"
    },
    "name": {
-    "mr": "श्री. वैभव बाळू सूर्यवंशी",
-    "en": "Shri Vaibhav Balu Suryavanshi"
+    "mr": "अक्षय नेताजी जाधव",
+    "en": "Akshay Netaji Jadhav"
    },
-   "group": "sarkari",
    "phone": ""
   },
   {
-   "group": "sarkari",
+   "group": "society",
    "role": {
-    "mr": "कोतवाल",
-    "en": "Kotwal"
+    "mr": "शिपाई",
+    "en": "Peon"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "सूर्यकांत कदम (बुवा)",
+    "en": "Suryakant Kadam (Buwa)"
    },
    "phone": ""
   },
   {
-   "group": "sarkari",
+   "group": "mahsul",
    "role": {
     "mr": "तलाठी",
     "en": "Talathi"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "महेश बोडके",
+    "en": "Mahesh Bodke"
    },
    "phone": ""
   },
   {
-   "group": "sarkari",
+   "group": "mahsul",
+   "role": {
+    "mr": "कोतवाल",
+    "en": "Kotwal"
+   },
+   "name": {
+    "mr": "बाळू जाधव",
+    "en": "Balu Jadhav"
+   },
+   "phone": ""
+  },
+  {
+   "group": "mahavitaran",
+   "role": {
+    "mr": "वायरमन",
+    "en": "Wireman"
+   },
+   "name": {
+    "mr": "सागर व अविष्कार",
+    "en": "Sagar & Avishkar"
+   },
+   "phone": ""
+  },
+  {
+   "group": "post",
    "role": {
     "mr": "पोस्टमन",
     "en": "Postman"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "कीर्ती सूर्यवंशी",
+    "en": "Kirti Suryavanshi"
    },
    "phone": ""
   },
   {
-   "group": "arogya",
+   "group": "gruh",
    "role": {
-    "mr": "आरोग्य सेविका",
-    "en": "Health Worker (ANM)"
+    "mr": "पोलीस पाटील",
+    "en": "Police Patil"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "वैभव सूर्यवंशी",
+    "en": "Vaibhav Suryavanshi"
    },
    "phone": ""
   },
@@ -6513,32 +6549,80 @@
     "en": "ASHA Worker"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "अश्विनी सुनिल यादव",
+    "en": "Ashwini Sunil Yadav"
    },
    "phone": ""
   },
   {
    "group": "arogya",
+   "role": {
+    "mr": "आशा सेविका",
+    "en": "ASHA Worker"
+   },
+   "name": {
+    "mr": "सविता राजेंद्र सोनावणे",
+    "en": "Savita Rajendra Sonawane"
+   },
+   "phone": ""
+  },
+  {
+   "group": "mbvikas",
    "role": {
     "mr": "अंगणवाडी सेविका",
     "en": "Anganwadi Worker"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "दैवता कदम",
+    "en": "Daivata Kadam"
    },
    "phone": ""
   },
   {
-   "group": "arogya",
+   "group": "mbvikas",
    "role": {
-    "mr": "अंगणवाडी मदतनीस",
-    "en": "Anganwadi Helper"
+    "mr": "अंगणवाडी सेविका",
+    "en": "Anganwadi Worker"
    },
    "name": {
-    "mr": "",
-    "en": ""
+    "mr": "अनिता साळुंखे",
+    "en": "Anita Salunkhe"
+   },
+   "phone": ""
+  },
+  {
+   "group": "mbvikas",
+   "role": {
+    "mr": "अंगणवाडी सेविका",
+    "en": "Anganwadi Worker"
+   },
+   "name": {
+    "mr": "लक्ष्मी जाधव",
+    "en": "Laxmi Jadhav"
+   },
+   "phone": ""
+  },
+  {
+   "group": "tanta",
+   "role": {
+    "mr": "अध्यक्ष",
+    "en": "President"
+   },
+   "name": {
+    "mr": "नारायण रा. जाधव",
+    "en": "Narayan R. Jadhav"
+   },
+   "phone": ""
+  },
+  {
+   "group": "tanta",
+   "role": {
+    "mr": "उपाध्यक्ष",
+    "en": "Vice President"
+   },
+   "name": {
+    "mr": "सागर दि. जाधव",
+    "en": "Sagar D. Jadhav"
    },
    "phone": ""
   }
