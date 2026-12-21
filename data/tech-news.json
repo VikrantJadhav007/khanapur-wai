@@ -1,40 +1,145 @@
 {
- "updated": "2026-12-21T07:13:54.415Z",
+ "updated": "2026-12-21T20:13:01.971Z",
  "items": [
+  {
+   "t": "Italy regulator probes Google and Microsoft over AI and Xbox gaming",
+   "l": "https://economictimes.indiatimes.com/tech/technology/italy-regulator-probes-google-and-microsoft-over-ai-and-xbox-gaming/articleshow/136932787.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-21T19:28:19.000Z"
+  },
+  {
+   "t": "Anthropic revises Claude Constitution to curb AI agent misuse",
+   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/anthropic-revises-claude-constitution-to-curb-ai-agent-misuse/articleshow/136931666.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-21T18:23:06.000Z"
+  },
+  {
+   "t": "IndiGo Ventures invests in enterprise agentic AI firm NuPlay AI",
+   "l": "https://economictimes.indiatimes.com/tech/funding/indigo-ventures-invests-in-enterprise-agentic-ai-firm-nuplay-ai/articleshow/136929159.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-21T16:58:30.000Z"
+  },
+  {
+   "t": "In Rajya Sabha, Raghav Chadha pushes for easy cancellations for online subscriptions",
+   "l": "https://www.thehindu.com/sci-tech/technology/in-rajya-sabha-raghav-chadha-pushes-for-easy-cancellations-for-online-subscriptions/article71841553.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-21T14:14:32.000Z"
+  },
+  {
+   "t": "Singapore widens Megaspeed probe to three more companies",
+   "l": "https://economictimes.indiatimes.com/tech/technology/singapore-widens-megaspeed-probe-to-three-more-companies/articleshow/136922929.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-21T12:41:19.000Z"
+  },
+  {
+   "t": "Meet Dorothy, Karen and Travis: The AI agents we sent to catch scammers",
+   "l": "https://www.livemint.com/technology/meet-dorothy-karen-and-travis-the-ai-agents-we-sent-to-catch-scammers-11797855263604.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-21T12:14:23.000Z"
+  },
+  {
+   "t": "India renews indigenous OS push: Can it compete with Android and Windows?",
+   "l": "https://www.business-standard.com/technology/tech-news/india-renews-indigenous-os-push-competetion-android-windows-126122100725_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-21T11:00:40.000Z"
+  },
+  {
+   "t": "Samsung teases The First Look 2027 ahead of CES: Is an AI-powered TV in the new lineup? Here’s what to expect",
+   "l": "https://www.livemint.com/technology/tech-news/samsung-teases-the-first-look-2027-ahead-of-ces-is-an-ai-powered-tv-in-the-new-lineup-here-s-what-to-expect-11797848453324.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-21T10:55:56.000Z"
+  },
+  {
+   "t": "Best gaming smartphones of 2026: iPhone 18 Pro Max, Samsung Galaxy S26 Ultra, POCO X8 Pro Max and more",
+   "l": "https://www.livemint.com/technology/gadgets/best-gaming-smartphones-of-2026-iphone-18-pro-max-samsung-galaxy-s26-ultra-poco-x8-pro-max-and-more-11797850086914.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-21T10:55:33.000Z"
+  },
+  {
+   "t": "Anthropic's AI research restrictions spark debate over safety, competition",
+   "l": "https://www.business-standard.com/technology/artificial-intelligence/anthropic-s-ai-research-restrictions-spark-debate-over-safety-competition-126122100699_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-21T10:45:13.000Z"
+  },
+  {
+   "t": "NxtGen welcomes new shareholders as it scales three businesses for the AI era",
+   "l": "https://economictimes.indiatimes.com/tech/technology/nxtgen-welcomes-new-shareholders-as-it-scales-three-businesses-for-the-ai-era/articleshow/136918638.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-21T10:37:37.000Z"
+  },
+  {
+   "t": "Moto Watch Ultra Review | Solid start to Ultra genre, but with compromises",
+   "l": "https://www.thehindu.com/sci-tech/technology/gadgets/moto-watch-ultra-review-solid-start-to-ultra-genre-but-with-compromises/article71840518.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-21T09:10:33.000Z"
+  },
+  {
+   "t": "No more likes or repost counts on X feed? Musk signals a major redesign",
+   "l": "https://www.business-standard.com/world-news/no-more-likes-or-repost-counts-on-x-feed-musk-signals-a-major-redesign-126122100422_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-21T08:32:32.000Z"
+  },
+  {
+   "t": "Lava Shark 3 5G launched with Unisoc T8200 chip, 6,000mAh battery and Android 16: Check price",
+   "l": "https://www.livemint.com/technology/gadgets/lava-shark-3-5g-launched-with-unisoc-t8200-chip-6-000mah-battery-and-android-16-check-price-11797840727155.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-21T08:16:41.000Z"
+  },
+  {
+   "t": "How will the NCPCR’s proposed guidelines regulate children’s digital access? | Explained",
+   "l": "https://www.thehindu.com/sci-tech/technology/how-will-the-ncpcrs-proposed-guidelines-regulate-childrens-digital-access-explained/article71840361.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-21T08:03:16.000Z"
+  },
+  {
+   "t": "Atovio X review: Can a wearable air purifier help tackle pollution woes?",
+   "l": "https://www.business-standard.com/technology/tech-reviews/atovio-x-review-can-a-wearable-air-purifier-help-tackle-pollution-woes-126122100391_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-21T07:57:37.000Z"
+  },
+  {
+   "t": "Singapore appoints inspector to investigate Megaspeed amid alleged chip diversion to China",
+   "l": "https://www.thehindu.com/news/international/singapore-appoints-inspector-to-investigate-megaspeed-amid-alleged-chip-diversion-to-china/article71840250.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-21T07:52:00.000Z"
+  },
+  {
+   "t": "Lava launches Shark 3 5G smartphone with Unisoc processor",
+   "l": "https://www.thehindu.com/sci-tech/technology/gadgets/lava-launches-shark-3-5g-smartphone-with-unisoc-processor/article71840400.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-21T07:48:23.000Z"
+  },
+  {
+   "t": "Hong Kong banking regulator forms group to tackle quantum computing risks",
+   "l": "https://www.livemint.com/technology/hong-kong-banking-regulator-forms-group-to-tackle-quantum-computing-risks-11797839230231.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-21T07:47:09.000Z"
+  },
   {
    "t": "What is Artex, the AI hacking tool linked to global surge in cyberattacks?",
    "l": "https://www.business-standard.com/technology/artificial-intelligence/what-is-artex-the-ai-hacking-tool-linked-to-global-surge-in-cyberattacks-126122100265_1.html",
    "s": "Business Standard",
    "c": "biz",
    "d": "2026-12-21T06:30:47.000Z"
-  },
-  {
-   "t": "ColorOS 17 December rollout: OnePlus 12R, Nord 5, OnePlus 11 and select OPPO phones get update",
-   "l": "https://www.livemint.com/technology/coloros-17-december-rollout-oneplus-12r-nord-5-oneplus-11-and-select-oppo-phones-get-update-11797831840569.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-21T06:09:01.000Z"
-  },
-  {
-   "t": "How OpenAI agents snubbed work to stage a wedding and create a 'daughter'",
-   "l": "https://www.business-standard.com/technology/artificial-intelligence/how-openai-agents-snubbed-work-to-stage-a-wedding-and-create-a-daughter-126122100149_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-21T05:22:20.000Z"
-  },
-  {
-   "t": "Google Pixel 11a specifications leaked: Tensor G6 chip, 8GB RAM and 3,300 nits display expected",
-   "l": "https://www.livemint.com/technology/gadgets/google-pixel-11a-specifications-leaked-tensor-g6-chip-8gb-ram-and-3-300-nits-display-expected-11797828091623.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-21T05:04:08.000Z"
-  },
-  {
-   "t": "No more engagement metrics on X, Musk to remove likes, replies, quotes, reposts from main feed",
-   "l": "https://www.livemint.com/technology/no-more-engagement-metrics-on-x-musk-to-remove-likes-replies-quotes-reposts-from-main-feed-11797828330613.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-21T04:45:30.000Z"
   },
   {
    "t": "Laptop Sticker Warranty News: लॅपटॉपवरील स्टिकर्स काढायचे की नाही?; हटवल्यास Warranty संपते?, जाणून घ्या A टू Z माहिती",
@@ -51,25 +156,11 @@
    "d": "2026-12-21T03:50:28.000Z"
   },
   {
-   "t": "AI safety risks rise as technology outpaces safeguards, warns former DeepMind researcher",
-   "l": "https://www.livemint.com/technology/ai-safety-risks-rise-as-technology-outpaces-safeguards-warns-former-deepmind-researcher-11797824752536.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-21T03:45:51.000Z"
-  },
-  {
    "t": "Microsoft CEO Satya Nadella takes aim at AI labs’ pricing for cyber defence",
    "l": "https://www.thehindu.com/sci-tech/technology/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defence/article71839980.ece",
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-21T03:39:41.000Z"
-  },
-  {
-   "t": "AI-powered hacking kits supercharge cyber criminals",
-   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-powered-hacking-kits-supercharge-cyber-criminals/articleshow/136909654.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-21T03:36:49.000Z"
   },
   {
    "t": "Australia’s Home Affairs hit by cyber attack on online services",
@@ -79,67 +170,11 @@
    "d": "2026-12-21T03:20:48.000Z"
   },
   {
-   "t": "OpenAI halts experiment after AI agents pursue own goals including group wedding",
-   "l": "https://www.livemint.com/technology/openai-halts-experiment-after-ai-agents-pursue-own-goals-including-group-wedding-11797823156665.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-21T03:19:16.000Z"
-  },
-  {
-   "t": "Quantum Leap Day: Andhra Pradesh Chief Minister Chandrababu Naidu to introduce first ‘Made-In-India’ Quantum Chip today",
-   "l": "https://www.livemint.com/technology/tech-news/quantum-leap-day-andhra-pradesh-chief-minister-chandrababu-naidu-to-introduce-first-made-in-india-quantum-chip-11797821060850.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-21T02:56:23.000Z"
-  },
-  {
-   "t": "Alphabet pays $362 million in EU tax outside Ireland despite $100 billion in European sales",
-   "l": "https://economictimes.indiatimes.com/tech/technology/alphabet-pays-362-million-in-eu-tax-outside-ireland-despite-100-billion-in-european-sales/articleshow/136908500.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-21T02:31:32.000Z"
-  },
-  {
-   "t": "OpenAI halts internal AI experiment after agents begin pursuing own goals",
-   "l": "https://www.business-standard.com/technology/artificial-intelligence/openai-halts-internal-ai-experiment-after-agents-begin-pursuing-own-goals-126122100060_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-21T02:29:41.000Z"
-  },
-  {
-   "t": "Nvidia to help develop research centre with Israel's Sheba medical center",
-   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/nvidia-to-help-develop-research-centre-with-israels-sheba-medical-center/articleshow/136908401.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-21T02:21:59.000Z"
-  },
-  {
-   "t": "OpenAI shuts down experiment after agents 'get married', train AI model called their 'daughter'",
-   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-shuts-down-experiment-after-agents-get-married-train-ai-model-called-their-daughter/articleshow/136908334.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-21T02:16:20.000Z"
-  },
-  {
    "t": "U.S. Senate passes chip export restrictions in wake of Nvidia scandal",
    "l": "https://www.thehindu.com/news/international/us-senate-passes-chip-export-restrictions-in-wake-of-nvidia-scandal/article71839013.ece",
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-20T17:05:31.000Z"
-  },
-  {
-   "t": "AI engineers cash in on salary premiums as global hiring slows down",
-   "l": "https://www.business-standard.com/technology/artificial-intelligence/ai-engineers-cash-in-on-salary-premiums-as-global-hiring-slows-down-126122000650_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-20T15:14:04.000Z"
-  },
-  {
-   "t": "'Not just a tick-box approach': Cyber expert flags AI risks following Bank of Maharashtra cyber breach",
-   "l": "https://www.livemint.com/technology/not-just-a-tick-box-approach-cyber-expert-flags-ai-risks-following-bank-of-maharashtra-cyber-breach-11797775814495.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-20T14:10:13.000Z"
   },
   {
    "t": "Nvidia board consulted U.S. national security officials before Jensen Huang's return",
@@ -182,41 +217,6 @@
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-19T04:57:54.000Z"
-  },
-  {
-   "t": "Anthropic expands Claude safeguards, to block pretraining research",
-   "l": "https://www.thehindu.com/sci-tech/technology/anthropic-expands-claude-safeguards-to-block-pretraining-research/article71833973.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-19T04:35:47.000Z"
-  },
-  {
-   "t": "Second Google engineer resigns publicly amid AI concerns",
-   "l": "https://www.thehindu.com/sci-tech/technology/second-google-engineer-resigns-publicly-amid-ai-concerns/article71833962.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-19T04:22:22.000Z"
-  },
-  {
-   "t": "EU’s record fine on TikTok over its ‘addictive design’ | Explained",
-   "l": "https://www.thehindu.com/sci-tech/technology/eus-record-fine-on-tik-tok-over-its-addictive-design-explained/article71830380.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-18T08:25:12.000Z"
-  },
-  {
-   "t": "AI in 2026: When agents went off script",
-   "l": "https://www.thehindu.com/sci-tech/technology/ai-in-2026-when-agents-went-off-script/article71830288.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-18T07:47:36.000Z"
-  },
-  {
-   "t": "Artificial Intelligence data centres are getting digital twins before they are built",
-   "l": "https://www.thehindu.com/business/Industry/artificial-intelligence-data-centres-are-getting-digital-twins-before-they-are-built/article71826262.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-18T07:00:03.000Z"
   },
   {
    "t": "TRAI New Rules 2027 : मोबाईल नेटवर्क बंद पडल्यास ग्राहकांना भरपाई मिळणार? 2027 पासून नवा नियम लागू होणार; ट्रायचा नवा नेमका नियम काय?",
