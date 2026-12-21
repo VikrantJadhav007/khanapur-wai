@@ -609,7 +609,7 @@
     pdfClose(true);
     const el = document.createElement("div"); el.className = "pdfv"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
     el.innerHTML = `<div class="pdfv-bar"><button type="button" class="pdfv-x" aria-label="${t("pdf_close")}">✕</button><b>${esc(title)}</b>
-        <a class="pdfv-dl" href="${esc(url)}" download aria-label="${t("bh_dl")}">📥</a></div>
+        <button type="button" class="pdfv-dl" data-pdf-share="${esc(url)}" data-pdf-t="${esc(title)}" aria-label="${t("pdf_share")}">📤</button></div>
       <div class="pdfv-body"><p class="pdfv-msg">⏳ ${t("pdf_loading")}</p></div>`;
     document.body.appendChild(el); document.body.classList.add("pdfv-open"); pdfv.el = el;
     el.querySelector(".pdfv-x").onclick = () => pdfClose();
@@ -617,7 +617,9 @@
     const body = el.querySelector(".pdfv-body");
     try {
       if (!pdfv.lib) {
-        pdfv.lib = await import(new URL("js/vendor/pdfjs/pdf.min.js", location.href).href);
+        const src = new URL("js/vendor/pdfjs/pdf.min.js", location.href).href;
+        try { pdfv.lib = await import(src); }
+        catch { await new Promise(res => setTimeout(res, 900)); pdfv.lib = await import(src + "?r=" + Date.now()); }
         pdfv.lib.GlobalWorkerOptions.workerSrc = new URL("js/vendor/pdfjs/pdf.worker.min.js", location.href).href;
       }
       const task = pdfv.lib.getDocument({ url: new URL(url, location.href).href, isEvalSupported: false });
@@ -642,10 +644,25 @@
       };
       pdfv.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) draw(e.target).catch(() => {}); }), { root: body, rootMargin: "800px 0px" });
       body.querySelectorAll(".pdfv-page").forEach(p => pdfv.io.observe(p));
-    } catch (e) {
-      body.innerHTML = `<p class="pdfv-msg">⚠️ ${t("pdf_fail")}<br><a class="btn btn-primary btn-sm" href="${esc(url)}" download>📥 ${t("bh_dl")}</a></p>`;
+    } catch (e) { console.warn("pdf", e && e.message);
+      body.innerHTML = `<p class="pdfv-msg">⚠️ ${t("pdf_fail")}<br><a class="btn btn-primary btn-sm" href="${esc(url)}" target="_blank" rel="noopener">📖 ${t("pdf_direct")}</a></p>`;
     }
   }
+  const pdfKey = (f) => (f || "").split("/").pop().replace(/\.pdf$/i, "");
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-pdf-share]"); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    waShare(`📖 *${b.dataset.pdfT || ""}*\n\n${t("pdf_share_msg")}\n🔗 ${location.origin + location.pathname}#pustika=${pdfKey(b.dataset.pdfShare)}`);
+  }, true);
+  function pdfDeepLink() {
+    const m = location.hash.match(/^#pustika=([\w.-]+)$/); if (!m) return;
+    const p = (BHAKTI_PDF || []).find(x => x && x.file && pdfKey(x.file) === m[1] && /^(pdf\/[\w.-]+\.pdf|https:\/\/\S+\.pdf)$/i.test(x.file));
+    history.replaceState(null, "", location.pathname + location.search + "#bhakti");
+    const box = $("#bhakti"); if (box) box.scrollIntoView({ block: "start" });
+    if (p) pdfOpen(p.file, L(p.title));
+  }
+  if (document.readyState === "complete") setTimeout(pdfDeepLink, 1200); else window.addEventListener("load", () => setTimeout(pdfDeepLink, 1200), { once: true });
+  window.addEventListener("hashchange", pdfDeepLink);
   function pdfClose(silent) {
     if (!pdfv.el) return;
     if (pdfv.io) pdfv.io.disconnect(); pdfFree(pdfv.task);
@@ -661,10 +678,10 @@
     const list = BHAKTI.map((b, i) => ({ b, i })).filter(({ b }) => b && L(b.title) && (b.src || liveId(b.yt)));
     const pdfs = (BHAKTI_PDF || []).filter(p => p && L(p.title) && /^(pdf\/[\w.-]+\.pdf|https:\/\/\S+\.pdf)$/i.test(p.file || ""));
     box.hidden = !list.length && !pdfs.length; if (box.hidden) return;
-    const pdfHtml = pdfs.length ? `<h4 class="bh-dl-h">📥 ${t("bh_dl_title")}</h4><ul class="bh-dl">${pdfs.map(p => `<li>
+    const pdfHtml = pdfs.length ? `<h4 class="bh-dl-h">📖 ${t("bh_dl_title")}</h4><ul class="bh-dl">${pdfs.map(p => `<li>
         <span class="bh-ic">${esc(p.icon || "📖")}</span><div class="bh-t"><b>${esc(L(p.title))}</b><small>${esc(L(p.desc))}${p.size ? ` • ${esc(p.size)}` : ""}</small></div>
         <div class="bh-dl-acts"><button class="btn btn-outline btn-sm" type="button" data-pdf="${esc(p.file)}" data-pdf-t="${esc(L(p.title))}">📖 ${t("bh_open")}</button>
-          <a class="btn btn-primary btn-sm" href="${esc(p.file)}" download>📥 ${t("bh_dl")}</a></div></li>`).join("")}</ul>` : "";
+          <button class="btn btn-wa btn-sm" type="button" data-pdf-share="${esc(p.file)}" data-pdf-t="${esc(L(p.title))}">📤 ${t("pdf_share")}</button></div></li>`).join("")}</ul>` : "";
     box.innerHTML = `<h3>🙏 ${t("bh_title")}</h3>${list.length ? `<p class="muted bh-sub">${t("bh_sub")}</p>
       <ul class="bh-list">${list.map(({ b, i }) => `<li>
         <div class="bh-row"><span class="bh-ic">${esc(b.icon || "🙏")}</span>
