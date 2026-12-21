@@ -1152,10 +1152,11 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
   /* 🏛️ Village office-bearers and staff, grouped in a fixed order: Gram Panchayat (its own card, as before),
      then cooperative society, government, semi-government, health & child care. Admin → संपर्क → ग्रामपंचायत
      व गावातील पदाधिकारी. Entries without a name are skipped, so roles can be kept ready until filled in. */
-  const OFF_GROUPS = [["society","🌾"],["mahsul","📜"],["mahavitaran","⚡"],["post","📮"],["gruh","👮"],["arogya","🩺"],["mbvikas","👩‍👧"],["tanta","🕊️"],["sarkari","🏢"],["nimsarkari","🤝"]];
+  const OFF_GROUPS = [["society","🌾"],["mahsul","📜"],["mahavitaran","⚡"],["post","📮"],["gruh","👮"],["arogya","🩺"],["mbvikas","👩‍👧"],["shikshan","🎓"],["tanta","🕊️"],["sarkari","🏢"],["nimsarkari","🤝"]];
   function renderOfficials() {
     const named = PANCHAYAT.filter(p => p && L(p.name) && !/^(श्री\.?|Shri)?\s*_+$/.test(L(p.name).trim()));
-    const li = (p) => `<li><div><b>${esc(L(p.role))}</b><span>${esc(L(p.name))}</span></div>${telOf(p.phone) ? callBtns(p.phone, false) : ""}</li>`;
+    const mail = (e) => /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(e || "") ? e.trim() : "";
+    const li = (p) => `<li><div><b>${esc(L(p.role))}</b><span>${esc(L(p.name))}</span></div>${telOf(p.phone) ? callBtns(p.phone, false) : ""}${L(p.addr) || mail(p.email) ? `<div class="off-more-info">${L(p.addr) ? `<small>📍 ${esc(L(p.addr))}</small>` : ""}<span class="off-acts">${L(p.addr) ? `<a href="${esc(mapUrl((p.addr && p.addr.en) || L(p.addr)))}" target="_blank" rel="noopener">🗺️ ${t("off_map")}</a>` : ""}${mail(p.email) ? `<a href="mailto:${esc(mail(p.email))}">✉️ ${esc(mail(p.email))}</a>` : ""}</span></div>` : ""}</li>`;
     $("#panchayat").innerHTML = named.filter(p => !p.group || p.group === "gp").map(li).join("") || `<li><span>${t("off_soon")}</span></li>`;
     const box = $("#officials"); if (!box) return;
     box.innerHTML = OFF_GROUPS.map(([g, ic]) => {

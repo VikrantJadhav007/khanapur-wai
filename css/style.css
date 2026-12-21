@@ -1574,3 +1574,9 @@ label.chk input { width: auto; margin-top: .2rem; }
 .to-end.show + .to-top { bottom: calc(128px + env(safe-area-inset-bottom)); }
 .to-top:hover, .to-end:hover { background: var(--saffron); color: #fff; }
 [data-theme="dark"] .to-top, [data-theme="dark"] .to-end { background: rgba(30,20,16,.92); }
+
+/* office cards: address, map and e-mail under a row */
+.off-more-info { flex-basis: 100%; display: grid; gap: .3rem; margin-top: .15rem; }
+.off-more-info small { color: var(--muted); font-size: .8rem; line-height: 1.45; }
+.off-acts { display: flex; flex-wrap: wrap; gap: .35rem; }
+.off-acts a { font-size: .78rem; font-weight: 700; padding: .2rem .6rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); color: var(--text); word-break: break-all; }

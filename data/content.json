@@ -6545,6 +6545,40 @@
   {
    "group": "arogya",
    "role": {
+    "mr": "प्राथमिक आरोग्य केंद्र",
+    "en": "Primary Health Centre"
+   },
+   "name": {
+    "mr": "कवठे",
+    "en": "Kavathe"
+   },
+   "phone": "",
+   "addr": {
+    "mr": "कवठे, ता. वाई, जि. सातारा – ४१५५१६",
+    "en": "Kavathe, Tal. Wai, Dist. Satara – 415516"
+   },
+   "email": "phckawathe@gmail.com"
+  },
+  {
+   "group": "arogya",
+   "role": {
+    "mr": "प्राथमिक आरोग्य केंद्र",
+    "en": "Primary Health Centre"
+   },
+   "name": {
+    "mr": "भुईंज",
+    "en": "Bhuinj"
+   },
+   "phone": "",
+   "addr": {
+    "mr": "भुईंज पोलीस स्टेशन शेजारी, भुईंज, ता. वाई, जि. सातारा – ४१५५१५",
+    "en": "Next to Bhuinj Police Station, Bhuinj, Tal. Wai, Dist. Satara – 415515"
+   },
+   "email": "phcbhuinj@gmail.com"
+  },
+  {
+   "group": "arogya",
+   "role": {
     "mr": "आशा सेविका",
     "en": "ASHA Worker"
    },
@@ -6599,6 +6633,30 @@
    "name": {
     "mr": "लक्ष्मी जाधव",
     "en": "Laxmi Jadhav"
+   },
+   "phone": ""
+  },
+  {
+   "group": "shikshan",
+   "role": {
+    "mr": "मुख्याध्यापक — जिल्हा परिषद शाळा",
+    "en": "Headmaster — Zilla Parishad School"
+   },
+   "name": {
+    "mr": "नाव लवकरच",
+    "en": "To be updated"
+   },
+   "phone": ""
+  },
+  {
+   "group": "shikshan",
+   "role": {
+    "mr": "मुख्याध्यापक — माध्यमिक हायस्कूल",
+    "en": "Headmaster — Secondary High School"
+   },
+   "name": {
+    "mr": "नाव लवकरच",
+    "en": "To be updated"
    },
    "phone": ""
   },
