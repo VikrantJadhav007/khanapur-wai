@@ -7967,26 +7967,26 @@
   {
    "icon": "📰",
    "name": {
-    "mr": "पुढारी",
-    "en": "Pudhari"
+    "mr": "ऐक्य (सातारा)",
+    "en": "Aikya (Satara)"
    },
    "desc": {
-    "mr": "पश्चिम महाराष्ट्रातील आघाडीचे मराठी दैनिक — आजचा अंक",
-    "en": "Leading Marathi daily of western Maharashtra — today's edition"
+    "mr": "साताऱ्याचे १०० वर्षांहून जुने दैनिक — अधिकृत Facebook पानावर ताज्या बातम्या",
+    "en": "Satara's century-old daily — latest news on its official Facebook page"
    },
-   "link": "https://epaper.pudhari.news/"
+   "link": "https://www.facebook.com/aikyadainik/"
   },
   {
    "icon": "🗞️",
    "name": {
-    "mr": "लोकमत",
-    "en": "Lokmat"
+    "mr": "सकाळ",
+    "en": "Sakal"
    },
    "desc": {
-    "mr": "मराठी दैनिक — जिल्हानिहाय आवृत्त्या",
-    "en": "Marathi daily — district editions"
+    "mr": "मराठी दैनिक — आजचा ई-पेपर (आवृत्ती निवडता येते)",
+    "en": "Marathi daily — today's e-paper (choose your edition)"
    },
-   "link": "https://epaper.lokmat.com/"
+   "link": "https://epaper.esakal.com/"
   }
  ],
  "TOURISM": [
