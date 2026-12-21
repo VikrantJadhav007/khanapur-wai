@@ -6609,10 +6609,10 @@ const EPAPERS = [
       "en": "Aikya (Satara)"
     },
     "desc": {
-      "mr": "साताऱ्याचे १०० वर्षांहून जुने दैनिक — अधिकृत Facebook पानावर ताज्या बातम्या",
-      "en": "Satara's century-old daily — latest news on its official Facebook page"
+      "mr": "साताऱ्याचे १०० वर्षांहून जुने दैनिक — आजचा ई-पेपर",
+      "en": "Satara's century-old daily — today's e-paper"
     },
-    "link": "https://www.facebook.com/aikyadainik/"
+    "link": "https://epaperdainikaikya.com/"
   },
   {
     "icon": "🗞️",
