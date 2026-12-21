@@ -601,6 +601,61 @@
     try { await bh.el.play(); } catch (e) { if (e && e.name !== "AbortError") toast(t("aarti_err")); }
     bhSync();
   }
+  /* 📖 PDF reader inside the site (pdf.js, Apache-2.0, js/vendor/pdfjs — loaded only when a booklet is opened).
+     Opening a PDF the normal way leaves the app on phones with no way back; here ✕ or the phone's Back button returns. */
+  const pdfv = { lib: null, doc: null, task: null, el: null, io: null, pushed: false };
+  const pdfFree = (task) => { try { task && task.destroy && task.destroy(); } catch {} };
+  async function pdfOpen(url, title) {
+    pdfClose(true);
+    const el = document.createElement("div"); el.className = "pdfv"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+    el.innerHTML = `<div class="pdfv-bar"><button type="button" class="pdfv-x" aria-label="${t("pdf_close")}">✕</button><b>${esc(title)}</b>
+        <a class="pdfv-dl" href="${esc(url)}" download aria-label="${t("bh_dl")}">📥</a></div>
+      <div class="pdfv-body"><p class="pdfv-msg">⏳ ${t("pdf_loading")}</p></div>`;
+    document.body.appendChild(el); document.body.classList.add("pdfv-open"); pdfv.el = el;
+    el.querySelector(".pdfv-x").onclick = () => pdfClose();
+    history.pushState({ pdfv: 1 }, ""); pdfv.pushed = true;
+    const body = el.querySelector(".pdfv-body");
+    try {
+      if (!pdfv.lib) {
+        pdfv.lib = await import(new URL("js/vendor/pdfjs/pdf.min.js", location.href).href);
+        pdfv.lib.GlobalWorkerOptions.workerSrc = new URL("js/vendor/pdfjs/pdf.worker.min.js", location.href).href;
+      }
+      const task = pdfv.lib.getDocument({ url: new URL(url, location.href).href, isEvalSupported: false });
+      pdfv.task = task;
+      const doc = await task.promise;
+      if (pdfv.el !== el) { pdfFree(task); return; }
+      pdfv.doc = doc; body.innerHTML = "";
+      const first = await doc.getPage(1), vp1 = first.getViewport({ scale: 1 });
+      for (let n = 1; n <= doc.numPages; n++) {
+        const pg = document.createElement("div"); pg.className = "pdfv-page"; pg.dataset.n = n;
+        pg.style.aspectRatio = `${vp1.width} / ${vp1.height}`; pg.innerHTML = `<span>${num(n)} / ${num(doc.numPages)}</span>`;
+        body.appendChild(pg);
+      }
+      const draw = async (pg) => {
+        if (pg.dataset.done) return; pg.dataset.done = "1";
+        const page = await doc.getPage(+pg.dataset.n);
+        const w = pg.clientWidth || body.clientWidth, dpr = Math.min(2, window.devicePixelRatio || 1);
+        const vp = page.getViewport({ scale: (w * dpr) / page.getViewport({ scale: 1 }).width });
+        const c = document.createElement("canvas"); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+        await page.render({ canvasContext: c.getContext("2d"), viewport: vp, canvas: c }).promise;
+        pg.prepend(c);
+      };
+      pdfv.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) draw(e.target).catch(() => {}); }), { root: body, rootMargin: "800px 0px" });
+      body.querySelectorAll(".pdfv-page").forEach(p => pdfv.io.observe(p));
+    } catch (e) {
+      body.innerHTML = `<p class="pdfv-msg">⚠️ ${t("pdf_fail")}<br><a class="btn btn-primary btn-sm" href="${esc(url)}" download>📥 ${t("bh_dl")}</a></p>`;
+    }
+  }
+  function pdfClose(silent) {
+    if (!pdfv.el) return;
+    if (pdfv.io) pdfv.io.disconnect(); pdfFree(pdfv.task);
+    pdfv.el.remove(); pdfv.el = pdfv.doc = pdfv.io = pdfv.task = null; document.body.classList.remove("pdfv-open");
+    if (pdfv.pushed && !silent) { pdfv.pushed = false; if (history.state && history.state.pdfv) history.back(); }
+  }
+  window.addEventListener("popstate", () => { if (pdfv.el) { pdfv.pushed = false; pdfClose(true); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pdfv.el) pdfClose(); });
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-pdf]"); if (b) { e.preventDefault(); pdfOpen(b.dataset.pdf, b.dataset.pdfT || ""); } });
+
   function renderBhakti() {
     const box = $("#bhakti"); if (!box) return;
     const list = BHAKTI.map((b, i) => ({ b, i })).filter(({ b }) => b && L(b.title) && (b.src || liveId(b.yt)));
@@ -608,7 +663,7 @@
     box.hidden = !list.length && !pdfs.length; if (box.hidden) return;
     const pdfHtml = pdfs.length ? `<h4 class="bh-dl-h">📥 ${t("bh_dl_title")}</h4><ul class="bh-dl">${pdfs.map(p => `<li>
         <span class="bh-ic">${esc(p.icon || "📖")}</span><div class="bh-t"><b>${esc(L(p.title))}</b><small>${esc(L(p.desc))}${p.size ? ` • ${esc(p.size)}` : ""}</small></div>
-        <div class="bh-dl-acts"><a class="btn btn-outline btn-sm" href="${esc(p.file)}" target="_blank" rel="noopener">📖 ${t("bh_open")}</a>
+        <div class="bh-dl-acts"><button class="btn btn-outline btn-sm" type="button" data-pdf="${esc(p.file)}" data-pdf-t="${esc(L(p.title))}">📖 ${t("bh_open")}</button>
           <a class="btn btn-primary btn-sm" href="${esc(p.file)}" download>📥 ${t("bh_dl")}</a></div></li>`).join("")}</ul>` : "";
     box.innerHTML = `<h3>🙏 ${t("bh_title")}</h3>${list.length ? `<p class="muted bh-sub">${t("bh_sub")}</p>
       <ul class="bh-list">${list.map(({ b, i }) => `<li>
@@ -669,7 +724,8 @@
       + (pan.length ? `<div class="dv-pan">🗓️ <b>${t("dv_pan")}:</b> ${pan.map(p => esc(L(p.name))).join(" • ")}</div>` : "")
       + (next ? `<p class="dv-more">⏭️ ${t("dv_next")} (${next.i === 1 ? t("dv_tomorrow") : next.d.toLocaleDateString(locale(), { day: "numeric", month: "long" })}): ${next.l.map(x => esc(L(x.t))).join(" • ")}</p>` : "")
       + (tl.length ? `<p class="dv-more">⏭️ ${t("dv_tomorrow")}: ${tl.map(x => esc(L(x.t))).join(" • ")}</p>` : "")
-      + (items.length || pan.length ? `<button class="link-btn dv-share" type="button">📤 ${t("dv_share")}</button>` : "");
+      + `<div class="dv-acts"><a class="link-btn dv-pan-link" href="#panDetail">📿 ${t("dv_pan_link")} →</a>${items.length || pan.length ? `<button class="link-btn dv-share" type="button">📤 ${t("dv_share")}</button>` : ""}</div>`;
+    el.querySelector(".dv-pan-link").onclick = () => { if (typeof pdOff !== "undefined" && pdOff) { pdOff = 0; renderPanDetail(); } };
     const sh = el.querySelector(".dv-share");
     if (sh) sh.onclick = () => waShare(`📅 *${t("dv_title")}* — ${now.toLocaleDateString(locale(), { day: "numeric", month: "long", year: "numeric" })}\n\n${items.map(x => `${x.icon || "📌"} ${L(x.t)}`).concat(pan.map(p => `🗓️ ${L(p.name)}`)).join("\n")}\n\n📍 ${L(CONFIG.villageName)}\n🔗 ${siteUrl()}`);
   }
