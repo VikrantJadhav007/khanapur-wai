@@ -1556,3 +1556,10 @@ label.chk input { width: auto; margin-top: .2rem; }
 .bh-text summary { cursor: pointer; font-size: .82rem; font-weight: 700; color: var(--saffron); margin-top: .4rem; }
 .bh-text p { white-space: pre-line; font-size: .92rem; line-height: 1.7; margin-top: .3rem; max-height: 50vh; overflow: auto; }
 .bh-yt { margin-top: .5rem; }
+
+/* 📥 bhakti booklets */
+.bh-dl-h { font-size: .98rem; margin: .9rem 0 .45rem; color: var(--maroon); }
+.bh-dl { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .5rem; }
+.bh-dl li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; background: var(--bg-alt); border-radius: 12px; padding: .6rem .7rem; }
+.bh-dl .bh-t { flex: 1 1 180px; }
+.bh-dl-acts { display: flex; gap: .4rem; margin-left: auto; }

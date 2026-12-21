@@ -604,8 +604,13 @@
   function renderBhakti() {
     const box = $("#bhakti"); if (!box) return;
     const list = BHAKTI.map((b, i) => ({ b, i })).filter(({ b }) => b && L(b.title) && (b.src || liveId(b.yt)));
-    box.hidden = !list.length; if (!list.length) return;
-    box.innerHTML = `<h3>🙏 ${t("bh_title")}</h3><p class="muted bh-sub">${t("bh_sub")}</p>
+    const pdfs = (BHAKTI_PDF || []).filter(p => p && L(p.title) && /^(pdf\/[\w.-]+\.pdf|https:\/\/\S+\.pdf)$/i.test(p.file || ""));
+    box.hidden = !list.length && !pdfs.length; if (box.hidden) return;
+    const pdfHtml = pdfs.length ? `<h4 class="bh-dl-h">📥 ${t("bh_dl_title")}</h4><ul class="bh-dl">${pdfs.map(p => `<li>
+        <span class="bh-ic">${esc(p.icon || "📖")}</span><div class="bh-t"><b>${esc(L(p.title))}</b><small>${esc(L(p.desc))}${p.size ? ` • ${esc(p.size)}` : ""}</small></div>
+        <div class="bh-dl-acts"><a class="btn btn-outline btn-sm" href="${esc(p.file)}" target="_blank" rel="noopener">📖 ${t("bh_open")}</a>
+          <a class="btn btn-primary btn-sm" href="${esc(p.file)}" download>📥 ${t("bh_dl")}</a></div></li>`).join("")}</ul>` : "";
+    box.innerHTML = `<h3>🙏 ${t("bh_title")}</h3>${list.length ? `<p class="muted bh-sub">${t("bh_sub")}</p>
       <ul class="bh-list">${list.map(({ b, i }) => `<li>
         <div class="bh-row"><span class="bh-ic">${esc(b.icon || "🙏")}</span>
           <div class="bh-t"><b>${esc(L(b.title))}</b><small>${b.credit ? esc(b.credit) : b.src ? "" : "▶️ YouTube"}</small>
@@ -614,7 +619,7 @@
                   : `<button type="button" class="bh-play yt" data-by="${i}" aria-label="${t("bh_play")}">▶</button>`}</div>
         ${L(b.text) ? `<details class="bh-text"><summary>📜 ${t("bh_words")}</summary><p>${esc(L(b.text))}</p></details>` : ""}
         <div class="bh-yt" hidden></div></li>`).join("")}</ul>
-      <p class="svc-foot">${t("bh_note")}</p>`;
+      <p class="svc-foot">${t("bh_note")}</p>` : ""}${pdfHtml}`;
     $$("#bhakti [data-bp]").forEach(btn => btn.onclick = () => bhToggle(+btn.dataset.bp));
     $$("#bhakti [data-by]").forEach(btn => btn.onclick = () => {
       const d = btn.closest("li").querySelector(".bh-yt"), open = !d.hidden;
@@ -3186,7 +3191,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
   const CONTENT = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
-    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
+    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, BHAKTI_PDF, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {
       const src = data[k];

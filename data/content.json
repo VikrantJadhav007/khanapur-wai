@@ -11162,5 +11162,33 @@
    },
    "credit": "@SoniOctavesShraddha"
   }
+ ],
+ "BHAKTI_PDF": [
+  {
+   "icon": "🪔",
+   "title": {
+    "mr": "आरती संग्रह",
+    "en": "Aarti Sangrah"
+   },
+   "desc": {
+    "mr": "आरत्या, पसायदान, भीमरूपी, हनुमान चालीसा, रामरक्षा, गाऱ्हाणे व इतर मंत्र — २८ पाने",
+    "en": "Aartis, Pasaydan, Bhimrupi, Hanuman Chalisa, Ramraksha, Garhane and other mantras — 28 pages"
+   },
+   "file": "pdf/aarti-sangrah.pdf",
+   "size": "5.1 MB"
+  },
+  {
+   "icon": "🧒",
+   "title": {
+    "mr": "बालसंस्कार आणि नित्योपासन मंत्रोपचार",
+    "en": "Bal Sanskar & daily prayers"
+   },
+   "desc": {
+    "mr": "सकाळपासून झोपेपर्यंत मुलांसाठी श्लोक व अर्थ — ४ पाने",
+    "en": "Shlokas with meaning for children, from morning to bedtime — 4 pages"
+   },
+   "file": "pdf/balsanskar-nityopasana.pdf",
+   "size": "0.4 MB"
+  }
  ]
 }

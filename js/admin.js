@@ -17,7 +17,7 @@
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
   const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
-    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
+    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, BHAKTI_PDF, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
   const pending = new Map();   // image path -> base64 JPEG, uploaded on the next save
@@ -1587,6 +1587,11 @@
         add: () => ({ icon: "🙏", title: bi(), src: "", yt: "", text: bi(), credit: "" }),
         f: [F.emoji("icon"), F.bi("title", "नाव", { req: true }), F.audio("src", "ऑडिओ फाइल (MP3 / M4A, ८ MB पर्यंत)"),
           F.url("yt", "किंवा YouTube लिंक (ऑडिओ नसल्यास)"), F.biText("text", "शब्द / पाठ (ऐच्छिक — 'शब्द' बटणाखाली दिसतील)"), F.text("credit", "श्रेय — गायक / मंडळ / चॅनेल (ऐच्छिक)")] },
+      { key: "BHAKTI_PDF", title: "📥 भक्ती संग्रह — डाउनलोड पुस्तिका (PDF)",
+        help: "भक्ती संग्रह कार्डमध्ये 'उघडा' व 'डाउनलोड' बटणे. PDF फाइल GitHub वरील pdf/ फोल्डरमध्ये ठेवा (इंग्रजी नाव, जागा नको — उदा. pdf/ramraksha.pdf) आणि इथे तोच पत्ता लिहा.",
+        sum: (x) => `${x.icon || "📖"} ${txt(x.title)} — ${x.file || "⚠️ फाइल नाही"}`,
+        add: () => ({ icon: "📖", title: bi(), desc: bi(), file: "pdf/", size: "" }),
+        f: [F.emoji("icon"), F.bi("title", "नाव", { req: true }), F.bi("desc", "थोडक्यात माहिती"), F.text("file", "फाइलचा पत्ता (उदा. pdf/aarti-sangrah.pdf)", { req: true }), F.text("size", "आकार (उदा. 5.1 MB)")] },
       { key: "DINVISHESH", title: "📅 दिनविशेष (दरवर्षी त्याच तारखेला)", sum: (x) => `${x.d || ""} • ${x.icon || ""} ${txt(x.t)}`,
         help: "मुखपृष्ठावर 'आजचा दिनविशेष' मध्ये आजच्या तारखेच्या नोंदी आपोआप दिसतात (दररोज बदलतात). दिनांक MM-DD स्वरूपात लिहा — उदा. १९ फेब्रुवारीसाठी 02-19. जयंती/पुण्यतिथी व वर्ष खात्रीशीर असेल तरच जोडा. तिथीनुसार बदलणारे सण 'सण-उत्सव व पंचांग' मध्ये जोडा.",
         add: () => ({ d: today().slice(5), icon: "📌", t: bi() }), f: [F.text("d", "दिनांक (MM-DD, उदा. 02-19)", { req: true }), F.text("icon", "चिन्ह (emoji, उदा. 🚩)"), F.bi("t", "दिनविशेष", { req: true })] },
