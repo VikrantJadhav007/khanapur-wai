@@ -1611,3 +1611,19 @@ body.pdfv-open { overflow: hidden; }
    the rest are laid out as they scroll close. "auto 1500px" is a first guess at a section's height — after a section has
    been shown once the browser remembers its real height. js/app.js settleOn() keeps jumps to a section accurate. */
 .section { content-visibility: auto; contain-intrinsic-size: auto 1500px; }
+
+/* Sub-section chips under big section headings (tap = jump to that part); 📤 on each part's heading shares its link */
+.subnav { display: flex; gap: .45rem; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  margin: -1rem 0 1.4rem; padding: .25rem .1rem .45rem; scroll-snap-type: x proximity; }
+.subnav::-webkit-scrollbar { display: none; }
+.subnav button { flex: none; scroll-snap-align: start; font: inherit; font-size: .9rem; font-weight: 700; color: var(--maroon-2);
+  background: var(--card); border: 1.5px solid var(--gold); border-radius: 999px; padding: .38rem .85rem; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(106, 4, 15, .08); white-space: nowrap; }
+.subnav button:hover, .subnav button:focus-visible { background: var(--gold); color: var(--maroon); }
+@media (min-width: 900px) { .subnav { flex-wrap: wrap; justify-content: center; overflow: visible; } }
+[data-theme="dark"] .subnav button { color: var(--gold); background: rgba(255, 255, 255, .06); }
+.sub-share { margin-left: .45rem; font-size: .85rem; line-height: 1; vertical-align: middle; border: 1px solid var(--border);
+  background: transparent; border-radius: 999px; padding: .22rem .42rem; cursor: pointer; opacity: .8; }
+.sub-share:hover, .sub-share:focus-visible { opacity: 1; background: var(--wa); border-color: var(--wa); }
+.sub-flash { animation: subFlash 1.6s ease-out; }
+@keyframes subFlash { 0%, 35% { box-shadow: 0 0 0 4px var(--gold), var(--shadow); } 100% { box-shadow: var(--shadow); } }

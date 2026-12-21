@@ -2625,36 +2625,36 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     return [
       ...UPDATES.map(i => ({ i, sec: "updates", lbl: "nav_updates" })),
       ...JOBS.map(i => ({ i, sec: "career", lbl: "nav_career" })),
-      ...AGRI.map(i => ({ i, sec: "agri", lbl: "nav_agri" })),
+      ...AGRI.map(i => ({ i, sec: "shetibatmya", lbl: "nav_agri" })),
       ...TOUR_GUIDES.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " पर्यटन सहल प्रवास", en: (g.intro?.en || "") + " tourism trip travel" } }, sec: "tourism", lbl: "nav_tour" })),
-      ...TECH_GUIDES.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " मोबाईल सायबर फसवणूक आधार डिजिलॉकर", en: (g.intro?.en || "") + " mobile cyber fraud aadhaar digilocker" } }, sec: "tech", lbl: "nav_tech" })),
-      ...EDU_GUIDES.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " शिक्षण अभ्यास परीक्षा प्रवेश शिष्यवृत्ती दाखला", en: (g.intro?.en || "") + " education study exam admission scholarship certificate" } }, sec: "edu", lbl: "nav_edu" })),
+      ...TECH_GUIDES.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " मोबाईल सायबर फसवणूक आधार डिजिलॉकर", en: (g.intro?.en || "") + " mobile cyber fraud aadhaar digilocker" } }, sec: "digital", lbl: "nav_tech" })),
+      ...EDU_GUIDES.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " शिक्षण अभ्यास परीक्षा प्रवेश शिष्यवृत्ती दाखला", en: (g.intro?.en || "") + " education study exam admission scholarship certificate" } }, sec: "shikshanmargdarshan", lbl: "nav_edu" })),
       ...CAREER.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " नोकरी भरती करिअर रोजगार", en: (g.intro?.en || "") + " job recruitment career employment" } }, sec: "career", lbl: "nav_career" })),
-      ...SHETKARI.map(p => ({ i: { title: p.name, desc: { mr: (L(p.crop) || "") + " यशस्वी शेतकरी", en: (p.crop?.en || "") + " successful farmer" } }, sec: "agri", lbl: "nav_agri" })),
-      ...KRUSHI.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " शेती पीक बियाणे औषध फवारणी कीटकनाशक खत माती", en: (g.intro?.en || "") + " farming crop seed spray pesticide fertiliser soil" } }, sec: "agri", lbl: "nav_agri" })),
-      ...EDU.map(i => ({ i, sec: "edu", lbl: "nav_edu" })),
-      ...(TECH.blogs || []).map(b => ({ i: { title: b.title, desc: b.text }, sec: "tech", lbl: "nav_tech" })),
-      ...(TECH.trends || []).map(x => ({ i: { title: x.title, desc: x.text }, sec: "tech", lbl: "nav_tech" })),
+      ...SHETKARI.map(p => ({ i: { title: p.name, desc: { mr: (L(p.crop) || "") + " यशस्वी शेतकरी", en: (p.crop?.en || "") + " successful farmer" } }, sec: "yashasvi", lbl: "nav_agri" })),
+      ...KRUSHI.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " शेती पीक बियाणे औषध फवारणी कीटकनाशक खत माती", en: (g.intro?.en || "") + " farming crop seed spray pesticide fertiliser soil" } }, sec: "shetimargdarshan", lbl: "nav_agri" })),
+      ...EDU.map(i => ({ i, sec: "shikshanbatmya", lbl: "nav_edu" })),
+      ...(TECH.blogs || []).map(b => ({ i: { title: b.title, desc: b.text }, sec: "blog", lbl: "nav_tech" })),
+      ...(TECH.trends || []).map(x => ({ i: { title: x.title, desc: x.text }, sec: "trends", lbl: "nav_tech" })),
       ...HISTORY.map(i => ({ i, sec: "history", lbl: "nav_history" })),
       ...HISTORY_ARTICLES.map(a => ({ i: { title: a.title, desc: a.text }, sec: "history", lbl: "nav_history" })),
       ...ADS.map(i => ({ i: { title: i.name, desc: i.text }, sec: "ads", lbl: "nav_ads" })),
-      ...GUIDES.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " आरोग्य योजना कार्ड आयुष्मान रुग्णालय उपचार", en: (g.intro?.en || "") + " health scheme card ayushman hospital treatment" } }, sec: "contact", lbl: "nav_contact" })),
+      ...GUIDES.map(g => ({ i: { title: g.title, desc: { mr: L(g.intro) + " आरोग्य योजना कार्ड आयुष्मान रुग्णालय उपचार", en: (g.intro?.en || "") + " health scheme card ayushman hospital treatment" } }, sec: "arogya", lbl: "nav_contact" })),
       ...EVENTS.map(i => ({ i: { title: i.title, desc: i.place }, sec: "events", lbl: "nav_events" })),
-      ...MEDICAL.map(m => ({ i: { title: m.name, desc: { mr: "डॉक्टर दवाखाना मेडिकल " + (m.place?.mr || ""), en: "doctor clinic medical " + (m.place?.en || "") } }, sec: "services", lbl: "nav_services" })),
-      ...SERVICES.map(m => ({ i: { title: m.name, desc: { mr: (SVC_CATS[m.cat] || SVC_CATS.other)[1] + " सेवा", en: (SVC_CATS[m.cat] || SVC_CATS.other)[2] + " service" } }, sec: "services", lbl: "nav_services" })),
-      { i: { title: { mr: "एसटी बस वेळापत्रक", en: "ST bus timings" }, desc: { mr: "बस वेळ वाई सातारा पुणे", en: "bus time Wai Satara Pune" } }, sec: "services", lbl: "nav_services" },
-      { i: { title: { mr: "रक्तदाते", en: "Blood donors" }, desc: { mr: "रक्त रक्तगट रक्तदान", en: "blood group donor" } }, sec: "services", lbl: "nav_services" },
+      ...MEDICAL.map(m => ({ i: { title: m.name, desc: { mr: "डॉक्टर दवाखाना मेडिकल " + (m.place?.mr || ""), en: "doctor clinic medical " + (m.place?.en || "") } }, sec: "doctor", lbl: "nav_services" })),
+      ...SERVICES.map(m => ({ i: { title: m.name, desc: { mr: (SVC_CATS[m.cat] || SVC_CATS.other)[1] + " सेवा", en: (SVC_CATS[m.cat] || SVC_CATS.other)[2] + " service" } }, sec: "seva", lbl: "nav_services" })),
+      { i: { title: { mr: "एसटी बस वेळापत्रक", en: "ST bus timings" }, desc: { mr: "बस वेळ वाई सातारा पुणे", en: "bus time Wai Satara Pune" } }, sec: "bus", lbl: "nav_services" },
+      { i: { title: { mr: "रक्तदाते", en: "Blood donors" }, desc: { mr: "रक्त रक्तगट रक्तदान", en: "blood group donor" } }, sec: "raktdata", lbl: "nav_services" },
       { i: { title: { mr: "सण-उत्सव व पंचांग", en: "Festivals & panchang" }, desc: { mr: "एकादशी संकष्टी पौर्णिमा अमावास्या सण", en: "ekadashi sankashti purnima amavasya festival" } }, sec: "events", lbl: "nav_events" },
-      { i: { title: { mr: "पशुवैद्यकीय मदत 1962", en: "Veterinary help 1962" }, desc: { mr: "जनावरे पशु डॉक्टर लसीकरण", en: "animal cattle vet vaccination" } }, sec: "agri", lbl: "nav_agri" },
+      { i: { title: { mr: "पशुवैद्यकीय मदत 1962", en: "Veterinary help 1962" }, desc: { mr: "जनावरे पशु डॉक्टर लसीकरण", en: "animal cattle vet vaccination" } }, sec: "pashuvaidya", lbl: "nav_agri" },
       ...PRIDE.map(p => ({ i: { title: p.name, desc: p.role }, sec: "pride", lbl: "nav_pride" })),
       ...SOLDIERS.map(p => ({ i: { title: p.name, desc: p.force }, sec: "pride", lbl: "nav_pride" })),
       ...TOURISM.map(p => ({ i: { title: p.name, desc: { mr: `${L(p.place)} — ${p.info?.mr || ""} पर्यटन`, en: `${p.place?.en || ""} — ${p.info?.en || ""} tourism` } }, sec: "tourism", lbl: "nav_tour" })),
       ...EPAPERS.map(p => ({ i: { title: p.name, desc: { mr: "ई-पेपर वर्तमानपत्र " + (p.desc?.mr || ""), en: "e-paper newspaper " + (p.desc?.en || "") } }, sec: "updates", lbl: "nav_updates" })),
-      ...MATRIMONY.map(p => ({ i: { title: p.name, desc: { mr: "वधू-वर सूचक मंडळ विवाह लग्न " + (p.desc?.mr || ""), en: "matrimony marriage bureau " + (p.desc?.en || "") } }, sec: "contact", lbl: "nav_contact" })),
+      ...MATRIMONY.map(p => ({ i: { title: p.name, desc: { mr: "वधू-वर सूचक मंडळ विवाह लग्न " + (p.desc?.mr || ""), en: "matrimony marriage bureau " + (p.desc?.en || "") } }, sec: "vadhuvar", lbl: "nav_contact" })),
       { i: { title: { mr: "हरिपाठ — दर गुरुवारी", en: "Haripath — every Thursday" }, desc: LIFE.haripath.desc }, sec: "life", lbl: "nav_life" },
       { i: { title: LIFE.bhajani.name, desc: LIFE.bhajani.desc }, sec: "life", lbl: "nav_life" },
       { i: { title: LIFE.school.name, desc: LIFE.school.desc }, sec: "life", lbl: "nav_life" },
-      { i: { title: LIBRARY.name, desc: LIBRARY.desc }, sec: "edu", lbl: "nav_edu" },
+      { i: { title: LIBRARY.name, desc: LIBRARY.desc }, sec: "granthalay", lbl: "nav_edu" },
       { i: { title: LIFE.cricket.name, desc: LIFE.cricket.desc }, sec: "life", lbl: "nav_life" },
       { i: { title: LIFE.sainik.name, desc: { mr: LIFE.sainik.desc.mr + " सैनिक जवान सेना फौजी", en: LIFE.sainik.desc.en + " soldier army jawan fauji" } }, sec: "life", lbl: "nav_life" },
       { i: { title: { mr: "ग्राम आपत्कालीन निधी", en: "Village Emergency Fund" }, desc: { mr: FUND.desc.mr + " देणगी मदत निधी QR UPI", en: FUND.desc.en + " donate donation help QR UPI" } }, sec: "fund", lbl: "nav_fund" },
@@ -2662,7 +2662,8 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       { i: { title: { mr: "प्रश्नमंजुषा, कोडे, म्हण, विनोद", en: "Quiz, riddles, proverbs, jokes" }, desc: { mr: "मनोरंजन कलागुण कविता", en: "entertainment fun talent poem" } }, sec: "talent", lbl: "nav_talent" },
       ...BIRTHDAYS.map(b => ({ i: { title: { mr: "🎂 " + b.name.mr, en: "🎂 " + b.name.en }, desc: { mr: "वाढदिवस", en: "birthday" } }, sec: "birthdays", lbl: "bd_title" })),
       ...BAZAR.map(x => ({ i: { title: x.title, desc: x.desc || { mr: "", en: "" } }, sec: "bazar", lbl: "bazar_title" })),
-      { i: { title: { mr: "वेबसाइटविषयी — विक्रांत कल्याण जाधव", en: "About this website — Vikrant Kalyan Jadhav" }, desc: ABOUT.bio[0] }, sec: "about", lbl: "about_title" }
+      { i: { title: { mr: "वेबसाइटविषयी — विक्रांत कल्याण जाधव", en: "About this website — Vikrant Kalyan Jadhav" }, desc: ABOUT.bio[0] }, sec: "about", lbl: "about_title" },
+      ...Object.entries(SUB).map(([id, x]) => ({ i: { title: { mr: x.ic + " " + x.label.mr, en: x.ic + " " + x.label.en }, desc: { mr: x.kw, en: x.kw } }, sec: id, lbl: "nav_" + ({ services: "services", agri: "agri", edu: "edu", tech: "tech", contact: "contact" })[x.sec] }))
     ];
   }
   function doSearch(q) {
@@ -2672,7 +2673,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       [i.title?.mr, i.title?.en, i.desc?.mr, i.desc?.en, ...(i.toppers || []).flatMap(s => [s.name.mr, s.name.en])]
         .some(s => s && s.toLowerCase().includes(q)));
     $("#searchResults").innerHTML = res.length ? res.map(({ i, sec, lbl }) =>
-      `<a class="s-result" href="#${sec}"><small>${t(lbl)}</small><div><b>${esc(L(i.title))}</b></div></a>`).join("")
+      `<a class="s-result" href="#${sec}"${SUB[sec] ? ` data-sub="${sec}"` : ""}><small>${t(lbl)}</small><div><b>${esc(L(i.title))}</b></div></a>`).join("")
       : `<p class="muted" style="padding:1rem">${t("no_results")}</p>`;
   }
   $("#searchOpen").onclick = () => { $("#searchOverlay").hidden = false; $("#searchInput").focus(); };
@@ -2699,7 +2700,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu(); renderTech();
     renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
-    renderSosOptin(); renderSosBar(); fbFormLang(); showLove(); aartiShow();
+    renderSosOptin(); renderSosBar(); fbFormLang(); showLove(); aartiShow(); renderSubnav();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
     $("#fact").textContent = L(FACTS[factIdx % FACTS.length]);
@@ -2763,6 +2764,96 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     const el = document.getElementById(id); if (el) settleOn(el);
   });
   if (/^#[\w-]+$/.test(location.hash)) { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => { el.scrollIntoView({ block: "start", behavior: "instant" }); settleOn(el); }, 300); }
+
+  /* ---------------- Sub-section chips, direct links (#bajarbhav) and share ----------------
+     Big sections get a row of chips under the heading; a chip jumps straight to that part.
+     Each part has a short link (site/#bajarbhav) that opens right there, and a 📤 button on its heading
+     that shares this link on WhatsApp. [link id, element inside the part, icon, मराठी, English, extra search words] */
+  const SUBNAV = {
+    services: [["bus", "busBox", "🚌", "एसटी बस", "ST bus", "बस वेळ वेळापत्रक वाई सातारा पुणे bus time"],
+      ["doctor", "medBox", "🩺", "डॉक्टर व मेडिकल", "Doctors & medical", "डॉक्टर दवाखाना मेडिकल औषध doctor clinic"],
+      ["seva", "svcBox", "🧰", "कारागीर व सेवा", "Local services", "कारागीर गवंडी सुतार इलेक्ट्रिशियन प्लंबर services"],
+      ["raktdata", "donorBox", "🩸", "रक्तदाते", "Blood donors", "रक्त रक्तगट रक्तदान blood group donor"]],
+    agri: [["bajarbhav", "mandi", "📊", "आजचे बाजारभाव", "Market rates", "भाव बाजार समिती मंडी कांदा सोयाबीन गहू ज्वारी market rate mandi price"],
+      ["havaman", "farmWeather", "🌧️", "शेती हवामान", "Farm weather", "पाऊस हवामान अंदाज फवारणी weather rain forecast"],
+      ["shetikame", "krushiMonth", "📅", "या महिन्याची कामे", "This month's work", "शेतीकामे महिना पेरणी month farm work"],
+      ["shetimargdarshan", "krushiGuides", "🌱", "शेती मार्गदर्शन", "Farm guides", "पीक शेती पूरक व्यवसाय crop guide"],
+      ["sharebazar", "mkBox", "📈", "शेअर व सोने-चांदी", "Shares & gold", "सेन्सेक्स निफ्टी सोने चांदी sensex nifty gold silver"],
+      ["yojana", "schemes", "🏛️", "शेतकरी योजना", "Farmer schemes", "योजना अनुदान पीएम किसान पीक विमा scheme subsidy"],
+      ["pashuvaidya", "vetBox", "🐄", "पशुवैद्य", "Vet help", "जनावरे पशु डॉक्टर 1962 animal vet"],
+      ["yashasvi", "shetkariBox", "🌟", "यशस्वी शेतकरी", "Successful farmers", "यशस्वी शेतकरी successful farmer"],
+      ["shetibatmya", "agriList", "📰", "शेती बातम्या", "Farm news", "शेती बातम्या farm news"]],
+    edu: [["shikshanbatmya", "eduList", "📰", "शिक्षण बातम्या", "Education news", "परीक्षा निकाल बातम्या exam result news"],
+      ["shikshanmargdarshan", "eduGuides", "📚", "शिक्षण मार्गदर्शन", "Education guides", "प्रवेश शिष्यवृत्ती दाखला admission scholarship"],
+      ["granthalay", "library", "📖", "ग्रंथालय", "Library", "ग्रंथालय वाचनालय पुस्तके library books"],
+      ["abhyas", "study", "📝", "अभ्यास साहित्य", "Study material", "अभ्यास बालभारती DIKSHA study"]],
+    tech: [["technews", "techList", "📰", "टेक बातम्या", "Tech news", "टेक तंत्रज्ञान बातम्या tech news"],
+      ["cyber", "techSafety", "🛡️", "सायबर सुरक्षा", "Cyber safety", "सायबर फसवणूक OTP 1930 cyber fraud"],
+      ["digital", "techGuides", "📚", "डिजिटल मार्गदर्शन", "Digital guides", "आधार डिजिलॉकर आपले सरकार स्मार्टफोन aadhaar digilocker"],
+      ["apps", "techApps", "📲", "सरकारी ॲप्स", "Govt apps", "ॲप सरकारी सेवा app"],
+      ["shika", "techLearn", "🎓", "मोफत शिका", "Learn free", "ऑनलाइन कोर्स शिका online course learn"],
+      ["trends", "techTrends", "📈", "टेक ट्रेंड", "Tech trends", "AI कृत्रिम बुद्धिमत्ता trends"],
+      ["blog", "techBlogs", "✍️", "टेक ब्लॉग", "Tech blogs", "ब्लॉग लेख blog"]],
+    contact: [["aapatkalin", "emergency", "🚨", "आपत्कालीन क्रमांक", "Emergency numbers", "पोलीस रुग्णवाहिका अग्निशमन 112 108 police ambulance fire"],
+      ["vahan", "ridesBox", "🚗", "वाहन मदत", "Emergency rides", "वाहन गाडी दवाखाना रुग्ण ride vehicle"],
+      ["vijpani", "utilityBox", "💧", "पाणी व वीज", "Water & power", "पाणी वीज लाईट पाणीपुरवठा water electricity"],
+      ["padadhikari", "officialsWrap", "🏛️", "पदाधिकारी", "Officials", "सरपंच ग्रामसेवक तलाठी पोलीस पाटील आरोग्य केंद्र मुख्याध्यापक ग्रामपंचायत sarpanch officials PHC"],
+      ["arogya", "guides", "📋", "मार्गदर्शन", "Guides", "आरोग्य आयुष्मान कार्ड health card"],
+      ["whatsapp", "waChannelsBox", "📢", "WhatsApp चॅनेल", "WhatsApp channels", "व्हॉट्सॲप चॅनेल whatsapp channel"],
+      ["vadhuvar", "vvBox", "💍", "वधू-वर सूचक", "Matrimony", "वधू वर विवाह लग्न matrimony marriage"],
+      ["sarkarisites", "links", "🔗", "सरकारी संकेतस्थळे", "Govt websites", "सरकारी वेबसाइट संकेतस्थळ government website"],
+      ["takrar", "complaintText", "✉️", "तक्रार / सूचना", "Complaint", "तक्रार सूचना complaint suggestion"],
+      ["nakasha", "mapFrame", "📍", "नकाशा", "Map", "नकाशा रस्ता map location"]]
+  };
+  const SUB = {};
+  Object.entries(SUBNAV).forEach(([sec, arr]) => arr.forEach(([id, el, ic, mr, en, kw]) => SUB[id] = { sec, el, ic, label: { mr, en }, kw }));
+  const subLabel = (id) => SUB[id].ic + " " + L(SUB[id].label);
+  // the box to land on: its card, else the box itself if it has its own heading, else the heading just above it
+  function subAnchor(id) {
+    const e = SUB[id] && document.getElementById(SUB[id].el); if (!e) return null;
+    const card = e.closest(".card"); if (card) return card;
+    if (e.querySelector("h2, h3")) return e;              // a guides box with its own heading
+    for (let p = e.previousElementSibling, k = 0; p && k < 2; p = p.previousElementSibling, k++) if (/^H[23]$/.test(p.tagName)) return p;
+    return e.tagName === "IFRAME" ? e.parentElement : e;
+  }
+  const subShown = (id) => { const a = subAnchor(id); return a && !a.closest("[hidden]"); };
+  function goSub(id) {
+    const a = subAnchor(id); if (!a) return false;
+    a.scrollIntoView({ block: "start", behavior: "instant" }); settleOn(a);
+    a.classList.remove("sub-flash"); void a.offsetWidth; a.classList.add("sub-flash");
+    return true;
+  }
+  function renderSubnav() {
+    Object.entries(SUBNAV).forEach(([sec, arr]) => {
+      const head = document.querySelector("#" + sec + " .section-head"); if (!head) return;
+      let nav = head.nextElementSibling && head.nextElementSibling.classList.contains("subnav") ? head.nextElementSibling : null;
+      if (!nav) { nav = document.createElement("nav"); nav.className = "subnav"; head.after(nav); }
+      nav.setAttribute("aria-label", t("subnav_label"));
+      nav.innerHTML = arr.filter(([id]) => subShown(id)).map(([id]) => `<button type="button" data-sub="${id}">${esc(subLabel(id))}</button>`).join("");
+    });
+    subShareBtns();
+  }
+  // 📤 on each part's heading (headings are redrawn when data arrives, so this runs again after changes)
+  function subShareBtns() {
+    Object.keys(SUB).forEach(id => {
+      const a = subAnchor(id); if (!a) return;
+      const h = /^H[23]$/.test(a.tagName) ? a : a.querySelector("h2, h3"); if (!h || h.querySelector(".sub-share")) return;
+      h.insertAdjacentHTML("beforeend", `<button type="button" class="sub-share" data-sub-share="${id}" title="${esc(t("sub_share"))}" aria-label="${esc(t("sub_share"))}">📤</button>`);
+    });
+  }
+  let subTimer = 0; const subWatch = new MutationObserver(() => { clearTimeout(subTimer); subTimer = setTimeout(subShareBtns, 300); });
+  Object.keys(SUB).forEach(id => { const a = subAnchor(id); if (a) subWatch.observe(/^H[23]$/.test(a.tagName) ? a.parentElement : a, { childList: true, subtree: true }); });
+  document.addEventListener("click", (e) => {
+    const c = e.target.closest && e.target.closest("[data-sub]");
+    if (c) { e.preventDefault(); goSub(c.dataset.sub); return; }
+    const b = e.target.closest && e.target.closest("[data-sub-share]"); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const id = b.dataset.subShare;
+    waShare(`*${L(CONFIG.villageName)}* — ${subLabel(id)}\n${t("sub_share_msg")}\n👉 ${location.origin + location.pathname}#${id}`);
+  });
+  const subFromHash = () => { const id = location.hash.slice(1); if (SUB[id]) setTimeout(() => goSub(id), 300); };
+  if (document.readyState === "complete") subFromHash(); else addEventListener("load", subFromHash, { once: true });
+  addEventListener("hashchange", subFromHash);
 
   const secObs = new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
