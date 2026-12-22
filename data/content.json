@@ -6393,6 +6393,114 @@
    },
    "link": "https://share.google/aftbGc3RCSiVVahZY",
    "phone": "918689835552"
+  },
+  {
+   "icon": "🌳",
+   "image": "images/ads/ashoka-resort-khanapur.jpg",
+   "full": "images/ads/ashoka-resort-khanapur-full.jpg",
+   "name": {
+    "mr": "अशोका रिसॉर्ट",
+    "en": "Ashoka Resort"
+   },
+   "owner": {
+    "mr": "श्री. मार्दव जाधव",
+    "en": "Shri Mardav Jadhav"
+   },
+   "text": {
+    "mr": "फॅमिली गार्डन रेस्टॉरंट अँड बार — कुटुंबासह जेवणासाठी निसर्गरम्य गार्डन, आपल्याच खानापूरमध्ये. संपर्क: श्री. मार्दव जाधव — 97660 77700.",
+    "en": "Family garden restaurant & bar — a green garden for dining with family, right here in Khanapur. Contact: Shri Mardav Jadhav — 97660 77700."
+   },
+   "services": [
+    {
+     "mr": "फॅमिली रेस्टॉरंट",
+     "en": "Family restaurant"
+    },
+    {
+     "mr": "गार्डन",
+     "en": "Garden"
+    },
+    {
+     "mr": "बार",
+     "en": "Bar"
+    }
+   ],
+   "address": {
+    "mr": "५९१/२, खानापूर, वाई-सुरूर रोड, मॅप्रो जवळ, ता. वाई, जि. सातारा (412803)",
+    "en": "591/2, Khanapur, Wai-Surur Road, near Mapro, Tal. Wai, Dist. Satara (412803)"
+   },
+   "phone": "919766077700"
+  },
+  {
+   "icon": "🍽️",
+   "image": "images/ads/vithal-kamats-anavadi.jpg",
+   "full": "images/ads/vithal-kamats-anavadi-full.jpg",
+   "name": {
+    "mr": "विठ्ठल कामत्स",
+    "en": "Vithal Kamats"
+   },
+   "owner": {
+    "mr": "श्री. मार्दव जाधव",
+    "en": "Shri Mardav Jadhav"
+   },
+   "text": {
+    "mr": "ओरिजिनल फॅमिली रेस्टॉरंट — मुंबईवाला टेस्ट! मुंबई-बेंगलोर हायवेवर कुटुंबासह जेवणासाठी. संपर्क: श्री. मार्दव जाधव — 97660 77700.",
+    "en": "Original family restaurant — Mumbaiwala taste! On the Mumbai-Bangalore highway, for meals with the family. Contact: Shri Mardav Jadhav — 97660 77700."
+   },
+   "services": [
+    {
+     "mr": "फॅमिली रेस्टॉरंट",
+     "en": "Family restaurant"
+    },
+    {
+     "mr": "हायवेवर",
+     "en": "On the highway"
+    }
+   ],
+   "address": {
+    "mr": "३४०, मुंबई-बेंगलोर हायवे, अनवडी, जोशीविहीर, ता. वाई, जि. सातारा (412803)",
+    "en": "340, Mumbai-Bangalore Highway, Anavadi, Joshivihir, Tal. Wai, Dist. Satara (412803)"
+   },
+   "phone": "919766077700"
+  },
+  {
+   "icon": "🏘️",
+   "image": "images/ads/brahmachaitanya-developers.jpg",
+   "full": "images/ads/brahmachaitanya-developers-full.jpg",
+   "name": {
+    "mr": "ब्रम्हचैतन्य, तथास्तु व विश्व डेव्हलपर्स",
+    "en": "Brahmachaitanya, Tathastu & Vishwa Developers"
+   },
+   "owner": {
+    "mr": "श्री. मार्दव जाधव",
+    "en": "Shri Mardav Jadhav"
+   },
+   "text": {
+    "mr": "रिअल इस्टेट — पुण्यात घर, फ्लॅट व जागेसाठी. संपर्क: श्री. मार्दव जाधव — 97660 77700, 93214 50232; ई-मेल: mardav.jadhav@gmail.com.",
+    "en": "Real estate — for homes, flats and plots in Pune. Contact: Shri Mardav Jadhav — 97660 77700, 93214 50232; e-mail: mardav.jadhav@gmail.com."
+   },
+   "services": [
+    {
+     "mr": "रिअल इस्टेट",
+     "en": "Real estate"
+    },
+    {
+     "mr": "ब्रम्हचैतन्य डेव्हलपर्स",
+     "en": "Brahmachaitanya Developers"
+    },
+    {
+     "mr": "तथास्तु डेव्हलपर्स",
+     "en": "Tathastu Developers"
+    },
+    {
+     "mr": "विश्व डेव्हलपर्स",
+     "en": "Vishwa Developers"
+    }
+   ],
+   "address": {
+    "mr": "पुणे ऑफिस: मुंबई-बेंगलोर हायवे, कॅफे कॉफी डे समोर, सर्व्हे नं. ९९/१ अ/१२/१, ब्रम्हचैतन्यनगर, आंबेगाव खुर्द, कात्रज, पुणे (स्वामीनारायण मंदिर / जे.एस.पी.एम. कॉलेज, कमिन्स कॉलेजजवळ)",
+    "en": "Pune office: Mumbai-Bangalore Highway, opp. Cafe Coffee Day, S. No. 99/1A/12/1, Brahmachaitanyanagar, Ambegaon Khurd, Katraj, Pune (near Swaminarayan Mandir / JSPM College, Cummins College)"
+   },
+   "phone": "919766077700"
   }
  ],
  "BAZAR": [],
