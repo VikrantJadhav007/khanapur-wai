@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-21T14:39:35.314Z",
+  "updated": "2026-12-22T08:55:03.481Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -6019,52 +6019,135 @@
    "phone": "919975385497"
   },
   {
-   "icon": "💻",
-   "image": "images/ads/prasad-csc-center.jpg",
-   "full": "images/ads/prasad-csc-center-full.jpg",
+   "icon": "🛍️",
+   "image": "images/ads/mahalaxmi-emporium-wai.jpg",
    "name": {
-    "mr": "प्रसाद CSC सेंटर (नेट कॅफे)",
-    "en": "Prasad CSC Center (Net Cafe)"
+    "mr": "महालक्ष्मी एम्पोरियम",
+    "en": "Mahalaxmi Emporium"
+   },
+   "owner": {
+    "mr": "श्री. अविनाश जाधव व श्री. अमोल जाधव",
+    "en": "Shri Avinash Jadhav & Shri Amol Jadhav"
    },
    "text": {
-    "mr": "डिजिटल इंडिया अंतर्गत सामायिक सेवा केंद्र (CSC) — आता आपल्या गावातच! सरकारी सेवांसाठी ऑनलाइन अर्ज, बँकिंग, विमा, रेल्वे तिकीट अशा अनेक सेवा एकाच ठिकाणी. शहरात जाण्याचा वेळ व खर्च वाचवा.",
-    "en": "Common Services Centre (CSC) under Digital India — right here in our village! Online applications for government services, banking, insurance, railway tickets and much more under one roof. Save the time and cost of travelling to town."
+    "mr": "सर्वांसाठी सर्वकाही… एकाच ठिकाणी! साड्या, सुटिंग-शर्टिंग आणि लहान-मोठ्या सर्वांसाठी कपडे. संपर्क: श्री. अविनाश जाधव — 89998 59073; श्री. अमोल जाधव — 99225 45484.",
+    "en": "Everything for everyone… under one roof! Sarees, suiting-shirting and clothes for the whole family. Contact: Shri Avinash Jadhav — 89998 59073; Shri Amol Jadhav — 99225 45484."
    },
    "services": [
     {
-     "mr": "ऑनलाइन अर्ज व सरकारी सेवा (G2C)",
-     "en": "Online applications & govt services (G2C)"
+     "mr": "साडी विभाग",
+     "en": "Sarees"
     },
     {
-     "mr": "आपले सरकार सेवा",
-     "en": "Aaple Sarkar services"
+     "mr": "सुटिंग-शर्टिंग विभाग",
+     "en": "Suiting & shirting"
     },
     {
-     "mr": "डिजीपे — आधारद्वारे पैसे काढणे",
-     "en": "DigiPay — Aadhaar cash withdrawal"
+     "mr": "लेडीज वेअर",
+     "en": "Ladies' wear"
     },
     {
-     "mr": "विमा",
-     "en": "Insurance"
+     "mr": "चिल्ड्रन वेअर",
+     "en": "Children's wear"
     },
     {
-     "mr": "रेल्वे तिकीट (IRCTC)",
-     "en": "Railway tickets (IRCTC)"
+     "mr": "मेन्स वेअर",
+     "en": "Men's wear"
     },
     {
-     "mr": "ई-हेल्थ",
-     "en": "eHealth"
-    },
-    {
-     "mr": "ग्रामीण ई-स्टोअर",
-     "en": "Grameen eStore"
+     "mr": "होजिअरी",
+     "en": "Hosiery"
     }
    ],
    "address": {
-    "mr": "मु. पो. खानापूर, ता. वाई, जि. सातारा - ४१२८०३",
-    "en": "At Post Khanapur, Tal. Wai, Dist. Satara - 412803"
+    "mr": "९९९, हरिहरेश्वर प्रतिक, आयडीबीआय बँकेजवळ, ब्राह्मणशाही, वाई, जि. सातारा",
+    "en": "999, Harihareshwar Pratik, near IDBI Bank, Brahmanshahi, Wai, Dist. Satara"
    },
-   "phone": "917219092370"
+   "phone": "918999859073"
+  },
+  {
+   "icon": "🏗️",
+   "image": "images/ads/matoshri-construction-wai.jpg",
+   "full": "images/ads/matoshri-construction-wai-full.jpg",
+   "name": {
+    "mr": "मातोश्री कन्स्ट्रक्शन",
+    "en": "Matoshri Construction"
+   },
+   "owner": {
+    "mr": "श्री. अनिल सुरेश मांढरे — सिव्हिल इंजिनिअर व शासकीय कंत्राटदार",
+    "en": "Mr. Anil Suresh Mandhare — Civil Engineer & Government Contractor"
+   },
+   "text": {
+    "mr": "बिल्डिंग युअर व्हिजन्स, क्रिएटिंग रिॲलिटी — तुमच्या स्वप्नातील बांधकाम प्रत्यक्षात. सिव्हिल इंजिनिअरिंग व शासकीय कामे. संपर्क: श्री. अनिल मांढरे — 98601 11630; ई-मेल: anil.mandhare111@gmail.com.",
+    "en": "Building Your Visions, Creating Reality. Civil engineering and government contract work. Contact: Mr. Anil Mandhare — 98601 11630; e-mail: anil.mandhare111@gmail.com."
+   },
+   "services": [
+    {
+     "mr": "सिव्हिल इंजिनिअरिंग",
+     "en": "Civil engineering"
+    },
+    {
+     "mr": "शासकीय कंत्राटी कामे",
+     "en": "Government contract work"
+    },
+    {
+     "mr": "बांधकाम",
+     "en": "Construction"
+    }
+   ],
+   "address": {
+    "mr": "शॉप नं. 11, मार्केट यार्ड, पुणे-महाबळेश्वर रोड, यशवंतनगर, वाई, जि. सातारा (412803)",
+    "en": "Shop No. 11, Market Yard, Pune-Mahabaleshwar Road, Yashwantnagar, Wai, Dist. Satara (412803)"
+   },
+   "phone": "919860111630"
+  },
+  {
+   "icon": "👗",
+   "image": "images/ads/tanishk-ladies-shoppee-wai.jpg",
+   "full": "images/ads/tanishk-ladies-shoppee-wai-full.jpg",
+   "name": {
+    "mr": "तनिष्क लेडीज शॉपी",
+    "en": "Tanishk Ladies Shoppee"
+   },
+   "owner": {
+    "mr": "श्री. नारायण जाधव",
+    "en": "Shri Narayan Jadhav"
+   },
+   "text": {
+    "mr": "होजिअरी अँड मॅचिंग — महिलांसाठी स्पेशल होजिअरी, ड्रेस मटेरियल, रेडीमेड कपडे व फॅन्सी टॉप्स. सर्व प्रकारच्या काष्टा साड्या, ड्रेस व फॅन्सी ब्लाऊज शिवून मिळतील. संपर्क: श्री. नारायण जाधव — 98509 15834.",
+    "en": "Hosiery & matching — special hosiery, dress material, readymade clothes and fancy tops for women. Stitching of all kinds of kashta (nauvari) sarees, dresses and fancy blouses. Contact: Shri Narayan Jadhav — 98509 15834."
+   },
+   "services": [
+    {
+     "mr": "स्पेशल होजिअरी",
+     "en": "Special hosiery"
+    },
+    {
+     "mr": "ड्रेस मटेरियल",
+     "en": "Dress material"
+    },
+    {
+     "mr": "रेडीमेड",
+     "en": "Readymade"
+    },
+    {
+     "mr": "फॅन्सी टॉप्स",
+     "en": "Fancy tops"
+    },
+    {
+     "mr": "काष्टा साड्या शिवून",
+     "en": "Kashta saree stitching"
+    },
+    {
+     "mr": "ड्रेस व फॅन्सी ब्लाऊज शिलाई",
+     "en": "Dress & fancy blouse stitching"
+    }
+   ],
+   "address": {
+    "mr": "९९९, हरिहरेश्वर प्रतिक, आयडीबीआय बँकेशेजारी, ब्राह्मणशाही, वाई, जि. सातारा (412803)",
+    "en": "999, Harihareshwar Pratik, next to IDBI Bank, Brahmanshahi, Wai, Dist. Satara (412803)"
+   },
+   "phone": "919850915834"
   },
   {
    "icon": "📸",
@@ -6117,6 +6200,54 @@
     "en": "Khanapur, Tal. Wai, Dist. Satara"
    },
    "phone": "919764040850"
+  },
+  {
+   "icon": "💻",
+   "image": "images/ads/prasad-csc-center.jpg",
+   "full": "images/ads/prasad-csc-center-full.jpg",
+   "name": {
+    "mr": "प्रसाद CSC सेंटर (नेट कॅफे)",
+    "en": "Prasad CSC Center (Net Cafe)"
+   },
+   "text": {
+    "mr": "डिजिटल इंडिया अंतर्गत सामायिक सेवा केंद्र (CSC) — आता आपल्या गावातच! सरकारी सेवांसाठी ऑनलाइन अर्ज, बँकिंग, विमा, रेल्वे तिकीट अशा अनेक सेवा एकाच ठिकाणी. शहरात जाण्याचा वेळ व खर्च वाचवा.",
+    "en": "Common Services Centre (CSC) under Digital India — right here in our village! Online applications for government services, banking, insurance, railway tickets and much more under one roof. Save the time and cost of travelling to town."
+   },
+   "services": [
+    {
+     "mr": "ऑनलाइन अर्ज व सरकारी सेवा (G2C)",
+     "en": "Online applications & govt services (G2C)"
+    },
+    {
+     "mr": "आपले सरकार सेवा",
+     "en": "Aaple Sarkar services"
+    },
+    {
+     "mr": "डिजीपे — आधारद्वारे पैसे काढणे",
+     "en": "DigiPay — Aadhaar cash withdrawal"
+    },
+    {
+     "mr": "विमा",
+     "en": "Insurance"
+    },
+    {
+     "mr": "रेल्वे तिकीट (IRCTC)",
+     "en": "Railway tickets (IRCTC)"
+    },
+    {
+     "mr": "ई-हेल्थ",
+     "en": "eHealth"
+    },
+    {
+     "mr": "ग्रामीण ई-स्टोअर",
+     "en": "Grameen eStore"
+    }
+   ],
+   "address": {
+    "mr": "मु. पो. खानापूर, ता. वाई, जि. सातारा - ४१२८०३",
+    "en": "At Post Khanapur, Tal. Wai, Dist. Satara - 412803"
+   },
+   "phone": "917219092370"
   },
   {
    "icon": "🍽️",
@@ -6215,53 +6346,6 @@
    "phone": "919284070469"
   },
   {
-   "icon": "🛍️",
-   "image": "images/ads/mahalaxmi-emporium-wai.jpg",
-   "name": {
-    "mr": "महालक्ष्मी एम्पोरियम",
-    "en": "Mahalaxmi Emporium"
-   },
-   "owner": {
-    "mr": "श्री. अविनाश जाधव व श्री. अमोल जाधव",
-    "en": "Shri Avinash Jadhav & Shri Amol Jadhav"
-   },
-   "text": {
-    "mr": "सर्वांसाठी सर्वकाही… एकाच ठिकाणी! साड्या, सुटिंग-शर्टिंग आणि लहान-मोठ्या सर्वांसाठी कपडे. संपर्क: श्री. अविनाश जाधव — 89998 59073; श्री. अमोल जाधव — 99225 45484.",
-    "en": "Everything for everyone… under one roof! Sarees, suiting-shirting and clothes for the whole family. Contact: Shri Avinash Jadhav — 89998 59073; Shri Amol Jadhav — 99225 45484."
-   },
-   "services": [
-    {
-     "mr": "साडी विभाग",
-     "en": "Sarees"
-    },
-    {
-     "mr": "सुटिंग-शर्टिंग विभाग",
-     "en": "Suiting & shirting"
-    },
-    {
-     "mr": "लेडीज वेअर",
-     "en": "Ladies' wear"
-    },
-    {
-     "mr": "चिल्ड्रन वेअर",
-     "en": "Children's wear"
-    },
-    {
-     "mr": "मेन्स वेअर",
-     "en": "Men's wear"
-    },
-    {
-     "mr": "होजिअरी",
-     "en": "Hosiery"
-    }
-   ],
-   "address": {
-    "mr": "९९९, हरिहरेश्वर प्रतिक, आयडीबीआय बँकेजवळ, ब्राह्मणशाही, वाई, जि. सातारा",
-    "en": "999, Harihareshwar Pratik, near IDBI Bank, Brahmanshahi, Wai, Dist. Satara"
-   },
-   "phone": "918999859073"
-  },
-  {
    "icon": "🚗",
    "image": "images/ads/kj-tours-travels.jpg",
    "full": "images/ads/kj-tours-travels-full.jpg",
@@ -6309,90 +6393,6 @@
    },
    "link": "https://share.google/aftbGc3RCSiVVahZY",
    "phone": "918689835552"
-  },
-  {
-   "icon": "🏗️",
-   "image": "images/ads/matoshri-construction-wai.jpg",
-   "full": "images/ads/matoshri-construction-wai-full.jpg",
-   "name": {
-    "mr": "मातोश्री कन्स्ट्रक्शन",
-    "en": "Matoshri Construction"
-   },
-   "owner": {
-    "mr": "श्री. अनिल सुरेश मांढरे — सिव्हिल इंजिनिअर व शासकीय कंत्राटदार",
-    "en": "Mr. Anil Suresh Mandhare — Civil Engineer & Government Contractor"
-   },
-   "text": {
-    "mr": "बिल्डिंग युअर व्हिजन्स, क्रिएटिंग रिॲलिटी — तुमच्या स्वप्नातील बांधकाम प्रत्यक्षात. सिव्हिल इंजिनिअरिंग व शासकीय कामे. संपर्क: श्री. अनिल मांढरे — 98601 11630; ई-मेल: anil.mandhare111@gmail.com.",
-    "en": "Building Your Visions, Creating Reality. Civil engineering and government contract work. Contact: Mr. Anil Mandhare — 98601 11630; e-mail: anil.mandhare111@gmail.com."
-   },
-   "services": [
-    {
-     "mr": "सिव्हिल इंजिनिअरिंग",
-     "en": "Civil engineering"
-    },
-    {
-     "mr": "शासकीय कंत्राटी कामे",
-     "en": "Government contract work"
-    },
-    {
-     "mr": "बांधकाम",
-     "en": "Construction"
-    }
-   ],
-   "address": {
-    "mr": "शॉप नं. 11, मार्केट यार्ड, पुणे-महाबळेश्वर रोड, यशवंतनगर, वाई, जि. सातारा (412803)",
-    "en": "Shop No. 11, Market Yard, Pune-Mahabaleshwar Road, Yashwantnagar, Wai, Dist. Satara (412803)"
-   },
-   "phone": "919860111630"
-  },
-  {
-   "icon": "👗",
-   "image": "images/ads/tanishk-ladies-shoppee-wai.jpg",
-   "full": "images/ads/tanishk-ladies-shoppee-wai-full.jpg",
-   "name": {
-    "mr": "तनिष्क लेडीज शॉपी",
-    "en": "Tanishk Ladies Shoppee"
-   },
-   "owner": {
-    "mr": "श्री. नारायण जाधव",
-    "en": "Shri Narayan Jadhav"
-   },
-   "text": {
-    "mr": "होजिअरी अँड मॅचिंग — महिलांसाठी स्पेशल होजिअरी, ड्रेस मटेरियल, रेडीमेड कपडे व फॅन्सी टॉप्स. सर्व प्रकारच्या काष्टा साड्या, ड्रेस व फॅन्सी ब्लाऊज शिवून मिळतील. संपर्क: श्री. नारायण जाधव — 98509 15834.",
-    "en": "Hosiery & matching — special hosiery, dress material, readymade clothes and fancy tops for women. Stitching of all kinds of kashta (nauvari) sarees, dresses and fancy blouses. Contact: Shri Narayan Jadhav — 98509 15834."
-   },
-   "services": [
-    {
-     "mr": "स्पेशल होजिअरी",
-     "en": "Special hosiery"
-    },
-    {
-     "mr": "ड्रेस मटेरियल",
-     "en": "Dress material"
-    },
-    {
-     "mr": "रेडीमेड",
-     "en": "Readymade"
-    },
-    {
-     "mr": "फॅन्सी टॉप्स",
-     "en": "Fancy tops"
-    },
-    {
-     "mr": "काष्टा साड्या शिवून",
-     "en": "Kashta saree stitching"
-    },
-    {
-     "mr": "ड्रेस व फॅन्सी ब्लाऊज शिलाई",
-     "en": "Dress & fancy blouse stitching"
-    }
-   ],
-   "address": {
-    "mr": "९९९, हरिहरेश्वर प्रतिक, आयडीबीआय बँकेशेजारी, ब्राह्मणशाही, वाई, जि. सातारा (412803)",
-    "en": "999, Harihareshwar Pratik, next to IDBI Bank, Brahmanshahi, Wai, Dist. Satara (412803)"
-   },
-   "phone": "919850915834"
   }
  ],
  "BAZAR": [],
