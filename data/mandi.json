@@ -1,6 +1,6 @@
 {
  "source": "MSAMB (msamb.com)",
- "updated": "2026-12-21T09:40:21.294Z",
+ "updated": "2026-12-22T07:29:40.073Z",
  "markets": [
   {
    "code": "170",
@@ -8,7 +8,7 @@
     "mr": "वाई",
     "en": "Wai"
    },
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "rows": [
     {
      "crop": {
@@ -23,10 +23,10 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 80,
+     "qty": 70,
      "min": 1000,
      "max": 1800,
-     "modal": 1500
+     "modal": 1400
     },
     {
      "crop": {
@@ -41,9 +41,9 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 25,
+     "qty": 20,
      "min": 1800,
-     "max": 2300,
+     "max": 2400,
      "modal": 2000
     },
     {
@@ -60,9 +60,9 @@
       "en": "Quintal"
      },
      "qty": 15,
-     "min": 500,
-     "max": 600,
-     "modal": 550
+     "min": 600,
+     "max": 700,
+     "modal": 650
     },
     {
      "crop": {
@@ -95,7 +95,7 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 12,
+     "qty": 14,
      "min": 3000,
      "max": 4000,
      "modal": 3500
@@ -113,10 +113,46 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 10,
+     "qty": 12,
      "min": 2000,
-     "max": 2500,
-     "modal": 2250
+     "max": 3000,
+     "modal": 2500
+    },
+    {
+     "crop": {
+      "mr": "कारली",
+      "en": "Bitter Gourd"
+     },
+     "variety": {
+      "mr": "लोकल",
+      "en": "Local"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 9,
+     "min": 3000,
+     "max": 3500,
+     "modal": 3250
+    },
+    {
+     "crop": {
+      "mr": "काकडी",
+      "en": "Cucumber"
+     },
+     "variety": {
+      "mr": "नं. २",
+      "en": "No. 2"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 9,
+     "min": 2500,
+     "max": 3000,
+     "modal": 2750
     },
     {
      "crop": {
@@ -133,62 +169,8 @@
      },
      "qty": 9,
      "min": 5000,
-     "max": 8000,
-     "modal": 7000
-    },
-    {
-     "crop": {
-      "mr": "कारली",
-      "en": "Bitter Gourd"
-     },
-     "variety": {
-      "mr": "लोकल",
-      "en": "Local"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 8,
-     "min": 3000,
-     "max": 4000,
-     "modal": 3500
-    },
-    {
-     "crop": {
-      "mr": "दुधी भोपळा",
-      "en": "Bottle Gourd"
-     },
-     "variety": {
-      "mr": "लोकल",
-      "en": "Local"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 8,
-     "min": 2000,
-     "max": 2500,
-     "modal": 2250
-    },
-    {
-     "crop": {
-      "mr": "काकडी",
-      "en": "Cucumber"
-     },
-     "variety": {
-      "mr": "नं. २",
-      "en": "No. 2"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 8,
-     "min": 2500,
-     "max": 3000,
-     "modal": 2850
+     "max": 9000,
+     "modal": 7500
     },
     {
      "crop": {
@@ -204,24 +186,6 @@
       "en": "Quintal"
      },
      "qty": 8,
-     "min": 5000,
-     "max": 8000,
-     "modal": 6000
-    },
-    {
-     "crop": {
-      "mr": "गवार",
-      "en": "Cluster Bean"
-     },
-     "variety": {
-      "mr": "लोकल",
-      "en": "Local"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 6,
      "min": 6000,
      "max": 7000,
      "modal": 6500
@@ -239,7 +203,7 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 6,
+     "qty": 5,
      "min": 3000,
      "max": 4000,
      "modal": 3500
