@@ -1154,6 +1154,7 @@
             <a class="act wa" href="https://wa.me/${esc(a.phone)}?text=${encodeURIComponent(`🙏 ${L(a.name)}
 ${lang === "mr" ? "आपली जाहिरात खानापूर गावाच्या वेबसाइटवर पाहिली. माहिती हवी आहे:" : "I saw your ad on the Khanapur village website. I'd like to know more:"}
 `)}" target="_blank" rel="noopener">🟢 WhatsApp</a>
+            ${a.link && /^https:\/\//.test(a.link) ? `<a class="act" href="${esc(a.link)}" target="_blank" rel="noopener">📍 Google</a>` : ""}
           </div>
         </div>
       </div>`).join("");

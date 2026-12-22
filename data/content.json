@@ -6213,6 +6213,102 @@
     }
    ],
    "phone": "919284070469"
+  },
+  {
+   "icon": "🛍️",
+   "image": "images/ads/mahalaxmi-emporium-wai.jpg",
+   "name": {
+    "mr": "महालक्ष्मी एम्पोरियम",
+    "en": "Mahalaxmi Emporium"
+   },
+   "owner": {
+    "mr": "श्री. अविनाश जाधव व श्री. अमोल जाधव",
+    "en": "Shri Avinash Jadhav & Shri Amol Jadhav"
+   },
+   "text": {
+    "mr": "सर्वांसाठी सर्वकाही… एकाच ठिकाणी! साड्या, सुटिंग-शर्टिंग आणि लहान-मोठ्या सर्वांसाठी कपडे. संपर्क: श्री. अविनाश जाधव — 89998 59073; श्री. अमोल जाधव — 99225 45484.",
+    "en": "Everything for everyone… under one roof! Sarees, suiting-shirting and clothes for the whole family. Contact: Shri Avinash Jadhav — 89998 59073; Shri Amol Jadhav — 99225 45484."
+   },
+   "services": [
+    {
+     "mr": "साडी विभाग",
+     "en": "Sarees"
+    },
+    {
+     "mr": "सुटिंग-शर्टिंग विभाग",
+     "en": "Suiting & shirting"
+    },
+    {
+     "mr": "लेडीज वेअर",
+     "en": "Ladies' wear"
+    },
+    {
+     "mr": "चिल्ड्रन वेअर",
+     "en": "Children's wear"
+    },
+    {
+     "mr": "मेन्स वेअर",
+     "en": "Men's wear"
+    },
+    {
+     "mr": "होजिअरी",
+     "en": "Hosiery"
+    }
+   ],
+   "address": {
+    "mr": "९९९, हरिहरेश्वर प्रतिक, आयडीबीआय बँकेजवळ, ब्राह्मणशाही, वाई, जि. सातारा",
+    "en": "999, Harihareshwar Pratik, near IDBI Bank, Brahmanshahi, Wai, Dist. Satara"
+   },
+   "phone": "918999859073"
+  },
+  {
+   "icon": "🚗",
+   "image": "images/ads/kj-tours-travels.jpg",
+   "full": "images/ads/kj-tours-travels-full.jpg",
+   "name": {
+    "mr": "के.जे. टूर्स अँड ट्रॅव्हल्स",
+    "en": "K.J. Tours & Travels"
+   },
+   "owner": {
+    "mr": "श्री. किशोर जाधव",
+    "en": "Shri Kishor Jadhav"
+   },
+   "text": {
+    "mr": "सर्व प्रकारच्या AC कॅब त्वरित उपलब्ध — बाहेरगावी प्रवास, एकेरी प्रवास, तासावर लोकल भाड्याने व कंपनी बुकिंग. टीप: अनुभवी बदली ड्रायव्हर मिळेल. संपर्क: श्री. किशोर जाधव — 86898 35552.",
+    "en": "All types of AC cabs quickly available — outstation trips, one-way taxi, local rental by the hour and corporate bookings. Note: experienced relief (substitute) drivers also available. Contact: Shri Kishor Jadhav — 86898 35552."
+   },
+   "services": [
+    {
+     "mr": "बाहेरगावी टॅक्सी",
+     "en": "Outstation taxis"
+    },
+    {
+     "mr": "एकेरी (वन-वे) टॅक्सी",
+     "en": "One-way taxi"
+    },
+    {
+     "mr": "तासावर लोकल भाडे",
+     "en": "Local rental per hour"
+    },
+    {
+     "mr": "कंपनी (कॉर्पोरेट) बुकिंग",
+     "en": "Corporate bookings"
+    },
+    {
+     "mr": "सर्व प्रकारच्या AC कॅब",
+     "en": "All types of AC cabs"
+    },
+    {
+     "mr": "अनुभवी बदली ड्रायव्हर",
+     "en": "Experienced relief driver"
+    }
+   ],
+   "address": {
+    "mr": "आंबेगाव बुद्रुक",
+    "en": "Ambegaon Budruk"
+   },
+   "link": "https://share.google/aftbGc3RCSiVVahZY",
+   "phone": "918689835552"
   }
  ],
  "BAZAR": [],
