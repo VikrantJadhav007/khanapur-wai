@@ -6514,6 +6514,50 @@
     "en": "Pune office: Mumbai-Bangalore Highway, opp. Cafe Coffee Day, S. No. 99/1A/12/1, Brahmachaitanyanagar, Ambegaon Khurd, Katraj, Pune (near Swaminarayan Mandir / JSPM College, Cummins College)"
    },
    "phone": "919766077700"
+  },
+  {
+   "icon": "🚜",
+   "image": "images/ads/shiv-shambhu-earthmovers.jpg",
+   "full": "images/ads/shiv-shambhu-earthmovers-full.jpg",
+   "name": {
+    "mr": "शिव शंभू अर्थमुव्हर्स",
+    "en": "Shiv Shambhu Earthmovers"
+   },
+   "owner": {
+    "mr": "प्रो. प्रा. श्री. सूरज जाधव",
+    "en": "Prop. Shri Suraj Jadhav"
+   },
+   "text": {
+    "mr": "पाईप लाईन, कॉलमचे खडे व शेतीच्या सर्व प्रकारच्या कामांसाठी मिनी पोकलेन भाड्याने मिळेल. वेळेत काम, योग्य दरात • आधुनिक मशीन, वेगवान सेवा • अनुभवी चालक, सुरक्षित काम • गुणवत्ता आणि विश्वास हीच आमची ओळख. संपर्क: श्री. सूरज जाधव — 88570 81778.",
+    "en": "Mini Poclain (excavator) on rent for pipeline work, column stones (khadi) and all types of farm work. Timely work at fair rates • modern machines, fast service • experienced operators, safe work • quality and trust. Contact: Shri Suraj Jadhav — 88570 81778."
+   },
+   "services": [
+    {
+     "mr": "पाईप लाईन काम",
+     "en": "Pipeline work"
+    },
+    {
+     "mr": "कॉलमचे खडे — वेळेवर डिलिव्हरी",
+     "en": "Column stones — timely delivery"
+    },
+    {
+     "mr": "शेतीचे सर्व प्रकारचे काम",
+     "en": "All types of farm work"
+    },
+    {
+     "mr": "मिनी पोकलेन भाड्याने",
+     "en": "Mini Poclain on rent"
+    },
+    {
+     "mr": "अनुभवी चालक",
+     "en": "Experienced operator"
+    }
+   ],
+   "address": {
+    "mr": "मु. पो. खानापूर, ता. वाई, जि. सातारा",
+    "en": "At/Post Khanapur, Tal. Wai, Dist. Satara"
+   },
+   "phone": "918857081778"
   }
  ],
  "BAZAR": [],
