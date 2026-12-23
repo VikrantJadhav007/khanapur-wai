@@ -1,6 +1,6 @@
 {
  "source": "MSAMB (msamb.com)",
- "updated": "2026-12-22T10:00:13.639Z",
+ "updated": "2026-12-23T07:08:12.952Z",
  "markets": [
   {
    "code": "170",
@@ -8,7 +8,7 @@
     "mr": "वाई",
     "en": "Wai"
    },
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "rows": [
     {
      "crop": {
@@ -23,10 +23,10 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 70,
+     "qty": 60,
      "min": 1000,
-     "max": 1800,
-     "modal": 1400
+     "max": 2000,
+     "modal": 1500
     },
     {
      "crop": {
@@ -60,9 +60,9 @@
       "en": "Quintal"
      },
      "qty": 15,
-     "min": 600,
-     "max": 700,
-     "modal": 650
+     "min": 500,
+     "max": 600,
+     "modal": 550
     },
     {
      "crop": {
@@ -84,6 +84,24 @@
     },
     {
      "crop": {
+      "mr": "कांदा",
+      "en": "Onion"
+     },
+     "variety": {
+      "mr": "लोकल",
+      "en": "Local"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 15,
+     "min": 1500,
+     "max": 3500,
+     "modal": 3000
+    },
+    {
+     "crop": {
       "mr": "मिरची (हिरवी)",
       "en": "Green Chili"
      },
@@ -95,7 +113,7 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 14,
+     "qty": 12,
      "min": 3000,
      "max": 4000,
      "modal": 3500
@@ -113,10 +131,28 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 12,
+     "qty": 10,
      "min": 2000,
      "max": 3000,
      "modal": 2500
+    },
+    {
+     "crop": {
+      "mr": "भेडी",
+      "en": "Ladies Finger"
+     },
+     "variety": {
+      "mr": "लोकल",
+      "en": "Local"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 10,
+     "min": 5000,
+     "max": 7000,
+     "modal": 6000
     },
     {
      "crop": {
@@ -133,8 +169,26 @@
      },
      "qty": 9,
      "min": 3000,
-     "max": 3500,
-     "modal": 3250
+     "max": 4000,
+     "modal": 3500
+    },
+    {
+     "crop": {
+      "mr": "दुधी भोपळा",
+      "en": "Bottle Gourd"
+     },
+     "variety": {
+      "mr": "लोकल",
+      "en": "Local"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 8,
+     "min": 2000,
+     "max": 3000,
+     "modal": 2500
     },
     {
      "crop": {
@@ -149,10 +203,10 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 9,
+     "qty": 8,
      "min": 2500,
      "max": 3000,
-     "modal": 2750
+     "modal": 2850
     },
     {
      "crop": {
@@ -167,15 +221,15 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 9,
+     "qty": 8,
      "min": 5000,
      "max": 9000,
-     "modal": 7500
+     "modal": 6500
     },
     {
      "crop": {
-      "mr": "भेडी",
-      "en": "Ladies Finger"
+      "mr": "गवार",
+      "en": "Cluster Bean"
      },
      "variety": {
       "mr": "लोकल",
@@ -185,7 +239,7 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 8,
+     "qty": 6,
      "min": 6000,
      "max": 7000,
      "modal": 6500
@@ -203,7 +257,7 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 5,
+     "qty": 6,
      "min": 3000,
      "max": 4000,
      "modal": 3500
@@ -216,7 +270,7 @@
     "mr": "सातारा",
     "en": "Satara"
    },
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "rows": [
     {
      "crop": {
@@ -359,8 +413,8 @@
      },
      "qty": 26,
      "min": 2000,
-     "max": 3000,
-     "modal": 2500
+     "max": 2500,
+     "modal": 2250
     },
     {
      "crop": {
@@ -376,9 +430,9 @@
       "en": "Quintal"
      },
      "qty": 19,
-     "min": 2000,
-     "max": 3000,
-     "modal": 2500
+     "min": 1000,
+     "max": 2500,
+     "modal": 1750
     },
     {
      "crop": {
@@ -394,9 +448,9 @@
       "en": "Quintal"
      },
      "qty": 15,
-     "min": 4000,
-     "max": 5000,
-     "modal": 4500
+     "min": 3000,
+     "max": 4000,
+     "modal": 3500
     },
     {
      "crop": {
@@ -448,9 +502,9 @@
       "en": "Quintal"
      },
      "qty": 11,
-     "min": 5000,
-     "max": 7000,
-     "modal": 6000
+     "min": 7000,
+     "max": 8000,
+     "modal": 7500
     },
     {
      "crop": {
@@ -484,9 +538,9 @@
       "en": "Quintal"
      },
      "qty": 7,
-     "min": 5000,
-     "max": 6000,
-     "modal": 5500
+     "min": 4000,
+     "max": 5000,
+     "modal": 4500
     }
    ]
   }
