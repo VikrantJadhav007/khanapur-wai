@@ -17,7 +17,7 @@
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
   const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
-    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, BHAKTI_PDF, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
+    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, PANO, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, BHAKTI_PDF, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
   const pending = new Map();   // image path -> base64 JPEG, uploaded on the next save
@@ -261,7 +261,10 @@
     ] },
     { id: "gallery", icon: "📷", name: "फोटो", help: "गावाचे फोटो जोडा — मोबाइलवरून थेट. फोटो आपोआप लहान (हलका) केला जातो.", sections: [
       { key: "GALLERY", title: "फोटो दालन", addTop: true, sum: (x) => txt(x.caption) || x.src, thumb: (x) => x.src, add: () => ({ src: "", caption: bi(), emoji: "📷" }),
-        f: [F.img("src", "फोटो", { req: true }), F.bi("caption", "फोटो खालील ओळ"), F.emoji("emoji", "चिन्ह (फोटो नसल्यास)"), F.text("credit", "श्रेय (दुसऱ्याचा फोटो असल्यास)")] }
+        f: [F.img("src", "फोटो", { req: true }), F.bi("caption", "फोटो खालील ओळ"), F.emoji("emoji", "चिन्ह (फोटो नसल्यास)"), F.text("credit", "श्रेय (दुसऱ्याचा फोटो असल्यास)")] },
+      { key: "PANO", title: "🌐 ३६०° गाव दर्शन", sum: (x) => txt(x.title) || x.src, thumb: (x) => x.src, add: () => ({ src: "", title: bi(), desc: bi() }),
+        help: "मोबाइल कॅमेऱ्यातील 'Panorama' मोडने किंवा ३६०° कॅमेऱ्याने काढलेला रुंद फोटो जोडा (मंदिर, चौक, शाळा, ओढा). वेबसाइटवर तो बोटाने फिरवून पाहता येतो. एकही फोटो नसल्यास हा भाग दिसत नाही.",
+        f: [F.img("src", "रुंद / ३६०° फोटो", { req: true, max: 4096 }), F.bi("title", "ठिकाणाचे नाव", { req: true }), F.biText("desc", "थोडी माहिती")] }
     ] },
     { id: "ads", icon: "📢", name: "जाहिरात", help: "दुकाने / व्यवसायांच्या जाहिराती (फोटो, सेवा, पत्ता, कॉल व WhatsApp) आणि गाव बाजार — खरेदी, विक्री, भाड्याने (३० दिवस).", sections: [
       { key: "ADS", title: "व्यवसाय जाहिराती", sum: (x) => `${x.featured ? "⭐ " : ""}${txt(x.name)}`, thumb: (x) => x.image,
@@ -438,7 +441,7 @@
             const file = e.target.files[0]; if (!file) return;
             try {
               toast("फोटो तयार करत आहे…");
-              const url = await resizeImage(file);
+              const url = await resizeImage(file, f.max || 1280);
               const path = `images/uploads/${today()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
               pending.set(path, url.split(",")[1]); previews.set(path, url);
               const old = obj[f.k]; if (old && pending.has(old)) pending.delete(old);

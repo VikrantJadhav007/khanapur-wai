@@ -2659,6 +2659,325 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   }
 
+  /* ---------------- 🎙️ Voice: speak instead of typing (the phone browser's own speech engine, free) ---------------- */
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const mrEn = (mr, en) => lang === "mr" ? mr : en;
+  let recNow = null;
+  function voiceListen(btn, onText) {
+    if (!SpeechRec) return toast("🎤 " + mrEn("या ब्राउझरमध्ये बोलून शोधता येत नाही. Chrome वापरून पाहा.", "Voice input isn't supported in this browser. Try Chrome."));
+    if (recNow) { recNow.stop(); return; }
+    const r = new SpeechRec(); recNow = r;
+    r.lang = lang === "mr" ? "mr-IN" : "en-IN"; r.interimResults = true; r.maxAlternatives = 1;
+    btn.classList.add("rec");
+    r.onresult = (e) => { const txt = [...e.results].map(x => x[0].transcript).join(" ").trim(); onText(txt, e.results[e.results.length - 1].isFinal); };
+    r.onerror = (e) => toast("🎤 " + (/not-allowed/.test(e.error) ? mrEn("मायक्रोफोन वापरण्याची परवानगी द्या.", "Please allow the microphone.")
+      : e.error === "no-speech" ? mrEn("आवाज ऐकू आला नाही — पुन्हा बोला.", "Didn't hear anything — please try again.")
+      : e.error === "network" ? mrEn("बोलून शोधण्यासाठी इंटरनेट लागते.", "Voice input needs the internet.")
+      : e.error === "aborted" ? mrEn("थांबवले.", "Stopped.") : mrEn("आवाज ओळखता आला नाही — पुन्हा प्रयत्न करा.", "Couldn't catch that — please try again.")));
+    r.onend = () => { btn.classList.remove("rec"); recNow = null; };
+    try { r.start(); } catch { btn.classList.remove("rec"); recNow = null; }
+  }
+
+  /* Search words: drop filler words ("आहे", "का", "what") and common Marathi endings, so that a spoken
+     sentence like "पुढची बस कधी आहे" still finds "बस". Each word keeps its original and its stem. */
+  const Q_STOP = new Set(("आहे आहेत का काय कधी कुठे कसे कशी कसा कोण किती मला माझा माझी माझे आमचा आमची आज आजचा आजची आजचे उद्या " +
+    "पुढची पुढचा पुढील पुढे नवीन नवे चा ची चे ला ना ने व आणि सांगा दाखवा द्या हवा हवी हवे पाहिजे मध्ये साठी गाव गावात गावाचा गावातील खानापूर खानापूरचा खानापूरमध्ये " +
+    "the is are a an of what when where how who to for me my i today tomorrow please show tell give need want in on at village khanapur next new").split(" "));
+  const Q_SUF = ["मध्ये", "साठी", "ांची", "ांचा", "ांचे", "ाची", "ाचा", "ाचे", "ची", "चा", "चे", "ला", "ना", "ने", "ात"];
+  function qWords(q) {
+    return [...new Set(String(q).toLowerCase().replace(/[?.,!।|"'()]/g, " ").split(/\s+/).filter(w => w.length > 1 && !Q_STOP.has(w)))]
+      .map(w => { const v = [w]; for (const s of Q_SUF) if (w.endsWith(s) && w.length - s.length >= 2) { v.push(w.slice(0, -s.length)); break; } return v; });
+  }
+  /* Best matches first: the whole phrase in the title, then the whole phrase anywhere, then the most words matched */
+  function rankSearch(q) {
+    const full = String(q).trim().toLowerCase(), words = qWords(full);
+    if (!full) return [];
+    return searchIndex().map(x => {
+      const ti = [x.i.title?.mr, x.i.title?.en].filter(Boolean).join(" ").toLowerCase();
+      const hay = ti + " " + [x.i.desc?.mr, x.i.desc?.en, ...(x.i.toppers || []).flatMap(s => [s.name.mr, s.name.en])].filter(Boolean).join(" ").toLowerCase();
+      // a word counts only where a word starts ("काळ" shouldn't hit "सकाळ")
+      const tiW = " " + ti.replace(/[^\p{L}\p{M}\p{N}+]+/gu, " "), hayW = " " + hay.replace(/[^\p{L}\p{M}\p{N}+]+/gu, " ");
+      let s = hay.includes(full) ? 10 + (ti.includes(full) ? 5 : 0) : 0;
+      words.forEach(v => { if (v.some(w => tiW.includes(" " + w))) s += 3; else if (v.some(w => hayW.includes(" " + w))) s += 1; });
+      return { ...x, s };
+    }).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+  }
+
+  /* ---------------- 🤖 विचारा — the village helper ----------------
+     Answers only from this website's own information (bus times, market rates, weather, panchang, numbers…),
+     worked out on the phone. No AI service, no keys, no cost. Anything it can't answer goes to the admin on WhatsApp. */
+  const ASK_CHIPS = [["🚌", "पुढची एसटी बस कधी?", "Next ST bus?"], ["📊", "आजचा कांदा भाव", "Today's onion rate"], ["🌦️", "आजचे हवामान", "Today's weather"],
+    ["📿", "आजची तिथी व राहू काळ", "Today's tithi & Rahu kaal"], ["🚨", "आपत्कालीन क्रमांक", "Emergency numbers"], ["💧", "आज पाणी कधी येणार?", "Water supply today"],
+    ["💼", "नवीन नोकरी", "New jobs"], ["🎫", "एसटी / रेल्वे तिकीट बुकिंग", "Book bus / train ticket"]];
+  const askGo = (id, label) => `<a class="ask-go" href="#${id}"${SUB[id] ? ` data-sub="${id}"` : ""}>➜ ${label}</a>`;
+  const askAny = (q, words) => words.some(w => q.includes(w));
+  async function askAnswer(raw) {
+    const q = " " + raw.toLowerCase().replace(/[?.,!।]/g, " ") + " ";
+    const out = [], nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+    const box = (ic, title, body, link) => out.push(`<div class="ask-card"><b>${ic} ${title}</b>${body}${link || ""}</div>`);
+    const li = (arr) => `<ul>${arr.map(x => `<li>${x}</li>`).join("")}</ul>`;
+
+    if (askAny(q, [" नमस्कार", " नमस्ते", " राम राम", " जय शिवराय", " hi ", " hello ", " hey "]) && q.trim().split(/\s+/).length <= 3)
+      box("🙏", mrEn("नमस्कार!", "Hello!"), `<p>${mrEn("मी खानापूरच्या वेबसाइटचा मदतनीस. बस, बाजारभाव, हवामान, तिथी, नोकरी, आपत्कालीन क्रमांक — काहीही विचारा.", "I'm the Khanapur website helper. Ask about buses, market rates, weather, tithi, jobs or emergency numbers.")}</p>`);
+
+    // 🎫 tickets & transport links
+    const wantRail = askAny(q, ["रेल्वे", "ट्रेन", "train", "rail", "irctc", "pnr"]);
+    const wantRto = askAny(q, ["लायसन्स", "लायसेन्स", "परवाना", "licence", "license", "चलन", "challan", "rto", "आरटीओ", "परिवहन", "parivahan", " rc ", "वाहन नोंद"]);
+    const wantTicket = askAny(q, ["तिकीट", "तिकिट", "बुकिंग", "आरक्षण", "ticket", "booking", "reservation", "msrtc"]) || wantRail || wantRto;
+    if (wantTicket) {
+      const groups = TRAVEL_LINKS.filter((g, i) => (wantRail && i === 1) || (wantRto && i === 2) || (!wantRail && !wantRto && i === 0) || (!wantRail && !wantRto && askAny(q, ["रेल्वे", "train"]) && i === 1));
+      groups.forEach(g => box(g.icon, esc(L(g.title)), `<ul class="ask-links">${linkItems(g.items)}</ul>`, askGo("tikit", mrEn("सर्व तिकीट व वाहन सेवा", "All tickets & vehicle services"))));
+    }
+
+    // 🚌 bus timings
+    if (askAny(q, [" बस", "एसटी", " st ", " bus", "बसची", "गाडी कधी"]) && !(wantTicket && !askAny(q, ["वेळ", "कधी", "पुढची", "time", "next"]))) {
+      const bs = BUSES.filter(b => BUS_MIN(b.time) !== null).sort((a, b) => BUS_MIN(a.time) - BUS_MIN(b.time));
+      const dest = bs.filter(b => [b.to?.mr, b.to?.en].some(x => x && q.includes(x.toLowerCase())));
+      const list = dest.length ? dest : bs, next = list.filter(b => BUS_MIN(b.time) >= nowMin).slice(0, 3);
+      const row = (b) => `<b>${busTime(b.time)}</b> → ${esc(L(b.to))}${L(b.via) ? ` <small>(${t("bus_via")} ${esc(L(b.via))})</small>` : ""}`;
+      box("🚌", t("bus_title"), !bs.length ? `<p>${mrEn("एसटी बसच्या वेळा अजून वेबसाइटवर भरलेल्या नाहीत. वाई बसस्थानकावर चौकशी करा.", "ST bus timings haven't been added yet. Please ask at Wai bus stand.")}</p>`
+        : next.length ? `<p>${t("bus_next")}:</p>${li(next.map(row))}` : `<p>${t("bus_none_today")}: ${row(list[0])}</p>`, askGo("bus", t("bus_title")));
+    }
+
+    // 📊 market rates (APMC, refreshed daily)
+    if (!mandiData && askAny(q, ["भाव", " दर", "बाजार", "मंडी", "rate", "price", "mandi", "apmc", "कांदा", "बटाटा", "टोमॅटो", "onion", "potato", "tomato"])) await loadMandi();
+    const mkts = (mandiData?.markets || []).filter(m => m.rows.length);
+    const crops = [...new Map(mkts.flatMap(m => m.rows.map(r => [r.crop.en, r.crop]))).values()]
+      .filter(c => [c.mr, c.en].some(x => x && x.length > 1 && q.includes(x.toLowerCase())));
+    const rateWord = askAny(q, ["भाव", " दर ", "बाजारभाव", "बाजार भाव", "मंडी", "rate", "price", "mandi", "apmc"]);
+    if (crops.length || (rateWord && mkts.length)) {
+      const unit = (r) => /quintal/i.test(r.unit.en) ? mrEn("क्विंटल", "quintal") : L(r.unit);
+      const body = crops.length
+        ? li(crops.slice(0, 3).flatMap(c => mkts.flatMap(m => m.rows.filter(r => r.crop.en === c.en).slice(0, 1).map(r =>
+            `<b>${esc(L(c))}</b> — ${esc(L(m.name))}: <b>₹${num(r.modal)}</b> <small>(₹${num(r.min)}–${num(r.max)} / ${esc(unit(r))}, ${fmtDate(m.date)})</small>`))))
+        : `<p><small>${esc(L(mkts[0].name))} ${t("apmc")} • ${fmtDate(mkts[0].date)} • ₹/${mrEn("क्विंटल", "quintal")}</small></p>` +
+          li([...mkts[0].rows].filter(r => /quintal/i.test(r.unit.en)).sort((a, b) => b.qty - a.qty).slice(0, 6).map(r => `${esc(L(r.crop))}: <b>₹${num(r.modal)}</b>`));
+      box("📊", mrEn("आजचे बाजारभाव", "Today's market rates"), body, askGo("bajarbhav", mrEn("सर्व बाजारभाव", "All market rates")));
+    } else if (rateWord) box("📊", mrEn("आजचे बाजारभाव", "Today's market rates"), `<p>${mrEn("बाजारभाव आत्ता मिळाले नाहीत (इंटरनेट तपासा).", "Rates couldn't be loaded right now (check the internet).")}</p>`, askGo("bajarbhav", mrEn("बाजारभाव पाहा", "See market rates")));
+
+    // 🌦️ weather (Open-Meteo)
+    if (askAny(q, ["हवामान", "पाऊस", "पावसा", "तापमान", "थंडी", " ऊन", "गरमी", "उकाडा", "weather", "rain", "temperature", " cold", " hot"])) {
+      if (!weatherData) await loadWeather();
+      if (weatherData) {
+        const c = weatherData.current, d = weatherData.daily, w = WMO(c.weather_code);
+        const i = Math.max(0, d.time.indexOf(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" })));
+        const day = (k, lab) => d.time[k] ? `${lab}: ${WMO(d.weather_code[k])[0]} ${Math.round(d.temperature_2m_max[k])}°/${Math.round(d.temperature_2m_min[k])}° • ☔ ${num(d.precipitation_probability_max[k] ?? 0)}%` : "";
+        box(w[0], mrEn("आत्ताचे हवामान", "Weather now"), `<p><b>${Math.round(c.temperature_2m)}°C</b> ${lang === "mr" ? w[1] : w[2]} • 💧 ${num(c.relative_humidity_2m)}% • 🌬️ ${num(Math.round(c.wind_speed_10m))} km/h</p>` +
+          li([day(i, t("today")), day(i + 1, t("tomorrow"))].filter(Boolean)), askGo("havaman", mrEn("७ दिवसांचा अंदाज", "7-day outlook")));
+      } else box("🌦️", mrEn("हवामान", "Weather"), `<p>⚠️ ${t("net_off")}</p>`);
+    }
+
+    // 📿 panchang (worked out on the phone)
+    if (askAny(q, ["तिथी", "तिथि", "पंचांग", "नक्षत्र", "राहू", "राहु", "मुहूर्त", "सूर्योदय", "सूर्यास्त", "चांद", "tithi", "panchang", "nakshatra", "rahu", "muhurat", "sunrise", "sunset"])) {
+      try {
+        await pdLoad();
+        const day = today(), p = Panchang.compute(day, CONFIG.lat, CONFIG.lon, 700), kal = pdKal(p, day);
+        const paksha = p.tithi.paksha === "shukla" ? t("pd_shukla") : t("pd_krishna"), m = p.month;
+        const rahu = kal.bad.find(x => x.k === "pd_rahu"), abh = kal.good.find(x => x.k === "pd_abhijit");
+        box("📿", `${t("pd_title")} — ${day.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" })}`, li([
+          `🗓️ ${(m.adhik ? t("pd_adhik") + " " : "") + pdName("month", m.month + 1)} ${paksha} <b>${pdTithi(p.tithi.n)}</b> <small>(${pdUntil(p.tithi.end, day)})</small>`,
+          `✨ ${t("pd_nak")}: <b>${pdName("nak", p.nakshatra.n)}</b>`,
+          `🌅 ${pdTime(p.sunrise)} • 🌇 ${pdTime(p.sunset)}`,
+          rahu ? `🐍 ${t("pd_rahu")}: <b>${pdTime(rahu.a)} – ${pdTime(rahu.b)}</b>` : "",
+          abh ? `☀️ ${t("pd_abhijit")}: ${pdTime(abh.a)} – ${pdTime(abh.b)}` : ""].filter(Boolean)), `<a class="ask-go" href="#panDetail">➜ ${mrEn("संपूर्ण पंचांग", "Full panchang")}</a>`);
+      } catch { box("📿", t("pd_title"), `<p>⚠️ ${t("pd_fail")}</p>`); }
+    }
+
+    // 🚨 emergency & women's safety
+    if (askAny(q, ["आपत्काल", "इमर्जन्सी", "रुग्णवाहिका", "अॅम्ब्युलन्स", "ॲम्ब्युलन्स", "पोलीस", "पोलिस", "अग्निशमन", " आग", "हेल्पलाइन", "emergency", "ambulance", "police", " fire", "helpline", " 112", " 108", "अपघात", "accident"]))
+      box("🚨", mrEn("आपत्कालीन क्रमांक", "Emergency numbers"), `<ul class="ask-tel">${EMERGENCY.map(e => `<li><a href="tel:${esc(e.num)}">${e.icon} ${esc(L(e.label))} <b>${esc(e.num)}</b></a></li>`).join("")}</ul>`, askGo("aapatkalin", mrEn("सर्व क्रमांक", "All numbers")));
+    if (askAny(q, ["महिला", "छेड", "त्रास", "सुरक्षा", "women", "harass", " sos", "safety"]))
+      box("🛡️", mrEn("महिला सुरक्षा", "Women's safety"), `<p>${mrEn("धोका असल्यास लगेच <b>112</b> किंवा महिला हेल्पलाइन <b>181</b> ला कॉल करा.", "In danger, call <b>112</b> or the women's helpline <b>181</b> right away.")}</p>`,
+        `<button type="button" class="ask-go" data-ws-open>➜ 🛡️ ${mrEn("मदत हवी? — उघडा", "Need help? — open")}</button>`);
+
+    // 💧⚡ water & power
+    if (askAny(q, ["पाणी", " नळ", "water"])) {
+      const w = waterToday();
+      box("💧", mrEn("आजचा पाणीपुरवठा", "Water supply today"), w.length ? li(w.map(x => `${esc(L(x.area))}: <b>${hm(x.from)}${x.to ? " – " + hm(x.to) : ""}</b>`)) : `<p>${mrEn("आजच्या पाण्याच्या वेळा उपलब्ध नाहीत.", "No water timings for today.")}</p>`, askGo("vijpani", mrEn("पाणी व वीज", "Water & power")));
+    }
+    if (askAny(q, ["वीज", "लाईट", "लाइट", "power", "electricity", "light cut", "महावितरण"])) {
+      const al = (NOTICES.alerts || []).filter(a => a.type === "power" && (a.until || a.date) >= todayStr());
+      box("⚡", mrEn("वीज", "Power"), (al.length ? li(al.map(a => `${esc(L(a.text || a.title || ""))} <small>(${alertWhen(a)})</small>`)) : `<p>${mrEn("वीज बंद असल्याची कोणतीही सूचना नाही.", "No power-cut notice.")}</p>`) +
+        `<p>${mrEn("तक्रारीसाठी महावितरण", "Complaints: MSEDCL")} <a href="tel:1912"><b>1912</b></a></p>`, askGo("vijpani", mrEn("पाणी व वीज", "Water & power")));
+    }
+
+    // 🩺 doctors, 🩸 blood
+    if (askAny(q, ["डॉक्टर", "दवाखाना", "मेडिकल", "औषध", "हॉस्पिटल", "रुग्णालय", "आजारी", "doctor", "clinic", "medical", "hospital", "medicine"]))
+      box("🩺", t("med_title"), MEDICAL.length ? `<ul class="svc-list">${MEDICAL.slice(0, 5).map(m => `<li><span class="svc-txt"><b>${esc(L(m.name))}</b>${L(m.place) ? `<small>📍 ${esc(L(m.place))}</small>` : ""}</span>${callBtns(m.phone, false)}</li>`).join("")}</ul>`
+        : `<p>${mrEn("गावातील डॉक्टरांची यादी अजून भरलेली नाही. तातडीने रुग्णवाहिका: ", "The doctors list isn't filled yet. Ambulance: ")}<a href="tel:108"><b>108</b></a></p>`, askGo("doctor", t("med_title")));
+    if (askAny(q, ["रक्त", "blood"])) box("🩸", t("donor_title"), `<p>${esc(t("donor_sub"))}</p>`, askGo("raktdata", t("donor_title")));
+
+    // 💼 jobs, 📰 news, 🗓️ dinvishesh
+    if (askAny(q, ["नोकरी", "भरती", "रोजगार", " job", "vacancy", "recruit"])) {
+      const js = JOBS.filter(j => !j.lastDate || j.lastDate >= todayStr()).slice(0, 4);
+      box("💼", mrEn("नवीन नोकरी / भरती", "New jobs"), js.length ? li(js.map(j => `${esc(L(j.title))}${j.lastDate ? ` <small>(${mrEn("शेवटची तारीख", "last date")} ${fmtDate(j.lastDate)})</small>` : ""}`)) : `<p>${mrEn("सध्या नवीन जाहिरात नाही.", "No open posts right now.")}</p>`, askGo("career", mrEn("सर्व नोकऱ्या", "All jobs")));
+    }
+    if (askAny(q, ["बातमी", "बातम्या", "news", "सूचना", "notice"]))
+      box("📰", mrEn("ताज्या बातम्या", "Latest news"), li([...UPDATES].sort((a, b) => String(b.date).localeCompare(a.date)).slice(0, 3).map(u => `${esc(L(u.title))} <small>(${fmtDate(u.date)})</small>`)), askGo("updates", mrEn("सर्व बातम्या", "All news")));
+    if (askAny(q, ["दिनविशेष", "आजचा दिवस", "today in history"])) {
+      const md = todayStr().slice(5), dv = DINVISHESH.filter(x => x.d === md);
+      box("🗓️", mrEn("आजचा दिनविशेष", "On this day"), dv.length ? li(dv.map(x => `${x.icon || "•"} ${esc(L(x.t))}`)) : `<p>${mrEn("आज विशेष नोंद नाही.", "Nothing listed for today.")}</p>`);
+    }
+    if (askAny(q, ["कसे वापर", "वापरायच", "how to use", "मदत कशी", "website"]))
+      box("📱", mrEn("वेबसाइट कशी वापरायची", "How to use the website"), li([mrEn("वरचे 🔍 दाबून शोधा किंवा 🎤 दाबून बोला.", "Tap 🔍 to search, or 🎤 to speak."), mrEn("☰ मेनूमधून विभाग निवडा; प्रत्येक विभागात छोटे बटण-भाग (chips) आहेत.", "Pick a section from the ☰ menu; each has quick chips."), mrEn("📤 बटणाने कोणताही भाग WhatsApp वर शेअर करा.", "Share any part on WhatsApp with 📤."), mrEn("होम स्क्रीनवर जोडा — ॲपसारखी उघडेल.", "Add to home screen — it opens like an app.")]));
+
+    // 🔗 related parts of the website
+    const rel = rankSearch(raw).filter(x => x.s >= (out.length ? 3 : 2)).slice(0, out.length ? 3 : 5);
+    if (rel.length) out.push(`<div class="ask-card ask-rel"><b>🔗 ${mrEn(out.length ? "याबद्दल वेबसाइटवर आणखी" : "वेबसाइटवर याबद्दल", out.length ? "More on the website" : "On the website")}</b><ul>${rel.map(({ i, sec, lbl }) =>
+      `<li><a class="ask-go" href="#${sec}"${SUB[sec] ? ` data-sub="${sec}"` : ""}>${esc(L(i.title))} <small>— ${t(lbl)}</small></a></li>`).join("")}</ul></div>`);
+    if (!out.length) out.push(`<div class="ask-card"><b>🤔 ${mrEn("याचे उत्तर वेबसाइटवर सापडले नाही", "I couldn't find this on the website")}</b><p>${mrEn("वेगळ्या शब्दांत विचारून पाहा, किंवा प्रश्न थेट ॲडमिनला पाठवा.", "Try other words, or send the question to the admin.")}</p>
+      <button type="button" class="btn btn-wa btn-sm" data-ask-wa="${esc(raw)}">🟢 ${mrEn("WhatsApp वर विचारा", "Ask on WhatsApp")}</button></div>`);
+    return out.join("");
+  }
+  function openAsk(first) {
+    openModal(`<div class="ask"><h3>🤖 ${mrEn("विचारा — गावाचा मदतनीस", "Ask — village helper")}</h3>
+      <p class="muted ask-note">${mrEn("उत्तरे फक्त या वेबसाइटवरील माहितीतून. टाइप करा किंवा 🎤 दाबून बोला.", "Answers come only from this website. Type, or tap 🎤 and speak.")}</p>
+      <div class="ask-log" id="askLog" aria-live="polite"></div>
+      <div class="ask-chips">${ASK_CHIPS.map(c => `<button type="button" data-askq="${esc(mrEn(c[1], c[2]))}">${c[0]} ${esc(mrEn(c[1], c[2]))}</button>`).join("")}</div>
+      <form class="ask-row" id="askForm"><input id="askIn" maxlength="150" autocomplete="off" enterkeyhint="send" placeholder="${mrEn("उदा. पुढची बस कधी आहे?", "e.g. When is the next bus?")}">
+        <button type="button" class="mic-btn" id="askMic" aria-label="${mrEn("बोलून विचारा", "Ask by voice")}"${SpeechRec ? "" : " hidden"}>🎤</button>
+        <button class="btn btn-primary" aria-label="${mrEn("विचारा", "Ask")}">➤</button></form></div>`);
+    const log = $("#askLog"), inp = $("#askIn");
+    const ask = async (text) => {
+      text = String(text || "").trim(); if (!text) return;
+      log.insertAdjacentHTML("beforeend", `<div class="ask-q">${esc(text)}</div><div class="ask-a">⏳</div>`);
+      const a = log.lastElementChild; a.scrollIntoView({ block: "nearest" });
+      try { a.innerHTML = await askAnswer(text); } catch (e) { console.warn("ask", e); a.textContent = "⚠️ " + mrEn("उत्तर तयार करता आले नाही.", "Couldn't answer that."); }
+      a.scrollIntoView({ block: "nearest" });
+    };
+    $("#askForm").onsubmit = (e) => { e.preventDefault(); const v = inp.value; inp.value = ""; ask(v); };
+    $$("#modalBody [data-askq]").forEach(b => b.onclick = () => ask(b.dataset.askq));
+    $("#askMic").onclick = (e) => voiceListen(e.currentTarget, (txt, fin) => { inp.value = txt; if (fin) { inp.value = ""; ask(txt); } });
+    log.addEventListener("click", (e) => {
+      const w = e.target.closest("[data-ask-wa]"); if (w) return waAdmin(`🤖 ${mrEn("वेबसाइटवर प्रश्न", "Question from the website")}:\n\n${w.dataset.askWa}`);
+      if (e.target.closest(".ask-go")) setTimeout(closeModal, 0);
+    });
+    if (first) ask(first); else if (matchMedia("(hover: hover)").matches) inp.focus();
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-ask-open]"); if (b) { e.preventDefault(); $("#searchOverlay").hidden = true; openAsk(b.dataset.askOpen || ""); } });
+
+  /* ---------------- 🖼️ "आजचे खानापूर" — today's picture for the WhatsApp Status ----------------
+     Date & tithi, weather, market rates and the latest village news on one 1080×1920 picture, made on the phone. */
+  function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function wrapLines(g, text, maxW, maxLines) {
+    const words = String(text).split(/\s+/), lines = []; let cur = "";
+    for (const w of words) { const tryL = cur ? cur + " " + w : w; if (g.measureText(tryL).width <= maxW || !cur) cur = tryL; else { lines.push(cur); cur = w; } }
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) { lines.length = maxLines; let l = lines[maxLines - 1]; while (l && g.measureText(l + "…").width > maxW) l = l.slice(0, -1); lines[maxLines - 1] = l + "…"; }
+    return lines;
+  }
+  async function drawDaily() {
+    try { await Promise.all(["700 90px Eczar", "800 50px Mukta", "600 40px Mukta", "400 36px Mukta"].map(f => document.fonts.load(f))); } catch {}
+    const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const g = cv.getContext("2d"), FF = (w, s, fam = "Mukta") => `${w} ${s}px ${fam}, "Nirmala UI", "Noto Sans Devanagari", sans-serif`;
+    const bg = g.createLinearGradient(0, 0, W * .3, H); bg.addColorStop(0, "#4a0d0d"); bg.addColorStop(.5, "#7f1d1d"); bg.addColorStop(1, "#c2410c");
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.fillStyle = "rgba(253,230,138,.07)"; [[W - 60, 170, 280], [40, H - 330, 240], [W - 120, H - 700, 120]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); });
+    g.textAlign = "center"; g.textBaseline = "alphabetic";
+    g.fillStyle = "#FDE68A"; g.font = FF(600, 38); g.fillText("🚩 काशीनाथाचं चांगभलं! 🚩", W / 2, 100);
+    g.fillStyle = "#fff"; g.font = FF(700, 100, "Eczar"); g.fillText(mrEn("आजचे खानापूर", "Today in Khanapur"), W / 2, 225);
+    g.fillStyle = "#FFE7C2"; g.font = FF(600, 36); g.fillText(`${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`, W / 2, 285);
+    let y = 330; const X = 60, CW = W - 120, PAD = 40;
+    // a card: title + rows of [text, size, weight, colour, align?]; rows wrap; returns the next y
+    const card = (title, rows, fill = "rgba(255,255,255,.95)") => {
+      g.font = FF(800, 40); const pre = rows.map(r => { g.font = FF(r[2] || 400, r[1] || 36); return { r, lines: r[5] ? [r[0]] : wrapLines(g, r[0], CW - PAD * 2, r[4] || 2) }; });
+      const h = PAD + 52 + pre.reduce((s, p) => s + p.lines.length * (p.r[1] || 36) * 1.32, 0) + PAD - 10;
+      if (y + h > H - 190) return false;
+      g.save(); g.shadowColor = "rgba(0,0,0,.25)"; g.shadowBlur = 24; g.shadowOffsetY = 8; g.fillStyle = fill; rrect(g, X, y, CW, h, 34); g.fill(); g.restore();
+      g.textAlign = "left"; g.fillStyle = "#9a3412"; g.font = FF(800, 40); g.fillText(title, X + PAD, y + PAD + 30);
+      let ly = y + PAD + 52;
+      pre.forEach(({ r, lines }) => { const s = r[1] || 36; g.font = FF(r[2] || 400, s); g.fillStyle = r[3] || "#3b1d0e";
+        lines.forEach(l => { ly += s * 1.32; if (r[5]) { const [a, b] = l.split("\t"); g.textAlign = "left"; g.fillText(a, X + PAD, ly - s * .3); g.textAlign = "right"; g.fillText(b, X + CW - PAD, ly - s * .3); g.textAlign = "left"; } else g.fillText(l, X + PAD, ly - s * .3); }); });
+      y += h + 28; return true;
+    };
+    const day = today();
+    // 1. date & panchang
+    const dRows = [[day.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long", year: "numeric" }), 50, 800, "#7f1d1d", 1]];
+    if (window.Panchang) try {
+      const p = Panchang.compute(day, CONFIG.lat, CONFIG.lon, 700), m = p.month, kal = pdKal(p, day), rahu = kal.bad.find(x => x.k === "pd_rahu");
+      const paksha = p.tithi.paksha === "shukla" ? t("pd_shukla") : t("pd_krishna"), shaka = day.getFullYear() - (m.month >= 9 && day.getMonth() <= 3 ? 79 : 78);
+      dRows.push([`${(m.adhik ? t("pd_adhik") + " " : "") + pdName("month", m.month + 1)} ${paksha} ${pdTithi(p.tithi.n)} • ${t("pd_shaka")} ${shaka.toLocaleString(locale(), { useGrouping: false })}`, 38, 600, "#3b1d0e", 2]);
+      dRows.push([`✨ ${pdName("nak", p.nakshatra.n)}   🌅 ${pdTime(p.sunrise)}   🌇 ${pdTime(p.sunset)}`, 34, 400, "#3b1d0e", 1]);
+      if (rahu) dRows.push([`🐍 ${t("pd_rahu")}: ${pdTime(rahu.a)} – ${pdTime(rahu.b)}`, 34, 400, "#3b1d0e", 1]);
+    } catch {}
+    card("🗓️ " + mrEn("आज", "Today"), dRows);
+    // 2. weather
+    if (weatherData) {
+      const c = weatherData.current, d = weatherData.daily, w = WMO(c.weather_code);
+      const i = Math.max(0, d.time.indexOf(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" })));
+      card(`${w[0]} ${mrEn("हवामान", "Weather")}`, [[`${num(Math.round(c.temperature_2m))}°C  ${lang === "mr" ? w[1] : w[2]}`, 48, 800, "#7f1d1d", 1],
+        [`${mrEn("कमाल", "Max")} ${num(Math.round(d.temperature_2m_max[i]))}° • ${mrEn("किमान", "Min")} ${num(Math.round(d.temperature_2m_min[i]))}° • ☔ ${num(d.precipitation_probability_max[i] ?? 0)}% • 💧 ${num(c.relative_humidity_2m)}%`, 34, 400, "#3b1d0e", 2]]);
+    }
+    // 3. market rates (largest arrivals first)
+    const mk = (mandiData?.markets || []).find(m => m.rows.some(r => /quintal/i.test(r.unit.en)));
+    if (mk) {
+      const rows = [...mk.rows].filter(r => /quintal/i.test(r.unit.en)).sort((a, b) => b.qty - a.qty).slice(0, 5);
+      card(`📊 ${mrEn("आजचे बाजारभाव", "Market rates")}`, [[`${L(mk.name)} ${t("apmc")} • ${fmtDate(mk.date)} • ₹/${mrEn("क्विंटल", "quintal")}`, 30, 400, "#78716c", 1],
+        ...rows.map(r => [`${L(r.crop)}\t₹${num(r.modal)}`, 40, 600, "#3b1d0e", 1, true])]);
+    }
+    // 4. on this day / latest news
+    const md = todayStr().slice(5), dv = DINVISHESH.filter(x => x.d === md).slice(0, 2);
+    if (dv.length) card(`📜 ${mrEn("दिनविशेष", "On this day")}`, dv.map(x => [`${x.icon || "•"} ${L(x.t)}`, 34, 400, "#3b1d0e", 2]));
+    const news = [...UPDATES].filter(u => u.date && (Date.now() - new Date(u.date + "T00:00:00")) / 864e5 <= 21).sort((a, b) => b.date.localeCompare(a.date))[0];
+    if (news) card(`📰 ${mrEn("गावातील बातमी", "Village news")}`, [[L(news.title), 36, 600, "#3b1d0e", 2]]);
+    // footer
+    g.textAlign = "center"; g.fillStyle = "#FDE68A"; g.font = FF(800, 58); g.fillText("🌐 apalekhanapur.in", W / 2, H - 105);
+    g.fillStyle = "#FFE7C2"; g.font = FF(600, 34); g.fillText(mrEn("रोजची माहिती — आपल्या गावाची वेबसाइट", "Daily updates — our village website"), W / 2, H - 52);
+    return cv;
+  }
+  async function openDaily() {
+    openModal(`<div class="daily"><h3>🖼️ ${mrEn("आजचे खानापूर — Status कार्ड", "Today in Khanapur — Status card")}</h3>
+      <p class="muted">${mrEn("आजची तिथी, हवामान, बाजारभाव व गावातील बातमी एका चित्रात — WhatsApp Status ला लावा!", "Today's tithi, weather, market rates and village news in one picture — post it on your WhatsApp Status!")}</p>
+      <div class="daily-prev" id="dailyPrev"><p class="muted">⏳ ${mrEn("चित्र तयार होत आहे…", "Making the picture…")}</p></div>
+      <div class="daily-btns"><button type="button" class="btn btn-wa" id="dailyShare" disabled>📤 ${mrEn("Status / शेअर", "Status / share")}</button><button type="button" class="btn btn-primary" id="dailySave" disabled>⬇️ ${mrEn("फोटो जतन करा", "Save picture")}</button></div></div>`);
+    const wait = (p) => Promise.race([Promise.resolve(p).catch(() => {}), new Promise(r => setTimeout(r, 6000))]);
+    await Promise.all([wait(pdLoad()), weatherData ? 0 : wait(loadWeather()), mandiData ? 0 : wait(loadMandi())]);
+    const prev = $("#dailyPrev"); if (!prev) return;                 // closed meanwhile
+    const cv = await drawDaily(), blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.9));
+    const url = URL.createObjectURL(blob), fname = `Aaple-Khanapur-${todayStr()}.jpg`;
+    prev.innerHTML = `<img src="${url}" alt="${mrEn("आजचे खानापूर", "Today in Khanapur")}">`;
+    const save = () => { const a = document.createElement("a"); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); };
+    $("#dailySave").disabled = $("#dailyShare").disabled = false;
+    $("#dailySave").onclick = save;
+    $("#dailyShare").onclick = async () => {
+      const file = new File([blob], fname, { type: "image/jpeg" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: `🚩 ${mrEn("आजचे खानापूर", "Today in Khanapur")} — ${siteUrl()}` }); } catch {} }
+      else { save(); toast("⬇️ " + t("sf_saved")); }
+    };
+  }
+  $("#dailyBtn").addEventListener("click", openDaily);
+  $("#askBtn").addEventListener("click", () => openAsk());
+
+  /* ---------------- 🌐 ३६०° गाव दर्शन — panorama photos you turn with a finger ----------------
+     Photos are added in Admin → फोटो. Any wide panorama (phone "Panorama" mode) or 360° photo works:
+     it wraps round in a loop, turns slowly by itself, and stops when you drag it. */
+  function renderPano() {
+    const wrap = $("#darshan"); if (!wrap) return;
+    const list = PANO.filter(p => p.src);
+    wrap.hidden = !list.length;
+    $("#panoList").innerHTML = list.map((p, i) => `<button type="button" class="pano-item reveal" data-pano="${i}">
+      <span class="pano-thumb" style="background-image:url('${esc(p.src)}')"></span><span class="pano-badge">🌐 360°</span>
+      <span class="pano-cap"><b>${esc(L(p.title))}</b><small>👆 ${mrEn("फिरवून पाहा", "Tap to look around")}</small></span></button>`).join("");
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-pano]"); if (b) { const p = PANO.filter(x => x.src)[b.dataset.pano]; if (p) openPano(p); } });
+  function openPano(p) {
+    openModal(`<h3>🌐 ${esc(L(p.title))}</h3><div class="pano-view" id="panoView" role="img" aria-label="${esc(L(p.title))}">
+      <span class="pano-hint">👆 ${mrEn("बोटाने डावी-उजवीकडे फिरवा", "Drag left or right to look around")}</span>
+      <div class="pano-tools"><button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" data-fs aria-label="Full screen">⛶</button></div></div>
+      ${L(p.desc) ? `<p>${esc(L(p.desc))}</p>` : ""}`);
+    const v = $("#panoView"); let x = 0, z = 1, drag = null, idle = 0, last = performance.now();
+    v.style.backgroundImage = `url('${p.src.replace(/'/g, "%27")}')`;
+    const draw = () => { v.style.backgroundSize = `auto ${z * 100}%`; v.style.backgroundPosition = `${x}px center`; };
+    const loop = (now) => { if (!v.isConnected) return; const dt = now - last; last = now; if (!drag && now > idle) x -= dt * 0.02; draw(); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    v.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; v.setPointerCapture(e.pointerId); drag = e.clientX; v.classList.add("grab"); });
+    v.addEventListener("pointermove", (e) => { if (drag === null) return; x += e.clientX - drag; drag = e.clientX; });
+    const up = () => { drag = null; idle = performance.now() + 4000; v.classList.remove("grab"); };
+    v.addEventListener("pointerup", up); v.addEventListener("pointercancel", up);
+    v.querySelectorAll("[data-z]").forEach(b => b.onclick = () => { z = Math.min(2.5, Math.max(1, z + (+b.dataset.z) * 0.25)); idle = performance.now() + 4000; });
+    v.querySelector("[data-fs]").onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else v.requestFullscreen?.().catch(() => {}); };
+  }
+
   /* ---------------- Search ---------------- */
   function searchIndex() {
     return [
@@ -2682,6 +3001,10 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ...MEDICAL.map(m => ({ i: { title: m.name, desc: { mr: "डॉक्टर दवाखाना मेडिकल " + (m.place?.mr || ""), en: "doctor clinic medical " + (m.place?.en || "") } }, sec: "doctor", lbl: "nav_services" })),
       ...SERVICES.map(m => ({ i: { title: m.name, desc: { mr: (SVC_CATS[m.cat] || SVC_CATS.other)[1] + " सेवा", en: (SVC_CATS[m.cat] || SVC_CATS.other)[2] + " service" } }, sec: "seva", lbl: "nav_services" })),
       { i: { title: { mr: "एसटी बस वेळापत्रक", en: "ST bus timings" }, desc: { mr: "बस वेळ वाई सातारा पुणे", en: "bus time Wai Satara Pune" } }, sec: "bus", lbl: "nav_services" },
+      { i: { title: { mr: "📿 सविस्तर पंचांग — तिथी, नक्षत्र, राहू काळ", en: "📿 Detailed panchang — tithi, nakshatra, Rahu kaal" }, desc: { mr: "तिथी पंचांग नक्षत्र राहू राहु काळ मुहूर्त सूर्योदय सूर्यास्त शुभ अशुभ", en: "tithi panchang nakshatra rahu kaal muhurat sunrise sunset" } }, sec: "panDetail", lbl: "nav_events" },
+      { i: { title: { mr: "🤖 विचारा — गावाचा मदतनीस", en: "🤖 Ask — village helper" }, desc: { mr: "प्रश्न मदत उत्तर विचारा मदतनीस", en: "question help answer ask helper assistant" } }, sec: "home", lbl: "nav_home" },
+      { i: { title: { mr: "🖼️ आजचे खानापूर — Status कार्ड", en: "🖼️ Today in Khanapur — Status card" }, desc: { mr: "स्टेटस whatsapp status आजची माहिती फोटो", en: "whatsapp status daily picture" } }, sec: "home", lbl: "nav_home" },
+      ...PANO.filter(p => p.src).map(p => ({ i: { title: { mr: "🌐 " + (p.title?.mr || ""), en: "🌐 " + (p.title?.en || p.title?.mr || "") }, desc: { mr: "३६० गाव दर्शन पॅनोरमा", en: "360 village view panorama" } }, sec: "darshan", lbl: "nav_gallery" })),
       { i: { title: { mr: "रक्तदाते", en: "Blood donors" }, desc: { mr: "रक्त रक्तगट रक्तदान", en: "blood group donor" } }, sec: "raktdata", lbl: "nav_services" },
       { i: { title: { mr: "सण-उत्सव व पंचांग", en: "Festivals & panchang" }, desc: { mr: "एकादशी संकष्टी पौर्णिमा अमावास्या सण", en: "ekadashi sankashti purnima amavasya festival" } }, sec: "events", lbl: "nav_events" },
       { i: { title: { mr: "पशुवैद्यकीय मदत 1962", en: "Veterinary help 1962" }, desc: { mr: "जनावरे पशु डॉक्टर लसीकरण", en: "animal cattle vet vaccination" } }, sec: "pashuvaidya", lbl: "nav_agri" },
@@ -2705,17 +3028,19 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ...Object.entries(SUB).map(([id, x]) => ({ i: { title: { mr: x.ic + " " + x.label.mr, en: x.ic + " " + x.label.en }, desc: { mr: x.kw, en: x.kw } }, sec: id, lbl: "nav_" + ({ services: "services", agri: "agri", edu: "edu", tech: "tech", contact: "contact" })[x.sec] }))
     ];
   }
+  const searchHint = () => `<div class="s-hint">${SpeechRec ? `<p>🎤 ${mrEn("माइक दाबा आणि बोला — उदा. \"पुढची बस\", \"कांदा भाव\", \"डॉक्टर\"", "Tap the mic and speak — e.g. \"next bus\", \"onion rate\", \"doctor\"")}</p>` : ""}
+    <button type="button" class="ask-open-btn" data-ask-open="">🤖 ${mrEn("प्रश्न विचारा — गावाचा मदतनीस", "Ask a question — village helper")}</button></div>`;
   function doSearch(q) {
-    q = q.trim().toLowerCase();
-    if (!q) return $("#searchResults").innerHTML = "";
-    const res = searchIndex().filter(({ i }) =>
-      [i.title?.mr, i.title?.en, i.desc?.mr, i.desc?.en, ...(i.toppers || []).flatMap(s => [s.name.mr, s.name.en])]
-        .some(s => s && s.toLowerCase().includes(q)));
-    $("#searchResults").innerHTML = res.length ? res.map(({ i, sec, lbl }) =>
+    if (!q.trim()) return $("#searchResults").innerHTML = searchHint();
+    const res = rankSearch(q).slice(0, 40);
+    $("#searchResults").innerHTML = (res.length ? res.map(({ i, sec, lbl }) =>
       `<a class="s-result" href="#${sec}"${SUB[sec] ? ` data-sub="${sec}"` : ""}><small>${t(lbl)}</small><div><b>${esc(L(i.title))}</b></div></a>`).join("")
-      : `<p class="muted" style="padding:1rem">${t("no_results")}</p>`;
+      : `<p class="muted" style="padding:1rem">${t("no_results")}</p>`)
+      + `<button type="button" class="ask-open-btn" data-ask-open="${esc(q.trim())}">🤖 ${mrEn("मदतनीसाला विचारा", "Ask the helper")}: “${esc(q.trim())}”</button>`;
   }
-  $("#searchOpen").onclick = () => { $("#searchOverlay").hidden = false; $("#searchInput").focus(); };
+  $("#searchMic").hidden = !SpeechRec;
+  $("#searchMic").onclick = (e) => voiceListen(e.currentTarget, (txt) => { $("#searchInput").value = txt; doSearch(txt); });
+  $("#searchOpen").onclick = () => { $("#searchOverlay").hidden = false; doSearch($("#searchInput").value); $("#searchInput").focus(); };
   $("#searchClose").onclick = () => $("#searchOverlay").hidden = true;
   $("#searchOverlay").addEventListener("click", e => { if (e.target.id === "searchOverlay" || e.target.closest(".s-result")) $("#searchOverlay").hidden = true; });
   $("#searchInput").addEventListener("input", e => doSearch(e.target.value));
@@ -2738,7 +3063,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     document.title = `${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`;
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu(); renderTech();
-    renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
+    renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderPano(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
     renderSosOptin(); renderSosBar(); fbFormLang(); showLove(); aartiShow(); renderSubnav();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
@@ -3428,7 +3753,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
   const CONTENT = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
-    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, BHAKTI_PDF, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
+    BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, PANO, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, BHAKTI_PDF, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {
       const src = data[k];
