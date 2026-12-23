@@ -2856,14 +2856,6 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   }
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-ask-open]"); if (b) { e.preventDefault(); $("#searchOverlay").hidden = true; openAsk(b.dataset.askOpen || ""); } });
 
-  /* 🤖 tab on the right edge: mostly tucked away; first tap slides it out, a second tap opens the helper.
-     It tucks itself back in after a few seconds (or once the helper opens). */
-  {
-    const fab = $("#askFab"); let tuck = 0;
-    const show = (on) => { fab.classList.toggle("open", on); fab.setAttribute("aria-expanded", on); clearTimeout(tuck); if (on) tuck = setTimeout(() => show(false), 4000); };
-    fab.addEventListener("click", () => { if (fab.classList.contains("open")) { show(false); openAsk(); } else show(true); });
-    fab.addEventListener("mouseenter", () => show(true));
-  }
 
 
   /* ---------------- 🌐 ३६०° गाव दर्शन — panorama photos you turn with a finger ----------------
