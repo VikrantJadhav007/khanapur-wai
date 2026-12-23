@@ -384,6 +384,20 @@
   const lbl3 = (x) => x ? (lang === "mr" ? x[1] : x[2]) : "";
   const BLOOD = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
   let donorFilter = "";
+  const TRAVEL_LINKS = [
+    { icon: "🚌", title: { mr: "एसटी बस (MSRTC)", en: "ST bus (MSRTC)" }, items: [
+      { name: { mr: "एसटी तिकीट ऑनलाइन बुकिंग", en: "Book ST bus tickets online" }, link: "https://npublic.msrtcors.com/" },
+      { name: { mr: "एसटी महामंडळ — माहिती", en: "MSRTC — information" }, link: "https://msrtc.maharashtra.gov.in/" }] },
+    { icon: "🚆", title: { mr: "रेल्वे", en: "Railways" }, items: [
+      { name: { mr: "रेल्वे तिकीट बुकिंग (IRCTC)", en: "Train ticket booking (IRCTC)" }, link: "https://www.irctc.co.in/" },
+      { name: { mr: "गाडी कुठे आहे / वेळा (NTES)", en: "Live train status / timings (NTES)" }, link: "https://enquiry.indianrail.gov.in/mntes/" }] },
+    { icon: "🚗", title: { mr: "महापरिवहन / परिवहन सेवा", en: "Parivahan / transport services" }, items: [
+      { name: { mr: "परिवहन सेवा (सर्व ऑनलाइन सेवा)", en: "Parivahan Sewa (all online services)" }, link: "https://parivahan.gov.in/" },
+      { name: { mr: "ड्रायव्हिंग लायसन्स — शिकाऊ, नवीन, नूतनीकरण (सारथी)", en: "Driving licence — learner, new, renewal (Sarathi)" }, link: "https://sarathi.parivahan.gov.in/sarathiservice/stateSelection.do" },
+      { name: { mr: "वाहन RC, हस्तांतरण, कर (वाहन)", en: "Vehicle RC, transfer, tax (Vahan)" }, link: "https://vahan.parivahan.gov.in/vahanservice/" },
+      { name: { mr: "ई-चलन तपासा व भरा", en: "Check & pay e-challan" }, link: "https://echallan.parivahan.gov.in/" },
+      { name: { mr: "महाराष्ट्र परिवहन विभाग (RTO)", en: "Maharashtra Transport Dept (RTO)" }, link: "https://transport.maharashtra.gov.in/" }] }
+  ];
   function renderServices() {
     // bus
     const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
@@ -396,6 +410,10 @@
         <span class="bus-to"><b>${esc(L(b.to))}</b>${L(b.via) ? `<small>${t("bus_via")} ${esc(L(b.via))}</small>` : ""}</span>
         <span class="bus-kind">${esc([L(b.kind), L(b.days)].filter(Boolean).join(" • "))}</span></li>`).join("")}</ul>
       <p class="svc-foot">${t("bus_note")} <button class="link-btn" type="button" data-svc-send="bus">${t("svc_fix")}</button></p>` : emptyNote("bus"));
+    // online tickets & transport (official government sites only)
+    $("#travelBox").innerHTML = `<h3>🎫 ${lang === "mr" ? "ऑनलाइन तिकीट व वाहन सेवा" : "Online tickets & vehicle services"}</h3>`
+      + TRAVEL_LINKS.map(g => `<h4 class="svc-cat">${g.icon} ${esc(L(g.title))}</h4><ul class="link-list">${linkItems(g.items)}</ul>`).join("")
+      + `<p class="svc-foot">${lang === "mr" ? "फक्त अधिकृत संकेतस्थळे. पैसे भरण्यापूर्वी पत्ता (.gov.in / msrtcors.com / irctc.co.in) तपासा; अनोळखी एजंटच्या लिंक टाळा." : "Official sites only. Check the address (.gov.in / msrtcors.com / irctc.co.in) before paying; avoid unknown agent links."}</p>`;
     // doctors & medical
     $("#medBox").innerHTML = `<h3>🩺 ${t("med_title")}</h3>` + (MEDICAL.length ? `<ul class="svc-list">${MEDICAL.map(m => { const ty = MED_TYPES[m.type] || MED_TYPES.doctor; return `<li>
         <span class="svc-ic">${ty[0]}</span><span class="svc-txt"><b>${esc(L(m.name))}</b><small>${esc(lbl3(ty))}${L(m.place) ? " • 📍 " + esc(L(m.place)) : ""}</small>
@@ -2792,6 +2810,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
      that shares this link on WhatsApp. [link id, element inside the part, icon, मराठी, English, extra search words] */
   const SUBNAV = {
     services: [["bus", "busBox", "🚌", "एसटी बस", "ST bus", "बस वेळ वेळापत्रक वाई सातारा पुणे bus time"],
+      ["tikit", "travelBox", "🎫", "तिकीट व वाहन सेवा", "Tickets & vehicle", "एसटी रेल्वे तिकीट बुकिंग आरक्षण परिवहन लायसन्स RC चलन RTO msrtc irctc parivahan sarathi vahan echallan ticket booking licence"],
       ["doctor", "medBox", "🩺", "डॉक्टर व मेडिकल", "Doctors & medical", "डॉक्टर दवाखाना मेडिकल औषध doctor clinic"],
       ["seva", "svcBox", "🧰", "कारागीर व सेवा", "Local services", "कारागीर गवंडी सुतार इलेक्ट्रिशियन प्लंबर services"],
       ["raktdata", "donorBox", "🩸", "रक्तदाते", "Blood donors", "रक्त रक्तगट रक्तदान blood group donor"]],
