@@ -2856,97 +2856,8 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   }
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-ask-open]"); if (b) { e.preventDefault(); $("#searchOverlay").hidden = true; openAsk(b.dataset.askOpen || ""); } });
 
-  /* ---------------- 🖼️ "आजचे खानापूर" — today's picture for the WhatsApp Status ----------------
-     Date & tithi, weather, market rates and the latest village news on one 1080×1920 picture, made on the phone. */
-  function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-  function wrapLines(g, text, maxW, maxLines) {
-    const words = String(text).split(/\s+/), lines = []; let cur = "";
-    for (const w of words) { const tryL = cur ? cur + " " + w : w; if (g.measureText(tryL).width <= maxW || !cur) cur = tryL; else { lines.push(cur); cur = w; } }
-    if (cur) lines.push(cur);
-    if (lines.length > maxLines) { lines.length = maxLines; let l = lines[maxLines - 1]; while (l && g.measureText(l + "…").width > maxW) l = l.slice(0, -1); lines[maxLines - 1] = l + "…"; }
-    return lines;
-  }
-  async function drawDaily() {
-    try { await Promise.all(["700 90px Eczar", "800 50px Mukta", "600 40px Mukta", "400 36px Mukta"].map(f => document.fonts.load(f))); } catch {}
-    const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-    const g = cv.getContext("2d"), FF = (w, s, fam = "Mukta") => `${w} ${s}px ${fam}, "Nirmala UI", "Noto Sans Devanagari", sans-serif`;
-    const bg = g.createLinearGradient(0, 0, W * .3, H); bg.addColorStop(0, "#4a0d0d"); bg.addColorStop(.5, "#7f1d1d"); bg.addColorStop(1, "#c2410c");
-    g.fillStyle = bg; g.fillRect(0, 0, W, H);
-    g.fillStyle = "rgba(253,230,138,.07)"; [[W - 60, 170, 280], [40, H - 330, 240], [W - 120, H - 700, 120]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); });
-    g.textAlign = "center"; g.textBaseline = "alphabetic";
-    g.fillStyle = "#FDE68A"; g.font = FF(600, 38); g.fillText("🚩 काशीनाथाचं चांगभलं! 🚩", W / 2, 100);
-    g.fillStyle = "#fff"; g.font = FF(700, 100, "Eczar"); g.fillText(mrEn("आजचे खानापूर", "Today in Khanapur"), W / 2, 225);
-    g.fillStyle = "#FFE7C2"; g.font = FF(600, 36); g.fillText(`${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`, W / 2, 285);
-    let y = 330; const X = 60, CW = W - 120, PAD = 40;
-    // a card: title + rows of [text, size, weight, colour, align?]; rows wrap; returns the next y
-    const card = (title, rows, fill = "rgba(255,255,255,.95)") => {
-      g.font = FF(800, 40); const pre = rows.map(r => { g.font = FF(r[2] || 400, r[1] || 36); return { r, lines: r[5] ? [r[0]] : wrapLines(g, r[0], CW - PAD * 2, r[4] || 2) }; });
-      const h = PAD + 52 + pre.reduce((s, p) => s + p.lines.length * (p.r[1] || 36) * 1.32, 0) + PAD - 10;
-      if (y + h > H - 190) return false;
-      g.save(); g.shadowColor = "rgba(0,0,0,.25)"; g.shadowBlur = 24; g.shadowOffsetY = 8; g.fillStyle = fill; rrect(g, X, y, CW, h, 34); g.fill(); g.restore();
-      g.textAlign = "left"; g.fillStyle = "#9a3412"; g.font = FF(800, 40); g.fillText(title, X + PAD, y + PAD + 30);
-      let ly = y + PAD + 52;
-      pre.forEach(({ r, lines }) => { const s = r[1] || 36; g.font = FF(r[2] || 400, s); g.fillStyle = r[3] || "#3b1d0e";
-        lines.forEach(l => { ly += s * 1.32; if (r[5]) { const [a, b] = l.split("\t"); g.textAlign = "left"; g.fillText(a, X + PAD, ly - s * .3); g.textAlign = "right"; g.fillText(b, X + CW - PAD, ly - s * .3); g.textAlign = "left"; } else g.fillText(l, X + PAD, ly - s * .3); }); });
-      y += h + 28; return true;
-    };
-    const day = today();
-    // 1. date & panchang
-    const dRows = [[day.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long", year: "numeric" }), 50, 800, "#7f1d1d", 1]];
-    if (window.Panchang) try {
-      const p = Panchang.compute(day, CONFIG.lat, CONFIG.lon, 700), m = p.month, kal = pdKal(p, day), rahu = kal.bad.find(x => x.k === "pd_rahu");
-      const paksha = p.tithi.paksha === "shukla" ? t("pd_shukla") : t("pd_krishna"), shaka = day.getFullYear() - (m.month >= 9 && day.getMonth() <= 3 ? 79 : 78);
-      dRows.push([`${(m.adhik ? t("pd_adhik") + " " : "") + pdName("month", m.month + 1)} ${paksha} ${pdTithi(p.tithi.n)} • ${t("pd_shaka")} ${shaka.toLocaleString(locale(), { useGrouping: false })}`, 38, 600, "#3b1d0e", 2]);
-      dRows.push([`✨ ${pdName("nak", p.nakshatra.n)}   🌅 ${pdTime(p.sunrise)}   🌇 ${pdTime(p.sunset)}`, 34, 400, "#3b1d0e", 1]);
-      if (rahu) dRows.push([`🐍 ${t("pd_rahu")}: ${pdTime(rahu.a)} – ${pdTime(rahu.b)}`, 34, 400, "#3b1d0e", 1]);
-    } catch {}
-    card("🗓️ " + mrEn("आज", "Today"), dRows);
-    // 2. weather
-    if (weatherData) {
-      const c = weatherData.current, d = weatherData.daily, w = WMO(c.weather_code);
-      const i = Math.max(0, d.time.indexOf(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" })));
-      card(`${w[0]} ${mrEn("हवामान", "Weather")}`, [[`${num(Math.round(c.temperature_2m))}°C  ${lang === "mr" ? w[1] : w[2]}`, 48, 800, "#7f1d1d", 1],
-        [`${mrEn("कमाल", "Max")} ${num(Math.round(d.temperature_2m_max[i]))}° • ${mrEn("किमान", "Min")} ${num(Math.round(d.temperature_2m_min[i]))}° • ☔ ${num(d.precipitation_probability_max[i] ?? 0)}% • 💧 ${num(c.relative_humidity_2m)}%`, 34, 400, "#3b1d0e", 2]]);
-    }
-    // 3. market rates (largest arrivals first)
-    const mk = (mandiData?.markets || []).find(m => m.rows.some(r => /quintal/i.test(r.unit.en)));
-    if (mk) {
-      const rows = [...mk.rows].filter(r => /quintal/i.test(r.unit.en)).sort((a, b) => b.qty - a.qty).slice(0, 5);
-      card(`📊 ${mrEn("आजचे बाजारभाव", "Market rates")}`, [[`${L(mk.name)} ${t("apmc")} • ${fmtDate(mk.date)} • ₹/${mrEn("क्विंटल", "quintal")}`, 30, 400, "#78716c", 1],
-        ...rows.map(r => [`${L(r.crop)}\t₹${num(r.modal)}`, 40, 600, "#3b1d0e", 1, true])]);
-    }
-    // 4. on this day / latest news
-    const md = todayStr().slice(5), dv = DINVISHESH.filter(x => x.d === md).slice(0, 2);
-    if (dv.length) card(`📜 ${mrEn("दिनविशेष", "On this day")}`, dv.map(x => [`${x.icon || "•"} ${L(x.t)}`, 34, 400, "#3b1d0e", 2]));
-    const news = [...UPDATES].filter(u => u.date && (Date.now() - new Date(u.date + "T00:00:00")) / 864e5 <= 21).sort((a, b) => b.date.localeCompare(a.date))[0];
-    if (news) card(`📰 ${mrEn("गावातील बातमी", "Village news")}`, [[L(news.title), 36, 600, "#3b1d0e", 2]]);
-    // footer
-    g.textAlign = "center"; g.fillStyle = "#FDE68A"; g.font = FF(800, 58); g.fillText("🌐 apalekhanapur.in", W / 2, H - 105);
-    g.fillStyle = "#FFE7C2"; g.font = FF(600, 34); g.fillText(mrEn("रोजची माहिती — आपल्या गावाची वेबसाइट", "Daily updates — our village website"), W / 2, H - 52);
-    return cv;
-  }
-  async function openDaily() {
-    openModal(`<div class="daily"><h3>🖼️ ${mrEn("आजचे खानापूर — Status कार्ड", "Today in Khanapur — Status card")}</h3>
-      <p class="muted">${mrEn("आजची तिथी, हवामान, बाजारभाव व गावातील बातमी एका चित्रात — WhatsApp Status ला लावा!", "Today's tithi, weather, market rates and village news in one picture — post it on your WhatsApp Status!")}</p>
-      <div class="daily-prev" id="dailyPrev"><p class="muted">⏳ ${mrEn("चित्र तयार होत आहे…", "Making the picture…")}</p></div>
-      <div class="daily-btns"><button type="button" class="btn btn-wa" id="dailyShare" disabled>📤 ${mrEn("Status / शेअर", "Status / share")}</button><button type="button" class="btn btn-primary" id="dailySave" disabled>⬇️ ${mrEn("फोटो जतन करा", "Save picture")}</button></div></div>`);
-    const wait = (p) => Promise.race([Promise.resolve(p).catch(() => {}), new Promise(r => setTimeout(r, 6000))]);
-    await Promise.all([wait(pdLoad()), weatherData ? 0 : wait(loadWeather()), mandiData ? 0 : wait(loadMandi())]);
-    const prev = $("#dailyPrev"); if (!prev) return;                 // closed meanwhile
-    const cv = await drawDaily(), blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.9));
-    const url = URL.createObjectURL(blob), fname = `Aaple-Khanapur-${todayStr()}.jpg`;
-    prev.innerHTML = `<img src="${url}" alt="${mrEn("आजचे खानापूर", "Today in Khanapur")}">`;
-    const save = () => { const a = document.createElement("a"); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); };
-    $("#dailySave").disabled = $("#dailyShare").disabled = false;
-    $("#dailySave").onclick = save;
-    $("#dailyShare").onclick = async () => {
-      const file = new File([blob], fname, { type: "image/jpeg" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: `🚩 ${mrEn("आजचे खानापूर", "Today in Khanapur")} — ${siteUrl()}` }); } catch {} }
-      else { save(); toast("⬇️ " + t("sf_saved")); }
-    };
-  }
-  $("#dailyBtn").addEventListener("click", openDaily);
-  $("#askBtn").addEventListener("click", () => openAsk());
+  $("#askFab").addEventListener("click", () => openAsk());
+
 
   /* ---------------- 🌐 ३६०° गाव दर्शन — panorama photos you turn with a finger ----------------
      Photos are added in Admin → फोटो. Any wide panorama (phone "Panorama" mode) or 360° photo works:
@@ -3002,8 +2913,6 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ...SERVICES.map(m => ({ i: { title: m.name, desc: { mr: (SVC_CATS[m.cat] || SVC_CATS.other)[1] + " सेवा", en: (SVC_CATS[m.cat] || SVC_CATS.other)[2] + " service" } }, sec: "seva", lbl: "nav_services" })),
       { i: { title: { mr: "एसटी बस वेळापत्रक", en: "ST bus timings" }, desc: { mr: "बस वेळ वाई सातारा पुणे", en: "bus time Wai Satara Pune" } }, sec: "bus", lbl: "nav_services" },
       { i: { title: { mr: "📿 सविस्तर पंचांग — तिथी, नक्षत्र, राहू काळ", en: "📿 Detailed panchang — tithi, nakshatra, Rahu kaal" }, desc: { mr: "तिथी पंचांग नक्षत्र राहू राहु काळ मुहूर्त सूर्योदय सूर्यास्त शुभ अशुभ", en: "tithi panchang nakshatra rahu kaal muhurat sunrise sunset" } }, sec: "panDetail", lbl: "nav_events" },
-      { i: { title: { mr: "🤖 विचारा — गावाचा मदतनीस", en: "🤖 Ask — village helper" }, desc: { mr: "प्रश्न मदत उत्तर विचारा मदतनीस", en: "question help answer ask helper assistant" } }, sec: "home", lbl: "nav_home" },
-      { i: { title: { mr: "🖼️ आजचे खानापूर — Status कार्ड", en: "🖼️ Today in Khanapur — Status card" }, desc: { mr: "स्टेटस whatsapp status आजची माहिती फोटो", en: "whatsapp status daily picture" } }, sec: "home", lbl: "nav_home" },
       ...PANO.filter(p => p.src).map(p => ({ i: { title: { mr: "🌐 " + (p.title?.mr || ""), en: "🌐 " + (p.title?.en || p.title?.mr || "") }, desc: { mr: "३६० गाव दर्शन पॅनोरमा", en: "360 village view panorama" } }, sec: "darshan", lbl: "nav_gallery" })),
       { i: { title: { mr: "रक्तदाते", en: "Blood donors" }, desc: { mr: "रक्त रक्तगट रक्तदान", en: "blood group donor" } }, sec: "raktdata", lbl: "nav_services" },
       { i: { title: { mr: "सण-उत्सव व पंचांग", en: "Festivals & panchang" }, desc: { mr: "एकादशी संकष्टी पौर्णिमा अमावास्या सण", en: "ekadashi sankashti purnima amavasya festival" } }, sec: "events", lbl: "nav_events" },

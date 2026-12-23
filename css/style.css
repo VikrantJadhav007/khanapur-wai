@@ -1634,8 +1634,6 @@ body.pdfv-open { overflow: hidden; }
 [data-theme="dark"] .chat-status.busy { background: rgba(255, 186, 8, .12); color: var(--gold); }
 
 /* ===== Voice search, 🤖 helper, 🖼️ Status card, 🌐 360° view ===== */
-.hero-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: .45rem; }
-.hero-tools .sf-btn { margin-top: 0; }
 .mic-btn { flex: none; width: 2.6rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-alt); font-size: 1.1rem; cursor: pointer; }
 .mic-btn.rec { background: #dc2626; border-color: #dc2626; animation: micPulse 1.2s ease-in-out infinite; }
 @keyframes micPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,.55); } 50% { box-shadow: 0 0 0 10px rgba(220,38,38,0); } }
@@ -1665,10 +1663,6 @@ body.pdfv-open { overflow: hidden; }
 .ask-row { display: flex; gap: .4rem; position: sticky; bottom: -1rem; background: var(--card); padding: .4rem 0 .2rem; }
 .ask-row input { flex: 1; min-width: 0; padding: .6rem .8rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-alt); color: var(--text); font: 1rem Mukta, sans-serif; }
 .ask-row .btn { border-radius: 999px; padding: .5rem .95rem; }
-.daily-prev { display: grid; place-items: center; min-height: 200px; margin: .5rem 0; }
-.daily-prev img { width: auto; max-width: 100%; max-height: 62vh; border-radius: 12px; box-shadow: 0 6px 22px rgba(0,0,0,.25); }
-.daily-btns { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
-.daily-btns .btn[disabled] { opacity: .55; }
 .pano-wrap { margin-top: 2.2rem; }
 .pano-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 1rem; }
 .pano-item { position: relative; display: block; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; cursor: pointer; background: #222; text-align: left; color: #fff; min-height: 200px; }
@@ -1683,3 +1677,8 @@ body.pdfv-open { overflow: hidden; }
 .pano-hint { position: absolute; left: 50%; bottom: .7rem; transform: translateX(-50%); background: rgba(0,0,0,.6); color: #fff; padding: .25rem .7rem; border-radius: 999px; font-size: .85rem; pointer-events: none; white-space: nowrap; }
 .pano-tools { position: absolute; top: .5rem; right: .5rem; display: flex; gap: .3rem; }
 .pano-tools button { width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 0; background: rgba(0,0,0,.6); color: #fff; font-size: 1.1rem; cursor: pointer; }
+.ask-fab { position: fixed; left: 14px; bottom: 74px; z-index: 70; display: inline-flex; align-items: center; gap: .3rem;
+  padding: .5rem .9rem; border: 2px solid #fff; border-radius: 999px; cursor: pointer; font: 800 .95rem/1 inherit; font-family: inherit;
+  color: #fff; background: linear-gradient(135deg, #E85D04, #9D0208); box-shadow: 0 6px 18px rgba(157,2,8,.4); }
+.ask-fab:hover, .ask-fab:focus-visible { filter: brightness(1.1); outline: none; }
+@media (max-width: 768px) { .ask-fab { bottom: calc(118px + env(safe-area-inset-bottom)); padding: .42rem .78rem; font-size: .85rem; } }
