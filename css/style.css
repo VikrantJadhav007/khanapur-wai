@@ -1699,8 +1699,9 @@ body.pdfv-open { overflow: hidden; }
 .lk-title { margin: 0; font-family: "Eczar", "Tiro Devanagari Marathi", serif; font-weight: 700; line-height: 1.05; font-size: clamp(40px, 9vh, 110px);
   background: linear-gradient(180deg, #fff6c9, #f4c542 55%, #c98a12); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
 .lk-sub { font-weight: 800; font-size: clamp(16px, 3.2vh, 36px); color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
-.lk-row { display: flex; align-items: center; justify-content: center; gap: 6vw; margin-top: 1.5vh; }
-.lk-guestbox { display: flex; align-items: center; gap: 2vw; text-align: left; }
+.lk-row { display: flex; flex-direction: row-reverse; align-items: center; justify-content: center; gap: 6vw; margin-top: 1.5vh; }
+.lk-guestbox { display: flex; align-items: center; gap: 2vw; flex-direction: row-reverse; text-align: right; }
+.lk-guestbox .lk-by { justify-self: end; }
 .lk-photo { height: 50vh; aspect-ratio: 2/3; border-radius: 14px; padding: 6px; background: linear-gradient(135deg, #fff3b0, #d9a43c, #8a5a12); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
 .lk-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; }
 .lk-guest { display: grid; gap: .6vh; max-width: 30vw; }
