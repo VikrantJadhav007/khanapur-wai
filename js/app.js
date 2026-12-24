@@ -3688,6 +3688,16 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Boot ---------------- */
   const yr = new Date().getFullYear(), since = CONFIG.copyrightSince || yr;
   $("#year").textContent = since < yr ? `${since}–${yr}` : yr;
+  /* Site version at the very end of the footer: the newest saved copy (sw.js cache name), else the
+     published sw.js — so anyone can tell at a glance which version their phone is showing. */
+  (async () => {
+    const box = $("#siteVer"); if (!box) return;
+    let v = "";
+    try { if ("caches" in window) v = (await caches.keys()).map(k => (k.match(/^village-v(\d+)$/) || [])[1]).filter(Boolean).sort((a, b) => b - a)[0] || ""; } catch {}
+    if (!v && location.protocol.startsWith("http")) try { v = ((await (await fetch("sw.js", { cache: "no-store" })).text()).match(/village-v(\d+)/) || [])[1] || ""; } catch {}
+    if (!v) return;
+    box.innerHTML = `<span data-i18n="site_ver">${t("site_ver")}</span> v${v}`; box.hidden = false;
+  })();
   if ("speechSynthesis" in window) speechSynthesis.getVoices();
   /* ---------------- Offline / online ----------------
      Offline: a strip under the top bar says so and shows when the saved information was last fresh.

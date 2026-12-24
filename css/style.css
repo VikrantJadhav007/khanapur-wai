@@ -1761,3 +1761,5 @@ body.pdfv-open { overflow: hidden; }
   .lk-title { font-size: clamp(36px, 6vh, 70px); }
 }
 @media (prefers-reduced-motion: reduce) { .lk-cur, .lk-pelmet { transition-duration: .6s; } .lk-flame.lit, .lk-btn { animation: none; } }
+
+.footer .site-ver { margin: .8rem 0 0; font-size: .72rem; opacity: .6; letter-spacing: 0; }
