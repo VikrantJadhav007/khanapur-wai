@@ -1,6 +1,6 @@
 {
  "source": "MSAMB (msamb.com)",
- "updated": "2026-12-23T07:08:12.952Z",
+ "updated": "2026-12-24T07:20:45.431Z",
  "markets": [
   {
    "code": "170",
@@ -8,7 +8,7 @@
     "mr": "वाई",
     "en": "Wai"
    },
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "rows": [
     {
      "crop": {
@@ -23,9 +23,9 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 60,
+     "qty": 80,
      "min": 1000,
-     "max": 2000,
+     "max": 1800,
      "modal": 1500
     },
     {
@@ -41,9 +41,9 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 20,
+     "qty": 25,
      "min": 1800,
-     "max": 2400,
+     "max": 2300,
      "modal": 2000
     },
     {
@@ -98,7 +98,7 @@
      "qty": 15,
      "min": 1500,
      "max": 3500,
-     "modal": 3000
+     "modal": 2500
     },
     {
      "crop": {
@@ -133,13 +133,13 @@
      },
      "qty": 10,
      "min": 2000,
-     "max": 3000,
-     "modal": 2500
+     "max": 2500,
+     "modal": 2250
     },
     {
      "crop": {
-      "mr": "भेडी",
-      "en": "Ladies Finger"
+      "mr": "आले",
+      "en": "Ginger (Fresh)"
      },
      "variety": {
       "mr": "लोकल",
@@ -149,7 +149,7 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 10,
+     "qty": 9,
      "min": 5000,
      "max": 7000,
      "modal": 6000
@@ -167,7 +167,7 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 9,
+     "qty": 8,
      "min": 3000,
      "max": 4000,
      "modal": 3500
@@ -187,8 +187,8 @@
      },
      "qty": 8,
      "min": 2000,
-     "max": 3000,
-     "modal": 2500
+     "max": 2500,
+     "modal": 2250
     },
     {
      "crop": {
@@ -206,12 +206,12 @@
      "qty": 8,
      "min": 2500,
      "max": 3000,
-     "modal": 2850
+     "modal": 2600
     },
     {
      "crop": {
-      "mr": "आले",
-      "en": "Ginger (Fresh)"
+      "mr": "भेडी",
+      "en": "Ladies Finger"
      },
      "variety": {
       "mr": "लोकल",
@@ -223,8 +223,8 @@
      },
      "qty": 8,
      "min": 5000,
-     "max": 9000,
-     "modal": 6500
+     "max": 7000,
+     "modal": 6000
     },
     {
      "crop": {
@@ -270,26 +270,8 @@
     "mr": "सातारा",
     "en": "Satara"
    },
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "rows": [
-    {
-     "crop": {
-      "mr": "बटाटा",
-      "en": "Potato"
-     },
-     "variety": {
-      "mr": "---",
-      "en": "----"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 567,
-     "min": 1200,
-     "max": 1400,
-     "modal": 1300
-    },
     {
      "crop": {
       "mr": "कांदा",
@@ -303,10 +285,28 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 250,
+     "qty": 327,
      "min": 1000,
      "max": 4000,
      "modal": 2500
+    },
+    {
+     "crop": {
+      "mr": "टोमॅटो",
+      "en": "Tomato"
+     },
+     "variety": {
+      "mr": "---",
+      "en": "----"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 89,
+     "min": 1000,
+     "max": 1500,
+     "modal": 1250
     },
     {
      "crop": {
@@ -321,7 +321,7 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 112,
+     "qty": 67,
      "min": 2000,
      "max": 3000,
      "modal": 2500
@@ -339,28 +339,10 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 88,
+     "qty": 64,
      "min": 3000,
      "max": 3500,
      "modal": 3250
-    },
-    {
-     "crop": {
-      "mr": "टोमॅटो",
-      "en": "Tomato"
-     },
-     "variety": {
-      "mr": "---",
-      "en": "----"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 65,
-     "min": 1000,
-     "max": 1500,
-     "modal": 1250
     },
     {
      "crop": {
@@ -375,10 +357,10 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 64,
+     "qty": 43,
      "min": 1000,
-     "max": 2000,
-     "modal": 1500
+     "max": 1500,
+     "modal": 1250
     },
     {
      "crop": {
@@ -393,64 +375,10 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 48,
+     "qty": 35,
      "min": 500,
      "max": 600,
      "modal": 550
-    },
-    {
-     "crop": {
-      "mr": "मिरची (हिरवी)",
-      "en": "Green Chili"
-     },
-     "variety": {
-      "mr": "---",
-      "en": "----"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 26,
-     "min": 2000,
-     "max": 2500,
-     "modal": 2250
-    },
-    {
-     "crop": {
-      "mr": "काकडी",
-      "en": "Cucumber"
-     },
-     "variety": {
-      "mr": "---",
-      "en": "----"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 19,
-     "min": 1000,
-     "max": 2500,
-     "modal": 1750
-    },
-    {
-     "crop": {
-      "mr": "पावटा (भाजी)",
-      "en": "Pavtta"
-     },
-     "variety": {
-      "mr": "---",
-      "en": "----"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 15,
-     "min": 3000,
-     "max": 4000,
-     "modal": 3500
     },
     {
      "crop": {
@@ -465,15 +393,15 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 14,
+     "qty": 23,
      "min": 3000,
-     "max": 4000,
-     "modal": 3500
+     "max": 3500,
+     "modal": 3250
     },
     {
      "crop": {
-      "mr": "आले",
-      "en": "Ginger (Fresh)"
+      "mr": "काकडी",
+      "en": "Cucumber"
      },
      "variety": {
       "mr": "---",
@@ -483,10 +411,64 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 11,
+     "qty": 23,
+     "min": 1000,
+     "max": 2000,
+     "modal": 1500
+    },
+    {
+     "crop": {
+      "mr": "बटाटा",
+      "en": "Potato"
+     },
+     "variety": {
+      "mr": "---",
+      "en": "----"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 20,
+     "min": 1200,
+     "max": 1400,
+     "modal": 1300
+    },
+    {
+     "crop": {
+      "mr": "मिरची (हिरवी)",
+      "en": "Green Chili"
+     },
+     "variety": {
+      "mr": "---",
+      "en": "----"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 17,
+     "min": 2000,
+     "max": 3000,
+     "modal": 2500
+    },
+    {
+     "crop": {
+      "mr": "ढोवळी मिरची",
+      "en": "Capsicum"
+     },
+     "variety": {
+      "mr": "---",
+      "en": "----"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 14,
      "min": 5000,
-     "max": 8000,
-     "modal": 6500
+     "max": 7000,
+     "modal": 6000
     },
     {
      "crop": {
@@ -501,10 +483,10 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 11,
-     "min": 7000,
-     "max": 8000,
-     "modal": 7500
+     "qty": 12,
+     "min": 5000,
+     "max": 7000,
+     "modal": 6000
     },
     {
      "crop": {
@@ -519,15 +501,15 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 10,
+     "qty": 11,
      "min": 2000,
      "max": 3000,
      "modal": 2500
     },
     {
      "crop": {
-      "mr": "शेवगा",
-      "en": "Shevga"
+      "mr": "पावटा (भाजी)",
+      "en": "Pavtta"
      },
      "variety": {
       "mr": "---",
@@ -537,10 +519,28 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 7,
+     "qty": 11,
      "min": 4000,
      "max": 5000,
      "modal": 4500
+    },
+    {
+     "crop": {
+      "mr": "आले",
+      "en": "Ginger (Fresh)"
+     },
+     "variety": {
+      "mr": "---",
+      "en": "----"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 9,
+     "min": 5000,
+     "max": 8000,
+     "modal": 6500
     }
    ]
   }
