@@ -6702,6 +6702,54 @@
     }
    ],
    "phone": "918857081778"
+  },
+  {
+   "icon": "🔥",
+   "image": "images/ads/bhairavnath-welding-works.jpg",
+   "full": "images/ads/bhairavnath-welding-works-full.jpg",
+   "name": {
+    "mr": "भैरवनाथ वेल्डिंग वर्क्स",
+    "en": "Bhairavnath Welding Works"
+   },
+   "owner": {
+    "mr": "श्री. सतीश लक्ष्मण साळुंखे (मंगेश)",
+    "en": "Shri Satish Laxman Salunkhe (Mangesh)"
+   },
+   "text": {
+    "mr": "Fabrication — ग्रील, सेफ्टी डोअर, गेट इत्यादी काम करून मिळेल. सर्व शेती अवजारे, डंपिंग ट्रॉली व ट्रॅक्टर हूड. गुणवत्तापूर्ण काम, वेळीच सेवा! संपर्क: श्री. सतीश लक्ष्मण साळुंखे (मंगेश) — 86520 80955.",
+    "en": "Fabrication — grills, safety doors, gates and more. All farm implements, dumping trolleys and tractor hoods. Quality work, on-time service! Contact: Shri Satish Laxman Salunkhe (Mangesh) — 86520 80955."
+   },
+   "services": [
+    {
+     "mr": "ग्रील",
+     "en": "Grills"
+    },
+    {
+     "mr": "सेफ्टी डोअर",
+     "en": "Safety doors"
+    },
+    {
+     "mr": "गेट",
+     "en": "Gates"
+    },
+    {
+     "mr": "डंपिंग ट्रॉली",
+     "en": "Dumping trolleys"
+    },
+    {
+     "mr": "ट्रॅक्टर हूड",
+     "en": "Tractor hoods"
+    },
+    {
+     "mr": "सर्व शेती अवजारे",
+     "en": "All farm implements"
+    }
+   ],
+   "address": {
+    "mr": "खानापूर स्टॉप, खानापूर, ता. वाई",
+    "en": "Khanapur Stop, Khanapur, Tal. Wai"
+   },
+   "phone": "918652080955"
   }
  ],
  "BAZAR": [],
