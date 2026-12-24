@@ -1,6 +1,125 @@
 {
- "updated": "2026-12-24T07:23:13.065Z",
+ "updated": "2026-12-24T17:42:05.969Z",
  "items": [
+  {
+   "t": "Technology Development Board approves second cohort of 23 firms",
+   "l": "https://www.thehindu.com/sci-tech/technology/technology-development-board-approves-second-cohort-of-23-firms/article71853388.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-24T17:05:17.000Z"
+  },
+  {
+   "t": "Online platforms must take responsibility for services and content on their platform: Vaishnaw",
+   "l": "https://economictimes.indiatimes.com/tech/technology/online-platforms-must-take-responsibility-for-services-and-content-on-their-platform-vaishnaw/articleshow/137021966.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-24T16:25:59.000Z"
+  },
+  {
+   "t": "IT Ministry publishes ‘online safety’ consultation paper mooting VPN registration, WhatsApp interoperability",
+   "l": "https://www.thehindu.com/sci-tech/technology/it-ministry-publishes-online-safety-consultation-paper-mooting-vpn-registration-whatsapp-interoperability/article71853571.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-24T16:11:39.000Z"
+  },
+  {
+   "t": "Govt proposes criminal action against users involved in online abuse",
+   "l": "https://www.business-standard.com/technology/tech-news/govt-proposes-criminal-action-against-users-involved-in-online-abuse-126122401050_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-24T13:36:50.000Z"
+  },
+  {
+   "t": "Dutch court bans sales of Meta glasses in the Netherlands over privacy concerns",
+   "l": "https://www.livemint.com/technology/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns-11798117939265.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-24T13:12:18.000Z"
+  },
+  {
+   "t": "Global tech delivery should not be equated with job displacement: Nasscom",
+   "l": "https://www.business-standard.com/technology/tech-news/global-tech-delivery-should-not-be-equated-with-job-displacement-nasscom-126122400966_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-24T12:54:01.000Z"
+  },
+  {
+   "t": "Dutch court bans sales of Meta glasses in the Netherlands, citing privacy concerns",
+   "l": "https://economictimes.indiatimes.com/tech/technology/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-citing-privacy-concerns/articleshow/137015212.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-24T12:14:06.000Z"
+  },
+  {
+   "t": "Your next mobile phone cover could cost ₹6 more: Why Centre slapped $72 anti-dumping duty on Chinese cases",
+   "l": "https://www.livemint.com/technology/your-next-mobile-phone-cover-could-cost-6-more-why-centre-slapped-72-anti-dumping-duty-on-chinese-cases-11798110736765.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-24T11:48:18.000Z"
+  },
+  {
+   "t": "Budget phones may disappear as India faces another year of shipment decline",
+   "l": "https://www.business-standard.com/technology/tech-news/budget-phones-may-disappear-as-india-faces-another-year-of-shipment-decline-126122400719_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-24T10:50:46.000Z"
+  },
+  {
+   "t": "As the world shifts to post-quantum cryptography, what to expect in 2027",
+   "l": "https://www.business-standard.com/technology/tech-news/as-the-world-shifts-to-post-quantum-cryptography-what-to-expect-in-2027-126122400698_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-24T10:38:29.000Z"
+  },
+  {
+   "t": "Sarvam AI loss widens to ₹366 cr in FY26; GPU, infra spend at ₹340 cr",
+   "l": "https://www.business-standard.com/technology/tech-news/sarvam-ai-loss-widens-to-366-cr-in-fy26-gpu-infra-spend-at-340-cr-126122400655_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-24T10:28:48.000Z"
+  },
+  {
+   "t": "India's AI Revolution: 1 Million GPUs, Data & the Future of AI",
+   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/indias-ai-revolution-1-million-gpus-data-the-future-of-ai/videoshow/137010997.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-24T09:53:59.000Z"
+  },
+  {
+   "t": "India: The Next Global Innovation Capital | AI, R&D & Population-Scale Innovation",
+   "l": "https://economictimes.indiatimes.com/tech/internet/india-the-next-global-innovation-capital-ai-rd-population-scale-innovation/videoshow/137010716.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-24T09:44:35.000Z"
+  },
+  {
+   "t": "India’s smartphone market forecast to decline 4% in 2027",
+   "l": "https://www.thehindu.com/sci-tech/technology/indias-smartphone-market-forecast-to-decline-4-in-2027/article71852160.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-24T08:59:03.000Z"
+  },
+  {
+   "t": "Nothing to launch Phone 4c for under ₹25K buyers in India on Dec 28",
+   "l": "https://www.thehindu.com/sci-tech/technology/gadgets/nothing-to-launch-phone-4c-for-under-25k-buyers-in-india-on-dec-28/article71852139.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-24T08:43:05.000Z"
+  },
+  {
+   "t": "Samsung HW-Q1000J unveiled: New 13.2.4-channel soundbar adds audio from below",
+   "l": "https://www.livemint.com/technology/samsung-hw-q1000j-unveiled-new-13-2-4-channel-soundbar-adds-audio-from-below-11798096768453.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-24T07:54:01.000Z"
+  },
+  {
+   "t": "The quantum internet is coming - here's what it will do and why we need it",
+   "l": "https://www.business-standard.com/technology/tech-news/the-quantum-internet-is-coming-here-s-what-it-will-do-and-why-we-need-it-126122400392_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-24T07:09:55.000Z"
+  },
   {
    "t": "In 2026 AI went from doing chores to draining wallets, then threw a wedding",
    "l": "https://www.business-standard.com/technology/tech-news/in-2026-ai-went-from-doing-chores-to-draining-wallets-then-threw-a-wedding-126122400148_1.html",
@@ -23,34 +142,6 @@
    "d": "2026-12-24T06:34:46.000Z"
   },
   {
-   "t": "Indian banks seek to enhance cyber insurance coverage as AI risks mount",
-   "l": "https://www.business-standard.com/industry/banking/indian-banks-seek-to-enhance-cyber-insurance-coverage-as-ai-risks-mount-126122400320_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-24T06:34:28.000Z"
-  },
-  {
-   "t": "Nothing Phone (4c) leaked image reveals major design change ahead of possible India launch",
-   "l": "https://www.livemint.com/technology/nothing-phone-4c-leaked-image-reveals-major-design-change-ahead-of-possible-india-launch-11798093001485.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-24T06:30:49.000Z"
-  },
-  {
-   "t": "Cyber hacks keep banks in Asia on alert as holiday-season threats mount",
-   "l": "https://www.business-standard.com/technology/tech-news/cyber-hacks-keep-banks-in-asia-on-alert-as-holiday-season-threats-mount-126122400306_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-24T06:20:55.000Z"
-  },
-  {
-   "t": "AI agents behind virtual wedding showed independent behaviour beyond user prompts, OpenAI finds",
-   "l": "https://www.livemint.com/technology/ai-agents-behind-virtual-wedding-showed-independent-behaviour-beyond-user-prompts-openai-finds-11798091264344.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-24T05:47:43.000Z"
-  },
-  {
    "t": "Restricting children’s access to social media leads to drop in online harm: Australian study",
    "l": "https://www.thehindu.com/news/international/restricting-childrens-access-to-social-media-leads-to-drop-in-online-harm-australian-study/article71849584.ece",
    "s": "The Hindu",
@@ -65,32 +156,11 @@
    "d": "2026-12-24T05:45:20.000Z"
   },
   {
-   "t": "Google to raise Pixel 11 series prices by up to ₹15,000 from Jan 1: Report",
-   "l": "https://www.business-standard.com/technology/tech-news/google-pixel-11-price-hike-india-january-2027-126122400258_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-24T05:42:10.000Z"
-  },
-  {
    "t": "SpaceX confirms limiting Starlink, Starshield in Ukraine",
    "l": "https://www.thehindu.com/sci-tech/technology/spacex-confirms-limiting-starlink-starshield-in-ukraine/article71851350.ece",
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-24T05:39:04.000Z"
-  },
-  {
-   "t": "DPDP Act bars tracking and targeted ads aimed at children, mandates verifiable parental consent: MeitY",
-   "l": "https://www.livemint.com/technology/dpdp-act-bars-tracking-and-targeted-ads-aimed-at-children-mandates-verifiable-parental-consent-meity-11798090037320.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-24T05:27:16.000Z"
-  },
-  {
-   "t": "The year AI went from running errands to draining wallets - and then threw a wedding",
-   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/the-year-ai-went-from-running-errands-to-draining-wallets-and-then-threw-a-wedding/articleshow/137003135.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-24T04:46:16.000Z"
   },
   {
    "t": "AI copyright battles head into 2027 with key court rulings looming",
@@ -100,39 +170,11 @@
    "d": "2026-12-24T04:46:10.000Z"
   },
   {
-   "t": "AI cuts cost of cyberattacks, allows hackers to target multiple institutions for just $30: Microsoft",
-   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-cuts-cost-of-cyberattacks-allows-hackers-to-target-multiple-institutions-for-just-30-microsoft/articleshow/137002148.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-24T04:41:49.000Z"
-  },
-  {
    "t": "OpenAI says employee action contributed to experimental AI agents’ goals, including wedding plans",
    "l": "https://www.thehindu.com/sci-tech/technology/openai-says-employee-action-contributed-to-experimental-ai-agents-goals-including-wedding-plans/article71851357.ece",
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-24T04:18:53.000Z"
-  },
-  {
-   "t": "South Korea power company data breach exposes 460 documents, including confidential military blueprints",
-   "l": "https://www.livemint.com/technology/south-korea-power-company-data-breach-exposes-460-documents-including-confidential-military-blueprints-11798085452600.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-24T04:15:35.000Z"
-  },
-  {
-   "t": "'Models surpass humans': Sam Altman seeks federal agency to regulate AI",
-   "l": "https://www.business-standard.com/technology/artificial-intelligence/sam-altman-dual-mandate-federal-ai-agency-models-humans-superintelligence-126122400149_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-24T04:02:42.000Z"
-  },
-  {
-   "t": "OpenAI resumes use of experimental AI model under stronger controls",
-   "l": "https://www.business-standard.com/technology/tech-news/openai-resumes-use-of-experimental-ai-model-under-stronger-controls-126122400136_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-24T03:47:42.000Z"
   },
   {
    "t": "iPad mini 2026 Review: The best iPad mini yet, and perhaps an ideal reading device",
@@ -142,25 +184,11 @@
    "d": "2026-12-24T03:25:39.000Z"
   },
   {
-   "t": "SK Hynix says it will invest $10 billion in AI, semiconductors",
-   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/sk-hynix-says-it-will-invest-10-billion-in-ai-semiconductors/articleshow/137001554.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-24T03:14:14.000Z"
-  },
-  {
    "t": "Nvidia CEO reiterates call for U.S. chip exports",
    "l": "https://www.thehindu.com/sci-tech/technology/nvidia-ceo-reiterates-call-for-us-chip-exports/article71847598.ece",
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-24T02:57:33.000Z"
-  },
-  {
-   "t": "\"Urgent moment for AI\": OpenAI CEO Altman proposes a federal agency to place \"limits on how smart AI can be\"",
-   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/urgent-moment-for-ai-openai-ceo-altman-proposes-a-federal-agency-to-place-limits-on-how-smart-ai-can-be/articleshow/137001293.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-24T02:57:27.000Z"
   },
   {
    "t": "India’s mainline smartphone retailers eye 2027 downturn",
@@ -170,46 +198,18 @@
    "d": "2026-12-24T02:41:03.000Z"
   },
   {
+   "t": "Daily Quiz: On Game Awards",
+   "l": "https://www.thehindu.com/sci-tech/technology/daily-quiz-on-game-awards/article71851286.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-24T01:19:21.000Z"
+  },
+  {
    "t": "Could the Bank of Maharashtra have thwarted the cyber-attack?",
    "l": "https://www.thehindu.com/sci-tech/science/could-the-bank-of-maharashtra-have-thwarted-the-cyber-attack/article71851284.ece",
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-24T01:18:42.000Z"
-  },
-  {
-   "t": "JNTUA V-C urges SITAMS graduates to adapt to rapidly changing technologies",
-   "l": "https://www.thehindu.com/news/national/andhra-pradesh/jntua-v-c-urges-sitams-graduates-to-adapt-to-rapidly-changing-technologies/article71848785.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-23T14:37:08.000Z"
-  },
-  {
-   "t": "Nvidia chips found in Iranian drones, says report",
-   "l": "https://www.thehindu.com/sci-tech/technology/nvidia-chips-found-in-iranian-drones-says-report/article71847597.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-23T05:09:47.000Z"
-  },
-  {
-   "t": "Apple says security flaw exploited in 'extremely sophisticated attack'",
-   "l": "https://www.thehindu.com/sci-tech/technology/apple-says-security-flaw-exploited-in-extremely-sophisticated-attack/article71847600.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-23T04:49:20.000Z"
-  },
-  {
-   "t": "Over 42% of refurbished smartphone sales on Cashify were five-year old devices",
-   "l": "https://www.thehindu.com/sci-tech/technology/over-42-of-refurbished-smartphone-sales-on-cashify-were-five-year-old-devices/article71847726.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-23T04:33:40.000Z"
-  },
-  {
-   "t": "WhatsApp to let users buy travel eSIMs in app; Jio, Verizon among partners",
-   "l": "https://www.thehindu.com/sci-tech/technology/whatsapp-to-let-users-buy-travel-esims-in-app-jio-verizon-among-partners/article71749662.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-23T04:22:36.000Z"
   },
   {
    "t": "iPhone Security Warning Marathi News: iPhone वापरताय? लगेच सावध व्हा...गंभीर सुरक्षा त्रुटी आढळल्या, सरकारचा इशारा; नेमकं काय घडलं?",
