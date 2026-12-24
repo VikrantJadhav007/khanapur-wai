@@ -5,6 +5,19 @@
  },
  "UPDATES": [
   {
+   "date": "2026-12-24",
+   "tag": "achievement",
+   "title": {
+    "mr": "श्री. मनोज भगवान जाधव यांची मुंबई पोलीस सहाय्यक उपनिरीक्षकपदी निवड — हार्दिक अभिनंदन!",
+    "en": "Mr. Manoj Bhagwan Jadhav selected as Assistant Sub-Inspector, Mumbai Police — Congratulations!"
+   },
+   "desc": {
+    "mr": "खानापूर गावाचे सुपुत्र श्री. मनोज भगवान जाधव यांची मुंबई पोलीस दलात सहाय्यक पोलीस उपनिरीक्षक (ASI) पदी निवड झाली आहे. ही संपूर्ण गावासाठी अभिमानाची बाब आहे. समस्त ग्रामस्थांतर्फे त्यांचे हार्दिक अभिनंदन आणि पुढील वाटचालीस खूप खूप शुभेच्छा! 💐",
+    "en": "Mr. Manoj Bhagwan Jadhav, a proud son of Khanapur village, has been selected as Assistant Sub-Inspector (ASI) in the Mumbai Police. This is a matter of pride for the whole village. Heartiest congratulations from all villagers and best wishes for the road ahead! 💐"
+   },
+   "image": "images/uploads/2026-12-24-manoj-jadhav-poster.jpg"
+  },
+  {
    "date": "2026-12-13",
    "tag": "achievement",
    "title": {
@@ -10286,7 +10299,25 @@
    "en": "For a sick or injured animal, call 1962. The nearest veterinary clinic and vaccination camps will be listed here."
   }
  },
- "PRIDE": [],
+ "PRIDE": [
+  {
+   "name": {
+    "mr": "श्री. मनोज भगवान जाधव",
+    "en": "Mr. Manoj Bhagwan Jadhav"
+   },
+   "role": {
+    "mr": "सहाय्यक पोलीस उपनिरीक्षक — मुंबई पोलीस",
+    "en": "Assistant Sub-Inspector — Mumbai Police"
+   },
+   "cat": "police",
+   "year": "2026",
+   "photo": "images/uploads/2026-12-24-manoj-jadhav.jpg",
+   "note": {
+    "mr": "मुंबई पोलीस सहाय्यक उपनिरीक्षकपदी निवड झाल्याबद्दल हार्दिक अभिनंदन!",
+    "en": "Heartiest congratulations on his selection as Assistant Sub-Inspector, Mumbai Police!"
+   }
+  }
+ ],
  "SOLDIERS": [],
  "SURVEY": [
   {
