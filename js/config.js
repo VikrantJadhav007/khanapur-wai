@@ -1,3 +1,5 @@
+/*! © 2026 Vikrant Kalyan Jadhav — आपले खानापूर (apalekhanapur.in). All rights reserved / सर्व हक्क राखीव.
+    Copying, reuse or republishing without written permission is not allowed. See LICENSE. */
 /* =========================================================
    SITE CONFIGURATION — edit these values for your village
    ========================================================= */

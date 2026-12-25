@@ -1,3 +1,5 @@
+/*! © 2026 Vikrant Kalyan Jadhav — आपले खानापूर (apalekhanapur.in). All rights reserved / सर्व हक्क राखीव.
+    Copying, reuse or republishing without written permission is not allowed. See LICENSE. */
 /* =========================================================
    🪔 Digital lokarpan (website launch) — 26 Dec 2026
    1. Stage mode  (apalekhanapur.in/?lokarpan): for the projector at the event.

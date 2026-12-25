@@ -1,3 +1,5 @@
+/*! © 2026 Vikrant Kalyan Jadhav — आपले खानापूर (apalekhanapur.in). All rights reserved / सर्व हक्क राखीव.
+    Copying, reuse or republishing without written permission is not allowed. See LICENSE. */
 /* =========================================================
    SITE CONTENT — add / edit news, jobs, etc. here.
    Every text has a Marathi (mr) and English (en) version.

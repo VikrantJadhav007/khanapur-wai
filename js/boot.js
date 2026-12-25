@@ -1,3 +1,5 @@
+/*! © 2026 Vikrant Kalyan Jadhav — आपले खानापूर (apalekhanapur.in). All rights reserved / सर्व हक्क राखीव.
+    Copying, reuse or republishing without written permission is not allowed. See LICENSE. */
 /* Runs first, from <head>. Kept as a file (not inline <script>) so the Content-Security-Policy can
    forbid inline code. Three small jobs:
    1. start downloading the latest content now, alongside the other scripts (js/app.js picks it up);
