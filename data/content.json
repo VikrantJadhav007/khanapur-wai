@@ -6763,6 +6763,54 @@
     "en": "Khanapur Stop, Khanapur, Tal. Wai"
    },
    "phone": "918652080955"
+  },
+  {
+   "icon": "🔧",
+   "image": "images/ads/royal-karbhar-fabrication.jpg",
+   "full": "images/ads/royal-karbhar-fabrication-full.jpg",
+   "name": {
+    "mr": "रॉयल कारभार फेब्रिकेशन & वेल्डिंग वर्क",
+    "en": "Royal Karbhar Fabrication & Welding Work"
+   },
+   "owner": {
+    "mr": "प्रो. प्रा. श्री. अमर तानाजी जाधव",
+    "en": "Prop. Shri Amar Tanaji Jadhav"
+   },
+   "text": {
+    "mr": "सर्व प्रकारचे लोखंडी गेट, खिडकीच्या ग्रील, स्टेअर रेलिंग, शेड व शेडचे काम, MS स्ट्रक्चर आणि फॅब्रिकेशनची सर्व कामे. आपल्या कल्पनेला देतो मजबूत आकार…! संपर्क: श्री. अमर तानाजी जाधव — 97630 03691 / 91565 73133.",
+    "en": "All types of iron gates, window grills, stair railings, sheds and shed work, MS structures and all fabrication work. We give your idea a strong shape…! Contact: Shri Amar Tanaji Jadhav — 97630 03691 / 91565 73133."
+   },
+   "services": [
+    {
+     "mr": "लोखंडी गेट",
+     "en": "Iron gates"
+    },
+    {
+     "mr": "खिडकीच्या ग्रील",
+     "en": "Window grills"
+    },
+    {
+     "mr": "स्टेअर रेलिंग",
+     "en": "Stair railings"
+    },
+    {
+     "mr": "शेड, शेडचे काम",
+     "en": "Sheds & shed work"
+    },
+    {
+     "mr": "MS स्ट्रक्चर",
+     "en": "MS structures"
+    },
+    {
+     "mr": "फॅब्रिकेशनची सर्व कामे",
+     "en": "All fabrication work"
+    }
+   ],
+   "address": {
+    "mr": "बहाद्दूरवाडा, खानापूर, ता. वाई, जि. सातारा",
+    "en": "Bahaddurwada, Khanapur, Tal. Wai, Dist. Satara"
+   },
+   "phone": "919763003691"
   }
  ],
  "BAZAR": [],
