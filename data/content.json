@@ -6811,6 +6811,58 @@
     "en": "Bahaddurwada, Khanapur, Tal. Wai, Dist. Satara"
    },
    "phone": "919763003691"
+  },
+  {
+   "icon": "💻",
+   "image": "images/ads/riyansh-netcafe.jpg",
+   "full": "images/ads/riyansh-netcafe-full.jpg",
+   "name": {
+    "mr": "रियांश नेटकॅफे — CSC केंद्र",
+    "en": "Riyansh Netcafe — CSC Centre"
+   },
+   "text": {
+    "mr": "कॉमन सर्व्हिस सेंटर (CSC ID: 544531520019) — आपले सरकार सेवा. डिजीपे, CSC बँकिंग, विमा, IRCTC रेल्वे तिकीट, G2C सरकारी सेवा, CSC हेल्थकेअर, कृषी सेवा, CSC सफर (प्रवास) व पॅन कार्ड. संपर्क: 97626 31919.",
+    "en": "Common Services Centre (CSC ID: 544531520019) — Aaple Sarkar services. DigiPay, CSC banking, insurance, IRCTC rail tickets, G2C government services, CSC healthcare, agriculture services, CSC Safar (travel) and PAN card. Contact: 97626 31919."
+   },
+   "services": [
+    {
+     "mr": "आपले सरकार / G2C सेवा",
+     "en": "Aaple Sarkar / G2C services"
+    },
+    {
+     "mr": "डिजीपे व CSC बँकिंग",
+     "en": "DigiPay & CSC banking"
+    },
+    {
+     "mr": "विमा",
+     "en": "Insurance"
+    },
+    {
+     "mr": "IRCTC रेल्वे तिकीट",
+     "en": "IRCTC rail tickets"
+    },
+    {
+     "mr": "पॅन कार्ड",
+     "en": "PAN card"
+    },
+    {
+     "mr": "CSC हेल्थकेअर",
+     "en": "CSC healthcare"
+    },
+    {
+     "mr": "कृषी सेवा",
+     "en": "Agriculture services"
+    },
+    {
+     "mr": "CSC सफर (प्रवास)",
+     "en": "CSC Safar (travel)"
+    }
+   ],
+   "address": {
+    "mr": "मु. पो. जायगुडेवाडी, खानापूरजवळ, ता. वाई, जि. सातारा — ४१२८०३",
+    "en": "At Po. Jaygudewadi, near Khanapur, Tal. Wai, Dist. Satara — 412803"
+   },
+   "phone": "919762631919"
   }
  ],
  "BAZAR": [],
