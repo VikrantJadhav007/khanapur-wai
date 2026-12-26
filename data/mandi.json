@@ -1,6 +1,6 @@
 {
  "source": "MSAMB (msamb.com)",
- "updated": "2026-12-25T07:36:59.274Z",
+ "updated": "2026-12-26T17:14:06.536Z",
  "markets": [
   {
    "code": "170",
@@ -8,7 +8,7 @@
     "mr": "वाई",
     "en": "Wai"
    },
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "rows": [
     {
      "crop": {
@@ -26,7 +26,7 @@
      "qty": 120,
      "min": 1000,
      "max": 1800,
-     "modal": 1400
+     "modal": 1500
     },
     {
      "crop": {
@@ -41,28 +41,10 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 20,
-     "min": 3000,
-     "max": 4000,
-     "modal": 3500
-    },
-    {
-     "crop": {
-      "mr": "बटाटा",
-      "en": "Potato"
-     },
-     "variety": {
-      "mr": "लोकल",
-      "en": "Local"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 19,
-     "min": 2000,
-     "max": 2500,
-     "modal": 2300
+     "qty": 15,
+     "min": 4000,
+     "max": 6000,
+     "modal": 5000
     },
     {
      "crop": {
@@ -77,46 +59,10 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 17,
-     "min": 2500,
-     "max": 3000,
-     "modal": 2800
-    },
-    {
-     "crop": {
-      "mr": "फ्लॉवर",
-      "en": "Cauliflower"
-     },
-     "variety": {
-      "mr": "लोकल",
-      "en": "Local"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 17,
+     "qty": 13,
      "min": 2000,
      "max": 2500,
      "modal": 2300
-    },
-    {
-     "crop": {
-      "mr": "भेडी",
-      "en": "Ladies Finger"
-     },
-     "variety": {
-      "mr": "लोकल",
-      "en": "Local"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 17,
-     "min": 6000,
-     "max": 7000,
-     "modal": 6500
     },
     {
      "crop": {
@@ -131,28 +77,10 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 15,
-     "min": 6000,
-     "max": 10000,
-     "modal": 8000
-    },
-    {
-     "crop": {
-      "mr": "काकडी",
-      "en": "Cucumber"
-     },
-     "variety": {
-      "mr": "नं. २",
-      "en": "No. 2"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
      "qty": 12,
-     "min": 2500,
-     "max": 3000,
-     "modal": 2800
+     "min": 6000,
+     "max": 9000,
+     "modal": 8000
     },
     {
      "crop": {
@@ -167,10 +95,10 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 10,
+     "qty": 11,
      "min": 2000,
      "max": 2500,
-     "modal": 2250
+     "modal": 2300
     }
    ]
   },
