@@ -6977,6 +6977,66 @@
     "en": "At Po. Khanapur, Tal. Wai, Dist. Satara"
    },
    "phone": "919870603318"
+  },
+  {
+   "icon": "🍽️",
+   "image": "images/ads/bhairavnath-enterprises.jpg",
+   "full": "images/ads/bhairavnath-enterprises-full.jpg",
+   "name": {
+    "mr": "भैरवनाथ एंटरप्रायझेस",
+    "en": "Bhairavnath Enterprises"
+   },
+   "owner": {
+    "mr": "प्रो. प्रा. श्री. अलोक जाधव",
+    "en": "Prop. Shri Alok Jadhav"
+   },
+   "text": {
+    "mr": "होलसेल व रिटेल विक्रीचे विश्वासाचे ठिकाण… ऑर्डरप्रमाणे होलसेल व रिटेल मटेरियलची होम डिलिव्हरी दिली जाईल. संपर्क: श्री. अलोक जाधव — 97307 80947.",
+    "en": "A trusted place for wholesale and retail… Home delivery of wholesale and retail material as per order. Contact: Shri Alok Jadhav — 97307 80947."
+   },
+   "services": [
+    {
+     "mr": "साधी पत्रावळी",
+     "en": "Plain leaf plates"
+    },
+    {
+     "mr": "मटण थाळी",
+     "en": "Mutton thali plates"
+    },
+    {
+     "mr": "द्रोण व पत्रावळी",
+     "en": "Bowls (dron) & leaf plates"
+    },
+    {
+     "mr": "स्टील द्रोण",
+     "en": "Steel bowls"
+    },
+    {
+     "mr": "पेपर द्रोण",
+     "en": "Paper bowls"
+    },
+    {
+     "mr": "प्लास्टिक ग्लास",
+     "en": "Plastic glasses"
+    },
+    {
+     "mr": "नाष्टा प्लेट",
+     "en": "Snack plates"
+    },
+    {
+     "mr": "चहा कप",
+     "en": "Tea cups"
+    },
+    {
+     "mr": "होम डिलिव्हरी",
+     "en": "Home delivery"
+    }
+   ],
+   "address": {
+    "mr": "मु. पो. खानापूर, ता. वाई, जि. सातारा",
+    "en": "At Po. Khanapur, Tal. Wai, Dist. Satara"
+   },
+   "phone": "919730780947"
   }
  ],
  "BAZAR": [],
