@@ -6927,6 +6927,38 @@
     "en": "At Po. Ozarde (Khanapur Stop), Gat No. 1438, Tal. Wai, Dist. Satara — 412803"
    },
    "phone": "919967572222"
+  },
+  {
+   "icon": "🎨",
+   "image": "images/ads/rajdhani-paints.jpg",
+   "full": "images/ads/rajdhani-paints-full.jpg",
+   "name": {
+    "mr": "राजधानी पेंट्स",
+    "en": "Rajdhani Paints"
+   },
+   "owner": {
+    "mr": "श्री. मनोज संपत जाधव (प्रोप्रायटर)",
+    "en": "Shri Manoj Sampat Jadhav (Proprietor)"
+   },
+   "text": {
+    "mr": "सर्व प्रकारचे वॉटर बेस पेंट्स आमच्याकडे तयार केले जातात, तसेच टर्पेंटाइन पुरवठा. संपर्क: श्री. मनोज संपत जाधव — 98706 03318.",
+    "en": "We manufacture all types of water-base paints and supply turpentine. Contact: Shri Manoj Sampat Jadhav — 98706 03318."
+   },
+   "services": [
+    {
+     "mr": "वॉटर बेस पेंट्स (उत्पादन)",
+     "en": "Water-base paints (manufacturing)"
+    },
+    {
+     "mr": "टर्पेंटाइन पुरवठा",
+     "en": "Turpentine supply"
+    }
+   ],
+   "address": {
+    "mr": "मु. पो. खानापूर, ता. वाई, जि. सातारा",
+    "en": "At Po. Khanapur, Tal. Wai, Dist. Satara"
+   },
+   "phone": "919870603318"
   }
  ],
  "BAZAR": [],
