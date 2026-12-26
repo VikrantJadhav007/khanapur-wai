@@ -6863,6 +6863,70 @@
     "en": "At Po. Jaygudewadi, near Khanapur, Tal. Wai, Dist. Satara — 412803"
    },
    "phone": "919762631919"
+  },
+  {
+   "icon": "🏢",
+   "image": "images/ads/jadhav-imperial-developers.jpg",
+   "full": "images/ads/jadhav-imperial-developers-full.jpg",
+   "name": {
+    "mr": "जाधव इम्पीरियल डेव्हलपर्स",
+    "en": "Jadhav Imperial Developers"
+   },
+   "owner": {
+    "mr": "श्री. अमित जाधव",
+    "en": "Shri Amit Jadhav"
+   },
+   "text": {
+    "mr": "बिल्डिंग ट्रस्ट. क्रिएटिंग लेगसीज. — बांधकाम व रिअल इस्टेट विकासक. संपर्क: श्री. अमित जाधव — 99675 72222.",
+    "en": "Building Trust. Creating Legacies. — Construction & real-estate developers. Contact: Shri Amit Jadhav — 99675 72222."
+   },
+   "services": [
+    {
+     "mr": "बांधकाम",
+     "en": "Construction"
+    },
+    {
+     "mr": "रिअल इस्टेट विकास",
+     "en": "Real-estate development"
+    }
+   ],
+   "address": {
+    "mr": "साई सदन, शॉप नं. २, प्लॉट नं. २१, सेक्टर ४०, सीवूड्स, नवी मुंबई — ४००७०६",
+    "en": "Sai Sadan, Shop No. 2, Plot No. 21, Sector 40, Seawoods, Navi Mumbai — 400706"
+   },
+   "phone": "919967572222"
+  },
+  {
+   "icon": "🥛",
+   "image": "images/ads/prakruti-milk-products.jpg",
+   "full": "images/ads/prakruti-milk-products-full.jpg",
+   "name": {
+    "mr": "प्रकृती मिल्क प्रॉडक्ट्स",
+    "en": "Prakruti Milk Products"
+   },
+   "owner": {
+    "mr": "श्री. अमित जाधव (डायरेक्टर)",
+    "en": "Shri Amit Jadhav (Director)"
+   },
+   "text": {
+    "mr": "Goodness of Nature — निसर्गाची शुद्धता. दूध व दुग्धजन्य पदार्थ. संपर्क: श्री. अमित जाधव — 99675 72222.",
+    "en": "Goodness of Nature. Milk and milk products. Contact: Shri Amit Jadhav — 99675 72222."
+   },
+   "services": [
+    {
+     "mr": "दूध",
+     "en": "Milk"
+    },
+    {
+     "mr": "दुग्धजन्य पदार्थ",
+     "en": "Milk products"
+    }
+   ],
+   "address": {
+    "mr": "मु. पो. ओझर्डे (खानापूर स्टॉप), गट नं. १४३८, ता. वाई, जि. सातारा — ४१२८०३",
+    "en": "At Po. Ozarde (Khanapur Stop), Gat No. 1438, Tal. Wai, Dist. Satara — 412803"
+   },
+   "phone": "919967572222"
   }
  ],
  "BAZAR": [],
