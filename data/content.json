@@ -6821,8 +6821,8 @@
     "en": "Riyansh Netcafe — CSC Centre"
    },
    "text": {
-    "mr": "कॉमन सर्व्हिस सेंटर (CSC ID: 544531520019) — आपले सरकार सेवा. डिजीपे, CSC बँकिंग, विमा, IRCTC रेल्वे तिकीट, G2C सरकारी सेवा, CSC हेल्थकेअर, कृषी सेवा, CSC सफर (प्रवास) व पॅन कार्ड. संपर्क: 97626 31919.",
-    "en": "Common Services Centre (CSC ID: 544531520019) — Aaple Sarkar services. DigiPay, CSC banking, insurance, IRCTC rail tickets, G2C government services, CSC healthcare, agriculture services, CSC Safar (travel) and PAN card. Contact: 97626 31919."
+    "mr": "कॉमन सर्व्हिस सेंटर (CSC ID: 544531520019) — आपले सरकार सेवा. डिजीपे, CSC बँकिंग, विमा, IRCTC रेल्वे तिकीट, G2C सरकारी सेवा, CSC हेल्थकेअर, कृषी सेवा, CSC सफर (प्रवास) व पॅन कार्ड. तसेच मोजणी अर्ज, वारसनोंद (सिटी सर्व्हे व ७/१२), उद्यम आधार, शॉप ॲक्ट, MahaDBT, फूड लायसेन्स, पासपोर्ट, गॅझेट, PM किसान / नमो शेतकरी योजना आणि गट नकाशे — सर्व कामे येथे केली जातात. संपर्क: 97626 31919.",
+    "en": "Common Services Centre (CSC ID: 544531520019) — Aaple Sarkar services. DigiPay, CSC banking, insurance, IRCTC rail tickets, G2C government services, CSC healthcare, agriculture services, CSC Safar (travel) and PAN card. Also land measurement applications, heirship entries (City Survey & 7/12), Udyam Aadhaar, Shop Act, MahaDBT, food licence, passport, gazette, PM Kisan / Namo Shetkari and gat maps. Contact: 97626 31919."
    },
    "services": [
     {
@@ -6856,6 +6856,42 @@
     {
      "mr": "CSC सफर (प्रवास)",
      "en": "CSC Safar (travel)"
+    },
+    {
+     "mr": "मोजणी अर्ज (नियमित / द्रुतगती)",
+     "en": "Land measurement application (regular / fast-track)"
+    },
+    {
+     "mr": "वारसनोंद — सिटी सर्व्हे व ७/१२",
+     "en": "Heirship entry — City Survey & 7/12"
+    },
+    {
+     "mr": "उद्यम आधार, शॉप ॲक्ट",
+     "en": "Udyam Aadhaar, Shop Act"
+    },
+    {
+     "mr": "MahaDBT फार्मर योजना",
+     "en": "MahaDBT farmer schemes"
+    },
+    {
+     "mr": "फूड लायसेन्स",
+     "en": "Food licence"
+    },
+    {
+     "mr": "पासपोर्ट",
+     "en": "Passport"
+    },
+    {
+     "mr": "गॅझेट / राजपत्र (नाव, जन्मतारीख बदल)",
+     "en": "Gazette (name, date-of-birth change)"
+    },
+    {
+     "mr": "PM किसान / नमो शेतकरी सन्मान निधी योजना",
+     "en": "PM Kisan / Namo Shetkari Sanman Nidhi"
+    },
+    {
+     "mr": "गट नकाशे, टिपण, फाळणी",
+     "en": "Gat maps, tippan, phalni (land records)"
     }
    ],
    "address": {
