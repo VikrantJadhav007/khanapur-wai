@@ -7037,6 +7037,78 @@
     "en": "At Po. Khanapur, Tal. Wai, Dist. Satara"
    },
    "phone": "919730780947"
+  },
+  {
+   "icon": "🖨️",
+   "image": "images/ads/vishal-graphics.jpg",
+   "full": "images/ads/vishal-graphics-full.jpg",
+   "name": {
+    "mr": "विशाल ग्राफिक्स & फ्लेक्स प्रिंटिंग",
+    "en": "Vishal Graphics & Flex Printing"
+   },
+   "owner": {
+    "mr": "श्री. विशाल प्र. जाधव",
+    "en": "Shri Vishal P. Jadhav"
+   },
+   "text": {
+    "mr": "उत्कृष्ट डिझाईन व दर्जेदार प्रिंटिंग — फ्लेक्स, स्टिकर, पॅम्प्लेट, लग्नपत्रिका, व्हिजिटिंग कार्ड ते सोशल मीडिया डिझाईनपर्यंत सर्व कामे. संपर्क: श्री. विशाल जाधव — 76209 46561.",
+    "en": "Excellent design and quality printing — from flex, stickers, pamphlets, wedding cards and visiting cards to social-media designs. Contact: Shri Vishal Jadhav — 76209 46561."
+   },
+   "services": [
+    {
+     "mr": "स्टार फ्लेक्स",
+     "en": "Star flex"
+    },
+    {
+     "mr": "बॅक लाईट प्रिंट",
+     "en": "Back-light print"
+    },
+    {
+     "mr": "व्हिनाईल प्रिंट",
+     "en": "Vinyl print"
+    },
+    {
+     "mr": "स्टिकर प्रिंट",
+     "en": "Sticker print"
+    },
+    {
+     "mr": "वन वे व्हिजन",
+     "en": "One-way vision"
+    },
+    {
+     "mr": "पॅम्प्लेट प्रिंट",
+     "en": "Pamphlet print"
+    },
+    {
+     "mr": "शॉप बोर्ड",
+     "en": "Shop boards"
+    },
+    {
+     "mr": "लग्नपत्रिका",
+     "en": "Wedding cards"
+    },
+    {
+     "mr": "व्हिजिटिंग कार्ड",
+     "en": "Visiting cards"
+    },
+    {
+     "mr": "बिल बुक",
+     "en": "Bill books"
+    },
+    {
+     "mr": "इन्व्हलोप",
+     "en": "Envelopes"
+    },
+    {
+     "mr": "फ्लेक्स पेस्टिंग",
+     "en": "Flex pasting"
+    },
+    {
+     "mr": "सोशल मीडिया डिझाईन",
+     "en": "Social-media design"
+    }
+   ],
+   "phone": "917620946561"
   }
  ],
  "BAZAR": [],
