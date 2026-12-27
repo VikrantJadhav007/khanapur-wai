@@ -18,7 +18,7 @@
   const DEMO = new URLSearchParams(location.search).has("demo");
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
-  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
+  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SHG_GROUPS, SHG_PRODUCTS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, PANO, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, BHAKTI_PDF, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
@@ -1578,6 +1578,14 @@
     ] };
     TABS.splice(Math.max(1, TABS.findIndex(x => x.id === "career")), 0, servicesTab);
     TABS.splice(TABS.findIndex(x => x.id === "fund"), 0, prideTab);
+    const SHG_C = [["masale", "🌶️ मसाले, लोणचे, पापड"], ["food", "🍪 फराळ व खाद्यपदार्थ"], ["cloth", "🧵 शिवणकाम व कपडे"], ["festival", "🪔 सण-उत्सव वस्तू"], ["home", "🧴 घरगुती वस्तू"], ["farm", "🌾 शेतमाल"], ["other", "📦 इतर"]];
+    const shgTab = { id: "shg", icon: "👩‍🌾", name: "बचत गट", help: "महिला बचत गट व त्यांची उत्पादने — मोफत. गटाच्या संमतीनेच नाव, फोन व फोटो जोडा. उत्पादनात 'बचत गट' मध्ये गटाचे नाव अगदी तसेच लिहा, म्हणजे गटाचा फोन आपोआप वापरला जाईल.", sections: [
+      { key: "SHG_GROUPS", title: "👩‍🌾 महिला बचत गट", sum: (x) => `${txt(x.name)}${x.members ? " • " + x.members + " सदस्य" : ""}`, thumb: (x) => x.photo, add: () => ({ name: bi(), leader: bi(), members: "", since: "", about: bi(), phone: "" }),
+        f: [F.bi("name", "गटाचे नाव", { req: true }), F.bi("leader", "अध्यक्ष / संपर्क व्यक्ती"), F.num("members", "सदस्य संख्या"), F.text("since", "स्थापना वर्ष"), F.phone("phone", "फोन / WhatsApp नंबर", { req: true }), F.img("photo", "गटाचा फोटो (ऐच्छिक)"), F.biText("about", "थोडक्यात — गट काय करतो")] },
+      { key: "SHG_PRODUCTS", title: "🛍️ बचत गटांची उत्पादने", sum: (x) => `${x.out ? "⛔ " : ""}${x.fest ? "🪔 " : ""}${txt(x.name)}${x.price ? " • ₹" + x.price : ""}`, thumb: (x) => x.photo, add: () => ({ name: bi(), group: bi(), cat: "masale", price: "", unit: bi(), desc: bi() }),
+        f: [F.bi("name", "उत्पादनाचे नाव", { req: true }), F.bi("group", "बचत गट (गटाचे नाव)", { req: true }), F.sel("cat", "प्रकार", SHG_C), F.num("price", "किंमत (₹)"), F.bi("unit", "माप (उदा. किलो, नग, पाकीट)"), F.img("photo", "उत्पादनाचा फोटो"), F.biText("desc", "माहिती (ऐच्छिक)"), F.phone("phone", "वेगळा ऑर्डर नंबर (ऐच्छिक — रिकामे = गटाचा नंबर)"), F.bool("fest", "🪔 सण विशेष"), F.bool("out", "⛔ सध्या संपले")] }
+    ] };
+    TABS.splice(TABS.findIndex(x => x.id === "fund"), 0, shgTab);
     const ev = TABS.find(x => x.id === "events");
     if (ev) ev.sections.push(
       { key: "AARTI", title: "🔔 श्री भैरवनाथ आरती (ऑडिओ)",

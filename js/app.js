@@ -370,6 +370,8 @@
     med: { mr: "🩺 *डॉक्टर / मेडिकल — माहिती*\nनाव: \nप्रकार (दवाखाना / मेडिकल / लॅब): \nठिकाण: \nवेळ: \nफोन: ", en: "🩺 *Doctor / medical — info*\nName: \nType (clinic / medical store / lab): \nPlace: \nHours: \nPhone: " },
     svc: { mr: "🧰 *गावातील सेवा — माहिती*\nसेवा (प्लंबर, इलेक्ट्रिशियन, ट्रॅक्टर…): \nनाव: \nफोन: \n✅ त्यांची संमती घेतली आहे", en: "🧰 *Village service — info*\nService (plumber, electrician, tractor…): \nName: \nPhone: \n✅ They have agreed to be listed" },
     vet: { mr: "🐄 *पशुवैद्यकीय — माहिती*\nदवाखाना / डॉक्टर: \nठिकाण: \nफोन: \nलसीकरण शिबिर (असल्यास) दिनांक: ", en: "🐄 *Veterinary — info*\nClinic / doctor: \nPlace: \nPhone: \nVaccination camp date (if any): " },
+    shg: { mr: "👩‍🌾 *महिला बचत गट — माहिती*\nगटाचे नाव: \nअध्यक्ष / संपर्क व्यक्ती: \nसदस्य संख्या: \nस्थापना वर्ष: \nफोन / WhatsApp: \nगट काय करतो: \n(गटाचा फोटो सोबत पाठवा)", en: "👩‍🌾 *Women's self-help group — details*\nGroup name: \nPresident / contact person: \nMembers: \nYear started: \nPhone / WhatsApp: \nWhat the group does: \n(Send a group photo)" },
+    shgp: { mr: "🛍️ *बचत गट — उत्पादन*\nउत्पादनाचे नाव: \nबचत गटाचे नाव: \nकिंमत व माप (उदा. ₹२००/किलो): \nऑर्डरसाठी फोन: \n(उत्पादनाचा फोटो सोबत पाठवा)", en: "🛍️ *Self-help group — product*\nProduct: \nGroup name: \nPrice & unit (e.g. ₹200/kg): \nPhone for orders: \n(Send a product photo)" },
     pride: { mr: "🎖️ *गावाचा अभिमान — नाव सुचवा*\nनाव: \nपद / यश (उदा. सरकारी नोकरी, डॉक्टर): \nवर्ष: \n(फोटो सोबत पाठवा; कुटुंबाची संमती घ्या)", en: "🎖️ *Village pride — suggest a name*\nName: \nPost / achievement: \nYear: \n(Send a photo; take the family's consent)" },
     farmer: { mr: "🌟 *यशस्वी शेतकरी — नाव सुचवा*\nशेतकऱ्याचे नाव: \nपीक / प्रयोग: \nकाय वेगळे केले व काय यश मिळाले: \nसंपर्क (त्यांच्या परवानगीने): \n(📷 फोटो सोबत पाठवा)", en: "🌟 *Successful farmer — suggest a name*\nFarmer's name: \nCrop / experiment: \nWhat they did differently and the result: \nContact (with their permission): \n(📷 send a photo too)" },
     soldier: { mr: "🪖 *आमचे जवान — माहिती*\nनाव: \nसेवा (सैन्य / नौदल / वायुदल / निमलष्करी): \nसध्या सेवेत / माजी सैनिक / शहीद: \nवर्षे: \n(फोटो सोबत पाठवा; कुटुंबाची संमती घ्या)", en: "🪖 *Our soldiers — info*\nName: \nService (Army / Navy / Air Force / CAPF): \nServing / ex-serviceman / martyr: \nYears: \n(Send a photo; take the family's consent)" }
@@ -809,6 +811,39 @@
     engineer: ["🛠️", "इंजिनिअर", "Engineer"], teacher: ["📚", "शिक्षण", "Education"], sports: ["🏅", "क्रीडा", "Sports"], business: ["💼", "उद्योग", "Business"], other: ["⭐", "इतर", "Other"] };
   const SOLDIER_ST = { serving: ["🪖", "सध्या सेवेत", "Serving"], ex: ["🎖️", "माजी सैनिक", "Ex-serviceman"], martyr: ["🌹", "शहीद", "Martyr"] };
   const personPic = (p, fallback) => p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy" data-fallback-text="${fallback}">` : `<span>${fallback}</span>`;
+  /* ---------------- 👩‍🌾 Women's self-help groups (बचत गट) and their products ---------------- */
+  const SHG_CATS = { masale: ["🌶️", "मसाले, लोणचे, पापड", "Spices, pickles, papad"], food: ["🍪", "फराळ व खाद्यपदार्थ", "Snacks & food"], cloth: ["🧵", "शिवणकाम व कपडे", "Tailoring & clothes"],
+    festival: ["🪔", "सण-उत्सव वस्तू", "Festival items"], home: ["🧴", "घरगुती वस्तू", "Household items"], farm: ["🌾", "शेतमाल", "Farm produce"], other: ["📦", "इतर", "Other"] };
+  let shgFilter = "all";
+  const shgPhone = (p) => { const own = telOf(p.phone); if (own) return own; const g = SHG_GROUPS.find(g => LM(g.name) && (LM(g.name) === LM(p.group) || g.name?.mr === p.group?.mr)); return g ? telOf(g.phone) : ""; };
+  function renderShg() {
+    const box = $("#shgGroups"); if (!box) return;
+    box.innerHTML = SHG_GROUPS.length ? SHG_GROUPS.map(g => `<div class="pride-card shg-group">
+        <div class="pride-pic">${personPic(g, "👩‍🌾")}</div>
+        <div class="pride-txt"><b>${esc(LM(g.name))}</b><small>${LM(g.leader) ? `${t("shg_leader")}: ${esc(LM(g.leader))}` : ""}${g.members ? ` • ${num(g.members)} ${t("shg_members")}` : ""}${g.since ? ` • ${t("shg_since")} ${esc(g.since)}` : ""}</small>
+        ${LM(g.about) ? `<p>${esc(LM(g.about))}</p>` : ""}${callBtns(g.phone)}</div></div>`).join("")
+      : `<div class="svc-empty">👩‍🌾 ${t("shg_empty_groups")} <button class="link-btn" type="button" data-svc-send="shg">🟢 ${t("shg_send_group")}</button></div>`;
+    const all = SHG_PRODUCTS.slice().sort((a, b) => (a.out ? 1 : 0) - (b.out ? 1 : 0) || (b.fest ? 1 : 0) - (a.fest ? 1 : 0));
+    const cats = ["all", ...Object.keys(SHG_CATS).filter(k => all.some(x => (x.cat || "other") === k))];
+    if (!cats.includes(shgFilter)) shgFilter = "all";
+    $("#shgTabs").innerHTML = all.length > 3 && cats.length > 2 ? cats.map(k => `<button data-shg="${k}" class="${k === shgFilter ? "on" : ""}">${k === "all" ? "✨ " + t("all") : SHG_CATS[k][0] + " " + lbl3(SHG_CATS[k])}</button>`).join("") : "";
+    const list = all.filter(x => shgFilter === "all" || (x.cat || "other") === shgFilter);
+    $("#shgProducts").innerHTML = list.length ? list.map(x => {
+      const c = SHG_CATS[x.cat] || SHG_CATS.other, ph = shgPhone(x), unit = LM(x.unit);
+      const msg = `${t("shg_hello")}\n🛍️ ${LM(x.name)}${x.price ? ` — ₹${x.price}${unit ? "/" + unit : ""}` : ""}${LM(x.group) ? `\n👩‍🌾 ${LM(x.group)}` : ""}\n${t("shg_qty")} `;
+      return `<article class="bz-card shg-card${x.out ? " out" : ""} reveal">
+        ${x.photo ? `<button class="tl-img" data-tl-img="${esc(x.photo)}"><img src="${esc(x.photo)}" alt="${esc(LM(x.name))}" loading="lazy"></button>` : ""}
+        <div class="bz-meta"><span>${c[0]} ${esc(lbl3(c))}</span>${x.fest ? `<span class="shg-fest">🪔 ${t("shg_fest")}</span>` : ""}${x.out ? `<span class="shg-out">${t("shg_out")}</span>` : ""}</div>
+        <h3>${esc(LM(x.name))}</h3>
+        ${x.price ? `<div class="bz-price">₹${num(x.price)}${unit ? ` <small>/ ${esc(unit)}</small>` : ""}</div>` : ""}
+        ${LM(x.desc) ? `<p>${esc(LM(x.desc))}</p>` : ""}
+        ${LM(x.group) ? `<small class="muted">👩‍🌾 ${t("shg_by")}: ${esc(LM(x.group))}</small>` : ""}
+        ${ph && !x.out ? `<div class="actions"><a class="act wa" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(msg)}">🟢 ${t("shg_order")}</a><a class="act" href="tel:+${ph}">📞 ${lang === "mr" ? "कॉल" : "Call"}</a></div>` : ""}
+      </article>`; }).join("")
+      : `<p class="bz-empty shg-empty">🛍️ ${t("shg_empty_products")}</p>`;
+    $("#shgMore").innerHTML = `<button class="btn btn-primary" type="button" data-svc-send="shgp">🛍️ ${t("shg_send_product")}</button> <button class="btn btn-outline" type="button" data-svc-send="shg">👩‍🌾 ${t("shg_send_group")}</button>`;
+    $$("#shgTabs button").forEach(b => b.onclick = () => { shgFilter = b.dataset.shg; renderShg(); observeReveal(); });
+  }
   function renderPride() {
     const pr = PRIDE.slice().sort((a, b) => String(b.year || "").localeCompare(String(a.year || "")));
     $("#prideList").innerHTML = pr.length ? pr.map(p => { const c = PRIDE_CATS[p.cat] || PRIDE_CATS.other; return `<div class="pride-card">
@@ -2920,6 +2955,9 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       { i: { title: { mr: "पशुवैद्यकीय मदत 1962", en: "Veterinary help 1962" }, desc: { mr: "जनावरे पशु डॉक्टर लसीकरण", en: "animal cattle vet vaccination" } }, sec: "pashuvaidya", lbl: "nav_agri" },
       ...PRIDE.map(p => ({ i: { title: p.name, desc: p.role }, sec: "pride", lbl: "nav_pride" })),
       ...SOLDIERS.map(p => ({ i: { title: p.name, desc: p.force }, sec: "pride", lbl: "nav_pride" })),
+      { i: { title: { mr: "महिला बचत गट", en: "Women's self-help groups" }, desc: { mr: "बचत गट महिला उत्पादने लोणचे पापड मसाले फराळ शिवणकाम", en: "SHG women products pickles papad spices snacks tailoring" } }, sec: "bachatgat", lbl: "nav_shg" },
+      ...SHG_GROUPS.map(g => ({ i: { title: g.name, desc: g.about }, sec: "bachatgat", lbl: "nav_shg" })),
+      ...SHG_PRODUCTS.map(p => ({ i: { title: p.name, desc: { mr: `${p.group?.mr || ""} बचत गट उत्पादन ${p.desc?.mr || ""}`, en: `${p.group?.en || ""} SHG product ${p.desc?.en || ""}` } }, sec: "bachatgat", lbl: "nav_shg" })),
       ...TOURISM.map(p => ({ i: { title: p.name, desc: { mr: `${L(p.place)} — ${p.info?.mr || ""} पर्यटन`, en: `${p.place?.en || ""} — ${p.info?.en || ""} tourism` } }, sec: "tourism", lbl: "nav_tour" })),
       ...EPAPERS.map(p => ({ i: { title: p.name, desc: { mr: "ई-पेपर वर्तमानपत्र " + (p.desc?.mr || ""), en: "e-paper newspaper " + (p.desc?.en || "") } }, sec: "updates", lbl: "nav_updates" })),
       ...MATRIMONY.map(p => ({ i: { title: p.name, desc: { mr: "वधू-वर सूचक मंडळ विवाह लग्न " + (p.desc?.mr || ""), en: "matrimony marriage bureau " + (p.desc?.en || "") } }, sec: "vadhuvar", lbl: "nav_contact" })),
@@ -2973,7 +3011,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     document.title = `${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`;
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu(); renderTech();
-    renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderPano(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
+    renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderShg(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderPano(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
     renderSosOptin(); renderSosBar(); fbFormLang(); showLove(); aartiShow(); renderSubnav();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
@@ -3662,7 +3700,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Admin content (data/content.json) ----------------
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
-  const CONTENT = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SURVEY,
+  const CONTENT = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SHG_GROUPS, SHG_PRODUCTS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, PANO, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, BHAKTI_PDF, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {

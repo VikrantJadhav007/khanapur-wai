@@ -1765,3 +1765,14 @@ body.pdfv-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .lk-cur, .lk-pelmet { transition-duration: .6s; } .lk-flame.lit, .lk-btn { animation: none; } }
 
 .footer .site-ver { margin: .8rem 0 0; font-size: .72rem; opacity: .6; letter-spacing: 0; }
+
+/* 👩‍🌾 Women's self-help groups (बचत गट) */
+.shg .bz-card { border-top-color: #DB2777; }
+.shg-fest { color: #fff; background: linear-gradient(135deg, #F59E0B, #DC2626); border-radius: 999px; padding: .05rem .6rem; }
+.shg-out { color: #fff; background: #6B7280; border-radius: 999px; padding: .05rem .6rem; }
+.shg-card.out { opacity: .7; }
+.shg-card.out img { filter: grayscale(.6); }
+.shg-empty { border-color: #F9A8D4; }
+.shg-group .svc-acts { margin-top: .4rem; }
+.shg-more { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-top: 1.2rem; }
+.shg .bazar-grid { margin-bottom: 1.6rem; }

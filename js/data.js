@@ -66,6 +66,13 @@ const I18N = {
     nav_pride: "अभिमान", pride_title: "गावाचा अभिमान", pride_sub: "सरकारी सेवा, संरक्षण दल, डॉक्टर, इंजिनिअर — गावाचे नाव उज्ज्वल करणारे",
     soldier_title: "आमचे जवान", martyr_prefix: "शहीद", martyr_line: "विनम्र अभिवादन — गाव आपले ऋणी आहे.",
     pride_suggest: "नाव सुचवा", soldier_suggest: "जवानाची माहिती पाठवा",
+    nav_shg: "बचत गट", shg_title: "महिला बचत गट — आपल्या गावाची उत्पादने", shg_sub: "गावातील महिलांनी स्वतः बनवलेली दर्जेदार उत्पादने — थेट गटाकडून WhatsApp वर ऑर्डर करा",
+    shg_groups: "आमचे बचत गट", shg_products: "उत्पादने", shg_order: "WhatsApp वर ऑर्डर करा", shg_out: "सध्या संपले", shg_fest: "सण विशेष",
+    shg_members: "सदस्य", shg_since: "स्थापना", shg_leader: "अध्यक्ष", shg_by: "बनवणारे",
+    shg_send_group: "आपल्या गटाची माहिती पाठवा", shg_send_product: "उत्पादन जोडा",
+    shg_empty_groups: "गावातील बचत गटांची माहिती लवकरच येथे दिसेल. आपल्या गटाची माहिती पाठवा — जोडणे पूर्णपणे मोफत आहे.",
+    shg_empty_products: "बचत गटांची उत्पादने लवकरच येथे दिसतील — लोणचे, पापड, मसाले, फराळ, शिवणकाम, सण-उत्सवाच्या वस्तू…",
+    shg_hello: "नमस्कार 🙏 आपले खानापूर वेबसाइटवर आपले उत्पादन पाहिले. मला हे हवे आहे:", shg_qty: "किती हवे:",
     sv_title: "गावकऱ्यांचे मत", sv_sub: "आपले मत द्या — गावाचे निर्णय सर्वांच्या सहभागाने", sv_tap: "पर्याय निवडा", sv_none: "सध्या कोणतेही सर्वेक्षण सुरू नाही.",
     idea_title: "सूचना पेटी", idea_sub: "गावासाठी नवीन कल्पना? थेट ग्रामपंचायतीपर्यंत पोहोचवा.", idea_ph: "आपली कल्पना / सूचना लिहा…", optional: "ऐच्छिक",
     epaper_title: "ई-पेपर वाचा", epaper_sub: "आजचे वर्तमानपत्र मोबाइलवर — मोफत", epaper_read: "वाचा",
@@ -232,6 +239,13 @@ const I18N = {
     nav_pride: "Pride", pride_title: "Pride of the village", pride_sub: "Government service, defence, doctors, engineers — people who made the village proud",
     soldier_title: "Our soldiers", martyr_prefix: "Martyr", martyr_line: "Our humble salute — the village is forever grateful.",
     pride_suggest: "Suggest a name", soldier_suggest: "Send a soldier's details",
+    nav_shg: "Women's SHGs", shg_title: "Women's self-help groups — products of our village", shg_sub: "Quality products made by the women of our village — order directly from the group on WhatsApp",
+    shg_groups: "Our self-help groups", shg_products: "Products", shg_order: "Order on WhatsApp", shg_out: "Out of stock", shg_fest: "Festival special",
+    shg_members: "members", shg_since: "Since", shg_leader: "President", shg_by: "Made by",
+    shg_send_group: "Send your group's details", shg_send_product: "Add a product",
+    shg_empty_groups: "The village's self-help groups will be listed here soon. Send your group's details — listing is completely free.",
+    shg_empty_products: "Products of our self-help groups will appear here soon — pickles, papad, spices, snacks, tailoring, festival items…",
+    shg_hello: "Namaste 🙏 I saw your product on the Apale Khanapur website. I would like:", shg_qty: "Quantity:",
     sv_title: "Villagers' opinion", sv_sub: "Have your say — village decisions with everyone's participation", sv_tap: "choose an option", sv_none: "No survey is open right now.",
     idea_title: "Idea box", idea_sub: "A new idea for the village? Send it straight to the Gram Panchayat.", idea_ph: "Write your idea / suggestion…", optional: "optional",
     epaper_title: "Read the e-paper", epaper_sub: "Today's newspaper on your phone — free", epaper_read: "Read",
@@ -7052,6 +7066,11 @@ const VET = {
 /* Village pride: { name, role, cat: govt|army|police|doctor|engineer|teacher|sports|business|other, year, photo, note }
    Our soldiers: { name, status: serving|ex|martyr, force, years, photo, note } — with the family's consent */
 const PRIDE = [];
+/* Women's self-help groups (बचत गट) and their products — free listing, with the group's consent.
+   Group:   { name, leader, members, since, photo, about, phone }
+   Product: { name, group (group name), cat: masale|food|cloth|festival|home|farm|other, price, unit, photo, desc, phone, out, fest } */
+const SHG_GROUPS = [];
+const SHG_PRODUCTS = [];
 const SOLDIERS = [];
 
 /* Village survey: several questions; votes are counted like the poll (Firebase polls/<id>) */
