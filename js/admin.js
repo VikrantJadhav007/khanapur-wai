@@ -18,7 +18,7 @@
   const DEMO = new URLSearchParams(location.search).has("demo");
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
-  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SHG_GROUPS, SHG_PRODUCTS, SURVEY,
+  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SHG_GROUPS, SHG_PRODUCTS, FIN_TIPS, FIN_STEPS, FIN_SCHEMES, FIN_FRAUDS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, PANO, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, BHAKTI_PDF, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
@@ -1586,6 +1586,15 @@
         f: [F.bi("name", "उत्पादनाचे नाव", { req: true }), F.bi("group", "बचत गट (गटाचे नाव)", { req: true }), F.sel("cat", "प्रकार", SHG_C), F.num("price", "किंमत (₹)"), F.bi("unit", "माप (उदा. किलो, नग, पाकीट)"), F.img("photo", "उत्पादनाचा फोटो"), F.biText("desc", "माहिती (ऐच्छिक)"), F.phone("phone", "वेगळा ऑर्डर नंबर (ऐच्छिक — रिकामे = गटाचा नंबर)"), F.bool("fest", "🪔 सण विशेष"), F.bool("out", "⛔ सध्या संपले")] }
     ] };
     TABS.splice(TABS.findIndex(x => x.id === "fund"), 0, shgTab);
+    const finTab = { id: "fin", icon: "💰", name: "आर्थिक साक्षरता", help: "फक्त जागरूकतेसाठी माहिती. कोणताही शेअर / फंड / कंपनी 'घ्या' असे लिहू नका. योजनांच्या links फक्त अधिकृत सरकारी (.gov.in) वेबसाइटच्या द्या.", sections: [
+      { key: "FIN_TIPS", title: "📌 आठवड्याच्या आर्थिक टिप्स (दर आठवड्याला एक, क्रमाने)", sum: (x) => txt(x.t).slice(0, 80), add: () => ({ t: bi() }), f: [F.biText("t", "टीप", { req: true })] },
+      { key: "FIN_STEPS", title: "🪜 आर्थिक स्वातंत्र्याच्या पायऱ्या", sum: (x) => `${x.icon || ""} ${txt(x.title)}`, add: () => ({ icon: "📒", title: bi(), text: bi() }), f: [F.emoji("icon"), F.bi("title", "शीर्षक", { req: true }), F.biText("text", "माहिती")] },
+      { key: "FIN_SCHEMES", title: "🏛️ सरकारी योजना", sum: (x) => `${x.icon || ""} ${txt(x.name)}`, add: () => ({ icon: "🏦", name: bi(), who: bi(), what: bi(), where: bi(), link: "" }),
+        f: [F.emoji("icon"), F.bi("name", "योजनेचे नाव", { req: true }), F.bi("who", "कोणासाठी (पात्रता)"), F.biText("what", "फायदा"), F.bi("where", "कुठे अर्ज करायचा"), F.text("link", "अधिकृत वेबसाइट (https://…gov.in)")] },
+      { key: "FIN_FRAUDS", title: "⚠️ फसवणुकीचे प्रकार", sum: (x) => `${x.icon || ""} ${txt(x.title)}`, add: () => ({ icon: "⚠️", title: bi(), sign: bi(), todo: bi() }),
+        f: [F.emoji("icon"), F.bi("title", "प्रकार", { req: true }), F.biText("sign", "ओळख (कसे ओळखावे)"), F.biText("todo", "काय करावे")] }
+    ] };
+    TABS.splice(TABS.findIndex(x => x.id === "fund"), 0, finTab);
     const ev = TABS.find(x => x.id === "events");
     if (ev) ev.sections.push(
       { key: "AARTI", title: "🔔 श्री भैरवनाथ आरती (ऑडिओ)",

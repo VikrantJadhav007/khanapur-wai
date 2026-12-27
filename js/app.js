@@ -844,6 +844,56 @@
     $("#shgMore").innerHTML = `<button class="btn btn-primary" type="button" data-svc-send="shgp">🛍️ ${t("shg_send_product")}</button> <button class="btn btn-outline" type="button" data-svc-send="shg">👩‍🌾 ${t("shg_send_group")}</button>`;
     $$("#shgTabs button").forEach(b => b.onclick = () => { shgFilter = b.dataset.shg; renderShg(); observeReveal(); });
   }
+  /* ---------------- 💰 Financial literacy (आर्थिक साक्षरता) — awareness only ---------------- */
+  let finTipOff = 0;
+  const finWeek = () => Math.floor((Date.now() / 864e5 + 3) / 7);
+  const rupee = (v) => "₹" + num(Math.round(v));
+  const FIN_HELP = [["📞", "1930", { mr: "सायबर फसवणूक हेल्पलाइन — लगेच फोन करा", en: "Cyber-fraud helpline — call at once" }, "tel:1930"],
+    ["🌐", "cybercrime.gov.in", { mr: "ऑनलाइन तक्रार (राष्ट्रीय सायबर गुन्हे पोर्टल)", en: "Report online (National Cyber Crime portal)" }, "https://cybercrime.gov.in/"],
+    ["🚫", { mr: "RBI सचेत", en: "RBI Sachet" }, { mr: "बेकायदेशीर ठेव / 'पैसे दुप्पट' योजनांची तक्रार", en: "Report illegal deposit / 'double money' schemes" }, "https://sachet.rbi.org.in/"],
+    ["⚖️", { mr: "RBI लोकपाल", en: "RBI Ombudsman" }, { mr: "बँकेविरुद्ध तक्रार (CMS)", en: "Complaint against a bank (CMS)" }, "https://cms.rbi.org.in/"]];
+  const FIN_LEARN = [["🏦", { mr: "RBI — आर्थिक शिक्षण", en: "RBI — financial education" }, "https://rbi.org.in/financialeducation/"],
+    ["📈", { mr: "SEBI — गुंतवणूकदार जागरूकता", en: "SEBI — investor awareness" }, "https://investor.sebi.gov.in/"],
+    ["🎓", { mr: "NCFE — राष्ट्रीय आर्थिक शिक्षण केंद्र", en: "NCFE — National Centre for Financial Education" }, "https://www.ncfe.org.in/"]];
+  const finInp = (id, label, val, step = "1") => `<label class="fc-in"><span>${t(label)}</span><input type="number" inputmode="decimal" min="0" step="${step}" id="${id}" value="${val}"></label>`;
+  const finOut = (label, id, big) => `<div class="fc-out${big ? " big" : ""}"><small>${t(label)}</small><b id="${id}">—</b></div>`;
+  function finCalc() {
+    const v = (id) => Math.max(0, parseFloat($("#" + id)?.value) || 0);
+    const P = v("fcM"), n = Math.round(v("fcY") * 12), r = v("fcR") / 1200;
+    const fv = !n ? 0 : r ? P * ((Math.pow(1 + r, n) - 1) / r) * (1 + r) : P * n;
+    $("#fcPaid").textContent = rupee(P * n); $("#fcVal").textContent = rupee(fv); $("#fcGain").textContent = rupee(Math.max(0, fv - P * n));
+    const L0 = v("fcL"), m = Math.round(v("fcN")), i = v("fcI") / 1200;
+    const emi = !m ? 0 : i ? L0 * i * Math.pow(1 + i, m) / (Math.pow(1 + i, m) - 1) : L0 / m;
+    $("#fcEmi").textContent = rupee(emi); $("#fcInt").textContent = rupee(Math.max(0, emi * m - L0)); $("#fcTot").textContent = rupee(emi * m);
+    const target = v("fcE") * v("fcEm"), s = v("fcS");
+    $("#fcTarget").textContent = rupee(target); $("#fcReach").textContent = s ? `${num(Math.ceil(target / s))} ${t("c_months_u")}` : "—";
+  }
+  function renderFin() {
+    const box = $("#finTip"); if (!box) return;
+    const tip = FIN_TIPS.length ? FIN_TIPS[(finWeek() + finTipOff) % FIN_TIPS.length] : null;
+    box.innerHTML = tip ? `<div class="fin-tip-h">📌 ${t("fin_tip_week")}</div><p>${esc(LM(tip.t))}</p>${FIN_TIPS.length > 1 ? `<button class="link-btn" type="button" id="finNext">${t("fin_next_tip")}</button>` : ""}` : "";
+    box.hidden = !tip;
+    $("#finSteps").innerHTML = FIN_STEPS.map((s, k) => `<div class="fin-step reveal"><span class="fin-n">${num(k + 1)}</span><div><b>${esc(s.icon || "")} ${esc(LM(s.title))}</b><p>${esc(LM(s.text))}</p></div></div>`).join("");
+    const keep = {}; $$("#finCalc input").forEach(x => keep[x.id] = x.value);
+    $("#finCalc").innerHTML = `
+      <div class="fc-card"><h4>🌱 ${t("c_sip")}</h4>${finInp("fcM", "c_monthly", 1000, "100")}${finInp("fcY", "c_years", 10)}${finInp("fcR", "c_rate", 7, "0.5")}
+        <div class="fc-res">${finOut("c_paid", "fcPaid")}${finOut("c_gain", "fcGain")}${finOut("c_value", "fcVal", 1)}</div></div>
+      <div class="fc-card"><h4>🏦 ${t("c_emi")}</h4>${finInp("fcL", "c_loan", 100000, "1000")}${finInp("fcI", "c_irate", 10, "0.25")}${finInp("fcN", "c_months", 24)}
+        <div class="fc-res">${finOut("c_interest", "fcInt")}${finOut("c_total", "fcTot")}${finOut("c_emi_out", "fcEmi", 1)}</div></div>
+      <div class="fc-card"><h4>🛟 ${t("c_emg")}</h4>${finInp("fcE", "c_expense", 15000, "500")}${finInp("fcEm", "c_emg_months", 6)}${finInp("fcS", "c_save", 2000, "100")}
+        <div class="fc-res">${finOut("c_reach", "fcReach")}${finOut("c_target", "fcTarget", 1)}</div></div>
+      <p class="fc-note">ℹ️ ${t("c_note")}</p>`;
+    Object.entries(keep).forEach(([id, val]) => { const x = $("#" + id); if (x) x.value = val; });
+    $$("#finCalc input").forEach(x => x.oninput = finCalc); finCalc();
+    $("#finSchemes").innerHTML = FIN_SCHEMES.map(s => `<article class="fin-card reveal"><h4>${esc(s.icon || "")} ${esc(LM(s.name))}</h4>
+        ${LM(s.who) ? `<p><b>${t("fin_who")}:</b> ${esc(LM(s.who))}</p>` : ""}${LM(s.what) ? `<p><b>${t("fin_what")}:</b> ${esc(LM(s.what))}</p>` : ""}${LM(s.where) ? `<p><b>${t("fin_where")}:</b> ${esc(LM(s.where))}</p>` : ""}
+        ${/^https:\/\//.test(s.link || "") ? `<a class="act" href="${esc(s.link)}" target="_blank" rel="noopener">🔗 ${t("fin_site")}</a>` : ""}</article>`).join("");
+    $("#finFrauds").innerHTML = FIN_FRAUDS.map(f => `<article class="fin-card fraud reveal"><h4>${esc(f.icon || "")} ${esc(LM(f.title))}</h4>
+        <p><b>🔎 ${t("fin_sign")}:</b> ${esc(LM(f.sign))}</p><p><b>✅ ${t("fin_todo")}:</b> ${esc(LM(f.todo))}</p></article>`).join("");
+    $("#finHelp").innerHTML = FIN_HELP.map(([ic, name, d, href]) => `<a class="fin-help" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}><span>${ic}</span><b>${esc(LM(name))}</b><small>${esc(LM(d))}</small></a>`).join("");
+    $("#finLearn").innerHTML = FIN_LEARN.map(([ic, name, href]) => `<a class="act" href="${href}" target="_blank" rel="noopener">${ic} ${esc(LM(name))}</a>`).join("");
+    const nx = $("#finNext"); if (nx) nx.onclick = () => { finTipOff++; renderFin(); };
+  }
   function renderPride() {
     const pr = PRIDE.slice().sort((a, b) => String(b.year || "").localeCompare(String(a.year || "")));
     $("#prideList").innerHTML = pr.length ? pr.map(p => { const c = PRIDE_CATS[p.cat] || PRIDE_CATS.other; return `<div class="pride-card">
@@ -2957,6 +3007,9 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ...SOLDIERS.map(p => ({ i: { title: p.name, desc: p.force }, sec: "pride", lbl: "nav_pride" })),
       { i: { title: { mr: "महिला बचत गट", en: "Women's self-help groups" }, desc: { mr: "बचत गट महिला उत्पादने लोणचे पापड मसाले फराळ शिवणकाम", en: "SHG women products pickles papad spices snacks tailoring" } }, sec: "bachatgat", lbl: "nav_shg" },
       ...SHG_GROUPS.map(g => ({ i: { title: g.name, desc: g.about }, sec: "bachatgat", lbl: "nav_shg" })),
+      { i: { title: { mr: "आर्थिक साक्षरता", en: "Financial literacy" }, desc: { mr: "बचत विमा कर्ज EMI SIP calculator आपत्कालीन निधी पैसे फसवणूक 1930 OTP UPI", en: "savings insurance loan EMI SIP calculator emergency fund money fraud 1930 OTP UPI" } }, sec: "arthik", lbl: "nav_fin" },
+      ...FIN_SCHEMES.map(s => ({ i: { title: s.name, desc: s.what }, sec: "arthik", lbl: "nav_fin" })),
+      ...FIN_FRAUDS.map(s => ({ i: { title: s.title, desc: s.sign }, sec: "arthik", lbl: "nav_fin" })),
       ...SHG_PRODUCTS.map(p => ({ i: { title: p.name, desc: { mr: `${p.group?.mr || ""} बचत गट उत्पादन ${p.desc?.mr || ""}`, en: `${p.group?.en || ""} SHG product ${p.desc?.en || ""}` } }, sec: "bachatgat", lbl: "nav_shg" })),
       ...TOURISM.map(p => ({ i: { title: p.name, desc: { mr: `${L(p.place)} — ${p.info?.mr || ""} पर्यटन`, en: `${p.place?.en || ""} — ${p.info?.en || ""} tourism` } }, sec: "tourism", lbl: "nav_tour" })),
       ...EPAPERS.map(p => ({ i: { title: p.name, desc: { mr: "ई-पेपर वर्तमानपत्र " + (p.desc?.mr || ""), en: "e-paper newspaper " + (p.desc?.en || "") } }, sec: "updates", lbl: "nav_updates" })),
@@ -3011,7 +3064,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     document.title = `${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`;
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu(); renderTech();
-    renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderShg(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderPano(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
+    renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderShg(); renderFin(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderPano(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
     renderSosOptin(); renderSosBar(); fbFormLang(); showLove(); aartiShow(); renderSubnav();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
@@ -3700,7 +3753,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Admin content (data/content.json) ----------------
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
-  const CONTENT = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SHG_GROUPS, SHG_PRODUCTS, SURVEY,
+  const CONTENT = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SHG_GROUPS, SHG_PRODUCTS, FIN_TIPS, FIN_STEPS, FIN_SCHEMES, FIN_FRAUDS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, PANO, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, BHAKTI_PDF, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {

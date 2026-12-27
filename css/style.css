@@ -1776,3 +1776,37 @@ body.pdfv-open { overflow: hidden; }
 .shg-group .svc-acts { margin-top: .4rem; }
 .shg-more { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-top: 1.2rem; }
 .shg .bazar-grid { margin-bottom: 1.6rem; }
+
+/* 💰 Financial literacy (आर्थिक साक्षरता) */
+.fin-tip { background: linear-gradient(135deg, #FEF3C7, #FDE68A); border: 2px solid #F59E0B; border-radius: var(--radius); padding: 1rem 1.2rem; margin-bottom: 1.4rem; box-shadow: var(--shadow); color: #451A03; }
+.fin-tip-h { font-weight: 800; color: #92400E; margin-bottom: .3rem; }
+.fin-tip p { margin: 0 0 .4rem; font-size: 1.05rem; font-weight: 600; }
+.fin-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: .8rem; margin-bottom: 1.6rem; }
+.fin-step { display: flex; gap: .7rem; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: .8rem; box-shadow: var(--shadow); }
+.fin-step p { margin: .2rem 0 0; font-size: .9rem; color: var(--muted); }
+.fin-n { flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #15803D, #22C55E); color: #fff; font-weight: 800; }
+.fin-calc { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 1rem; margin-bottom: 1.6rem; }
+.fc-card { background: var(--card); border: 1px solid var(--border); border-top: 4px solid #15803D; border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); display: grid; gap: .55rem; align-content: start; }
+.fc-card h4 { font-size: 1.02rem; }
+.fc-in { display: grid; gap: .2rem; font-size: .85rem; font-weight: 600; color: var(--muted); }
+.fc-in input { font: inherit; font-size: 1rem; font-weight: 700; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: .45rem .6rem; width: 100%; box-sizing: border-box; }
+.fc-res { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .3rem; }
+.fc-out { background: var(--bg-alt); border-radius: 10px; padding: .45rem .6rem; }
+.fc-out small { display: block; font-size: .75rem; color: var(--muted); font-weight: 600; }
+.fc-out b { font-size: 1rem; }
+.fc-out.big { grid-column: 1 / -1; background: #DCFCE7; color: #14532D; }
+.fc-out.big small { color: #166534; }
+.fc-out.big b { font-size: 1.35rem; color: #15803D; }
+.fc-note { grid-column: 1 / -1; margin: 0; font-size: .8rem; color: var(--muted); }
+.fin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 1rem; margin-bottom: 1.6rem; align-items: start; }
+.fin-card { background: var(--card); border: 1px solid var(--border); border-top: 4px solid #2563EB; border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); display: grid; gap: .35rem; }
+.fin-card p { margin: 0; font-size: .9rem; }
+.fin-card .act { justify-self: start; margin-top: .3rem; }
+.fin-card.fraud { border-top-color: #DC2626; }
+.fin-helps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: .8rem; margin-bottom: 1.6rem; }
+.fin-help { display: grid; gap: .15rem; text-decoration: none; color: #1F2937; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 14px; padding: .8rem; }
+.fin-help span { font-size: 1.4rem; }
+.fin-help b { color: #B91C1C; font-size: 1.05rem; }
+.fin-help small { color: #4B5563; }
+.fin-learn { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.2rem; }
+.fin-disc { font-size: .82rem; line-height: 1.6; color: var(--muted); background: var(--bg-alt); border: 1px dashed var(--border); border-radius: 12px; padding: .8rem 1rem; margin: 0; }
