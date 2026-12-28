@@ -7122,6 +7122,54 @@
     }
    ],
    "phone": "917620946561"
+  },
+  {
+   "icon": "🖌️",
+   "image": "images/ads/ashtabhairav-painting-works.jpg",
+   "full": "images/ads/ashtabhairav-painting-works-full.jpg",
+   "name": {
+    "mr": "अष्टभैरव पेंटिंग वर्क्स",
+    "en": "Ashtabhairav Painting Works"
+   },
+   "owner": {
+    "mr": "श्री. योगेश बबन जाधव",
+    "en": "Shri Yogesh Baban Jadhav"
+   },
+   "text": {
+    "mr": "घराला नवा रंग… स्वप्नांना नवी उंची…! गुणवत्ता, विश्वास आणि वेळेवर काम हीच आमची ओळख! संपर्क: श्री. योगेश बबन जाधव — 72190 49246.",
+    "en": "A new colour for your home… new heights for your dreams…! Quality, trust and on-time work are our identity! Contact: Shri Yogesh Baban Jadhav — 72190 49246."
+   },
+   "services": [
+    {
+     "mr": "बिल्डिंग पेंटिंग",
+     "en": "Building painting"
+    },
+    {
+     "mr": "इंटेरियर पेंटिंग",
+     "en": "Interior painting"
+    },
+    {
+     "mr": "एक्स्टेरियर पेंटिंग",
+     "en": "Exterior painting"
+    },
+    {
+     "mr": "डेकोरेटिव्ह पेंटिंग",
+     "en": "Decorative painting"
+    },
+    {
+     "mr": "वॉटरप्रूफिंग",
+     "en": "Waterproofing"
+    },
+    {
+     "mr": "कलर कन्सल्टन्सी",
+     "en": "Colour consultancy"
+    }
+   ],
+   "address": {
+    "mr": "खानापूर, ता. वाई, जि. सातारा",
+    "en": "Khanapur, Tal. Wai, Dist. Satara"
+   },
+   "phone": "917219049246"
   }
  ],
  "BAZAR": [],
