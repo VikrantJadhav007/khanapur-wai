@@ -1878,3 +1878,32 @@ body.pdfv-open { overflow: hidden; }
 .hl-calls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
 .hl-call { flex: 1 1 10rem; text-align: center; background: #dc2626; color: #fff; font-weight: 800; border-radius: 12px; padding: .65rem .8rem; text-decoration: none; }
 .hl-call.alt { background: #db2777; }
+
+/* 📅 yearly panchang */
+.pm-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .8rem; }
+.pm-tabs button { border: 1px solid var(--border); background: var(--bg); color: inherit; border-radius: 999px; padding: .4rem .9rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+.pm-tabs button.on { background: var(--saffron, #ea580c); border-color: transparent; color: #fff; }
+.pm-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .5rem; }
+.pm-head > button { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--border); background: var(--bg); color: inherit; font-size: 1.4rem; cursor: pointer; }
+.pm-title { text-align: center; display: grid; }
+.pm-title b { font-size: 1.15rem; } .pm-title small { color: var(--muted); font-size: .85rem; }
+.pm-back { text-align: center; margin-bottom: .4rem; }
+.pm-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.pm-wk { text-align: center; font-size: .78rem; font-weight: 800; color: var(--muted); padding: .2rem 0; }
+.pm-wk.sun, .pm-day.sun > b { color: #dc2626; }
+.pm-day { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-height: 4.6rem; padding: .3rem .35rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: inherit; font-family: inherit; text-align: left; cursor: pointer; overflow: hidden; }
+.pm-day > b { font-size: 1rem; line-height: 1.1; }
+.pm-t { font-size: .72rem; color: var(--muted); line-height: 1.2; }
+.pm-day i { font-style: normal; font-size: .8rem; line-height: 1.2; display: block; width: 100%; }
+.pm-day i em { font-style: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .68rem; font-weight: 700; color: #9a3412; }
+[data-theme="dark"] .pm-day i em { color: #fdba74; }
+.pm-day.fest { background: #fff7ed; border-color: #fdba74; }
+.pm-day.purn { background: #fefce8; } .pm-day.amav { background: #f1f5f9; }
+[data-theme="dark"] .pm-day.fest, [data-theme="dark"] .pm-day.purn, [data-theme="dark"] .pm-day.amav { background: var(--card); }
+.pm-day.today { outline: 2.5px solid var(--saffron, #ea580c); outline-offset: -1px; }
+.pm-day:hover { border-color: var(--saffron, #ea580c); }
+.pm-tap { font-size: .82rem; color: var(--muted); margin: .5rem 0 0; text-align: center; }
+.pm-h4 { margin: 1rem 0 .4rem; color: var(--maroon, #7f1d1d); }
+[data-theme="dark"] .pm-h4 { color: #fdba74; }
+.pm-list li.past { opacity: .55; }
+@media (max-width: 560px) { .pm-day { min-height: 3.6rem; padding: .2rem; } .pm-day i em { display: none; } .pm-t { font-size: .62rem; } .pm-day > b { font-size: .9rem; } }

@@ -736,8 +736,87 @@
   }
   document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("#aartiBtn")) bhStop(); }, true);
 
+  /* 📅 Yearly panchang: a month calendar with the tithi of each day (at sunrise), festivals from PANCHANG,
+     moonrise on Sankashti, and a month-wise list of the year's festivals. Uses the same on-phone js/panchang.js. */
+  let pmOff = 0, pmTab = "month", pmYear = new Date().getFullYear(), pmFilter = "";
+  const pmCache = new Map();
+  const pmIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  function pmDay(d) {
+    const k = pmIso(d); if (pmCache.has(k)) return pmCache.get(k);
+    let p = null; try { p = Panchang.compute(d, CONFIG.lat, CONFIG.lon, 700); } catch {}
+    pmCache.set(k, p); return p;
+  }
+  const pmShaka = (d, p) => d.getFullYear() - (p && p.month.month >= 9 && d.getMonth() <= 3 ? 79 : 78);
+  const pmTn = (n) => n === 15 ? "🌕" : n === 30 ? "🌑" : num(n > 15 ? n - 15 : n);
+  // tithi at sunrise, and the next one when it changes before midnight (as wall calendars show it)
+  const pmTithiShort = (p, d) => { const n = p.tithi.n, nx = p.tithi.next, end = p.tithi.end, mid = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+    const head = n === 15 ? "🌕 " + pdTithi(15) : n === 30 ? "🌑 " + pdTithi(30) : `${n <= 15 ? t("pm_sh") : t("pm_kr")} ${pmTn(n)}`;
+    return end && nx && end < mid ? `${head} › ${pmTn(nx)}` : head; };
+  const pmFest = (iso) => PANCHANG.filter(p => p.date === iso && L(p.name));
+  function renderPanMonth() {
+    const el = $("#panMonth"); if (!el) return;
+    if (!window.Panchang) {
+      el.innerHTML = `<h3>📅 ${t("pm_title")}</h3><p class="muted">⏳ ${t("pd_loading")}</p>`;
+      const go = () => pdLoad().then(renderPanMonth, () => { el.querySelector("p").textContent = "⚠️ " + t("pd_fail"); });
+      if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "300px" }); io.observe(el); }
+      else go();
+      return;
+    }
+    const tabs = `<div class="pm-tabs"><button type="button" data-pmt="month" class="${pmTab === "month" ? "on" : ""}">📅 ${t("pm_month")}</button><button type="button" data-pmt="year" class="${pmTab === "year" ? "on" : ""}">🗓️ ${t("pm_year")}</button></div>`;
+    const fRow = (p, withDay) => { const d = new Date(p.date + "T00:00:00"), ty = PAN_TYPES[p.type] || PAN_TYPES.festival;
+      let mr = ""; if (p.type === "sankashti") { const x = pmDay(d); if (x && x.moonrise) mr = ` • 🌙 ${t("pm_moonrise")} ${pdTime(x.moonrise)}`; }
+      return `<li class="${daysUntil(p.date) < 0 ? "past" : ""}"><span class="pan-date"><b>${d.toLocaleDateString(locale(), { day: "numeric" })}</b><small>${d.toLocaleDateString(locale(), { month: "short" })}</small></span>
+        <span class="pan-txt"><b>${ty[0]} ${esc(L(p.name))}</b><small>${d.toLocaleDateString(locale(), { weekday: "long" })}${withDay ? "" : " • " + esc(lbl3(ty))}${mr}</small></span></li>`; };
+    let body = "", shareTxt = "";
+    if (pmTab === "month") {
+      const first = new Date(today().getFullYear(), today().getMonth() + pmOff, 1), y = first.getFullYear(), m = first.getMonth();
+      const days = new Date(y, m + 1, 0).getDate(), todayIso = pmIso(today());
+      const p1 = pmDay(first), pL = pmDay(new Date(y, m, days));
+      const mn = (p) => p ? (p.month.adhik ? t("pd_adhik") + " " : "") + pdName("month", p.month.month + 1) : "";
+      const lunar = [...new Set([mn(p1), mn(pL)].filter(Boolean))].join(" – ");
+      const wk = [...Array(7)].map((_, i) => new Date(2023, 0, 1 + i).toLocaleDateString(locale(), { weekday: "short" }));
+      let cells = "";
+      for (let i = 0; i < first.getDay(); i++) cells += `<span class="pm-blank"></span>`;
+      for (let dn = 1; dn <= days; dn++) {
+        const d = new Date(y, m, dn), iso = pmIso(d), p = pmDay(d), fs = pmFest(iso);
+        const cls = ["pm-day", iso === todayIso ? "today" : "", p && (p.tithi.n === 15 || p.tithi.next === 15) ? "purn" : "", p && (p.tithi.n === 30 || p.tithi.next === 30) ? "amav" : "", fs.length ? "fest" : "", d.getDay() === 0 ? "sun" : ""].filter(Boolean).join(" ");
+        cells += `<button type="button" class="${cls}" data-pmd="${iso}"><b>${d.toLocaleDateString(locale(), { day: "numeric" })}</b>${p ? `<small class="pm-t">${pmTithiShort(p, d)}</small>` : ""}${fs.length ? `<i>${fs.map(f => (PAN_TYPES[f.type] || PAN_TYPES.festival)[0]).join("")}<em>${esc(L(fs[0].name))}</em></i>` : ""}</button>`;
+      }
+      const list = PANCHANG.filter(p => p.date && p.date.startsWith(`${y}-${String(m + 1).padStart(2, "0")}`) && L(p.name)).sort((a, b) => a.date.localeCompare(b.date));
+      body = `<div class="pm-head"><button type="button" data-pmm="-1" aria-label="${t("pd_prev")}">‹</button>
+          <div class="pm-title"><b>${first.toLocaleDateString(locale(), { month: "long", year: "numeric" })}</b><small>${lunar}${p1 ? ` • ${t("pd_shaka")} ${pmShaka(first, p1).toLocaleString(locale(), { useGrouping: false })}` : ""}</small></div>
+          <button type="button" data-pmm="1" aria-label="${t("pd_next")}">›</button></div>
+        ${pmOff ? `<div class="pm-back"><button type="button" class="link-btn" data-pmm="0">↩️ ${t("pm_this")}</button></div>` : ""}
+        <div class="pm-grid">${wk.map((w, i) => `<span class="pm-wk${i === 0 ? " sun" : ""}">${w}</span>`).join("")}${cells}</div>
+        <p class="pm-tap">👆 ${t("pm_tap")}</p>
+        <h4 class="pm-h4">🗓️ ${t("pm_vrat")}</h4>${list.length ? `<ul class="pan-list pm-list">${list.map(p => fRow(p)).join("")}</ul>` : `<div class="svc-empty">ℹ️ ${t("pm_none")}</div>`}`;
+      shareTxt = `📅 *${first.toLocaleDateString(locale(), { month: "long", year: "numeric" })}* — ${lunar}\n${t("pm_vrat")}:\n\n` + list.map(p => { const d = new Date(p.date + "T00:00:00"); let mr = ""; if (p.type === "sankashti") { const x = pmDay(d); if (x && x.moonrise) mr = ` (🌙 ${pdTime(x.moonrise)})`; } return `${(PAN_TYPES[p.type] || PAN_TYPES.festival)[0]} ${d.toLocaleDateString(locale(), { day: "numeric", month: "short", weekday: "short" })} — ${L(p.name)}${mr}`; }).join("\n");
+    } else {
+      const all = PANCHANG.filter(p => p.date && p.date.startsWith(pmYear + "-") && L(p.name)).sort((a, b) => a.date.localeCompare(b.date));
+      const types = Object.keys(PAN_TYPES).filter(k => all.some(p => p.type === k));
+      if (pmFilter && !types.includes(pmFilter)) pmFilter = "";
+      const list = all.filter(p => !pmFilter || p.type === pmFilter);
+      const months = [...new Set(list.map(p => p.date.slice(5, 7)))];
+      body = `<div class="pm-head"><button type="button" data-pmy="-1" aria-label="${t("pd_prev")}">‹</button><div class="pm-title"><b>${pmYear.toLocaleString(locale(), { useGrouping: false })}</b></div><button type="button" data-pmy="1" aria-label="${t("pd_next")}">›</button></div>
+        ${types.length ? `<div class="pan-chips"><button type="button" class="${pmFilter ? "" : "on"}" data-pmf="">${t("pm_all")}</button>${types.map(k => `<button type="button" class="${pmFilter === k ? "on" : ""}" data-pmf="${k}">${PAN_TYPES[k][0]} ${lbl3(PAN_TYPES[k])}</button>`).join("")}</div>` : ""}
+        ${list.length ? months.map(mm => `<h4 class="pm-h4">${new Date(pmYear, +mm - 1, 1).toLocaleDateString(locale(), { month: "long" })}</h4><ul class="pan-list pm-list">${list.filter(p => p.date.slice(5, 7) === mm).map(p => fRow(p)).join("")}</ul>`).join("") : `<div class="svc-empty">ℹ️ ${t("pm_none")}</div>`}`;
+      shareTxt = `🗓️ *${t("pm_year")} ${pmYear}*${pmFilter ? " — " + lbl3(PAN_TYPES[pmFilter]) : ""}\n\n` + list.map(p => `${(PAN_TYPES[p.type] || PAN_TYPES.festival)[0]} ${new Date(p.date + "T00:00:00").toLocaleDateString(locale(), { day: "numeric", month: "short" })} — ${L(p.name)}`).join("\n");
+    }
+    el.innerHTML = `<h3>📅 ${t("pm_title")}</h3>${tabs}${body}
+      <div class="pd-foot"><button type="button" class="btn btn-wa btn-sm" id="pmShare">💬 ${t("pm_share")}</button><small>${t("pm_note")}</small></div>`;
+    $$("#panMonth [data-pmt]").forEach(b => b.onclick = () => { pmTab = b.dataset.pmt; renderPanMonth(); });
+    $$("#panMonth [data-pmm]").forEach(b => b.onclick = () => { const v = +b.dataset.pmm; pmOff = v ? Math.max(-24, Math.min(24, pmOff + v)) : 0; renderPanMonth(); });
+    $$("#panMonth [data-pmy]").forEach(b => b.onclick = () => { pmYear += +b.dataset.pmy; renderPanMonth(); });
+    $$("#panMonth [data-pmf]").forEach(b => b.onclick = () => { pmFilter = b.dataset.pmf; renderPanMonth(); });
+    $$("#panMonth [data-pmd]").forEach(b => b.onclick = () => {
+      pdOff = Math.max(-366, Math.min(366, Math.round((new Date(b.dataset.pmd + "T00:00:00") - today()) / 864e5))); renderPanDetail();
+      const pd = $("#panDetail"); if (pd) { pd.scrollIntoView({ block: "start", behavior: "smooth" }); pd.classList.remove("sub-flash"); void pd.offsetWidth; pd.classList.add("sub-flash"); }
+    });
+    $("#pmShare").onclick = () => waShare(shareTxt + `\n\nⓘ ${t("pm_note")}\n👉 ${siteUrl()}#panMonth`);
+  }
+
   function renderPanchang() {
-    renderPanDetail(); renderBhakti();
+    renderPanDetail(); renderPanMonth(); renderBhakti();
     const el = $("#panchang"); if (!el) return;
     const all = PANCHANG.filter(p => /^\d{4}-\d{2}-\d{2}$/.test(p.date || "")).sort((a, b) => a.date.localeCompare(b.date));
     const todays = all.filter(p => daysUntil(p.date) === 0);
