@@ -2628,6 +2628,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   const chat = {
     name: store.get("chat-name", ""),
     msgs: [],
+    reTo: null,   // { id, name, text } of the message being answered (↩️ उत्तर द्या)
     live: false,
     db: null,
     /* The free Firebase plan allows only 100 phones connected at the same time. So a phone connects
@@ -2714,20 +2715,41 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     send(name, text) {
       if (this.live && !this.conn) { toast(t(this.busy ? "chat_busy_send" : "chat_wait")); this.armBusy(); return false; }  // keep the text; nothing is sent while not connected
       const m = { name: name.slice(0, 30), text: text.slice(0, 500), ts: Date.now() };
+      if (this.reTo) m.re = { id: String(this.reTo.id).slice(0, 40), name: String(this.reTo.name).slice(0, 30), text: String(this.reTo.text).slice(0, 100) };
       if (this.live) this.db.ref("chat").push({ ...m, ts: firebase.database.ServerValue.TIMESTAMP }).catch(() => toast(t("chat_fail")));
-      else { this.msgs.push(m); this.msgs = this.msgs.slice(-200); store.set("chat-msgs", this.msgs); this.render(); }
+      else { m.id = "l" + m.ts; this.msgs.push(m); this.msgs = this.msgs.slice(-200); store.set("chat-msgs", this.msgs); this.render(); }
+      this.setReply(null);
       return true;
+    },
+    // ↩️ reply: show the quoted message above the input (✕ cancels)
+    setReply(m) {
+      this.reTo = m && m.id ? { id: m.id, name: m.name, text: m.text.length > 100 ? m.text.slice(0, 99) + "…" : m.text } : null;
+      const bar = $("#chatReply"); if (!bar) return;
+      bar.hidden = !this.reTo;
+      bar.innerHTML = this.reTo ? `<div><small>↩️ ${esc(t("chat_replying")).replace("{n}", `<b>${esc(this.reTo.name)}</b>`)}</small><span>${esc(this.reTo.text)}</span></div><button type="button" class="chat-reply-x" aria-label="${esc(t("chat_cancel"))}" title="${esc(t("chat_cancel"))}">✕</button>` : "";
+      if (this.reTo) { bar.querySelector(".chat-reply-x").onclick = () => this.setReply(null); $("#chatText").focus(); }
     },
     render() {
       const box = $("#chatMessages"), cutoff = Date.now() - CHAT_TTL, hidden = new Set(CHAT.hidden || []);
       const shown = this.shown = this.msgs.filter(m => m.ts > cutoff && !hidden.has(m.id));
       const when = (m) => new Date(m.ts).toLocaleString(locale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+      const quote = (re) => re && re.id ? `<button type="button" class="msg-quote" data-goto="${esc(re.id)}"><b>↩️ ${esc(re.name || "")}</b>${hidden.has(re.id) ? `<i>${esc(t("chat_removed"))}</i>` : esc(re.text || "")}</button>` : "";
       box.innerHTML = shown.map((m, i) => `
-        <div class="msg ${m.name === this.name ? "me" : ""}">
-          <b>${esc(m.name)}</b>${esc(m.text)}
-          <time>${m.name === this.name ? "" : `<button type="button" class="msg-flag" data-flag="${i}" title="${t("chat_report")}" aria-label="${t("chat_report")}">🚩</button>`}${when(m)}</time>
+        <div class="msg ${m.name === this.name ? "me" : ""}"${m.id ? ` data-mid="${esc(m.id)}"` : ""}>
+          <b>${esc(m.name)}</b>${quote(m.re)}${esc(m.text)}
+          <time>${m.id ? `<button type="button" class="msg-reply" data-reply="${i}" title="${t("chat_reply")}" aria-label="${t("chat_reply")}">↩️</button>` : ""}${m.name === this.name ? "" : `<button type="button" class="msg-flag" data-flag="${i}" title="${t("chat_report")}" aria-label="${t("chat_report")}">🚩</button>`}${when(m)}</time>
         </div>`).join("");
       box.onclick = (e) => {
+        const r = e.target.closest("[data-reply]");
+        if (r) { const rm = this.shown[r.dataset.reply]; if (rm) this.setReply(rm); return; }
+        const g = e.target.closest("[data-goto]");
+        if (g) {
+          const el = [...box.querySelectorAll("[data-mid]")].find(x => x.dataset.mid === g.dataset.goto);
+          if (!el) { toast(t("chat_gone")); return; }
+          box.scrollTo({ top: el.offsetTop - box.offsetTop - 12, behavior: "smooth" });
+          el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+          return;
+        }
         const b = e.target.closest("[data-flag]"), m = b && this.shown[b.dataset.flag]; if (!m) return;
         window.open(`https://wa.me/${CONFIG.adminWhatsApp}?text=` + encodeURIComponent(`🚩 ${t("chat_report_msg")}\n👤 ${m.name}\n🕒 ${when(m)}${m.id ? " (ID: " + m.id + ")" : ""}\n💬 "${m.text}"\n\n${t("chat_report_why")}: `), "_blank", "noopener");
       };
