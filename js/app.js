@@ -858,7 +858,7 @@
     student: ["🎓", "विद्यार्थी", "Student"], worker: ["👷", "कामगार / मजूर", "Worker / labourer"], artisan: ["🛠️", "कारागीर", "Artisan"], business: ["💼", "व्यवसाय / युवक", "Business / youth"],
     disabled: ["♿", "दिव्यांग", "Person with disability"], health: ["🩺", "आरोग्य (सर्वांसाठी)", "Health (everyone)"], home: ["🏠", "घर व सुविधा", "Home & amenities"] };
   // more help elsewhere on the site for each group
-  const YJ_MORE = { farmer: [["yojana", "🌾", "शेती योजना व बाजारभाव", "Farm schemes & market rates"]], senior: [["pension", "👵", "पेन्शन योजना", "Pension schemes"]], woman: [["pension", "🙏", "विधवा / निराधार पेन्शन", "Widow / destitute pension"], ["bachatgat", "👩‍🌾", "महिला बचत गट", "Women's SHGs"]],
+  const YJ_MORE = { farmer: [["shetiyojana", "🌾", "शेती योजना व बाजारभाव", "Farm schemes & market rates"]], senior: [["pension", "👵", "पेन्शन योजना", "Pension schemes"]], woman: [["pension", "🙏", "विधवा / निराधार पेन्शन", "Widow / destitute pension"], ["bachatgat", "👩‍🌾", "महिला बचत गट", "Women's SHGs"]],
     disabled: [["pension", "♿", "दिव्यांग पेन्शन", "Disability pension"]], worker: [["pension", "👷", "श्रम योगी मानधन पेन्शन", "Shram Yogi pension"]], girl: [["arthik", "💰", "बचत व सुकन्या — आर्थिक साक्षरता", "Savings — money sense"]] };
   let yjTag = store.get("yj-tag", "all");
   const yjTags = (y) => Array.isArray(y.tags) ? y.tags : String(y.tags || "").split(/[,\s]+/).filter(Boolean);
@@ -3206,7 +3206,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ["shetikame", "krushiMonth", "📅", "या महिन्याची कामे", "This month's work", "शेतीकामे महिना पेरणी month farm work"],
       ["shetimargdarshan", "krushiGuides", "🌱", "शेती मार्गदर्शन", "Farm guides", "पीक शेती पूरक व्यवसाय crop guide"],
       ["sharebazar", "mkBox", "📈", "शेअर व सोने-चांदी", "Shares & gold", "सेन्सेक्स निफ्टी सोने चांदी sensex nifty gold silver"],
-      ["yojana", "schemes", "🏛️", "शेतकरी योजना", "Farmer schemes", "योजना अनुदान पीएम किसान पीक विमा scheme subsidy"],
+      ["shetiyojana", "schemes", "🏛️", "शेतकरी योजना", "Farmer schemes", "योजना अनुदान पीएम किसान पीक विमा scheme subsidy"],
       ["pashuvaidya", "vetBox", "🐄", "पशुवैद्य", "Vet help", "जनावरे पशु डॉक्टर 1962 animal vet"],
       ["yashasvi", "shetkariBox", "🌟", "यशस्वी शेतकरी", "Successful farmers", "यशस्वी शेतकरी successful farmer"],
       ["shetibatmya", "agriList", "📰", "शेती बातम्या", "Farm news", "शेती बातम्या farm news"]],
