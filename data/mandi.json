@@ -1,6 +1,6 @@
 {
  "source": "MSAMB (msamb.com)",
- "updated": "2026-12-28T07:58:33.838Z",
+ "updated": "2026-12-28T08:28:42.034Z",
  "markets": [
   {
    "code": "170",
@@ -148,6 +148,24 @@
     },
     {
      "crop": {
+      "mr": "मटार",
+      "en": "Green-Peas"
+     },
+     "variety": {
+      "mr": "---",
+      "en": "----"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 57,
+     "min": 2500,
+     "max": 3200,
+     "modal": 2850
+    },
+    {
+     "crop": {
       "mr": "टोमॅटो",
       "en": "Tomato"
      },
@@ -181,6 +199,24 @@
      "min": 1000,
      "max": 2000,
      "modal": 1500
+    },
+    {
+     "crop": {
+      "mr": "गाजर",
+      "en": "Carrot"
+     },
+     "variety": {
+      "mr": "---",
+      "en": "----"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 24,
+     "min": 2000,
+     "max": 3000,
+     "modal": 2500
     },
     {
      "crop": {
@@ -232,6 +268,42 @@
       "en": "Quintal"
      },
      "qty": 12,
+     "min": 3000,
+     "max": 4000,
+     "modal": 3500
+    },
+    {
+     "crop": {
+      "mr": "काकडी",
+      "en": "Cucumber"
+     },
+     "variety": {
+      "mr": "---",
+      "en": "----"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 11,
+     "min": 2000,
+     "max": 3000,
+     "modal": 2500
+    },
+    {
+     "crop": {
+      "mr": "पावटा (भाजी)",
+      "en": "Pavtta"
+     },
+     "variety": {
+      "mr": "---",
+      "en": "----"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 10,
      "min": 3000,
      "max": 4000,
      "modal": 3500
@@ -292,8 +364,8 @@
     },
     {
      "crop": {
-      "mr": "कारली",
-      "en": "Bitter Gourd"
+      "mr": "शेवगा",
+      "en": "Shevga"
      },
      "variety": {
       "mr": "---",
@@ -303,28 +375,10 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 1,
+     "qty": 3,
      "min": 4000,
-     "max": 5000,
-     "modal": 4500
-    },
-    {
-     "crop": {
-      "mr": "भेडी",
-      "en": "Ladies Finger"
-     },
-     "variety": {
-      "mr": "---",
-      "en": "----"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 1,
-     "min": 5000,
-     "max": 7000,
-     "modal": 6000
+     "max": 6000,
+     "modal": 5000
     }
    ]
   }
