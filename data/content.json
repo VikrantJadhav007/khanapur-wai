@@ -7183,6 +7183,50 @@
     "en": "Khanapur, Tal. Wai, Dist. Satara"
    },
    "phone": "917219049246"
+  },
+  {
+   "icon": "🚌",
+   "image": "images/ads/laxmiganesh-tours.jpg",
+   "full": "images/ads/laxmiganesh-tours-full.jpg",
+   "name": {
+    "mr": "श्री लक्ष्मीगणेश स्कूल बस अँड टूर्स ट्रॅव्हल्स",
+    "en": "Shree LaxmiGanesh School Bus & Tours Travels"
+   },
+   "owner": {
+    "mr": "श्री. महेंद्र जाधव",
+    "en": "Shri Mahendra Jadhav"
+   },
+   "text": {
+    "mr": "आमच्याकडे सर्व प्रकारच्या A/C व Non-A/C कार तसेच १७, २० व ३२ सीटर बस योग्य दरात भाड्याने मिळतील. सुरक्षित व आरामदायी प्रवासासाठी संपर्क: श्री. महेंद्र जाधव — 99758 68988.",
+    "en": "All types of A/C and non-A/C cars and 17, 20 and 32-seater buses available on hire at fair rates. For safe and comfortable travel, contact Shri Mahendra Jadhav — 99758 68988."
+   },
+   "services": [
+    {
+     "mr": "स्कूल बस सेवा",
+     "en": "School bus service"
+    },
+    {
+     "mr": "A/C व Non-A/C कार",
+     "en": "A/C & non-A/C cars"
+    },
+    {
+     "mr": "इनोव्हा, तवेरा, स्विफ्ट, अर्टिगा, क्रुझर",
+     "en": "Innova, Tavera, Swift, Ertiga, Cruiser"
+    },
+    {
+     "mr": "१७, २० व ३२ सीटर बस",
+     "en": "17, 20 & 32-seater buses"
+    },
+    {
+     "mr": "टूर्स व ट्रॅव्हल्स — भाड्याने वाहन",
+     "en": "Tours & travels — vehicles on hire"
+    }
+   ],
+   "address": {
+    "mr": "मु.पो. खानापूर, ता. वाई, जि. सातारा – ४१२८०३",
+    "en": "At/Post Khanapur, Tal. Wai, Dist. Satara – 412803"
+   },
+   "phone": "919975868988"
   }
  ],
  "BAZAR": [],
