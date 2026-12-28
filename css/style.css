@@ -1824,3 +1824,18 @@ body.pdfv-open { overflow: hidden; }
 .chat-reply small { font-size: .75rem; color: var(--muted); }
 .chat-reply span { font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chat-reply-x { flex: none; border: 0; background: none; font-size: 1rem; cursor: pointer; padding: .2rem .4rem; color: var(--muted); }
+
+/* 👵 pension schemes — larger, simpler text for the elderly */
+.pen-card { grid-column: 1 / -1; }
+.pen-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: .55rem; background: var(--bg); }
+.pen-item summary { display: flex; gap: .7rem; align-items: center; padding: .7rem .8rem; cursor: pointer; list-style: none; font-size: 1.05rem; }
+.pen-item summary::-webkit-details-marker { display: none; }
+.pen-item summary::after { content: "▾"; margin-left: auto; font-size: 1.1rem; color: var(--muted); transition: transform .2s; }
+.pen-item[open] summary::after { transform: rotate(180deg); }
+.pen-item summary b { display: block; }
+.pen-item summary small { display: block; color: var(--muted); font-size: .85rem; margin-top: .1rem; }
+.pen-ic { flex: none; font-size: 1.8rem; }
+.pen-body { padding: 0 1rem .9rem; font-size: 1rem; line-height: 1.65; }
+.pen-body p { margin: .35rem 0; }
+.pen-body ul { margin: .2rem 0 .5rem 1.2rem; padding: 0; }
+.pen-body .act { display: inline-block; margin-top: .3rem; }

@@ -370,6 +370,7 @@
     med: { mr: "🩺 *डॉक्टर / मेडिकल — माहिती*\nनाव: \nप्रकार (दवाखाना / मेडिकल / लॅब): \nठिकाण: \nवेळ: \nफोन: ", en: "🩺 *Doctor / medical — info*\nName: \nType (clinic / medical store / lab): \nPlace: \nHours: \nPhone: " },
     svc: { mr: "🧰 *गावातील सेवा — माहिती*\nसेवा (प्लंबर, इलेक्ट्रिशियन, ट्रॅक्टर…): \nनाव: \nफोन: \n✅ त्यांची संमती घेतली आहे", en: "🧰 *Village service — info*\nService (plumber, electrician, tractor…): \nName: \nPhone: \n✅ They have agreed to be listed" },
     vet: { mr: "🐄 *पशुवैद्यकीय — माहिती*\nदवाखाना / डॉक्टर: \nठिकाण: \nफोन: \nलसीकरण शिबिर (असल्यास) दिनांक: ", en: "🐄 *Veterinary — info*\nClinic / doctor: \nPlace: \nPhone: \nVaccination camp date (if any): " },
+    pension: { mr: "👵 *पेन्शन योजना — मदत हवी*\nनाव: \nवय: \nकोणती योजना (निराधार / वृद्धापकाळ / विधवा / दिव्यांग): \nफोन: \nकाय अडचण आहे: ", en: "👵 *Pension scheme — need help*\nName: \nAge: \nWhich scheme (destitute / old age / widow / disability): \nPhone: \nWhat is the problem: " },
     shg: { mr: "👩‍🌾 *महिला बचत गट — माहिती*\nगटाचे नाव: \nअध्यक्ष / संपर्क व्यक्ती: \nसदस्य संख्या: \nस्थापना वर्ष: \nफोन / WhatsApp: \nगट काय करतो: \n(गटाचा फोटो सोबत पाठवा)", en: "👩‍🌾 *Women's self-help group — details*\nGroup name: \nPresident / contact person: \nMembers: \nYear started: \nPhone / WhatsApp: \nWhat the group does: \n(Send a group photo)" },
     shgp: { mr: "🛍️ *बचत गट — उत्पादन*\nउत्पादनाचे नाव: \nबचत गटाचे नाव: \nकिंमत व माप (उदा. ₹२००/किलो): \nऑर्डरसाठी फोन: \n(उत्पादनाचा फोटो सोबत पाठवा)", en: "🛍️ *Self-help group — product*\nProduct: \nGroup name: \nPrice & unit (e.g. ₹200/kg): \nPhone for orders: \n(Send a product photo)" },
     pride: { mr: "🎖️ *गावाचा अभिमान — नाव सुचवा*\nनाव: \nपद / यश (उदा. सरकारी नोकरी, डॉक्टर): \nवर्ष: \n(फोटो सोबत पाठवा; कुटुंबाची संमती घ्या)", en: "🎖️ *Village pride — suggest a name*\nName: \nPost / achievement: \nYear: \n(Send a photo; take the family's consent)" },
@@ -418,6 +419,13 @@
     $("#travelBox").innerHTML = `<h3>🎫 ${lang === "mr" ? "ऑनलाइन तिकीट व वाहन सेवा" : "Online tickets & vehicle services"}</h3>`
       + TRAVEL_LINKS.map(g => `<h4 class="svc-cat">${g.icon} ${esc(L(g.title))}</h4><ul class="link-list">${linkItems(g.items)}</ul>`).join("")
       + `<p class="svc-foot">${lang === "mr" ? "फक्त अधिकृत संकेतस्थळे. पैसे भरण्यापूर्वी पत्ता (.gov.in / msrtcors.com / irctc.co.in) तपासा; अनोळखी एजंटच्या लिंक टाळा." : "Official sites only. Check the address (.gov.in / msrtcors.com / irctc.co.in) before paying; avoid unknown agent links."}</p>`;
+    // 👵 pension & social-security schemes (big, simple text for the elderly)
+    const pb = $("#pensionBox");
+    if (pb) pb.innerHTML = `<h3>👵 ${t("pen_title")}</h3>` + (PENSIONS.length ? PENSIONS.map(p => `<details class="pen-item"><summary><span class="pen-ic">${esc(p.icon || "📄")}</span><span><b>${esc(L(p.name))}</b><small>${esc(L(p.who)).slice(0, 90)}${L(p.who).length > 90 ? "…" : ""}</small></span></summary>
+        <div class="pen-body">${L(p.who) ? `<p><b>👤 ${t("pen_who")}:</b> ${esc(L(p.who))}</p>` : ""}${L(p.benefit) ? `<p><b>💰 ${t("pen_benefit")}:</b> ${esc(L(p.benefit))}</p>` : ""}
+        ${L(p.docs) ? `<p><b>📄 ${t("pen_docs")}:</b></p><ul>${L(p.docs).split(/\n+/).filter(Boolean).map(d => `<li>${esc(d.trim())}</li>`).join("")}</ul>` : ""}
+        ${L(p.where) ? `<p><b>🏛️ ${t("pen_where")}:</b> ${esc(L(p.where))}</p>` : ""}${/^https:\/\//.test(p.link || "") ? `<a class="act" href="${esc(p.link)}" target="_blank" rel="noopener">🔗 ${t("pen_site")}</a>` : ""}</div></details>`).join("")
+      + `<p class="svc-foot">ℹ️ ${t("pen_note")} <button class="link-btn" type="button" data-svc-send="pension">🟢 ${t("pen_help")}</button></p>` : emptyNote("pension"));
     // doctors & medical
     $("#medBox").innerHTML = `<h3>🩺 ${t("med_title")}</h3>` + (MEDICAL.length ? `<ul class="svc-list">${MEDICAL.map(m => { const ty = MED_TYPES[m.type] || MED_TYPES.doctor; return `<li>
         <span class="svc-ic">${ty[0]}</span><span class="svc-txt"><b>${esc(L(m.name))}</b><small>${esc(lbl3(ty))}${L(m.place) ? " • 📍 " + esc(L(m.place)) : ""}</small>
@@ -3161,7 +3169,8 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ["tikit", "travelBox", "🎫", "तिकीट व वाहन सेवा", "Tickets & vehicle", "एसटी रेल्वे तिकीट बुकिंग आरक्षण परिवहन लायसन्स RC चलन RTO msrtc irctc parivahan sarathi vahan echallan ticket booking licence"],
       ["doctor", "medBox", "🩺", "डॉक्टर व मेडिकल", "Doctors & medical", "डॉक्टर दवाखाना मेडिकल औषध doctor clinic"],
       ["seva", "svcBox", "🧰", "कारागीर व सेवा", "Local services", "कारागीर गवंडी सुतार इलेक्ट्रिशियन प्लंबर services"],
-      ["raktdata", "donorBox", "🩸", "रक्तदाते", "Blood donors", "रक्त रक्तगट रक्तदान blood group donor"]],
+      ["raktdata", "donorBox", "🩸", "रक्तदाते", "Blood donors", "रक्त रक्तगट रक्तदान blood group donor"],
+      ["pension", "pensionBox", "👵", "पेन्शन योजना", "Pension schemes", "पेन्शन निवृत्तीवेतन निराधार संजय गांधी श्रावणबाळ वृद्धापकाळ विधवा दिव्यांग अनुदान pension widow old age disability"]],
     agri: [["bajarbhav", "mandi", "📊", "आजचे बाजारभाव", "Market rates", "भाव बाजार समिती मंडी कांदा सोयाबीन गहू ज्वारी market rate mandi price"],
       ["havaman", "farmWeather", "🌧️", "शेती हवामान", "Farm weather", "पाऊस हवामान अंदाज फवारणी weather rain forecast"],
       ["shetikame", "krushiMonth", "📅", "या महिन्याची कामे", "This month's work", "शेतीकामे महिना पेरणी month farm work"],
@@ -3775,7 +3784,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Admin content (data/content.json) ----------------
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
-  const CONTENT = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SHG_GROUPS, SHG_PRODUCTS, FIN_TIPS, FIN_STEPS, FIN_SCHEMES, FIN_FRAUDS, SURVEY,
+  const CONTENT = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SHG_GROUPS, SHG_PRODUCTS, PENSIONS, FIN_TIPS, FIN_STEPS, FIN_SCHEMES, FIN_FRAUDS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, PANO, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, BHAKTI_PDF, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {

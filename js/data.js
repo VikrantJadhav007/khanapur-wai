@@ -73,6 +73,8 @@ const I18N = {
     shg_empty_groups: "गावातील बचत गटांची माहिती लवकरच येथे दिसेल. आपल्या गटाची माहिती पाठवा — जोडणे पूर्णपणे मोफत आहे.",
     shg_empty_products: "बचत गटांची उत्पादने लवकरच येथे दिसतील — लोणचे, पापड, मसाले, फराळ, शिवणकाम, सण-उत्सवाच्या वस्तू…",
     shg_hello: "नमस्कार 🙏 आपले खानापूर वेबसाइटवर आपले उत्पादन पाहिले. मला हे हवे आहे:", shg_qty: "किती हवे:",
+    pen_title: "निराधार, वृद्धापकाळ, विधवा व दिव्यांग पेन्शन योजना", pen_who: "कोणासाठी", pen_benefit: "लाभ", pen_docs: "लागणारी कागदपत्रे", pen_where: "अर्ज कुठे करायचा", pen_site: "अधिकृत माहिती",
+    pen_help: "अर्ज भरायला मदत हवी", pen_note: "रक्कम, उत्पन्न मर्यादा व नियम वेळोवेळी बदलतात — अर्ज करण्यापूर्वी तहसील कार्यालय / तलाठी यांच्याकडून खात्री करा. अर्ज व सेवा मोफत आहेत; कोणी पैसे मागितल्यास तक्रार करा.",
     nav_fin: "आर्थिक साक्षरता", fin_title: "आर्थिक साक्षरता — पैशाचे शहाणपण", fin_sub: "बचत, विमा, कर्ज, सरकारी योजना आणि फसवणुकीपासून बचाव — सोप्या भाषेत",
     fin_tip_week: "या आठवड्याची आर्थिक टीप", fin_next_tip: "पुढची टीप ➜", fin_steps: "आर्थिक स्वातंत्र्याच्या ६ पायऱ्या", fin_calc: "सोपे हिशोब (calculator)",
     fin_schemes: "उपयोगी सरकारी योजना", fin_frauds: "फसवणूक ओळखा — सावध राहा", fin_help: "फसवणूक झाली तर — लगेच तक्रार करा", fin_learn: "अधिक शिका (अधिकृत सरकारी स्रोत)",
@@ -255,6 +257,8 @@ const I18N = {
     shg_empty_groups: "The village's self-help groups will be listed here soon. Send your group's details — listing is completely free.",
     shg_empty_products: "Products of our self-help groups will appear here soon — pickles, papad, spices, snacks, tailoring, festival items…",
     shg_hello: "Namaste 🙏 I saw your product on the Apale Khanapur website. I would like:", shg_qty: "Quantity:",
+    pen_title: "Pensions for the destitute, elderly, widows and persons with disabilities", pen_who: "For", pen_benefit: "Benefit", pen_docs: "Documents needed", pen_where: "Where to apply", pen_site: "Official information",
+    pen_help: "Need help with the form", pen_note: "Amounts, income limits and rules change from time to time — confirm with the Tahsil office / Talathi before applying. The application and service are free; report anyone who asks for money.",
     nav_fin: "Money sense", fin_title: "Financial literacy — money wisdom", fin_sub: "Savings, insurance, loans, government schemes and staying safe from fraud — in simple words",
     fin_tip_week: "Money tip of the week", fin_next_tip: "Next tip ➜", fin_steps: "6 steps to financial freedom", fin_calc: "Simple calculators",
     fin_schemes: "Useful government schemes", fin_frauds: "Spot the fraud — stay alert", fin_help: "If you are cheated — report immediately", fin_learn: "Learn more (official government sources)",
@@ -7087,6 +7091,178 @@ const PRIDE = [];
 /* Women's self-help groups (बचत गट) and their products — free listing, with the group's consent.
    Group:   { name, leader, members, since, photo, about, phone }
    Product: { name, group (group name), cat: masale|food|cloth|festival|home|farm|other, price, unit, photo, desc, phone, out, fest } */
+/* 👵 Pension & social-security schemes (निराधार / वृद्धापकाळ / विधवा / दिव्यांग) — Admin-editable.
+   { icon, name, who, benefit, docs (one per line), where, link } — amounts and rules change; always confirm at the Tahsil office. */
+const PENSIONS = [
+  {
+    "icon": "🤝",
+    "name": {
+      "mr": "संजय गांधी निराधार अनुदान योजना",
+      "en": "Sanjay Gandhi Niradhar Anudan Yojana"
+    },
+    "who": {
+      "mr": "६५ वर्षांखालील निराधार व्यक्ती — विधवा, घटस्फोटित / परित्यक्ता महिला, दिव्यांग, अनाथ मुले, गंभीर आजाराने ग्रस्त व्यक्ती इ. कुटुंबाचे वार्षिक उत्पन्न शासनाने ठरवलेल्या मर्यादेत असावे.",
+      "en": "Destitute persons below 65 — widows, divorced / deserted women, persons with disabilities, orphans, persons with serious illness, etc. Family income must be within the government limit."
+    },
+    "benefit": {
+      "mr": "दरमहा आर्थिक अनुदान — थेट बँक खात्यात.",
+      "en": "Monthly financial assistance — directly into the bank account."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nरहिवासी दाखला\nउत्पन्नाचा दाखला (तहसीलदार)\nवयाचा पुरावा (जन्म दाखला / शाळा सोडल्याचा दाखला)\nबँक / पोस्ट खाते पासबुक\nपासपोर्ट आकाराचा फोटो\nप्रकारानुसार: पतीचा मृत्यू दाखला / दिव्यांग प्रमाणपत्र / वैद्यकीय प्रमाणपत्र",
+      "en": "Aadhaar card\nResidence certificate\nIncome certificate (Tahsildar)\nProof of age (birth / school-leaving certificate)\nBank / post-office passbook\nPassport-size photo\nAs applicable: husband's death certificate / disability certificate / medical certificate"
+    },
+    "where": {
+      "mr": "तहसील कार्यालय — संजय गांधी योजना शाखा. अर्ज भरण्यासाठी आपले सरकार सेवा केंद्र / CSC केंद्र; तलाठी व ग्रामसेवक मार्गदर्शन करतात.",
+      "en": "Tahsil office — Sanjay Gandhi Yojana branch. For filling the form: Aaple Sarkar centre / CSC; the Talathi and Gram Sevak can guide you."
+    },
+    "link": "https://sjsa.maharashtra.gov.in/"
+  },
+  {
+    "icon": "👵",
+    "name": {
+      "mr": "श्रावणबाळ सेवा राज्य निवृत्तीवेतन योजना",
+      "en": "Shravanbal Seva State Pension Scheme"
+    },
+    "who": {
+      "mr": "६५ वर्षे व त्यावरील ज्येष्ठ नागरिक; कुटुंबाचे वार्षिक उत्पन्न शासनाने ठरवलेल्या मर्यादेत.",
+      "en": "Senior citizens aged 65 and above; family income within the government limit."
+    },
+    "benefit": {
+      "mr": "दरमहा निवृत्तीवेतन. दारिद्र्यरेषेखालील (BPL) असल्यास केंद्राच्या इंदिरा गांधी वृद्धापकाळ योजनेसह मिळते.",
+      "en": "Monthly pension. For BPL families it is paid together with the central Indira Gandhi old-age pension."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nरहिवासी दाखला\nउत्पन्नाचा दाखला (तहसीलदार)\nवयाचा पुरावा (जन्म दाखला / शाळा सोडल्याचा दाखला)\nबँक / पोस्ट खाते पासबुक\nपासपोर्ट आकाराचा फोटो\nBPL असल्यास: दारिद्र्यरेषा यादीतील नावाचा दाखला",
+      "en": "Aadhaar card\nResidence certificate\nIncome certificate (Tahsildar)\nProof of age (birth / school-leaving certificate)\nBank / post-office passbook\nPassport-size photo\nIf BPL: proof of name in the BPL list"
+    },
+    "where": {
+      "mr": "तहसील कार्यालय — संजय गांधी योजना शाखा. अर्ज भरण्यासाठी आपले सरकार सेवा केंद्र / CSC केंद्र; तलाठी व ग्रामसेवक मार्गदर्शन करतात.",
+      "en": "Tahsil office — Sanjay Gandhi Yojana branch. For filling the form: Aaple Sarkar centre / CSC; the Talathi and Gram Sevak can guide you."
+    },
+    "link": "https://sjsa.maharashtra.gov.in/"
+  },
+  {
+    "icon": "🧓",
+    "name": {
+      "mr": "इंदिरा गांधी राष्ट्रीय वृद्धापकाळ निवृत्तीवेतन योजना",
+      "en": "Indira Gandhi National Old Age Pension Scheme"
+    },
+    "who": {
+      "mr": "दारिद्र्यरेषेखालील (BPL) कुटुंबातील ६० वर्षांवरील व्यक्ती.",
+      "en": "Persons above 60 from BPL families."
+    },
+    "benefit": {
+      "mr": "दरमहा निवृत्तीवेतन (केंद्र व राज्य शासनाचा वाटा).",
+      "en": "Monthly pension (central and state share)."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nरहिवासी दाखला\nउत्पन्नाचा दाखला (तहसीलदार)\nवयाचा पुरावा (जन्म दाखला / शाळा सोडल्याचा दाखला)\nबँक / पोस्ट खाते पासबुक\nपासपोर्ट आकाराचा फोटो\nदारिद्र्यरेषा यादीतील नावाचा दाखला",
+      "en": "Aadhaar card\nResidence certificate\nIncome certificate (Tahsildar)\nProof of age (birth / school-leaving certificate)\nBank / post-office passbook\nPassport-size photo\nProof of name in the BPL list"
+    },
+    "where": {
+      "mr": "तहसील कार्यालय — संजय गांधी योजना शाखा. अर्ज भरण्यासाठी आपले सरकार सेवा केंद्र / CSC केंद्र; तलाठी व ग्रामसेवक मार्गदर्शन करतात.",
+      "en": "Tahsil office — Sanjay Gandhi Yojana branch. For filling the form: Aaple Sarkar centre / CSC; the Talathi and Gram Sevak can guide you."
+    },
+    "link": "https://sjsa.maharashtra.gov.in/"
+  },
+  {
+    "icon": "🙏",
+    "name": {
+      "mr": "इंदिरा गांधी राष्ट्रीय विधवा निवृत्तीवेतन योजना",
+      "en": "Indira Gandhi National Widow Pension Scheme"
+    },
+    "who": {
+      "mr": "दारिद्र्यरेषेखालील (BPL) कुटुंबातील ४० ते ७९ वयोगटातील विधवा महिला.",
+      "en": "Widows aged 40–79 from BPL families."
+    },
+    "benefit": {
+      "mr": "दरमहा निवृत्तीवेतन.",
+      "en": "Monthly pension."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nरहिवासी दाखला\nउत्पन्नाचा दाखला (तहसीलदार)\nवयाचा पुरावा (जन्म दाखला / शाळा सोडल्याचा दाखला)\nबँक / पोस्ट खाते पासबुक\nपासपोर्ट आकाराचा फोटो\nपतीचा मृत्यू दाखला\nदारिद्र्यरेषा यादीतील नावाचा दाखला",
+      "en": "Aadhaar card\nResidence certificate\nIncome certificate (Tahsildar)\nProof of age (birth / school-leaving certificate)\nBank / post-office passbook\nPassport-size photo\nHusband's death certificate\nProof of name in the BPL list"
+    },
+    "where": {
+      "mr": "तहसील कार्यालय — संजय गांधी योजना शाखा. अर्ज भरण्यासाठी आपले सरकार सेवा केंद्र / CSC केंद्र; तलाठी व ग्रामसेवक मार्गदर्शन करतात.",
+      "en": "Tahsil office — Sanjay Gandhi Yojana branch. For filling the form: Aaple Sarkar centre / CSC; the Talathi and Gram Sevak can guide you."
+    },
+    "link": "https://sjsa.maharashtra.gov.in/"
+  },
+  {
+    "icon": "♿",
+    "name": {
+      "mr": "इंदिरा गांधी राष्ट्रीय दिव्यांग निवृत्तीवेतन योजना",
+      "en": "Indira Gandhi National Disability Pension Scheme"
+    },
+    "who": {
+      "mr": "दारिद्र्यरेषेखालील (BPL) कुटुंबातील १८ ते ७९ वयोगटातील गंभीर (बहुविकलांग / ८०% पेक्षा जास्त) दिव्यांग व्यक्ती.",
+      "en": "Persons aged 18–79 with severe (multiple / above 80%) disability from BPL families."
+    },
+    "benefit": {
+      "mr": "दरमहा निवृत्तीवेतन.",
+      "en": "Monthly pension."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nरहिवासी दाखला\nउत्पन्नाचा दाखला (तहसीलदार)\nवयाचा पुरावा (जन्म दाखला / शाळा सोडल्याचा दाखला)\nबँक / पोस्ट खाते पासबुक\nपासपोर्ट आकाराचा फोटो\nदिव्यांग प्रमाणपत्र / UDID कार्ड (जिल्हा शल्यचिकित्सक)\nदारिद्र्यरेषा यादीतील नावाचा दाखला",
+      "en": "Aadhaar card\nResidence certificate\nIncome certificate (Tahsildar)\nProof of age (birth / school-leaving certificate)\nBank / post-office passbook\nPassport-size photo\nDisability certificate / UDID card (Civil Surgeon)\nProof of name in the BPL list"
+    },
+    "where": {
+      "mr": "तहसील कार्यालय — संजय गांधी योजना शाखा. अर्ज भरण्यासाठी आपले सरकार सेवा केंद्र / CSC केंद्र; तलाठी व ग्रामसेवक मार्गदर्शन करतात.",
+      "en": "Tahsil office — Sanjay Gandhi Yojana branch. For filling the form: Aaple Sarkar centre / CSC; the Talathi and Gram Sevak can guide you."
+    },
+    "link": "https://sjsa.maharashtra.gov.in/"
+  },
+  {
+    "icon": "🕯️",
+    "name": {
+      "mr": "राष्ट्रीय कुटुंब लाभ योजना",
+      "en": "National Family Benefit Scheme"
+    },
+    "who": {
+      "mr": "दारिद्र्यरेषेखालील (BPL) कुटुंब — कुटुंबातील मुख्य कमावत्या (१८ ते ५९ वय) व्यक्तीचा मृत्यू झाल्यास.",
+      "en": "BPL families — on the death of the main earning member (aged 18–59)."
+    },
+    "benefit": {
+      "mr": "कुटुंबाला एकरकमी ₹२०,००० आर्थिक मदत.",
+      "en": "One-time assistance of ₹20,000 to the family."
+    },
+    "docs": {
+      "mr": "मृत्यू दाखला\nअर्जदाराचे आधार कार्ड\nरहिवासी दाखला\nउत्पन्नाचा दाखला / दारिद्र्यरेषा यादीतील नावाचा दाखला\nमृत व्यक्तीच्या वयाचा पुरावा\nबँक पासबुक",
+      "en": "Death certificate\nApplicant's Aadhaar card\nResidence certificate\nIncome certificate / proof of name in the BPL list\nProof of age of the deceased\nBank passbook"
+    },
+    "where": {
+      "mr": "तहसील कार्यालय — संजय गांधी योजना शाखा. अर्ज भरण्यासाठी आपले सरकार सेवा केंद्र / CSC केंद्र; तलाठी व ग्रामसेवक मार्गदर्शन करतात.",
+      "en": "Tahsil office — Sanjay Gandhi Yojana branch. For filling the form: Aaple Sarkar centre / CSC; the Talathi and Gram Sevak can guide you."
+    },
+    "link": "https://sjsa.maharashtra.gov.in/"
+  },
+  {
+    "icon": "👷",
+    "name": {
+      "mr": "प्रधानमंत्री श्रम योगी मानधन (PM-SYM)",
+      "en": "PM Shram Yogi Maandhan (PM-SYM)"
+    },
+    "who": {
+      "mr": "१८ ते ४० वयोगटातील असंघटित क्षेत्रातील कामगार (शेतमजूर, बांधकाम मजूर, घरकामगार, फेरीवाले इ.), मासिक उत्पन्न ₹१५,००० पर्यंत.",
+      "en": "Unorganised workers aged 18–40 (farm labourers, construction workers, domestic workers, vendors, etc.) earning up to ₹15,000 a month."
+    },
+    "benefit": {
+      "mr": "६० वर्षांनंतर दरमहा ₹३,००० पेन्शन. वयानुसार दरमहा छोटा हप्ता — तितकीच रक्कम केंद्र सरकार भरते.",
+      "en": "₹3,000 monthly pension after 60. A small monthly contribution by age — the central government adds an equal amount."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nबचत खाते पासबुक (IFSC सह)\nमोबाईल नंबर",
+      "en": "Aadhaar card\nSavings-account passbook (with IFSC)\nMobile number"
+    },
+    "where": {
+      "mr": "गावातील CSC केंद्र (आपले सरकार सेवा केंद्र).",
+      "en": "Your village CSC centre (Aaple Sarkar centre)."
+    },
+    "link": "https://maandhan.in/"
+  }
+];
 const SHG_GROUPS = [];
 const SHG_PRODUCTS = [];
 /* 💰 Financial literacy (आर्थिक साक्षरता) — awareness only, never investment advice.

@@ -18,7 +18,7 @@
   const DEMO = new URLSearchParams(location.search).has("demo");
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
-  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SHG_GROUPS, SHG_PRODUCTS, FIN_TIPS, FIN_STEPS, FIN_SCHEMES, FIN_FRAUDS, SURVEY,
+  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SHG_GROUPS, SHG_PRODUCTS, PENSIONS, FIN_TIPS, FIN_STEPS, FIN_SCHEMES, FIN_FRAUDS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, PANO, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, BHAKTI_PDF, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
@@ -1587,6 +1587,8 @@
     ] };
     TABS.splice(TABS.findIndex(x => x.id === "fund"), 0, shgTab);
     const finTab = { id: "fin", icon: "💰", name: "आर्थिक साक्षरता", help: "फक्त जागरूकतेसाठी माहिती. कोणताही शेअर / फंड / कंपनी 'घ्या' असे लिहू नका. योजनांच्या links फक्त अधिकृत सरकारी (.gov.in) वेबसाइटच्या द्या.", sections: [
+      { key: "PENSIONS", title: "👵 निराधार / वृद्धापकाळ / विधवा / दिव्यांग पेन्शन योजना (सेवा विभागात दिसते)", sum: (x) => `${x.icon || ""} ${txt(x.name)}`, add: () => ({ icon: "👵", name: bi(), who: bi(), benefit: bi(), docs: bi(), where: bi(), link: "" }),
+        f: [F.emoji("icon"), F.bi("name", "योजनेचे नाव", { req: true }), F.biText("who", "कोणासाठी (पात्रता)"), F.biText("benefit", "लाभ"), F.biText("docs", "कागदपत्रे (प्रत्येक ओळीत एक)"), F.biText("where", "अर्ज कुठे करायचा"), F.text("link", "अधिकृत वेबसाइट (https://…gov.in)")] },
       { key: "FIN_TIPS", title: "📌 आठवड्याच्या आर्थिक टिप्स (दर आठवड्याला एक, क्रमाने)", sum: (x) => txt(x.t).slice(0, 80), add: () => ({ t: bi() }), f: [F.biText("t", "टीप", { req: true })] },
       { key: "FIN_STEPS", title: "🪜 आर्थिक स्वातंत्र्याच्या पायऱ्या", sum: (x) => `${x.icon || ""} ${txt(x.title)}`, add: () => ({ icon: "📒", title: bi(), text: bi() }), f: [F.emoji("icon"), F.bi("title", "शीर्षक", { req: true }), F.biText("text", "माहिती")] },
       { key: "FIN_SCHEMES", title: "🏛️ सरकारी योजना", sum: (x) => `${x.icon || ""} ${txt(x.name)}`, add: () => ({ icon: "🏦", name: bi(), who: bi(), what: bi(), where: bi(), link: "" }),
