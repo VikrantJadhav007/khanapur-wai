@@ -73,6 +73,9 @@ const I18N = {
     shg_empty_groups: "गावातील बचत गटांची माहिती लवकरच येथे दिसेल. आपल्या गटाची माहिती पाठवा — जोडणे पूर्णपणे मोफत आहे.",
     shg_empty_products: "बचत गटांची उत्पादने लवकरच येथे दिसतील — लोणचे, पापड, मसाले, फराळ, शिवणकाम, सण-उत्सवाच्या वस्तू…",
     shg_hello: "नमस्कार 🙏 आपले खानापूर वेबसाइटवर आपले उत्पादन पाहिले. मला हे हवे आहे:", shg_qty: "किती हवे:",
+    nav_yj: "योजना", yj_title: "माझ्यासाठी योजना", yj_sub: "आपण कोण आहात ते निवडा — आपल्याला लागू होणाऱ्या सरकारी योजना, कागदपत्रे व अर्ज कुठे करायचा ते एका ठिकाणी",
+    yj_iam: "मी आहे:", yj_all: "सर्व योजना", yj_count: "{n} योजना", yj_more: "आपल्यासाठी आणखी उपयोगी", yj_help: "अर्ज भरायला मदत हवी",
+    yj_note: "योजनांचे नियम, पात्रता व रक्कम वेळोवेळी बदलतात आणि काही योजना बंद / बदललेल्या असू शकतात — अर्ज करण्यापूर्वी संबंधित कार्यालय किंवा अधिकृत संकेतस्थळावर खात्री करा. सरकारी अर्ज मोफत आहेत; दलालांपासून सावध राहा.",
     pen_title: "निराधार, वृद्धापकाळ, विधवा व दिव्यांग पेन्शन योजना", pen_who: "कोणासाठी", pen_benefit: "लाभ", pen_docs: "लागणारी कागदपत्रे", pen_where: "अर्ज कुठे करायचा", pen_site: "अधिकृत माहिती",
     pen_help: "अर्ज भरायला मदत हवी", pen_note: "रक्कम, उत्पन्न मर्यादा व नियम वेळोवेळी बदलतात — अर्ज करण्यापूर्वी तहसील कार्यालय / तलाठी यांच्याकडून खात्री करा. अर्ज व सेवा मोफत आहेत; कोणी पैसे मागितल्यास तक्रार करा.",
     nav_fin: "आर्थिक साक्षरता", fin_title: "आर्थिक साक्षरता — पैशाचे शहाणपण", fin_sub: "बचत, विमा, कर्ज, सरकारी योजना आणि फसवणुकीपासून बचाव — सोप्या भाषेत",
@@ -257,6 +260,9 @@ const I18N = {
     shg_empty_groups: "The village's self-help groups will be listed here soon. Send your group's details — listing is completely free.",
     shg_empty_products: "Products of our self-help groups will appear here soon — pickles, papad, spices, snacks, tailoring, festival items…",
     shg_hello: "Namaste 🙏 I saw your product on the Apale Khanapur website. I would like:", shg_qty: "Quantity:",
+    nav_yj: "Schemes", yj_title: "Schemes for me", yj_sub: "Choose who you are — the government schemes that apply to you, the documents and where to apply, in one place",
+    yj_iam: "I am:", yj_all: "All schemes", yj_count: "{n} schemes", yj_more: "Also useful for you", yj_help: "Need help with the form",
+    yj_note: "Scheme rules, eligibility and amounts change from time to time, and some schemes may have closed or changed — confirm with the office concerned or the official website before applying. Government applications are free; beware of middlemen.",
     pen_title: "Pensions for the destitute, elderly, widows and persons with disabilities", pen_who: "For", pen_benefit: "Benefit", pen_docs: "Documents needed", pen_where: "Where to apply", pen_site: "Official information",
     pen_help: "Need help with the form", pen_note: "Amounts, income limits and rules change from time to time — confirm with the Tahsil office / Talathi before applying. The application and service are free; report anyone who asks for money.",
     nav_fin: "Money sense", fin_title: "Financial literacy — money wisdom", fin_sub: "Savings, insurance, loans, government schemes and staying safe from fraud — in simple words",
@@ -7261,6 +7267,663 @@ const PENSIONS = [
       "en": "Your village CSC centre (Aaple Sarkar centre)."
     },
     "link": "https://maandhan.in/"
+  }
+];
+/* 🎯 Government schemes with a "for me" filter (माझ्यासाठी योजना) — Admin-editable.
+   { icon, tags: [farmer|woman|girl|senior|student|worker|artisan|business|disabled|health|home], name, who, what, docs (one per line), where, link }
+   Rules and amounts change: links only to official sites; always confirm at the office before applying. */
+const YOJANA = [
+  {
+    "icon": "🌾",
+    "tags": [
+      "farmer"
+    ],
+    "name": {
+      "mr": "पीएम किसान सन्मान निधी",
+      "en": "PM Kisan Samman Nidhi"
+    },
+    "who": {
+      "mr": "शेतजमीनधारक शेतकरी कुटुंबे (काही अपवाद वगळून).",
+      "en": "Land-holding farmer families (with some exclusions)."
+    },
+    "what": {
+      "mr": "वर्षाला तीन हप्त्यांत आर्थिक मदत थेट बँक खात्यात.",
+      "en": "Yearly financial support in three instalments, directly to the bank account."
+    },
+    "docs": {
+      "mr": "७/१२ उतारा\nआधार कार्ड (बँक खात्याशी जोडलेले)\ne-KYC",
+      "en": "7/12 extract\nAadhaar (linked to bank account)\ne-KYC"
+    },
+    "where": {
+      "mr": "ऑनलाइन / CSC केंद्र / तलाठी",
+      "en": "Online / CSC centre / Talathi"
+    },
+    "link": "https://pmkisan.gov.in/"
+  },
+  {
+    "icon": "🌱",
+    "tags": [
+      "farmer"
+    ],
+    "name": {
+      "mr": "नमो शेतकरी महासन्मान निधी",
+      "en": "Namo Shetkari Mahasanman Nidhi"
+    },
+    "who": {
+      "mr": "पीएम किसानचे लाभार्थी शेतकरी.",
+      "en": "Farmers who are PM Kisan beneficiaries."
+    },
+    "what": {
+      "mr": "पीएम किसानसोबत राज्य शासनाकडून अतिरिक्त वार्षिक मदत थेट खात्यात.",
+      "en": "Additional yearly support from the state, on top of PM Kisan, directly to the account."
+    },
+    "docs": {
+      "mr": "पीएम किसान नोंदणी\nआधार-बँक जोडणी\ne-KYC पूर्ण",
+      "en": "PM Kisan registration\nAadhaar–bank linking\ne-KYC completed"
+    },
+    "where": {
+      "mr": "पीएम किसान लाभार्थ्यांना आपोआप — e-KYC व बँक जोडणी पूर्ण ठेवा.",
+      "en": "Automatic for PM Kisan beneficiaries — keep e-KYC and bank linking complete."
+    },
+    "link": "https://nsmny.mahait.org/"
+  },
+  {
+    "icon": "☀️",
+    "tags": [
+      "farmer"
+    ],
+    "name": {
+      "mr": "सौर कृषी पंप (मागेल त्याला सौर पंप / PM-KUSUM)",
+      "en": "Solar farm pumps (Magel Tyala / PM-KUSUM)"
+    },
+    "who": {
+      "mr": "शेतजमीन व पाण्याचा स्रोत (विहीर / बोअर / शेततळे) असलेले शेतकरी.",
+      "en": "Farmers with land and a water source (well / borewell / farm pond)."
+    },
+    "what": {
+      "mr": "अनुदानावर सौर कृषी पंप — दिवसा सिंचन, वीजबिल नाही. शेतकऱ्याचा हिस्सा कमी.",
+      "en": "Subsidised solar pump — daytime irrigation, no electricity bill. Small farmer share."
+    },
+    "docs": {
+      "mr": "७/१२ उतारा (पाण्याच्या स्रोताची नोंद)\nआधार कार्ड\nबँक पासबुक\nजातीचा दाखला (लागू असल्यास)",
+      "en": "7/12 extract (with water source)\nAadhaar card\nBank passbook\nCaste certificate (if applicable)"
+    },
+    "where": {
+      "mr": "महावितरणच्या संकेतस्थळावर ऑनलाइन अर्ज / CSC केंद्र",
+      "en": "Online on the MSEDCL (Mahavitaran) website / CSC centre"
+    },
+    "link": "https://www.mahadiscom.in/"
+  },
+  {
+    "icon": "🛡️",
+    "tags": [
+      "farmer"
+    ],
+    "name": {
+      "mr": "गोपीनाथ मुंडे शेतकरी अपघात सुरक्षा अनुदान",
+      "en": "Gopinath Munde Farmer Accident Safety Grant"
+    },
+    "who": {
+      "mr": "७/१२ धारक शेतकरी व कुटुंबातील एक पात्र सदस्य.",
+      "en": "Farmers holding a 7/12 extract and one eligible family member."
+    },
+    "what": {
+      "mr": "अपघाती मृत्यू किंवा अपंगत्व आल्यास कुटुंबाला आर्थिक अनुदान.",
+      "en": "Financial grant to the family in case of accidental death or disability."
+    },
+    "docs": {
+      "mr": "७/१२ उतारा\nमृत्यू दाखला / अपंगत्व प्रमाणपत्र\nFIR / पंचनामा / शवविच्छेदन अहवाल\nवारस दाखला\nबँक पासबुक",
+      "en": "7/12 extract\nDeath / disability certificate\nFIR / panchnama / post-mortem report\nLegal-heir certificate\nBank passbook"
+    },
+    "where": {
+      "mr": "तालुका कृषी अधिकारी कार्यालय — घटनेनंतर लवकरात लवकर अर्ज करा.",
+      "en": "Taluka Agriculture Officer — apply as soon as possible after the incident."
+    },
+    "link": "https://krishi.maharashtra.gov.in/"
+  },
+  {
+    "icon": "💧",
+    "tags": [
+      "farmer"
+    ],
+    "name": {
+      "mr": "महाडीबीटी कृषी योजना (ठिबक, तुषार, शेततळे, यंत्रे)",
+      "en": "MahaDBT farm schemes (drip, sprinkler, farm pond, machinery)"
+    },
+    "who": {
+      "mr": "महाराष्ट्रातील शेतकरी.",
+      "en": "Farmers in Maharashtra."
+    },
+    "what": {
+      "mr": "ठिबक / तुषार सिंचन, शेततळे, ट्रॅक्टर व अवजारे इत्यादींसाठी अनुदान — एकाच अर्जातून.",
+      "en": "Subsidy for drip / sprinkler, farm ponds, tractors and implements — through one application."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\n७/१२ व ८-अ उतारा\nबँक पासबुक\nजातीचा दाखला (लागू असल्यास)",
+      "en": "Aadhaar card\n7/12 and 8-A extracts\nBank passbook\nCaste certificate (if applicable)"
+    },
+    "where": {
+      "mr": "महाडीबीटी पोर्टल / CSC केंद्र",
+      "en": "MahaDBT portal / CSC centre"
+    },
+    "link": "https://mahadbt.maharashtra.gov.in/"
+  },
+  {
+    "icon": "👧",
+    "tags": [
+      "girl"
+    ],
+    "name": {
+      "mr": "लेक लाडकी योजना",
+      "en": "Lek Ladki Yojana"
+    },
+    "who": {
+      "mr": "पिवळे / केशरी रेशन कार्डधारक कुटुंबात जन्मलेल्या पात्र मुली.",
+      "en": "Eligible girls born in families with yellow / saffron ration cards."
+    },
+    "what": {
+      "mr": "मुलीच्या जन्मापासून १८ वर्षांपर्यंत टप्प्याटप्प्याने आर्थिक मदत.",
+      "en": "Financial support in stages from the girl's birth until she turns 18."
+    },
+    "docs": {
+      "mr": "मुलीचा जन्म दाखला\nरेशन कार्ड\nपालकांचे आधार कार्ड\nबँक पासबुक\nउत्पन्नाचा दाखला",
+      "en": "Girl's birth certificate\nRation card\nParents' Aadhaar\nBank passbook\nIncome certificate"
+    },
+    "where": {
+      "mr": "अंगणवाडी सेविका / बाल विकास प्रकल्प अधिकारी",
+      "en": "Anganwadi worker / Child Development Project Officer"
+    },
+    "link": ""
+  },
+  {
+    "icon": "🎀",
+    "tags": [
+      "girl"
+    ],
+    "name": {
+      "mr": "सुकन्या समृद्धी योजना",
+      "en": "Sukanya Samriddhi Yojana"
+    },
+    "who": {
+      "mr": "१० वर्षांखालील मुलीचे पालक.",
+      "en": "Parents of a girl below 10."
+    },
+    "what": {
+      "mr": "मुलीच्या शिक्षण व लग्नासाठी दीर्घकालीन सुरक्षित बचत, करसवलतीसह.",
+      "en": "Long-term safe savings for a girl's education and marriage, with tax benefit."
+    },
+    "docs": {
+      "mr": "मुलीचा जन्म दाखला\nपालकांचे आधार व पॅन\nफोटो",
+      "en": "Girl's birth certificate\nParent's Aadhaar and PAN\nPhoto"
+    },
+    "where": {
+      "mr": "पोस्ट ऑफिस / अधिकृत बँका",
+      "en": "Post office / authorised banks"
+    },
+    "link": "https://www.indiapost.gov.in/"
+  },
+  {
+    "icon": "💐",
+    "tags": [
+      "woman"
+    ],
+    "name": {
+      "mr": "मुख्यमंत्री माझी लाडकी बहीण योजना",
+      "en": "CM Majhi Ladki Bahin Yojana"
+    },
+    "who": {
+      "mr": "२१ ते ६५ वयोगटातील पात्र महिला (उत्पन्न मर्यादा व इतर अटी लागू).",
+      "en": "Eligible women aged 21–65 (income limit and other conditions apply)."
+    },
+    "what": {
+      "mr": "दरमहा आर्थिक मदत थेट बँक खात्यात. सद्यस्थिती व अटी अधिकृत संकेतस्थळावर तपासा.",
+      "en": "Monthly financial support directly to the bank account. Check current status and conditions on the official website."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nरहिवासी पुरावा\nउत्पन्नाचा दाखला / रेशन कार्ड\nआधार-जोडलेले बँक खाते",
+      "en": "Aadhaar card\nProof of residence\nIncome certificate / ration card\nAadhaar-linked bank account"
+    },
+    "where": {
+      "mr": "अंगणवाडी सेविका / ग्रामसेवक / ऑनलाइन",
+      "en": "Anganwadi worker / Gram Sevak / online"
+    },
+    "link": "https://ladakibahin.maharashtra.gov.in/"
+  },
+  {
+    "icon": "🤰",
+    "tags": [
+      "woman",
+      "health"
+    ],
+    "name": {
+      "mr": "प्रधानमंत्री मातृ वंदना योजना",
+      "en": "PM Matru Vandana Yojana"
+    },
+    "who": {
+      "mr": "गर्भवती व स्तनदा माता (पहिले अपत्य; दुसरे अपत्य मुलगी असल्यासही).",
+      "en": "Pregnant and lactating mothers (first child; also a second child if a girl)."
+    },
+    "what": {
+      "mr": "पोषण व आरोग्यासाठी टप्प्याटप्प्याने आर्थिक मदत थेट खात्यात.",
+      "en": "Financial support in stages for nutrition and health, directly to the account."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nमाता-बाल संरक्षण (MCP) कार्ड\nबँक पासबुक",
+      "en": "Aadhaar card\nMother & Child Protection (MCP) card\nBank passbook"
+    },
+    "where": {
+      "mr": "अंगणवाडी / प्राथमिक आरोग्य केंद्र",
+      "en": "Anganwadi / Primary Health Centre"
+    },
+    "link": "https://pmmvy.wcd.gov.in/"
+  },
+  {
+    "icon": "🏥",
+    "tags": [
+      "woman",
+      "health"
+    ],
+    "name": {
+      "mr": "जननी सुरक्षा योजना",
+      "en": "Janani Suraksha Yojana"
+    },
+    "who": {
+      "mr": "पात्र गर्भवती महिला — सरकारी किंवा मान्यताप्राप्त रुग्णालयात प्रसूती.",
+      "en": "Eligible pregnant women — delivery at a government or accredited hospital."
+    },
+    "what": {
+      "mr": "सुरक्षित प्रसूतीसाठी आर्थिक मदत.",
+      "en": "Financial support for safe delivery."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nMCP कार्ड\nबँक पासबुक",
+      "en": "Aadhaar card\nMCP card\nBank passbook"
+    },
+    "where": {
+      "mr": "आशा सेविका / प्राथमिक आरोग्य केंद्र",
+      "en": "ASHA worker / Primary Health Centre"
+    },
+    "link": "https://nhm.gov.in/"
+  },
+  {
+    "icon": "🔥",
+    "tags": [
+      "woman",
+      "home"
+    ],
+    "name": {
+      "mr": "प्रधानमंत्री उज्ज्वला योजना",
+      "en": "PM Ujjwala Yojana"
+    },
+    "who": {
+      "mr": "गॅस जोडणी नसलेल्या गरीब कुटुंबातील महिला.",
+      "en": "Women from poor households without an LPG connection."
+    },
+    "what": {
+      "mr": "मोफत LPG गॅस जोडणी.",
+      "en": "Free LPG connection."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nरेशन कार्ड\nबँक पासबुक\nफोटो",
+      "en": "Aadhaar card\nRation card\nBank passbook\nPhoto"
+    },
+    "where": {
+      "mr": "जवळची गॅस एजन्सी / ऑनलाइन",
+      "en": "Nearest gas agency / online"
+    },
+    "link": "https://www.pmuy.gov.in/"
+  },
+  {
+    "icon": "🩺",
+    "tags": [
+      "health"
+    ],
+    "name": {
+      "mr": "महात्मा ज्योतिराव फुले जन आरोग्य + आयुष्मान भारत",
+      "en": "Mahatma Jyotirao Phule Jan Arogya + Ayushman Bharat"
+    },
+    "who": {
+      "mr": "राज्यातील पात्र कुटुंबे (रेशन कार्डधारक इ.).",
+      "en": "Eligible families in the state (ration-card holders, etc.)."
+    },
+    "what": {
+      "mr": "मान्यताप्राप्त रुग्णालयांत गंभीर आजार व शस्त्रक्रियांवर मोफत उपचार.",
+      "en": "Free treatment for serious illnesses and surgeries at empanelled hospitals."
+    },
+    "docs": {
+      "mr": "रेशन कार्ड\nआधार कार्ड\nआयुष्मान कार्ड",
+      "en": "Ration card\nAadhaar card\nAyushman card"
+    },
+    "where": {
+      "mr": "मान्यताप्राप्त रुग्णालयातील 'आरोग्य मित्र' / CSC केंद्र (आयुष्मान कार्ड)",
+      "en": "'Arogya Mitra' at the empanelled hospital / CSC centre (Ayushman card)"
+    },
+    "link": "https://beneficiary.nha.gov.in/"
+  },
+  {
+    "icon": "👴",
+    "tags": [
+      "senior",
+      "health"
+    ],
+    "name": {
+      "mr": "आयुष्मान वय वंदना (७० वर्षांवरील ज्येष्ठ)",
+      "en": "Ayushman Vay Vandana (70+)"
+    },
+    "who": {
+      "mr": "७० वर्षे व त्यावरील सर्व ज्येष्ठ नागरिक — उत्पन्नाची अट नाही.",
+      "en": "All senior citizens aged 70 and above — no income condition."
+    },
+    "what": {
+      "mr": "दरवर्षी मोठ्या रकमेपर्यंत मोफत रुग्णालयीन उपचार (आयुष्मान कार्ड).",
+      "en": "Free hospital treatment up to a large yearly limit (Ayushman card)."
+    },
+    "docs": {
+      "mr": "आधार कार्ड (वयाचा पुरावा)\nमोबाईल नंबर",
+      "en": "Aadhaar card (proof of age)\nMobile number"
+    },
+    "where": {
+      "mr": "आयुष्मान ॲप / CSC केंद्र",
+      "en": "Ayushman app / CSC centre"
+    },
+    "link": "https://beneficiary.nha.gov.in/"
+  },
+  {
+    "icon": "🆔",
+    "tags": [
+      "health"
+    ],
+    "name": {
+      "mr": "ABHA — डिजिटल आरोग्य कार्ड",
+      "en": "ABHA — digital health ID"
+    },
+    "who": {
+      "mr": "सर्व नागरिक.",
+      "en": "All citizens."
+    },
+    "what": {
+      "mr": "सर्व वैद्यकीय अहवाल व उपचारांच्या नोंदी एका ठिकाणी — मोफत.",
+      "en": "All medical reports and treatment records in one place — free."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nमोबाईल नंबर",
+      "en": "Aadhaar card\nMobile number"
+    },
+    "where": {
+      "mr": "ऑनलाइन / आरोग्य केंद्र",
+      "en": "Online / health centre"
+    },
+    "link": "https://abha.abdm.gov.in/"
+  },
+  {
+    "icon": "🏠",
+    "tags": [
+      "home"
+    ],
+    "name": {
+      "mr": "प्रधानमंत्री आवास योजना (ग्रामीण)",
+      "en": "PM Awas Yojana (Gramin)"
+    },
+    "who": {
+      "mr": "पक्के घर नसलेली पात्र कुटुंबे (आवास यादीत नाव असलेली).",
+      "en": "Eligible families without a pucca house (named in the housing list)."
+    },
+    "what": {
+      "mr": "पक्के घर बांधण्यासाठी टप्प्याटप्प्याने अनुदान.",
+      "en": "Grant in stages to build a pucca house."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nरेशन कार्ड\nबँक पासबुक\nजागेचा पुरावा",
+      "en": "Aadhaar card\nRation card\nBank passbook\nProof of land"
+    },
+    "where": {
+      "mr": "ग्रामपंचायत / पंचायत समिती",
+      "en": "Gram Panchayat / Panchayat Samiti"
+    },
+    "link": ""
+  },
+  {
+    "icon": "🏡",
+    "tags": [
+      "home"
+    ],
+    "name": {
+      "mr": "रमाई / शबरी आवास योजना",
+      "en": "Ramai / Shabari Awas Yojana"
+    },
+    "who": {
+      "mr": "रमाई — अनुसूचित जाती व नवबौद्ध; शबरी — अनुसूचित जमाती; घर नसलेली पात्र कुटुंबे.",
+      "en": "Ramai — Scheduled Castes & Neo-Buddhists; Shabari — Scheduled Tribes; eligible families without a house."
+    },
+    "what": {
+      "mr": "घरकुल बांधण्यासाठी अनुदान.",
+      "en": "Grant to build a house."
+    },
+    "docs": {
+      "mr": "जातीचा दाखला\nआधार कार्ड\nउत्पन्नाचा दाखला\nजागेचा पुरावा\nबँक पासबुक",
+      "en": "Caste certificate\nAadhaar card\nIncome certificate\nProof of land\nBank passbook"
+    },
+    "where": {
+      "mr": "ग्रामपंचायत / पंचायत समिती",
+      "en": "Gram Panchayat / Panchayat Samiti"
+    },
+    "link": "https://sjsa.maharashtra.gov.in/"
+  },
+  {
+    "icon": "🚻",
+    "tags": [
+      "home"
+    ],
+    "name": {
+      "mr": "स्वच्छ भारत — वैयक्तिक शौचालय अनुदान",
+      "en": "Swachh Bharat — household toilet grant"
+    },
+    "who": {
+      "mr": "शौचालय नसलेली पात्र कुटुंबे.",
+      "en": "Eligible households without a toilet."
+    },
+    "what": {
+      "mr": "वैयक्तिक शौचालय बांधण्यासाठी प्रोत्साहन अनुदान.",
+      "en": "Incentive grant to build a household toilet."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nबँक पासबुक\nफोटो",
+      "en": "Aadhaar card\nBank passbook\nPhoto"
+    },
+    "where": {
+      "mr": "ग्रामपंचायत",
+      "en": "Gram Panchayat"
+    },
+    "link": "https://swachhbharatmission.ddws.gov.in/"
+  },
+  {
+    "icon": "🛠️",
+    "tags": [
+      "artisan"
+    ],
+    "name": {
+      "mr": "पीएम विश्वकर्मा योजना",
+      "en": "PM Vishwakarma Yojana"
+    },
+    "who": {
+      "mr": "सुतार, लोहार, कुंभार, गवंडी, शिंपी, न्हावी, सोनार, चर्मकार इ. पारंपरिक कारागीर.",
+      "en": "Traditional artisans — carpenters, blacksmiths, potters, masons, tailors, barbers, goldsmiths, cobblers, etc."
+    },
+    "what": {
+      "mr": "प्रशिक्षण (मानधनासह), साधनांसाठी मदत, कमी व्याजदराचे कर्ज व डिजिटल व्यवहारासाठी प्रोत्साहन.",
+      "en": "Training (with stipend), help for tools, low-interest loans and incentives for digital payments."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nमोबाईल नंबर\nबँक पासबुक\nरेशन कार्ड",
+      "en": "Aadhaar card\nMobile number\nBank passbook\nRation card"
+    },
+    "where": {
+      "mr": "CSC केंद्र",
+      "en": "CSC centre"
+    },
+    "link": "https://pmvishwakarma.gov.in/"
+  },
+  {
+    "icon": "👷",
+    "tags": [
+      "worker"
+    ],
+    "name": {
+      "mr": "ई-श्रम कार्ड",
+      "en": "e-Shram card"
+    },
+    "who": {
+      "mr": "असंघटित क्षेत्रातील कामगार — शेतमजूर, बांधकाम मजूर, घरकामगार, फेरीवाले इ.",
+      "en": "Unorganised workers — farm labourers, construction workers, domestic workers, vendors, etc."
+    },
+    "what": {
+      "mr": "राष्ट्रीय नोंदणी — सरकारी योजना व विमा लाभ मिळण्यास मदत. नोंदणी मोफत.",
+      "en": "National registration — helps access government schemes and insurance. Free registration."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nआधार-जोडलेला मोबाईल\nबँक पासबुक",
+      "en": "Aadhaar card\nAadhaar-linked mobile\nBank passbook"
+    },
+    "where": {
+      "mr": "ऑनलाइन / CSC केंद्र",
+      "en": "Online / CSC centre"
+    },
+    "link": "https://eshram.gov.in/"
+  },
+  {
+    "icon": "💼",
+    "tags": [
+      "business"
+    ],
+    "name": {
+      "mr": "प्रधानमंत्री मुद्रा कर्ज",
+      "en": "PM Mudra loan"
+    },
+    "who": {
+      "mr": "लहान व्यवसाय सुरू करणारे / वाढवणारे.",
+      "en": "Those starting or growing a small business."
+    },
+    "what": {
+      "mr": "व्यवसायासाठी तारणाशिवाय कर्ज — शिशु, किशोर, तरुण अशा टप्प्यांत.",
+      "en": "Collateral-free business loans — in Shishu, Kishore and Tarun categories."
+    },
+    "docs": {
+      "mr": "आधार व पॅन\nव्यवसाय योजना / कोटेशन\nबँक स्टेटमेंट\nरहिवासी पुरावा",
+      "en": "Aadhaar and PAN\nBusiness plan / quotation\nBank statement\nProof of residence"
+    },
+    "where": {
+      "mr": "कोणतीही बँक शाखा",
+      "en": "Any bank branch"
+    },
+    "link": "https://www.mudra.org.in/"
+  },
+  {
+    "icon": "🏭",
+    "tags": [
+      "business"
+    ],
+    "name": {
+      "mr": "पंतप्रधान रोजगार निर्मिती कार्यक्रम (PMEGP)",
+      "en": "PM Employment Generation Programme (PMEGP)"
+    },
+    "who": {
+      "mr": "नवीन उद्योग / व्यवसाय सुरू करणारे (१८ वर्षांवरील).",
+      "en": "Those starting a new enterprise (age 18+)."
+    },
+    "what": {
+      "mr": "नवीन उद्योगासाठी बँक कर्ज व त्यावर शासकीय अनुदान (मार्जिन मनी).",
+      "en": "Bank loan for a new enterprise with a government subsidy (margin money)."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nप्रकल्प अहवाल\nशिक्षणाचा दाखला\nजातीचा दाखला (लागू असल्यास)",
+      "en": "Aadhaar card\nProject report\nEducation certificate\nCaste certificate (if applicable)"
+    },
+    "where": {
+      "mr": "जिल्हा उद्योग केंद्र (DIC) / खादी ग्रामोद्योग मंडळ",
+      "en": "District Industries Centre (DIC) / Khadi & Village Industries Board"
+    },
+    "link": ""
+  },
+  {
+    "icon": "🤝",
+    "tags": [
+      "business"
+    ],
+    "name": {
+      "mr": "अण्णासाहेब पाटील आर्थिक मागास विकास महामंडळ",
+      "en": "Annasaheb Patil Economically Backward Development Corporation"
+    },
+    "who": {
+      "mr": "पात्र (आर्थिकदृष्ट्या दुर्बल) युवक-युवती — अटी लागू.",
+      "en": "Eligible (economically weaker) youth — conditions apply."
+    },
+    "what": {
+      "mr": "व्यवसायासाठी घेतलेल्या बँक कर्जावरील व्याजाचा परतावा.",
+      "en": "Interest refund on bank loans taken for business."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nउत्पन्नाचा दाखला\nरहिवासी दाखला\nबँक कर्ज मंजुरी पत्र",
+      "en": "Aadhaar card\nIncome certificate\nResidence certificate\nBank loan sanction letter"
+    },
+    "where": {
+      "mr": "ऑनलाइन / जिल्हा कार्यालय",
+      "en": "Online / district office"
+    },
+    "link": "https://udyog.mahaswayam.gov.in/"
+  },
+  {
+    "icon": "🎓",
+    "tags": [
+      "student"
+    ],
+    "name": {
+      "mr": "महाडीबीटी शिष्यवृत्ती",
+      "en": "MahaDBT scholarships"
+    },
+    "who": {
+      "mr": "महाविद्यालयीन व उच्च शिक्षण घेणारे पात्र विद्यार्थी (जात / उत्पन्नानुसार विविध योजना).",
+      "en": "Eligible college and higher-education students (various schemes by category / income)."
+    },
+    "what": {
+      "mr": "शिक्षण शुल्क, परीक्षा शुल्क व निर्वाह भत्ता — थेट खात्यात.",
+      "en": "Tuition fees, exam fees and maintenance allowance — directly to the account."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nउत्पन्नाचा दाखला\nजातीचा दाखला (लागू असल्यास)\nमागील गुणपत्रिका\nप्रवेश पावती\nबँक पासबुक",
+      "en": "Aadhaar card\nIncome certificate\nCaste certificate (if applicable)\nPrevious mark sheet\nAdmission receipt\nBank passbook"
+    },
+    "where": {
+      "mr": "महाडीबीटी पोर्टल / महाविद्यालय",
+      "en": "MahaDBT portal / college"
+    },
+    "link": "https://mahadbt.maharashtra.gov.in/"
+  },
+  {
+    "icon": "♿",
+    "tags": [
+      "disabled"
+    ],
+    "name": {
+      "mr": "UDID — दिव्यांग ओळखपत्र",
+      "en": "UDID — disability ID card"
+    },
+    "who": {
+      "mr": "दिव्यांग व्यक्ती.",
+      "en": "Persons with disabilities."
+    },
+    "what": {
+      "mr": "एकच राष्ट्रीय ओळखपत्र — पेन्शन, सवलती व योजनांसाठी उपयोगी.",
+      "en": "One national ID card — useful for pensions, concessions and schemes."
+    },
+    "docs": {
+      "mr": "आधार कार्ड\nफोटो\nवैद्यकीय तपासणी (सरकारी रुग्णालय)",
+      "en": "Aadhaar card\nPhoto\nMedical assessment (government hospital)"
+    },
+    "where": {
+      "mr": "ऑनलाइन अर्ज; तपासणी — जिल्हा / उपजिल्हा रुग्णालय",
+      "en": "Apply online; assessment at district / sub-district hospital"
+    },
+    "link": "https://www.swavlambancard.gov.in/"
   }
 ];
 const SHG_GROUPS = [];

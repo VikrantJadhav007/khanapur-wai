@@ -1839,3 +1839,14 @@ body.pdfv-open { overflow: hidden; }
 .pen-body p { margin: .35rem 0; }
 .pen-body ul { margin: .2rem 0 .5rem 1.2rem; padding: 0; }
 .pen-body .act { display: inline-block; margin-top: .3rem; }
+
+/* 🎯 schemes for me */
+.yj-chips { align-items: center; }
+.yj-me { font-weight: 800; margin-right: .2rem; }
+.yj-count { margin: 0 0 .6rem; font-weight: 700; color: var(--muted); }
+.yj-tags { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .3rem; }
+.yj-tags i { font-style: normal; font-size: .72rem; font-weight: 600; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 999px; padding: 0 .5rem; }
+.yj-item summary small { font-size: .88rem; }
+.yj-acts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+.yj-more { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1rem 0; }
+.yj .pen-item { background: var(--card); box-shadow: var(--shadow); }

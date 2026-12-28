@@ -370,6 +370,7 @@
     med: { mr: "🩺 *डॉक्टर / मेडिकल — माहिती*\nनाव: \nप्रकार (दवाखाना / मेडिकल / लॅब): \nठिकाण: \nवेळ: \nफोन: ", en: "🩺 *Doctor / medical — info*\nName: \nType (clinic / medical store / lab): \nPlace: \nHours: \nPhone: " },
     svc: { mr: "🧰 *गावातील सेवा — माहिती*\nसेवा (प्लंबर, इलेक्ट्रिशियन, ट्रॅक्टर…): \nनाव: \nफोन: \n✅ त्यांची संमती घेतली आहे", en: "🧰 *Village service — info*\nService (plumber, electrician, tractor…): \nName: \nPhone: \n✅ They have agreed to be listed" },
     vet: { mr: "🐄 *पशुवैद्यकीय — माहिती*\nदवाखाना / डॉक्टर: \nठिकाण: \nफोन: \nलसीकरण शिबिर (असल्यास) दिनांक: ", en: "🐄 *Veterinary — info*\nClinic / doctor: \nPlace: \nPhone: \nVaccination camp date (if any): " },
+    yojana: { mr: "🎯 *सरकारी योजना — मदत हवी*\nनाव: \nकोणती योजना: \nफोन: \nकाय अडचण आहे: ", en: "🎯 *Government scheme — need help*\nName: \nWhich scheme: \nPhone: \nWhat is the problem: " },
     pension: { mr: "👵 *पेन्शन योजना — मदत हवी*\nनाव: \nवय: \nकोणती योजना (निराधार / वृद्धापकाळ / विधवा / दिव्यांग): \nफोन: \nकाय अडचण आहे: ", en: "👵 *Pension scheme — need help*\nName: \nAge: \nWhich scheme (destitute / old age / widow / disability): \nPhone: \nWhat is the problem: " },
     shg: { mr: "👩‍🌾 *महिला बचत गट — माहिती*\nगटाचे नाव: \nअध्यक्ष / संपर्क व्यक्ती: \nसदस्य संख्या: \nस्थापना वर्ष: \nफोन / WhatsApp: \nगट काय करतो: \n(गटाचा फोटो सोबत पाठवा)", en: "👩‍🌾 *Women's self-help group — details*\nGroup name: \nPresident / contact person: \nMembers: \nYear started: \nPhone / WhatsApp: \nWhat the group does: \n(Send a group photo)" },
     shgp: { mr: "🛍️ *बचत गट — उत्पादन*\nउत्पादनाचे नाव: \nबचत गटाचे नाव: \nकिंमत व माप (उदा. ₹२००/किलो): \nऑर्डरसाठी फोन: \n(उत्पादनाचा फोटो सोबत पाठवा)", en: "🛍️ *Self-help group — product*\nProduct: \nGroup name: \nPrice & unit (e.g. ₹200/kg): \nPhone for orders: \n(Send a product photo)" },
@@ -852,6 +853,33 @@
     $("#shgMore").innerHTML = `<button class="btn btn-primary" type="button" data-svc-send="shgp">🛍️ ${t("shg_send_product")}</button> <button class="btn btn-outline" type="button" data-svc-send="shg">👩‍🌾 ${t("shg_send_group")}</button>`;
     $$("#shgTabs button").forEach(b => b.onclick = () => { shgFilter = b.dataset.shg; renderShg(); observeReveal(); });
   }
+  /* ---------------- 🎯 Schemes for me (माझ्यासाठी योजना) — pick who you are, see what applies ---------------- */
+  const YJ_TAGS = { farmer: ["👨‍🌾", "शेतकरी", "Farmer"], woman: ["👩", "महिला", "Woman"], girl: ["👧", "मुलीचे पालक", "Parent of a girl"], senior: ["👵", "ज्येष्ठ नागरिक", "Senior citizen"],
+    student: ["🎓", "विद्यार्थी", "Student"], worker: ["👷", "कामगार / मजूर", "Worker / labourer"], artisan: ["🛠️", "कारागीर", "Artisan"], business: ["💼", "व्यवसाय / युवक", "Business / youth"],
+    disabled: ["♿", "दिव्यांग", "Person with disability"], health: ["🩺", "आरोग्य (सर्वांसाठी)", "Health (everyone)"], home: ["🏠", "घर व सुविधा", "Home & amenities"] };
+  // more help elsewhere on the site for each group
+  const YJ_MORE = { farmer: [["yojana", "🌾", "शेती योजना व बाजारभाव", "Farm schemes & market rates"]], senior: [["pension", "👵", "पेन्शन योजना", "Pension schemes"]], woman: [["pension", "🙏", "विधवा / निराधार पेन्शन", "Widow / destitute pension"], ["bachatgat", "👩‍🌾", "महिला बचत गट", "Women's SHGs"]],
+    disabled: [["pension", "♿", "दिव्यांग पेन्शन", "Disability pension"]], worker: [["pension", "👷", "श्रम योगी मानधन पेन्शन", "Shram Yogi pension"]], girl: [["arthik", "💰", "बचत व सुकन्या — आर्थिक साक्षरता", "Savings — money sense"]] };
+  let yjTag = store.get("yj-tag", "all");
+  const yjTags = (y) => Array.isArray(y.tags) ? y.tags : String(y.tags || "").split(/[,\s]+/).filter(Boolean);
+  function renderYojana() {
+    const box = $("#yjList"); if (!box) return;
+    const tags = Object.keys(YJ_TAGS).filter(k => YOJANA.some(y => yjTags(y).includes(k)));
+    if (yjTag !== "all" && !tags.includes(yjTag)) yjTag = "all";
+    $("#yjChips").innerHTML = `<span class="yj-me">${t("yj_iam")}</span>` + ["all", ...tags].map(k => `<button type="button" data-yj="${k}" class="${k === yjTag ? "on" : ""}">${k === "all" ? "✨ " + t("yj_all") : YJ_TAGS[k][0] + " " + lbl3(YJ_TAGS[k])}</button>`).join("");
+    const list = YOJANA.filter(y => yjTag === "all" || yjTags(y).includes(yjTag));
+    $("#yjCount").textContent = t("yj_count").replace("{n}", num(list.length));
+    box.innerHTML = list.map(y => `<details class="pen-item yj-item"><summary><span class="pen-ic">${esc(y.icon || "📄")}</span><span><b>${esc(L(y.name))}</b>
+        <small>${esc(L(y.what)).slice(0, 110)}${L(y.what).length > 110 ? "…" : ""}</small><span class="yj-tags">${yjTags(y).filter(k => YJ_TAGS[k]).map(k => `<i>${YJ_TAGS[k][0]} ${esc(lbl3(YJ_TAGS[k]))}</i>`).join("")}</span></span></summary>
+        <div class="pen-body">${L(y.who) ? `<p><b>👤 ${t("pen_who")}:</b> ${esc(L(y.who))}</p>` : ""}${L(y.what) ? `<p><b>💰 ${t("pen_benefit")}:</b> ${esc(L(y.what))}</p>` : ""}
+        ${L(y.docs) ? `<p><b>📄 ${t("pen_docs")}:</b></p><ul>${L(y.docs).split(/\n+/).filter(Boolean).map(d => `<li>${esc(d.trim())}</li>`).join("")}</ul>` : ""}
+        ${L(y.where) ? `<p><b>🏛️ ${t("pen_where")}:</b> ${esc(L(y.where))}</p>` : ""}
+        <div class="yj-acts">${/^https:\/\//.test(y.link || "") ? `<a class="act" href="${esc(y.link)}" target="_blank" rel="noopener">🔗 ${t("pen_site")}</a>` : ""}<button class="act" type="button" data-svc-send="yojana">🟢 ${t("yj_help")}</button></div></div></details>`).join("");
+    const more = yjTag === "all" ? [] : (YJ_MORE[yjTag] || []);
+    $("#yjMore").innerHTML = more.length ? `<b>➕ ${t("yj_more")}:</b> ${more.map(([id, ic, mr, en]) => `<a class="act" href="#${id}"${SUB[id] ? ` data-sub="${id}"` : ""}>${ic} ${lang === "mr" ? mr : en}</a>`).join(" ")}` : "";
+    $$("#yjChips button").forEach(b => b.onclick = () => { yjTag = b.dataset.yj; store.set("yj-tag", yjTag); renderYojana(); });
+  }
+
   /* ---------------- 💰 Financial literacy (आर्थिक साक्षरता) — awareness only ---------------- */
   let finTipOff = 0;
   const finWeek = () => Math.floor((Date.now() / 864e5 + 3) / 7);
@@ -3037,6 +3065,8 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ...SOLDIERS.map(p => ({ i: { title: p.name, desc: p.force }, sec: "pride", lbl: "nav_pride" })),
       { i: { title: { mr: "महिला बचत गट", en: "Women's self-help groups" }, desc: { mr: "बचत गट महिला उत्पादने लोणचे पापड मसाले फराळ शिवणकाम", en: "SHG women products pickles papad spices snacks tailoring" } }, sec: "bachatgat", lbl: "nav_shg" },
       ...SHG_GROUPS.map(g => ({ i: { title: g.name, desc: g.about }, sec: "bachatgat", lbl: "nav_shg" })),
+      { i: { title: { mr: "माझ्यासाठी योजना", en: "Schemes for me" }, desc: { mr: "सरकारी योजना अनुदान लाभ शेतकरी महिला विद्यार्थी कामगार कारागीर ज्येष्ठ दिव्यांग घरकुल आवास", en: "government schemes subsidy benefit farmer women student worker artisan senior disability housing" } }, sec: "yojana", lbl: "nav_yj" },
+      ...YOJANA.map(y => ({ i: { title: y.name, desc: y.who }, sec: "yojana", lbl: "nav_yj" })),
       { i: { title: { mr: "आर्थिक साक्षरता", en: "Financial literacy" }, desc: { mr: "बचत विमा कर्ज EMI SIP calculator आपत्कालीन निधी पैसे फसवणूक 1930 OTP UPI", en: "savings insurance loan EMI SIP calculator emergency fund money fraud 1930 OTP UPI" } }, sec: "arthik", lbl: "nav_fin" },
       ...FIN_SCHEMES.map(s => ({ i: { title: s.name, desc: s.what }, sec: "arthik", lbl: "nav_fin" })),
       ...FIN_FRAUDS.map(s => ({ i: { title: s.title, desc: s.sign }, sec: "arthik", lbl: "nav_fin" })),
@@ -3094,7 +3124,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     document.title = `${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`;
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu(); renderTech();
-    renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderShg(); renderFin(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderPano(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
+    renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderShg(); renderFin(); renderYojana(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderPano(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
     renderSosOptin(); renderSosBar(); fbFormLang(); showLove(); aartiShow(); renderSubnav();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
@@ -3784,7 +3814,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Admin content (data/content.json) ----------------
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
-  const CONTENT = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SHG_GROUPS, SHG_PRODUCTS, PENSIONS, FIN_TIPS, FIN_STEPS, FIN_SCHEMES, FIN_FRAUDS, SURVEY,
+  const CONTENT = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SHG_GROUPS, SHG_PRODUCTS, PENSIONS, YOJANA, FIN_TIPS, FIN_STEPS, FIN_SCHEMES, FIN_FRAUDS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, PANO, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, BHAKTI_PDF, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {
