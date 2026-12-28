@@ -3265,7 +3265,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ["vahan", "ridesBox", "🚗", "वाहन मदत", "Emergency rides", "वाहन गाडी दवाखाना रुग्ण ride vehicle"],
       ["vijpani", "utilityBox", "💧", "पाणी व वीज", "Water & power", "पाणी वीज लाईट पाणीपुरवठा water electricity"],
       ["padadhikari", "officialsWrap", "🏛️", "पदाधिकारी", "Officials", "सरपंच ग्रामसेवक तलाठी पोलीस पाटील आरोग्य केंद्र मुख्याध्यापक ग्रामपंचायत sarpanch officials PHC"],
-      ["arogya", "guides", "📋", "मार्गदर्शन", "Guides", "आरोग्य आयुष्मान कार्ड health card"],
+      ["margdarshan", "guides", "📋", "मार्गदर्शन", "Guides", "आरोग्य आयुष्मान कार्ड health card"],
       ["whatsapp", "waChannelsBox", "📢", "WhatsApp चॅनेल", "WhatsApp channels", "व्हॉट्सॲप चॅनेल whatsapp channel"],
       ["vadhuvar", "vvBox", "💍", "वधू-वर सूचक", "Matrimony", "वधू वर विवाह लग्न matrimony marriage"],
       ["sarkarisites", "links", "🔗", "सरकारी संकेतस्थळे", "Govt websites", "सरकारी वेबसाइट संकेतस्थळ government website"],
