@@ -853,6 +853,44 @@
     $("#shgMore").innerHTML = `<button class="btn btn-primary" type="button" data-svc-send="shgp">🛍️ ${t("shg_send_product")}</button> <button class="btn btn-outline" type="button" data-svc-send="shg">👩‍🌾 ${t("shg_send_group")}</button>`;
     $$("#shgTabs button").forEach(b => b.onclick = () => { shgFilter = b.dataset.shg; renderShg(); observeReveal(); });
   }
+  /* ---------------- 💚 Health: daily tip (by season), tips by group, danger signs ---------------- */
+  const HL_SEASON = { winter: ["❄️", "हिवाळा", "Winter"], summer: ["☀️", "उन्हाळा", "Summer"], monsoon: ["🌧️", "पावसाळा", "Monsoon"] };
+  const HL_GRP = { all: ["👪", "सर्वांसाठी", "Everyone"], senior: ["👵", "ज्येष्ठ", "Seniors"], woman: ["🤰", "महिला", "Women"], child: ["👶", "लहान मुले", "Children"], farmer: ["👨‍🌾", "शेतकरी", "Farmers"], student: ["🎓", "विद्यार्थी", "Students"] };
+  const hlSeason = () => { const m = new Date().getMonth() + 1; return m >= 3 && m <= 5 ? "summer" : m >= 6 && m <= 9 ? "monsoon" : "winter"; };
+  const hlFits = (x) => !x.season || x.season === "all" || x.season === hlSeason();
+  let hlOff = 0, hlGrp = "now", hlDay = "";
+  function renderHealthToday() {
+    const el = $("#healthToday"); if (!el) return;
+    const pool = HEALTH_TIPS.filter(x => hlFits(x) && L(x.tip));
+    if (!pool.length) { el.hidden = true; return; }
+    el.hidden = false; hlDay = mmdd(new Date());
+    const day = Math.floor((today().getTime() - today().getTimezoneOffset() * 6e4) / 864e5);
+    const tp = pool[((day + hlOff) % pool.length + pool.length) % pool.length], s = HL_SEASON[hlSeason()], g = HL_GRP[tp.grp] || HL_GRP.all;
+    el.innerHTML = `<div class="dv-head"><h3>💚 ${t("hl_today")}</h3><span class="hl-badge">${s[0]} ${esc(lbl3(s))}${tp.grp && tp.grp !== "all" ? ` • ${g[0]} ${esc(lbl3(g))}` : ""}</span></div>
+      <p class="hl-tip"><span class="hl-ic">${esc(tp.icon || "💚")}</span><span>${esc(L(tp.tip))}</span></p>
+      <div class="dv-acts hl-acts"><button class="link-btn" type="button" data-hl="next">➡️ ${t("hl_next")}</button><button class="link-btn" type="button" data-hl="speak">🔊 ${t("hl_listen")}</button>
+      <button class="link-btn" type="button" data-hl="send">📤 ${t("hl_send")}</button><a class="link-btn" href="#arogya">💚 ${t("hl_all")} →</a></div>`;
+    el.querySelector('[data-hl="next"]').onclick = () => { hlOff++; renderHealthToday(); };
+    el.querySelector('[data-hl="speak"]').onclick = () => speak(L(tp.tip));
+    el.querySelector('[data-hl="send"]').onclick = () => waShare(`💚 *${t("hl_today")}*\n\n${tp.icon || "💚"} ${L(tp.tip)}\n\nⓘ ${t("hl_note")}\n\n👉 ${siteUrl()}#arogya`);
+  }
+  function renderHealth() {
+    renderHealthToday();
+    const box = $("#hlList"); if (!box) return;
+    const s = HL_SEASON[hlSeason()];
+    const grps = Object.keys(HL_GRP).filter(k => k !== "all" && HEALTH_TIPS.some(x => x.grp === k));
+    const chips = [["now", s[0] + " " + t("hl_season_now")], ["all", "👪 " + lbl3(HL_GRP.all)], ...grps.map(k => [k, HL_GRP[k][0] + " " + lbl3(HL_GRP[k])])];
+    if (!chips.some(c => c[0] === hlGrp)) hlGrp = "now";
+    $("#hlChips").innerHTML = `<span class="yj-me">${t("hl_for")}</span>` + chips.map(([k, l]) => `<button type="button" data-hg="${k}" class="${k === hlGrp ? "on" : ""}">${esc(l)}</button>`).join("");
+    const list = HEALTH_TIPS.filter(x => L(x.tip) && (hlGrp === "now" ? x.season === hlSeason() : (x.grp || "all") === hlGrp && hlFits(x)));
+    $("#hlCount").textContent = t("hl_count").replace("{n}", num(list.length));
+    box.innerHTML = list.map(x => `<li><span class="hl-ic">${esc(x.icon || "💚")}</span><span>${esc(L(x.tip))}</span></li>`).join("");
+    $$("#hlChips button").forEach(b => b.onclick = () => { hlGrp = b.dataset.hg; renderHealth(); });
+    $("#hlAlerts").innerHTML = `<h3>🚨 ${t("hl_alert_title")}</h3><ul class="hl-alist">${HEALTH_ALERTS.map(a => `<li><span class="hl-ic">${esc(a.icon || "🚨")}</span><span><b>${esc(L(a.sign))}</b>${L(a.act) ? `<small>👉 ${esc(L(a.act))}</small>` : ""}</span></li>`).join("")}</ul>
+      <div class="hl-calls"><a class="hl-call" href="tel:108">${t("hl_call108")}</a><a class="hl-call alt" href="tel:102">${t("hl_call102")}</a></div>`;
+  }
+  setInterval(() => { if (hlDay && hlDay !== mmdd(new Date())) { hlOff = 0; renderHealthToday(); } }, 60000);
+
   /* ---------------- 🎯 Schemes for me (माझ्यासाठी योजना) — pick who you are, see what applies ---------------- */
   const YJ_TAGS = { farmer: ["👨‍🌾", "शेतकरी", "Farmer"], woman: ["👩", "महिला", "Woman"], girl: ["👧", "मुलीचे पालक", "Parent of a girl"], senior: ["👵", "ज्येष्ठ नागरिक", "Senior citizen"],
     student: ["🎓", "विद्यार्थी", "Student"], worker: ["👷", "कामगार / मजूर", "Worker / labourer"], artisan: ["🛠️", "कारागीर", "Artisan"], business: ["💼", "व्यवसाय / युवक", "Business / youth"],
@@ -3065,6 +3103,8 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       ...SOLDIERS.map(p => ({ i: { title: p.name, desc: p.force }, sec: "pride", lbl: "nav_pride" })),
       { i: { title: { mr: "महिला बचत गट", en: "Women's self-help groups" }, desc: { mr: "बचत गट महिला उत्पादने लोणचे पापड मसाले फराळ शिवणकाम", en: "SHG women products pickles papad spices snacks tailoring" } }, sec: "bachatgat", lbl: "nav_shg" },
       ...SHG_GROUPS.map(g => ({ i: { title: g.name, desc: g.about }, sec: "bachatgat", lbl: "nav_shg" })),
+      { i: { title: { mr: "आरोग्य टिप्स", en: "Health tips" }, desc: { mr: "आरोग्य टीप आजची डॉक्टर ताप डेंग्यू उष्माघात थंडी ORS गर्भवती बाळ लसीकरण सर्पदंश फवारणी 108", en: "health tip today doctor fever dengue heatstroke ORS pregnancy baby vaccination snakebite spraying" } }, sec: "arogya", lbl: "nav_hl" },
+      ...HEALTH_ALERTS.map(a => ({ i: { title: a.sign, desc: a.act }, sec: "arogya", lbl: "nav_hl" })),
       { i: { title: { mr: "माझ्यासाठी योजना", en: "Schemes for me" }, desc: { mr: "सरकारी योजना अनुदान लाभ शेतकरी महिला विद्यार्थी कामगार कारागीर ज्येष्ठ दिव्यांग घरकुल आवास", en: "government schemes subsidy benefit farmer women student worker artisan senior disability housing" } }, sec: "yojana", lbl: "nav_yj" },
       ...YOJANA.map(y => ({ i: { title: y.name, desc: y.who }, sec: "yojana", lbl: "nav_yj" })),
       { i: { title: { mr: "आर्थिक साक्षरता", en: "Financial literacy" }, desc: { mr: "बचत विमा कर्ज EMI SIP calculator आपत्कालीन निधी पैसे फसवणूक 1930 OTP UPI", en: "savings insurance loan EMI SIP calculator emergency fund money fraud 1930 OTP UPI" } }, sec: "arthik", lbl: "nav_fin" },
@@ -3124,7 +3164,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     document.title = `${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}`;
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu(); renderTech();
-    renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderShg(); renderFin(); renderYojana(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderPano(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
+    renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderShg(); renderFin(); renderYojana(); renderHealth(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderPano(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
     renderSosOptin(); renderSosBar(); fbFormLang(); showLove(); aartiShow(); renderSubnav();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
@@ -3814,7 +3854,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   /* ---------------- Admin content (data/content.json) ----------------
      The Admin panel (admin.html) saves edits to data/content.json. Load it and replace the
      defaults from js/data.js in place, so every renderer sees the latest content. */
-  const CONTENT = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SHG_GROUPS, SHG_PRODUCTS, PENSIONS, YOJANA, FIN_TIPS, FIN_STEPS, FIN_SCHEMES, FIN_FRAUDS, SURVEY,
+  const CONTENT = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SHG_GROUPS, SHG_PRODUCTS, PENSIONS, YOJANA, HEALTH_TIPS, HEALTH_ALERTS, FIN_TIPS, FIN_STEPS, FIN_SCHEMES, FIN_FRAUDS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, PANO, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, BHAKTI_PDF, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
   function applyContent(data) {
     for (const [k, target] of Object.entries(CONTENT)) {

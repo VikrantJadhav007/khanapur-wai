@@ -1850,3 +1850,31 @@ body.pdfv-open { overflow: hidden; }
 .yj-acts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
 .yj-more { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1rem 0; }
 .yj .pen-item { background: var(--card); box-shadow: var(--shadow); }
+
+/* 💚 health */
+.hl-wrap { margin-top: 1rem; }
+.hl-today { border-left: 5px solid #16a34a; background: linear-gradient(120deg, #F0FDF4, #ECFDF5 60%, #DCFCE7); }
+[data-theme="dark"] .hl-today { background: var(--card); }
+.hl-today h3 { margin: 0; color: #166534; }
+[data-theme="dark"] .hl-today h3 { color: #86efac; }
+.hl-badge { font-size: .85rem; font-weight: 700; color: #166534; background: #dcfce7; border-radius: 999px; padding: .1rem .6rem; }
+[data-theme="dark"] .hl-badge { background: #14532d; color: #bbf7d0; }
+.hl-tip { display: flex; gap: .6rem; align-items: flex-start; margin: .7rem 0 .4rem; font-size: 1.12rem; font-weight: 600; line-height: 1.55; }
+.hl-ic { flex: none; width: 1.8rem; text-align: center; font-size: 1.3rem; }
+.hl-acts { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+.hl-acts .link-btn { color: #15803d; font-weight: 700; text-decoration: none; }
+[data-theme="dark"] .hl-acts .link-btn { color: #86efac; }
+.hlth-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem; align-items: start; }
+@media (max-width: 860px) { .hlth-grid { grid-template-columns: 1fr; } }
+.hl-list, .hl-alist { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.hl-list li { display: flex; gap: .55rem; align-items: flex-start; padding: .55rem .6rem; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); line-height: 1.5; }
+.hl-alerts { border: 2px solid #fecaca; background: #fff5f5; }
+[data-theme="dark"] .hl-alerts { background: var(--card); border-color: #7f1d1d; }
+.hl-alerts h3 { color: #b91c1c; margin-bottom: .6rem; }
+[data-theme="dark"] .hl-alerts h3 { color: #fca5a5; }
+.hl-alist li { display: flex; gap: .55rem; align-items: flex-start; line-height: 1.4; }
+.hl-alist b { display: block; font-size: .95rem; }
+.hl-alist small { display: block; font-size: .85rem; color: var(--muted); margin-top: .1rem; }
+.hl-calls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+.hl-call { flex: 1 1 10rem; text-align: center; background: #dc2626; color: #fff; font-weight: 800; border-radius: 12px; padding: .65rem .8rem; text-decoration: none; }
+.hl-call.alt { background: #db2777; }

@@ -73,6 +73,10 @@ const I18N = {
     shg_empty_groups: "गावातील बचत गटांची माहिती लवकरच येथे दिसेल. आपल्या गटाची माहिती पाठवा — जोडणे पूर्णपणे मोफत आहे.",
     shg_empty_products: "बचत गटांची उत्पादने लवकरच येथे दिसतील — लोणचे, पापड, मसाले, फराळ, शिवणकाम, सण-उत्सवाच्या वस्तू…",
     shg_hello: "नमस्कार 🙏 आपले खानापूर वेबसाइटवर आपले उत्पादन पाहिले. मला हे हवे आहे:", shg_qty: "किती हवे:",
+    nav_hl: "आरोग्य", hl_title: "आरोग्य — दररोज थोडी काळजी", hl_sub: "ऋतूनुसार व सर्वांसाठी सोप्या आरोग्य टिप्स आणि लगेच डॉक्टरकडे केव्हा जायचे ते",
+    hl_today: "आजची आरोग्य टीप", hl_next: "पुढची टीप", hl_listen: "ऐका", hl_send: "पाठवा", hl_all: "सर्व आरोग्य टिप्स", hl_for: "कोणासाठी:", hl_season_now: "या ऋतूत",
+    hl_alert_title: "धोक्याची लक्षणे — लगेच दवाखान्यात जा", hl_call108: "📞 108 — रुग्णवाहिका", hl_call102: "📞 102 — गर्भवती / बाळ", hl_count: "{n} टिप्स",
+    hl_note: "ही सर्वसाधारण आरोग्य जागृतीची माहिती आहे — उपचार किंवा औषधांसाठी नेहमी डॉक्टर / प्राथमिक आरोग्य केंद्राचा सल्ला घ्या.",
     nav_yj: "योजना", yj_title: "माझ्यासाठी योजना", yj_sub: "आपण कोण आहात ते निवडा — आपल्याला लागू होणाऱ्या सरकारी योजना, कागदपत्रे व अर्ज कुठे करायचा ते एका ठिकाणी",
     yj_iam: "मी आहे:", yj_all: "सर्व योजना", yj_count: "{n} योजना", yj_more: "आपल्यासाठी आणखी उपयोगी", yj_help: "अर्ज भरायला मदत हवी",
     yj_note: "योजनांचे नियम, पात्रता व रक्कम वेळोवेळी बदलतात आणि काही योजना बंद / बदललेल्या असू शकतात — अर्ज करण्यापूर्वी संबंधित कार्यालय किंवा अधिकृत संकेतस्थळावर खात्री करा. सरकारी अर्ज मोफत आहेत; दलालांपासून सावध राहा.",
@@ -260,6 +264,10 @@ const I18N = {
     shg_empty_groups: "The village's self-help groups will be listed here soon. Send your group's details — listing is completely free.",
     shg_empty_products: "Products of our self-help groups will appear here soon — pickles, papad, spices, snacks, tailoring, festival items…",
     shg_hello: "Namaste 🙏 I saw your product on the Apale Khanapur website. I would like:", shg_qty: "Quantity:",
+    nav_hl: "Health", hl_title: "Health — a little care every day", hl_sub: "Simple health tips by season and for everyone, and when to see a doctor at once",
+    hl_today: "Today's health tip", hl_next: "Next tip", hl_listen: "Listen", hl_send: "Send", hl_all: "All health tips", hl_for: "For:", hl_season_now: "This season",
+    hl_alert_title: "Danger signs — go to hospital at once", hl_call108: "📞 108 — Ambulance", hl_call102: "📞 102 — Pregnancy / baby", hl_count: "{n} tips",
+    hl_note: "This is general health-awareness information — always consult a doctor / Primary Health Centre for treatment or medicines.",
     nav_yj: "Schemes", yj_title: "Schemes for me", yj_sub: "Choose who you are — the government schemes that apply to you, the documents and where to apply, in one place",
     yj_iam: "I am:", yj_all: "All schemes", yj_count: "{n} schemes", yj_more: "Also useful for you", yj_help: "Need help with the form",
     yj_note: "Scheme rules, eligibility and amounts change from time to time, and some schemes may have closed or changed — confirm with the office concerned or the official website before applying. Government applications are free; beware of middlemen.",
@@ -7924,6 +7932,731 @@ const YOJANA = [
       "en": "Apply online; assessment at district / sub-district hospital"
     },
     "link": "https://www.swavlambancard.gov.in/"
+  }
+];
+/* 💚 Health (आरोग्य) — daily tip by season, tips by group, danger signs. Admin-editable.
+   HEALTH_TIPS: { icon, season: all|winter|summer|monsoon, grp: all|senior|woman|child|farmer|student, tip }
+   HEALTH_ALERTS: { icon, sign, act }. General awareness only — no medicine names or doses. */
+const HEALTH_TIPS = [
+  {
+    "icon": "💧",
+    "season": "all",
+    "grp": "all",
+    "tip": {
+      "mr": "दिवसभरात ८–१० ग्लास पाणी प्या. तहान लागण्याची वाट पाहू नका.",
+      "en": "Drink 8–10 glasses of water a day. Don't wait to feel thirsty."
+    }
+  },
+  {
+    "icon": "🧼",
+    "season": "all",
+    "grp": "all",
+    "tip": {
+      "mr": "जेवणापूर्वी, शौचालयानंतर आणि बाळाला भरवण्यापूर्वी साबणाने किमान २० सेकंद हात धुवा.",
+      "en": "Wash hands with soap for at least 20 seconds before meals, after the toilet and before feeding a baby."
+    }
+  },
+  {
+    "icon": "🚶",
+    "season": "all",
+    "grp": "all",
+    "tip": {
+      "mr": "रोज किमान ३० मिनिटे चाला किंवा व्यायाम करा. शरीर, BP आणि मन तिन्ही चांगले राहतात.",
+      "en": "Walk or exercise at least 30 minutes a day — good for body, BP and mind."
+    }
+  },
+  {
+    "icon": "🥗",
+    "season": "all",
+    "grp": "all",
+    "tip": {
+      "mr": "ताटात रोज हिरव्या पालेभाज्या, डाळ, कडधान्ये आणि हंगामी फळे असू द्या.",
+      "en": "Have green leafy vegetables, dal, pulses and seasonal fruit on your plate every day."
+    }
+  },
+  {
+    "icon": "🧂",
+    "season": "all",
+    "grp": "all",
+    "tip": {
+      "mr": "मीठ, साखर आणि तेलकट-तळलेले पदार्थ कमी खा. पापड, लोणचे आणि चिवडा मर्यादित ठेवा.",
+      "en": "Eat less salt, sugar and fried food. Limit papad, pickles and namkeen."
+    }
+  },
+  {
+    "icon": "😴",
+    "season": "all",
+    "grp": "all",
+    "tip": {
+      "mr": "रोज ७–८ तास शांत झोप घ्या. झोपण्यापूर्वी अर्धा तास मोबाईल बाजूला ठेवा.",
+      "en": "Sleep 7–8 hours a day. Keep the phone away for half an hour before bed."
+    }
+  },
+  {
+    "icon": "🚭",
+    "season": "all",
+    "grp": "all",
+    "tip": {
+      "mr": "तंबाखू, गुटखा आणि बिडी-सिगारेट तोंडाच्या कर्करोगाचे मोठे कारण आहे. सोडण्यासाठी मोफत मदत: 1800-11-2356.",
+      "en": "Tobacco, gutkha and bidis are a major cause of mouth cancer. Free quit-line: 1800-11-2356."
+    }
+  },
+  {
+    "icon": "🍺",
+    "season": "all",
+    "grp": "all",
+    "tip": {
+      "mr": "दारूमुळे यकृत, हृदय आणि कुटुंब तिन्ही बिघडतात. व्यसन सोडायला डॉक्टरांची मदत घ्या.",
+      "en": "Alcohol damages the liver, heart and family. Take a doctor's help to quit."
+    }
+  },
+  {
+    "icon": "🩺",
+    "season": "all",
+    "grp": "all",
+    "tip": {
+      "mr": "३० वर्षांनंतर वर्षातून एकदा BP आणि रक्तातील साखर तपासा. सरकारी आरोग्य केंद्रात ही तपासणी मोफत होते.",
+      "en": "After 30, check BP and blood sugar once a year — free at government health centres."
+    }
+  },
+  {
+    "icon": "🦷",
+    "season": "all",
+    "grp": "all",
+    "tip": {
+      "mr": "सकाळी आणि रात्री झोपण्यापूर्वी दात घासा. तोंडात व्रण किंवा पांढरा डाग २ आठवड्यांत बरा न झाल्यास तपासणी करा.",
+      "en": "Brush morning and night. Get a mouth ulcer or white patch checked if it doesn't heal in 2 weeks."
+    }
+  },
+  {
+    "icon": "🫗",
+    "season": "all",
+    "grp": "all",
+    "tip": {
+      "mr": "पिण्याचे पाणी झाकून ठेवा आणि ओगराळ्याने (डावेने) काढा. भांड्यात हात घालू नका.",
+      "en": "Keep drinking water covered and use a ladle — don't dip hands into the pot."
+    }
+  },
+  {
+    "icon": "🍽️",
+    "season": "all",
+    "grp": "all",
+    "tip": {
+      "mr": "शिळे, उघडे किंवा माश्या बसलेले अन्न खाऊ नका. फळे-भाज्या धुऊनच वापरा.",
+      "en": "Avoid stale, uncovered or fly-sitting food. Wash fruit and vegetables before use."
+    }
+  },
+  {
+    "icon": "💊",
+    "season": "all",
+    "grp": "all",
+    "tip": {
+      "mr": "डॉक्टरांनी दिलेला औषधांचा कोर्स पूर्ण करा. स्वतःहून अँटिबायोटिक्स घेऊ नका किंवा मध्येच बंद करू नका.",
+      "en": "Complete the course the doctor prescribed. Don't take or stop antibiotics on your own."
+    }
+  },
+  {
+    "icon": "🧘",
+    "season": "all",
+    "grp": "all",
+    "tip": {
+      "mr": "रोज १० मिनिटे प्राणायाम, ध्यान किंवा शांत बसणे — ताण कमी होतो, झोप सुधारते.",
+      "en": "10 minutes of pranayama, meditation or quiet sitting daily reduces stress and improves sleep."
+    }
+  },
+  {
+    "icon": "🗣️",
+    "season": "all",
+    "grp": "all",
+    "tip": {
+      "mr": "मन उदास, सतत चिंता किंवा झोप न येणे हेही आजार आहेत. मनमोकळे बोला; मोफत मदत: टेली-मानस 14416.",
+      "en": "Sadness, constant worry or sleeplessness are illnesses too. Talk openly; free help: Tele-MANAS 14416."
+    }
+  },
+  {
+    "icon": "🦟",
+    "season": "all",
+    "grp": "all",
+    "tip": {
+      "mr": "घराभोवती पाणी साचू देऊ नका — टायर, नारळाच्या करवंट्या, कुंड्या रिकाम्या करा. डास कमी, डेंग्यू-मलेरिया कमी.",
+      "en": "Don't let water collect around the house — empty tyres, coconut shells, pots. Fewer mosquitoes, less dengue and malaria."
+    }
+  },
+  {
+    "icon": "🧣",
+    "season": "winter",
+    "grp": "all",
+    "tip": {
+      "mr": "थंडीत पहाटे आणि रात्री बाहेर जाताना कान, डोके आणि छाती झाकून घ्या.",
+      "en": "In winter, cover ears, head and chest when going out early morning or at night."
+    }
+  },
+  {
+    "icon": "🔥",
+    "season": "winter",
+    "grp": "all",
+    "tip": {
+      "mr": "बंद खोलीत शेगडी किंवा कोळशाचा धूर करून झोपू नका — धुरामुळे गुदमरून जीव धोक्यात येऊ शकतो.",
+      "en": "Never sleep in a closed room with a coal or wood fire — the smoke can suffocate."
+    }
+  },
+  {
+    "icon": "🥜",
+    "season": "winter",
+    "grp": "all",
+    "tip": {
+      "mr": "थंडीत शेंगदाणे, तीळ, गूळ, बाजरी आणि हंगामी फळे (आवळा, संत्री, पेरू) खा — शक्ती आणि प्रतिकारशक्ती वाढते.",
+      "en": "In winter eat groundnuts, sesame, jaggery, bajra and seasonal fruit (amla, oranges, guava) for energy and immunity."
+    }
+  },
+  {
+    "icon": "💧",
+    "season": "winter",
+    "grp": "all",
+    "tip": {
+      "mr": "थंडीत तहान कमी लागते, पण पाणी कमी पिऊ नका. कोमट पाणी प्या.",
+      "en": "You feel less thirsty in winter but don't drink less. Drink lukewarm water."
+    }
+  },
+  {
+    "icon": "🤧",
+    "season": "winter",
+    "grp": "all",
+    "tip": {
+      "mr": "सर्दी-खोकला असल्यास खोकताना-शिंकताना रुमाल वापरा. लहान मुले आणि वृद्धांपासून थोडे अंतर ठेवा.",
+      "en": "With a cold or cough, use a handkerchief while coughing or sneezing and keep some distance from children and the elderly."
+    }
+  },
+  {
+    "icon": "🧴",
+    "season": "winter",
+    "grp": "all",
+    "tip": {
+      "mr": "त्वचा आणि ओठ फुटू नयेत म्हणून आंघोळीनंतर खोबरेल तेल लावा.",
+      "en": "Apply coconut oil after bathing to prevent cracked skin and lips."
+    }
+  },
+  {
+    "icon": "❤️",
+    "season": "winter",
+    "grp": "senior",
+    "tip": {
+      "mr": "थंडीत हृदयविकार आणि BP चा त्रास वाढतो. पहाटे खूप थंडीत फिरायला जाऊ नका; ऊन आल्यावर चाला.",
+      "en": "Heart trouble and BP rise in cold weather. Avoid walking in the bitter early-morning cold; walk after sunrise."
+    }
+  },
+  {
+    "icon": "😮‍💨",
+    "season": "winter",
+    "grp": "all",
+    "tip": {
+      "mr": "दम्याच्या रुग्णांनी थंडी आणि धुरापासून दूर राहावे. डॉक्टरांनी दिलेला पंप (इनहेलर) सोबत ठेवा.",
+      "en": "Asthma patients should avoid cold and smoke and keep the prescribed inhaler handy."
+    }
+  },
+  {
+    "icon": "☀️",
+    "season": "summer",
+    "grp": "all",
+    "tip": {
+      "mr": "दुपारी १२ ते ४ उन्हात फिरणे टाळा. बाहेर जाताना टोपी, रुमाल किंवा छत्री वापरा.",
+      "en": "Avoid the sun between 12 and 4. Use a cap, cloth or umbrella when going out."
+    }
+  },
+  {
+    "icon": "🥤",
+    "season": "summer",
+    "grp": "all",
+    "tip": {
+      "mr": "उन्हाळ्यात ताक, लिंबूपाणी, कोकम सरबत, नारळपाणी प्या. घरगुती ORS जवळ ठेवा.",
+      "en": "In summer drink buttermilk, lemon water, kokum sherbet, coconut water. Keep ORS handy."
+    }
+  },
+  {
+    "icon": "🥵",
+    "season": "summer",
+    "grp": "all",
+    "tip": {
+      "mr": "चक्कर, डोकेदुखी, उलटी, खूप ताप आणि घाम बंद होणे ही उष्माघाताची लक्षणे आहेत. व्यक्तीला सावलीत न्या, ओल्या कापडाने अंग पुसा आणि 108 ला फोन करा.",
+      "en": "Dizziness, headache, vomiting, high fever and no sweating are signs of heatstroke. Move to shade, sponge with a wet cloth and call 108."
+    }
+  },
+  {
+    "icon": "👕",
+    "season": "summer",
+    "grp": "all",
+    "tip": {
+      "mr": "उन्हाळ्यात सैल, सुती आणि फिकट रंगाचे कपडे वापरा.",
+      "en": "Wear loose, cotton, light-coloured clothes in summer."
+    }
+  },
+  {
+    "icon": "🍉",
+    "season": "summer",
+    "grp": "all",
+    "tip": {
+      "mr": "कलिंगड, खरबूज, काकडी अशी पाणीदार फळे खा. रस्त्यावरचा उघडा बर्फ आणि सरबत टाळा.",
+      "en": "Eat watery fruit like watermelon, muskmelon and cucumber. Avoid open roadside ice and sherbets."
+    }
+  },
+  {
+    "icon": "🚰",
+    "season": "summer",
+    "grp": "all",
+    "tip": {
+      "mr": "पाणीटंचाईत साठवलेले पाणी झाकून ठेवा आणि आठवड्यातून एकदा टाकी-भांडी घासून धुवा.",
+      "en": "When storing water during shortages, keep it covered and scrub tanks and pots once a week."
+    }
+  },
+  {
+    "icon": "👶",
+    "season": "summer",
+    "grp": "child",
+    "tip": {
+      "mr": "उन्हाळ्यात लहान मुलांना जुलाब लवकर होतात. उकळलेले पाणी द्या; जुलाब झाल्यास लगेच ORS सुरू करा.",
+      "en": "Children get diarrhoea easily in summer. Give boiled water; start ORS at once if diarrhoea starts."
+    }
+  },
+  {
+    "icon": "🐄",
+    "season": "summer",
+    "grp": "farmer",
+    "tip": {
+      "mr": "उन्हाळ्यात जनावरांना सावली आणि भरपूर स्वच्छ पाणी द्या. दुपारी त्यांना कामाला जुंपू नका.",
+      "en": "In summer give animals shade and plenty of clean water. Don't work them at midday."
+    }
+  },
+  {
+    "icon": "🫖",
+    "season": "monsoon",
+    "grp": "all",
+    "tip": {
+      "mr": "पावसाळ्यात पाणी उकळून, गार करून प्या. कावीळ, टायफॉइड आणि जुलाब टळतात.",
+      "en": "In the monsoon boil and cool drinking water — it prevents jaundice, typhoid and diarrhoea."
+    }
+  },
+  {
+    "icon": "🦟",
+    "season": "monsoon",
+    "grp": "all",
+    "tip": {
+      "mr": "पावसाळ्यात मच्छरदाणी वापरा आणि अंगभर कपडे घाला. डेंग्यूचा डास दिवसा चावतो.",
+      "en": "Use a mosquito net and full-sleeve clothes in the monsoon. The dengue mosquito bites in the daytime."
+    }
+  },
+  {
+    "icon": "🌡️",
+    "season": "monsoon",
+    "grp": "all",
+    "tip": {
+      "mr": "ताप, अंगदुखी, डोळ्यामागे दुखणे किंवा अंगावर पुरळ असल्यास डेंग्यू-मलेरियाची तपासणी करा. स्वतःहून वेदनाशामक गोळ्या घेऊ नका.",
+      "en": "Fever, body ache, pain behind the eyes or a rash — get tested for dengue/malaria. Don't take painkillers on your own."
+    }
+  },
+  {
+    "icon": "🥘",
+    "season": "monsoon",
+    "grp": "all",
+    "tip": {
+      "mr": "पावसाळ्यात गरम आणि ताजे अन्न खा. रस्त्यावरचे कापलेले फळ आणि उघडे पदार्थ टाळा.",
+      "en": "Eat hot, fresh food in the monsoon. Avoid cut fruit and open food on the roadside."
+    }
+  },
+  {
+    "icon": "🦶",
+    "season": "monsoon",
+    "grp": "all",
+    "tip": {
+      "mr": "चिखलात आणि साचलेल्या पाण्यात अनवाणी चालू नका — लेप्टोस्पायरोसिस होऊ शकतो. पायाला जखम असल्यास गमबूट वापरा.",
+      "en": "Don't walk barefoot in mud or floodwater — it can cause leptospirosis. Wear gumboots, especially with foot wounds."
+    }
+  },
+  {
+    "icon": "🐍",
+    "season": "monsoon",
+    "grp": "farmer",
+    "tip": {
+      "mr": "पावसाळ्यात साप जास्त दिसतात. रात्री बॅटरी घेऊन चाला, शेतात बूट घाला. सर्पदंश झाल्यास मांत्रिकाकडे न जाता लगेच सरकारी दवाखान्यात जा — तिथे औषध मोफत मिळते.",
+      "en": "Snakes are common in the monsoon. Carry a torch at night and wear boots in the field. For a snakebite go straight to a government hospital — the anti-venom is free; don't go to a faith healer."
+    }
+  },
+  {
+    "icon": "⚡",
+    "season": "monsoon",
+    "grp": "farmer",
+    "tip": {
+      "mr": "विजा चमकत असताना झाडाखाली, उघड्या शेतात किंवा पाण्याजवळ थांबू नका. पक्क्या इमारतीत आसरा घ्या.",
+      "en": "During lightning don't stand under trees, in open fields or near water. Take shelter in a pucca building."
+    }
+  },
+  {
+    "icon": "👁️",
+    "season": "monsoon",
+    "grp": "all",
+    "tip": {
+      "mr": "डोळे लाल होणे, पाणी येणे (डोळे येणे) — डोळ्यांना हात लावू नका, स्वतःचा रुमाल-टॉवेल वेगळा ठेवा.",
+      "en": "Red, watery eyes (conjunctivitis) — don't touch your eyes and keep your own towel separate."
+    }
+  },
+  {
+    "icon": "🩸",
+    "season": "all",
+    "grp": "senior",
+    "tip": {
+      "mr": "BP आणि साखरेची औषधे रोज ठरलेल्या वेळी घ्या. बरे वाटते म्हणून स्वतःहून बंद करू नका.",
+      "en": "Take BP and sugar medicines at a fixed time daily. Don't stop them yourself because you feel fine."
+    }
+  },
+  {
+    "icon": "🦯",
+    "season": "all",
+    "grp": "senior",
+    "tip": {
+      "mr": "वृद्धांचे पडणे टाळा — बाथरूममध्ये घसरणार नाही अशी चटई, रात्री छोटा दिवा आणि चालताना काठीचा आधार.",
+      "en": "Prevent falls — a non-slip mat in the bathroom, a night lamp and a walking stick."
+    }
+  },
+  {
+    "icon": "👓",
+    "season": "all",
+    "grp": "senior",
+    "tip": {
+      "mr": "धूसर दिसणे (मोतीबिंदू) वाढत असल्यास डोळ्यांची तपासणी करा. सरकारी शिबिरात शस्त्रक्रिया मोफत होते.",
+      "en": "If vision is getting blurry (cataract), get your eyes checked — surgery is free at government camps."
+    }
+  },
+  {
+    "icon": "🦶",
+    "season": "all",
+    "grp": "senior",
+    "tip": {
+      "mr": "मधुमेह असल्यास रोज पाय तपासा. जखम, फोड किंवा बधिरपणा असल्यास लगेच डॉक्टरांना दाखवा.",
+      "en": "If diabetic, check your feet daily — show any wound, blister or numbness to a doctor promptly."
+    }
+  },
+  {
+    "icon": "🤝",
+    "season": "all",
+    "grp": "senior",
+    "tip": {
+      "mr": "ज्येष्ठांनी एकटे राहू नये — रोज कोणाशी तरी गप्पा मारा, मंदिर, भजन, पारावर जा. मन प्रसन्न तर तब्येत चांगली.",
+      "en": "Seniors shouldn't stay isolated — chat with someone daily, join bhajans or the village square. A happy mind means better health."
+    }
+  },
+  {
+    "icon": "🥛",
+    "season": "all",
+    "grp": "senior",
+    "tip": {
+      "mr": "हाडे मजबूत ठेवण्यासाठी दूध, ताक, नाचणी, तीळ खा आणि रोज सकाळी थोडे कोवळे ऊन घ्या.",
+      "en": "For strong bones have milk, buttermilk, ragi and sesame, and get some morning sun daily."
+    }
+  },
+  {
+    "icon": "🤰",
+    "season": "all",
+    "grp": "woman",
+    "tip": {
+      "mr": "गर्भधारणेनंतर लगेच अंगणवाडी / आरोग्य केंद्रात नोंदणी करा. किमान ४ वेळा तपासणी करून घ्या.",
+      "en": "Register at the anganwadi / health centre as soon as you are pregnant and have at least 4 check-ups."
+    }
+  },
+  {
+    "icon": "🥬",
+    "season": "all",
+    "grp": "woman",
+    "tip": {
+      "mr": "गर्भवती आणि स्तनदा मातांनी लोहयुक्त आहार घ्यावा — पालेभाज्या, गूळ-शेंगदाणे, डाळी. आरोग्य केंद्रातून मिळणाऱ्या गोळ्या नियमित घ्या.",
+      "en": "Pregnant and nursing mothers need iron-rich food — leafy greens, jaggery-groundnuts, dal — and should take the tablets given at the health centre."
+    }
+  },
+  {
+    "icon": "🏥",
+    "season": "all",
+    "grp": "woman",
+    "tip": {
+      "mr": "प्रसूती नेहमी दवाखान्यातच करा. सरकारी रुग्णालयात प्रसूती आणि गाडी (102) मोफत आहे.",
+      "en": "Always deliver in a hospital. Delivery and the 102 ambulance are free at government hospitals."
+    }
+  },
+  {
+    "icon": "🎀",
+    "season": "all",
+    "grp": "woman",
+    "tip": {
+      "mr": "३० वर्षांनंतर स्तनांची स्वतः तपासणी करा. गाठ जाणवल्यास लगेच डॉक्टरांना दाखवा; लवकर निदान झाल्यास कर्करोग बरा होतो.",
+      "en": "After 30, do a breast self-check. Show any lump to a doctor promptly — early detection makes cancer curable."
+    }
+  },
+  {
+    "icon": "😮",
+    "season": "all",
+    "grp": "woman",
+    "tip": {
+      "mr": "महिलांमध्ये थकवा, धाप लागणे, चेहरा पिवळा दिसणे ही रक्तक्षयाची (ॲनिमिया) लक्षणे असू शकतात. हिमोग्लोबिन तपासा.",
+      "en": "Tiredness, breathlessness and a pale face in women may mean anaemia. Get haemoglobin tested."
+    }
+  },
+  {
+    "icon": "🧺",
+    "season": "all",
+    "grp": "woman",
+    "tip": {
+      "mr": "मासिक पाळीत स्वच्छ कापड किंवा सॅनिटरी पॅड वापरा आणि दर ४–६ तासांनी बदला.",
+      "en": "Use a clean cloth or sanitary pad during periods and change it every 4–6 hours."
+    }
+  },
+  {
+    "icon": "🤱",
+    "season": "all",
+    "grp": "child",
+    "tip": {
+      "mr": "जन्मानंतर पहिल्या तासात बाळाला स्तनपान सुरू करा. ६ महिने फक्त आईचे दूध द्या — पाणीसुद्धा नको.",
+      "en": "Start breastfeeding within the first hour of birth. Give only breast milk for 6 months — not even water."
+    }
+  },
+  {
+    "icon": "💉",
+    "season": "all",
+    "grp": "child",
+    "tip": {
+      "mr": "बाळाचे लसीकरण कार्ड जपून ठेवा आणि प्रत्येक लस वेळेवर घ्या. सरकारी केंद्रात लसी मोफत आहेत.",
+      "en": "Keep the child's vaccination card safe and give every vaccine on time — free at government centres."
+    }
+  },
+  {
+    "icon": "🥣",
+    "season": "all",
+    "grp": "child",
+    "tip": {
+      "mr": "६ महिन्यांनंतर आईच्या दुधासोबत घरचा मऊ आहार द्या — वरण-भात, खिचडी, नाचणीची खीर.",
+      "en": "After 6 months add soft home food along with breast milk — dal-rice, khichdi, ragi porridge."
+    }
+  },
+  {
+    "icon": "🧂",
+    "season": "all",
+    "grp": "child",
+    "tip": {
+      "mr": "जुलाब झाल्यास ORS: १ लिटर उकळून गार केलेले पाणी + ६ चमचे साखर + अर्धा चमचा मीठ. थोडे थोडे पाजत राहा आणि ताप किंवा रक्त असल्यास डॉक्टरांकडे न्या.",
+      "en": "ORS for diarrhoea: 1 litre boiled-cooled water + 6 level teaspoons sugar + ½ teaspoon salt. Keep giving sips; see a doctor if there is fever or blood."
+    }
+  },
+  {
+    "icon": "⚖️",
+    "season": "all",
+    "grp": "child",
+    "tip": {
+      "mr": "अंगणवाडीत दर महिन्याला मुलाचे वजन व उंची मोजून घ्या. वजन वाढत नसल्यास सेविकेचा सल्ला घ्या.",
+      "en": "Get the child's weight and height checked monthly at the anganwadi. Ask the worker if weight isn't increasing."
+    }
+  },
+  {
+    "icon": "🪱",
+    "season": "all",
+    "grp": "child",
+    "tip": {
+      "mr": "मुलांना नखे कापून ठेवा, चपला घालायला लावा. जंतनाशक गोळी शाळा/अंगणवाडीत वर्षातून दोनदा मोफत मिळते.",
+      "en": "Keep children's nails short and make them wear slippers. Deworming tablets are free twice a year at school/anganwadi."
+    }
+  },
+  {
+    "icon": "🧤",
+    "season": "all",
+    "grp": "farmer",
+    "tip": {
+      "mr": "कीटकनाशक फवारताना हातमोजे, मास्क, चष्मा आणि पूर्ण कपडे घाला. वाऱ्याच्या दिशेनेच फवारा.",
+      "en": "When spraying pesticides wear gloves, mask, goggles and full clothes. Spray with the wind."
+    }
+  },
+  {
+    "icon": "🚿",
+    "season": "all",
+    "grp": "farmer",
+    "tip": {
+      "mr": "फवारणीनंतर अंघोळ करा, कपडे वेगळे धुवा आणि खाण्यापूर्वी हात स्वच्छ धुवा. फवारणी करताना खाणे, बिडी पिणे नको.",
+      "en": "Bathe after spraying, wash clothes separately and clean hands before eating. No eating or smoking while spraying."
+    }
+  },
+  {
+    "icon": "☠️",
+    "season": "all",
+    "grp": "farmer",
+    "tip": {
+      "mr": "फवारणीनंतर चक्कर, उलटी, जास्त घाम किंवा तोंडातून फेस येत असल्यास लगेच 108 ला फोन करा आणि औषधाची बाटली सोबत न्या.",
+      "en": "Dizziness, vomiting, heavy sweating or frothing after spraying — call 108 at once and take the pesticide bottle along."
+    }
+  },
+  {
+    "icon": "🧴",
+    "season": "all",
+    "grp": "farmer",
+    "tip": {
+      "mr": "कीटकनाशकाच्या रिकाम्या बाटल्या-डबे पाणी किंवा धान्य ठेवायला कधीही वापरू नका. मुलांच्या हाती लागणार नाहीत अशा ठिकाणी कुलूपबंद ठेवा.",
+      "en": "Never reuse pesticide containers for water or grain. Store pesticides locked, out of children's reach."
+    }
+  },
+  {
+    "icon": "🔧",
+    "season": "all",
+    "grp": "farmer",
+    "tip": {
+      "mr": "कडबाकुट्टी, थ्रेशर, ट्रॅक्टर चालवताना सैल कपडे, ओढणी, लांब केस बांधून ठेवा. यंत्राजवळ लहान मुले नकोत.",
+      "en": "Tie up loose clothes, dupattas and long hair near chaff cutters, threshers and tractors. Keep children away."
+    }
+  },
+  {
+    "icon": "🩹",
+    "season": "all",
+    "grp": "farmer",
+    "tip": {
+      "mr": "शेतात जखम झाल्यास स्वच्छ पाण्याने धुवा आणि धनुर्वाताचे (TT) इंजेक्शन घ्या.",
+      "en": "Wash farm wounds with clean water and get a tetanus (TT) injection."
+    }
+  },
+  {
+    "icon": "🐕",
+    "season": "all",
+    "grp": "farmer",
+    "tip": {
+      "mr": "कुत्रा, मांजर किंवा माकड चावल्यास जखम साबण आणि वाहत्या पाण्याने १५ मिनिटे धुवा आणि त्याच दिवशी रेबीज लस घ्या — सरकारी दवाखान्यात मोफत.",
+      "en": "For a dog, cat or monkey bite, wash the wound with soap and running water for 15 minutes and get the rabies vaccine the same day — free at government hospitals."
+    }
+  },
+  {
+    "icon": "📱",
+    "season": "all",
+    "grp": "student",
+    "tip": {
+      "mr": "मोबाईल-स्क्रीनचा वापर मर्यादित ठेवा. दर २० मिनिटांनी २० सेकंद लांबवर पाहा — डोळ्यांना आराम मिळतो.",
+      "en": "Limit screen time. Every 20 minutes look far away for 20 seconds to rest your eyes."
+    }
+  },
+  {
+    "icon": "🍳",
+    "season": "all",
+    "grp": "student",
+    "tip": {
+      "mr": "सकाळचा नाश्ता कधीही टाळू नका. रिकाम्या पोटी अभ्यासात लक्ष लागत नाही.",
+      "en": "Never skip breakfast — an empty stomach makes it hard to concentrate."
+    }
+  },
+  {
+    "icon": "⚽",
+    "season": "all",
+    "grp": "student",
+    "tip": {
+      "mr": "रोज किमान एक तास मैदानी खेळ खेळा — शरीर मजबूत, मन ताजे आणि अभ्यासही चांगला.",
+      "en": "Play outdoors at least an hour a day — a strong body, a fresh mind and better studies."
+    }
+  },
+  {
+    "icon": "📚",
+    "season": "all",
+    "grp": "student",
+    "tip": {
+      "mr": "परीक्षेचा ताण आल्यास पालक-शिक्षकांशी बोला. पुरेशी झोप घ्या; रात्रभर जागरण करून अभ्यास करू नका.",
+      "en": "If exam stress builds, talk to parents and teachers. Sleep enough — don't study all night."
+    }
+  },
+  {
+    "icon": "🚫",
+    "season": "all",
+    "grp": "student",
+    "tip": {
+      "mr": "नशेचे पदार्थ, गुटखा किंवा एनर्जी ड्रिंकच्या आहारी जाऊ नका. मित्रांच्या दबावाला 'नाही' म्हणायला शिका.",
+      "en": "Stay away from drugs, gutkha and energy drinks. Learn to say 'no' to peer pressure."
+    }
+  }
+];
+const HEALTH_ALERTS = [
+  {
+    "icon": "💔",
+    "sign": {
+      "mr": "छातीत दुखणे, दाबल्यासारखे वाटणे, डाव्या हातात किंवा जबड्यात दुखणे, घाम येणे",
+      "en": "Chest pain or pressure, pain in the left arm or jaw, sweating"
+    },
+    "act": {
+      "mr": "हृदयविकाराचा झटका असू शकतो — रुग्णाला बसवा, चालू देऊ नका, लगेच 108.",
+      "en": "May be a heart attack — sit the person down, don't let them walk, call 108."
+    }
+  },
+  {
+    "icon": "🧠",
+    "sign": {
+      "mr": "चेहरा एका बाजूला वाकडा, हात-पाय कमजोर, बोलणे अडखळणे",
+      "en": "Face drooping on one side, arm/leg weakness, slurred speech"
+    },
+    "act": {
+      "mr": "लकवा (स्ट्रोक) — पहिले ३–४ तास महत्त्वाचे. वेळ न घालवता मोठ्या रुग्णालयात न्या.",
+      "en": "Stroke — the first 3–4 hours matter. Rush to a big hospital without delay."
+    }
+  },
+  {
+    "icon": "🐍",
+    "sign": {
+      "mr": "सर्पदंश",
+      "en": "Snakebite"
+    },
+    "act": {
+      "mr": "घाबरू नका, हालचाल कमी करा, घट्ट दोरी बांधू नका, जखम कापू नका — लगेच सरकारी रुग्णालयात.",
+      "en": "Stay calm, keep still, don't tie a tight band or cut the wound — go straight to a government hospital."
+    }
+  },
+  {
+    "icon": "🌡️",
+    "sign": {
+      "mr": "३ दिवसांपेक्षा जास्त ताप, किंवा ताप + झटके, बेशुद्धी, अंगावर लाल ठिपके",
+      "en": "Fever over 3 days, or fever with fits, unconsciousness or red spots"
+    },
+    "act": {
+      "mr": "डेंग्यू / मेंदूज्वर असू शकतो — त्याच दिवशी डॉक्टरांकडे न्या.",
+      "en": "May be dengue / meningitis — see a doctor the same day."
+    }
+  },
+  {
+    "icon": "👶",
+    "sign": {
+      "mr": "बाळ दूध पीत नाही, सतत झोपून राहते, श्वास जलद, जुलाब-उलटीसोबत डोळे खोल गेलेले",
+      "en": "Baby not feeding, very drowsy, fast breathing, sunken eyes with diarrhoea/vomiting"
+    },
+    "act": {
+      "mr": "बाळाला लगेच दवाखान्यात न्या — उशीर करू नका.",
+      "en": "Take the baby to hospital immediately — don't delay."
+    }
+  },
+  {
+    "icon": "🤰",
+    "sign": {
+      "mr": "गर्भवतीला रक्तस्राव, खूप डोकेदुखी, धूसर दिसणे, पायांवर-चेहऱ्यावर सूज, बाळाची हालचाल कमी",
+      "en": "Bleeding in pregnancy, severe headache, blurred vision, swelling of feet/face, less baby movement"
+    },
+    "act": {
+      "mr": "धोक्याची चिन्हे — लगेच 102 / 108 बोलवून रुग्णालयात जा.",
+      "en": "Danger signs — call 102 / 108 and go to hospital at once."
+    }
+  },
+  {
+    "icon": "☠️",
+    "sign": {
+      "mr": "विषबाधा — कीटकनाशक, उंदीरमार किंवा चुकीचे औषध पोटात गेले",
+      "en": "Poisoning — pesticide, rat poison or wrong medicine swallowed"
+    },
+    "act": {
+      "mr": "उलटी करवू नका; बाटली सोबत घेऊन लगेच रुग्णालयात, 108.",
+      "en": "Don't induce vomiting; take the bottle and rush to hospital, call 108."
+    }
+  },
+  {
+    "icon": "🔥",
+    "sign": {
+      "mr": "भाजणे",
+      "en": "Burns"
+    },
+    "act": {
+      "mr": "जळलेला भाग १०–२० मिनिटे साध्या वाहत्या पाण्याखाली धरा. तूप, शाई, टूथपेस्ट लावू नका. मोठी भाजल्यास 108.",
+      "en": "Hold the burn under cool running water for 10–20 minutes. Don't apply ghee, ink or toothpaste. For large burns call 108."
+    }
   }
 ];
 const SHG_GROUPS = [];

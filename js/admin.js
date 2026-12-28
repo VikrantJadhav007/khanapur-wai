@@ -18,7 +18,7 @@
   const DEMO = new URLSearchParams(location.search).has("demo");
 
   // Defaults from js/data.js (global consts), overridden by data/content.json
-  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SHG_GROUPS, SHG_PRODUCTS, PENSIONS, YOJANA, FIN_TIPS, FIN_STEPS, FIN_SCHEMES, FIN_FRAUDS, SURVEY,
+  const DEFAULTS = { UPDATES, TRIBUTES, JOBS, CAREER, CAREER_LINKS, EDU_GUIDES, TECH_GUIDES, TOUR_GUIDES, AGRI, KRUSHI, KRUSHI_MONTHS, SHETKARI, SCHEMES, EDU, STUDY, LIBRARY, HISTORY_INTRO, HISTORY, HISTORY_ARTICLES, FACTS, LIFE, WA_CHANNELS, GUIDES, EPAPERS, TOURISM, MATRIMONY, BUSES, MEDICAL, SERVICES, DONORS, PANCHANG, DINVISHESH, AARTI, VET, PRIDE, SOLDIERS, SHG_GROUPS, SHG_PRODUCTS, PENSIONS, YOJANA, HEALTH_TIPS, HEALTH_ALERTS, FIN_TIPS, FIN_STEPS, FIN_SCHEMES, FIN_FRAUDS, SURVEY,
     BIRTHDAYS, TALENT, FUN, QUIZ, EVENTS, POLL, GALLERY, PANO, ADS, BAZAR, FUND, NOTICES, PANCHAYAT, BHAKTI, BHAKTI_PDF, EMERGENCY, RIDES, LINKS, STATS, ABOUT, CHAT, TECH, SOS };
 
   let token = "", user = "", state = {}, meta = {}, snapshot = "", loadedSha = null;
@@ -1603,6 +1603,15 @@
           F.biText("who", "कोणासाठी (पात्रता)"), F.biText("what", "लाभ"), F.biText("docs", "कागदपत्रे (प्रत्येक ओळीत एक)"), F.biText("where", "अर्ज कुठे करायचा"), F.text("link", "अधिकृत वेबसाइट (https://…gov.in) — नसल्यास रिकामे")] }
     ] };
     TABS.splice(TABS.findIndex(x => x.id === "fund"), 0, yjTab);
+    const HL_S = [["all", "🗓️ वर्षभर"], ["winter", "❄️ हिवाळा (ऑक्टो–फेब्रु)"], ["summer", "☀️ उन्हाळा (मार्च–मे)"], ["monsoon", "🌧️ पावसाळा (जून–सप्टें)"]];
+    const HL_G = [["all", "👪 सर्वांसाठी"], ["senior", "👵 ज्येष्ठ"], ["woman", "🤰 महिला"], ["child", "👶 लहान मुले"], ["farmer", "👨‍🌾 शेतकरी"], ["student", "🎓 विद्यार्थी"]];
+    const hlTab = { id: "health", icon: "💚", name: "आरोग्य", help: "आरोग्य टिप्स — फक्त सर्वसाधारण व सुरक्षित माहिती; औषधांची नावे / डोस लिहू नका. 'ऋतू' निवडल्यास ती टीप त्या ऋतूतच 'आजची टीप' मध्ये येते.", sections: [
+      { key: "HEALTH_TIPS", title: "💚 आरोग्य टिप्स", sum: (x) => `${x.icon || ""} ${txt(x.tip).slice(0, 60)} — ${x.season || "all"} / ${x.grp || "all"}`, add: () => ({ icon: "💚", season: "all", grp: "all", tip: bi() }),
+        f: [F.emoji("icon"), F.sel("season", "ऋतू", HL_S), F.sel("grp", "कोणासाठी", HL_G), F.biText("tip", "टीप", { req: true })] },
+      { key: "HEALTH_ALERTS", title: "🚨 धोक्याची लक्षणे", sum: (x) => `${x.icon || ""} ${txt(x.sign)}`, add: () => ({ icon: "🚨", sign: bi(), act: bi() }),
+        f: [F.emoji("icon"), F.biText("sign", "लक्षणे", { req: true }), F.biText("act", "काय करावे")] }
+    ] };
+    TABS.splice(TABS.findIndex(x => x.id === "fund"), 0, hlTab);
     const ev = TABS.find(x => x.id === "events");
     if (ev) ev.sections.push(
       { key: "AARTI", title: "🔔 श्री भैरवनाथ आरती (ऑडिओ)",
