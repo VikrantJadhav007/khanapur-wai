@@ -1,6 +1,125 @@
 {
- "updated": "2026-12-27T17:22:22.792Z",
+ "updated": "2026-12-28T08:01:58.070Z",
  "items": [
+  {
+   "t": "Nothing Phone (4c) with Google Gemini, 50MP camera launched in India: Check price and sale date",
+   "l": "https://www.livemint.com/technology/gadgets/nothing-phone-4c-with-google-gemini-50mp-camera-launched-in-india-check-price-and-sale-date-11798443758700.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-28T07:46:33.000Z"
+  },
+  {
+   "t": "China produced over 40,000 humanoid robots in first half of 2026, output on track to more than 100,000 this year: Report",
+   "l": "https://www.livemint.com/technology/tech-news/china-produced-over-40-000-humanoid-robots-in-first-half-of-2026-output-on-track-to-more-than-100-000-this-year-report-11798441681982.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-28T07:19:58.000Z"
+  },
+  {
+   "t": "South Korea mounts all-out efforts to fix errors in homegrown AI service",
+   "l": "https://www.livemint.com/technology/south-korea-mounts-all-out-efforts-to-fix-errors-in-homegrown-ai-service-11798442205481.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-28T07:16:45.000Z"
+  },
+  {
+   "t": "Nothing Phone 4c launched for under ₹25K buyers in India",
+   "l": "https://www.thehindu.com/sci-tech/technology/gadgets/nothing-phone-4c-launched-for-under-25k-buyers-in-india/article71864270.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-28T06:55:30.000Z"
+  },
+  {
+   "t": "Megaspeed charged by Singapore prosecutors in case linked to Nvidia",
+   "l": "https://www.thehindu.com/sci-tech/technology/megaspeed-charged-by-singapore-prosecutors-in-case-linked-to-nvidia/article71864125.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-28T06:47:17.000Z"
+  },
+  {
+   "t": "Donald Trump won’t sign China AI chip Bill but will let it become law",
+   "l": "https://www.thehindu.com/news/international/donald-trump-wont-sign-china-ai-chip-bill-but-will-let-it-become-law/article71863136.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-28T06:24:03.000Z"
+  },
+  {
+   "t": "How are wearable makers experimenting with screen-less gadgets? | Explained",
+   "l": "https://www.thehindu.com/sci-tech/technology/how-are-wearable-makers-experimenting-with-screen-less-gadgets-explained/article71780144.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-28T06:22:21.000Z"
+  },
+  {
+   "t": "Axis Bank detects cybersecurity incident, shares slip 1%",
+   "l": "https://www.thehindu.com/business/Industry/axis-bank-says-it-detected-cybersecurity-incident-but-no-impact-on-operations/article71862963.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-28T05:44:57.000Z"
+  },
+  {
+   "t": "How nations were hacked in 2026",
+   "l": "https://www.thehindu.com/sci-tech/technology/how-nations-were-hacked-in-2026/article71863880.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-28T05:34:55.000Z"
+  },
+  {
+   "t": "France's Mistral says security incident hit sandboxes",
+   "l": "https://www.thehindu.com/sci-tech/technology/frances-mistral-says-security-incident-hit-sandboxes/article71863864.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-28T05:24:17.000Z"
+  },
+  {
+   "t": "L&T's Vyoma.AI launches Nvidia-backed AI computing platform in India",
+   "l": "https://www.business-standard.com/companies/news/lt-vyoma-ai-nvidia-ltn-compute-gigawatt-scale-ai-factory-india-126122800204_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-28T04:44:47.000Z"
+  },
+  {
+   "t": "Electrolux says cyberattack on Australian online stores may impact 18,000 customers",
+   "l": "https://www.thehindu.com/sci-tech/technology/electrolux-says-cyberattack-on-australian-online-stores-may-impact-18000-customers/article71863867.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-28T04:21:51.000Z"
+  },
+  {
+   "t": "Samsung data breach: How hackers exploited vendor to access 1,600 employee phone numbers and 145 names",
+   "l": "https://www.livemint.com/technology/tech-news/samsung-data-breach-how-hackers-used-a-vendor-to-steal-1-600-employee-phone-numbers-and-145-names-11798431272871.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-28T04:21:37.000Z"
+  },
+  {
+   "t": "Google rolls out Gemini safeguards to curb cryptography risks",
+   "l": "https://www.thehindu.com/sci-tech/technology/google-rolls-out-gemini-safeguards-to-curb-cryptography-risks/article71863863.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-28T04:04:36.000Z"
+  },
+  {
+   "t": "SK Hynix starts HBM4E chip production as Samsung rivalry intensifies",
+   "l": "https://economictimes.indiatimes.com/tech/technology/sk-hynix-starts-hbm4e-chip-production-as-samsung-rivalry-intensifies/articleshow/137095479.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-28T02:59:16.000Z"
+  },
+  {
+   "t": "Is Pangram a reliable AI text detector? | Explained",
+   "l": "https://www.thehindu.com/sci-tech/technology/is-pangram-a-reliable-ai-text-detector-explained/article71861965.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-28T02:43:19.000Z"
+  },
+  {
+   "t": "Google DeepMind rolls out Gemini safeguards to curb cryptography risks",
+   "l": "https://www.business-standard.com/technology/artificial-intelligence/google-deepmind-rolls-out-gemini-safeguards-to-curb-cryptography-risks-126122800082_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-28T02:30:11.000Z"
+  },
   {
    "t": "Vodafone UK suffers cyber attack just before Christmas: What happened to customer data and who is affected?",
    "l": "https://www.livemint.com/technology/vodafone-uk-suffers-cyber-attack-just-before-christmas-what-happened-to-customer-data-and-who-is-affected-11798390134115.html",
@@ -28,6 +147,13 @@
    "s": "Mint",
    "c": "biz",
    "d": "2026-12-27T07:38:49.000Z"
+  },
+  {
+   "t": "Amazon, Google, Infosys get most H-1B visa approvals in FY 2026: report",
+   "l": "https://www.thehindu.com/news/international/amazon-google-infosys-get-most-h-1b-visa-approvals-in-fy-2026-report/article71861311.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-27T05:48:37.000Z"
   },
   {
    "t": "Meta’s €259 ( ₹25,768) smart glasses banned in the Netherlands: Why has a court called them a privacy risk?",
@@ -58,55 +184,6 @@
    "d": "2026-12-26T10:24:13.000Z"
   },
   {
-   "t": "Banks face race to build AI-powered interfaces as 57% of customers open to third-party financial agents: McKinsey",
-   "l": "https://www.livemint.com/technology/banks-face-race-to-build-ai-powered-interfaces-as-57-of-customers-open-to-third-party-financial-agents-mckinsey-11798278940484.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-26T09:55:40.000Z"
-  },
-  {
-   "t": "AI shopping agents set to reshape consumer buying, forcing brands to rethink digital visibility: McKinsey",
-   "l": "https://www.livemint.com/technology/ai-shopping-agents-set-to-reshape-consumer-buying-forcing-brands-to-rethink-digital-visibility-mckinsey-11798278087453.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-26T09:41:26.000Z"
-  },
-  {
-   "t": "A Hardware Blitz Would Power Apple’s Next Leap",
-   "l": "https://www.livemint.com/technology/a-hardware-blitz-would-power-apple-s-next-leap-11798268656941.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-26T07:14:01.000Z"
-  },
-  {
-   "t": "Ukrainian soldiers use ground robot to evacuate 4 civilians from a front-line village",
-   "l": "https://www.livemint.com/technology/ukrainian-soldiers-use-ground-robot-to-evacuate-4-civilians-from-a-front-line-village-11798261251796.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-26T05:00:51.000Z"
-  },
-  {
-   "t": "Masayoshi Son’s $500 billion data centre bet tested by unit IPO pause",
-   "l": "https://economictimes.indiatimes.com/tech/technology/masayoshi-sons-500-billion-data-centre-bet-tested-by-unit-ipo-pause/articleshow/137052710.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-26T03:36:37.000Z"
-  },
-  {
-   "t": "Hackers stole payment data in cyber incident at Italy's Nexi, company blog says",
-   "l": "https://economictimes.indiatimes.com/tech/technology/hackers-stole-payment-data-in-cyber-incident-at-italys-nexi-company-blog-says/articleshow/137052634.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-26T03:31:42.000Z"
-  },
-  {
-   "t": "Govt wants users to message across apps like WhatsApp and Zoho's Arattai: What IT Minister Ashwini Vaishnaw has proposed",
-   "l": "https://www.livemint.com/technology/govt-wants-users-to-message-across-apps-like-whatsapp-and-zohos-arattai-what-it-minister-ashwini-vaishnaw-has-proposed-11798219358043.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-25T18:14:34.000Z"
-  },
-  {
    "t": "Technology Development Board approves second cohort of 23 firms",
    "l": "https://www.thehindu.com/sci-tech/technology/technology-development-board-approves-second-cohort-of-23-firms/article71853388.ece",
    "s": "The Hindu",
@@ -133,83 +210,6 @@
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-24T08:59:03.000Z"
-  },
-  {
-   "t": "Nothing to launch Phone 4c for under ₹25K buyers in India on Dec 28",
-   "l": "https://www.thehindu.com/sci-tech/technology/gadgets/nothing-to-launch-phone-4c-for-under-25k-buyers-in-india-on-dec-28/article71852139.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-24T08:43:05.000Z"
-  },
-  {
-   "t": "Restricting children’s access to social media leads to drop in online harm: Australian study",
-   "l": "https://www.thehindu.com/news/international/restricting-childrens-access-to-social-media-leads-to-drop-in-online-harm-australian-study/article71849584.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-24T05:45:55.000Z"
-  },
-  {
-   "t": "Tech Wrapped 2026 — A year of many firsts and failures",
-   "l": "https://www.thehindu.com/infographics/2026-12-23/tech-wrapped-2026-biggest-technology-updates-of-the-year/index.html",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-24T05:45:20.000Z"
-  },
-  {
-   "t": "SpaceX confirms limiting Starlink, Starshield in Ukraine",
-   "l": "https://www.thehindu.com/sci-tech/technology/spacex-confirms-limiting-starlink-starshield-in-ukraine/article71851350.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-24T05:39:04.000Z"
-  },
-  {
-   "t": "AI copyright battles head into 2027 with key court rulings looming",
-   "l": "https://www.thehindu.com/sci-tech/technology/ai-copyright-battles-head-into-2027-with-key-court-rulings-looming/article71851351.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-24T04:46:10.000Z"
-  },
-  {
-   "t": "OpenAI says employee action contributed to experimental AI agents’ goals, including wedding plans",
-   "l": "https://www.thehindu.com/sci-tech/technology/openai-says-employee-action-contributed-to-experimental-ai-agents-goals-including-wedding-plans/article71851357.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-24T04:18:53.000Z"
-  },
-  {
-   "t": "iPad mini 2026 Review: The best iPad mini yet, and perhaps an ideal reading device",
-   "l": "https://www.thehindu.com/sci-tech/technology/ipad-mini-2026-review-the-best-ipad-mini-yet-and-perhaps-an-ideal-reading-device/article71851374.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-24T03:25:39.000Z"
-  },
-  {
-   "t": "Nvidia CEO reiterates call for U.S. chip exports",
-   "l": "https://www.thehindu.com/sci-tech/technology/nvidia-ceo-reiterates-call-for-us-chip-exports/article71847598.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-24T02:57:33.000Z"
-  },
-  {
-   "t": "India’s mainline smartphone retailers eye 2027 downturn",
-   "l": "https://www.thehindu.com/sci-tech/technology/indias-mainline-smartphone-retailers-eye-2027-downturn/article71851347.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-24T02:41:03.000Z"
-  },
-  {
-   "t": "Daily Quiz: On Game Awards",
-   "l": "https://www.thehindu.com/sci-tech/technology/daily-quiz-on-game-awards/article71851286.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-24T01:19:21.000Z"
-  },
-  {
-   "t": "Could the Bank of Maharashtra have thwarted the cyber-attack?",
-   "l": "https://www.thehindu.com/sci-tech/science/could-the-bank-of-maharashtra-have-thwarted-the-cyber-attack/article71851284.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-24T01:18:42.000Z"
   },
   {
    "t": "iPhone Security Warning Marathi News: iPhone वापरताय? लगेच सावध व्हा...गंभीर सुरक्षा त्रुटी आढळल्या, सरकारचा इशारा; नेमकं काय घडलं?",
