@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-29T17:31:58.317Z",
+  "updated": "2026-12-29T17:35:52.577Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -10040,6 +10040,22 @@
    "note": {
     "mr": "सर्व प्रकारची सौर ऊर्जा प्रणाली बसवण्याचे काम आणि विद्युतविषयक कामे",
     "en": "All types of solar installation and Electrical works"
+   }
+  },
+  {
+   "cat": "tractor",
+   "name": {
+    "mr": "हंबीरराव जाधव",
+    "en": "Hambirao Jadhav"
+   },
+   "phone": "919137139538",
+   "place": {
+    "mr": "",
+    "en": ""
+   },
+   "note": {
+    "mr": "ट्रॅक्टर — नांगरणी, रोटाव्हेटर",
+    "en": "Tractor — ploughing, rotavator"
    }
   }
  ],
