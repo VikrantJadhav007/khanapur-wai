@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-29T02:22:06.197Z",
+  "updated": "2026-12-29T17:31:58.317Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -10025,7 +10025,24 @@
  ],
  "BUSES": [],
  "MEDICAL": [],
- "SERVICES": [],
+ "SERVICES": [
+  {
+   "cat": "electrician",
+   "name": {
+    "mr": "अक्षय रामराव जाधव ",
+    "en": "Akshay Ramrav Jadhav"
+   },
+   "phone": "919594201252",
+   "place": {
+    "mr": "",
+    "en": ""
+   },
+   "note": {
+    "mr": "सर्व प्रकारची सौर ऊर्जा प्रणाली बसवण्याचे काम आणि विद्युतविषयक कामे",
+    "en": "All types of solar installation and Electrical works"
+   }
+  }
+ ],
  "DONORS": [],
  "PANCHANG": [
   {
