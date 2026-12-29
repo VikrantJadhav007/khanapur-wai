@@ -1,0 +1,40 @@
+# Makes light WebP copies (x.webp and x-600.webp) of photos pushed to images/ — including Admin uploads —
+# so phones download far less. The site falls back to the original photo until the copy exists.
+name: Make WebP photos
+on:
+  push:
+    branches: [main]
+    paths: ["images/**.jpg", "images/**.jpeg", "images/**.png", "images/**.JPG", "images/**.JPEG", "images/**.PNG"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: { group: site-data-bots, cancel-in-progress: false }
+jobs:
+  webp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet pillow
+      - name: Make WebP copies
+        env: { BEFORE: "${{ github.event.before }}" }
+        run: |
+          # photos changed in this push are (re)made, so a replaced photo with the same name gets a fresh copy;
+          # then any copy still missing is made
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE" 2>/dev/null; then
+            git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- images | grep -iE '\.(jpe?g|png)$' > changed.txt || true
+            [ -s changed.txt ] && xargs -d '\n' python tools/make-webp.py < changed.txt
+          fi
+          python tools/make-webp.py
+          rm -f changed.txt
+      - name: Commit if changed
+        run: |
+          git config user.name "webp-bot"
+          git config user.email "webp-bot@users.noreply.github.com"
+          git add -A images
+          git diff --cached --quiet && exit 0
+          git commit -m "Make WebP copies of new photos"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done
+          exit 1

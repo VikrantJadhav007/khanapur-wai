@@ -16,6 +16,12 @@ vm.createContext(ctx);
 const src = ["config.js", "data.js"].map(f => fs.readFileSync(path.join(ROOT, "js", f), "utf8")).join("\n");
 vm.runInContext(src + "\n;globalThis.__out = {" + KEYS.map(k => `${k}: ${k}`).join(", ") + "};", ctx);
 
+const emptyLists = KEYS.filter(k => Array.isArray(ctx.__out[k]) && !ctx.__out[k].length).length;
+if (emptyLists > 10) {
+  // Since v179 the list defaults live only in data/content.json (js/data.js keeps [] so phones do not download them twice).
+  console.error(`js/data.js has ${emptyLists} empty lists: the real content is in data/content.json. Edit that file (or use the Admin panel) instead.`);
+  process.exit(1);
+}
 const out = { _meta: { updated: new Date().toISOString(), by: "export-content.js" }, ...ctx.__out };
 const file = path.join(ROOT, "data", "content.json");
 if (fs.existsSync(file) && !process.argv.includes("--force")) {

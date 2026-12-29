@@ -8,6 +8,19 @@
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  /* Photos: show the light WebP copy that tools/make-webp.py makes (x.webp, or x-600.webp for cards), keeping the
+     original in data-orig; js/boot.js switches back to it if the copy is not there yet (e.g. a fresh Admin upload). */
+  const webpOf = (src, small) => /^(\.\/)?images\/[^?#]+\.(jpe?g|png)$/i.test(src || "") && !/icon|placeholder|maskable|favicon|qr/i.test(src)
+    ? src.replace(/\.(jpe?g|png)$/i, small ? "-600.webp" : ".webp") : "";
+  /* Section-wise loading: run fn once when the element comes near the screen (about a screen ahead), so data that
+     only one section shows (market rates, tech news, like counts) is fetched when someone scrolls or jumps there. */
+  const whenNear = (el, fn) => {
+    if (typeof el === "string") el = document.querySelector(el);
+    if (!el || !("IntersectionObserver" in window)) return void fn();
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: "1000px 0px" });
+    io.observe(el.closest(".section") || el);   // watch the section: inside an off-screen section (content-visibility) nothing is laid out yet
+  };
+  const imgSrc = (src, small) => { const w = webpOf(src, small); return w ? `src="${esc(w)}" data-orig="${esc(src)}"` : `src="${esc(src)}"`; };
   const store = {
     get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
     set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
@@ -93,7 +106,7 @@
         ${item.date && isNew(item.date) ? `<span class="new-badge">${lang === "mr" ? "नवीन" : "NEW"}</span>` : ""}
         <div class="meta">${tag ? `<span class="tag">${esc(L(TAGS[tag]) || tag)}</span>` : "<span></span>"}${right}</div>
         <h4>${esc(L(item.title))}</h4>
-        ${item.image ? `<button class="news-img" data-act="zoom" data-id="${id}" aria-label="View photo"><img src="${esc(item.image)}" alt="${esc(L(item.title))}" loading="lazy"><span>🔍</span></button>` : ""}
+        ${item.image ? `<button class="news-img" data-act="zoom" data-id="${id}" aria-label="View photo"><img ${imgSrc(item.image, true)} alt="${esc(L(item.title))}" loading="lazy"><span>🔍</span></button>` : ""}
         <p>${esc(L(item.desc))}</p>
         ${item.toppers ? `<button class="btn btn-primary btn-sm toppers-btn" data-act="zoom" data-id="${id}">🏅 ${t("view_toppers")} (${num(item.toppers.length)})</button>` : ""}
         ${item.lastDate ? `<small class="muted">${t("last_date")}: ${fmtDate(item.lastDate)}</small>` : ""}
@@ -119,7 +132,7 @@
     const medal = (i) => ["🥇", "🥈", "🥉"][i] || `${num(i + 1)}.`;
     openModal(`
       <h3>${esc(L(item.title))}</h3>
-      ${item.image ? `<a href="${esc(item.image)}" target="_blank" rel="noopener"><img src="${esc(item.image)}" alt=""></a>` : ""}
+      ${item.image ? `<a href="${esc(item.image)}" target="_blank" rel="noopener"><img ${imgSrc(item.image)} alt=""></a>` : ""}
       ${item.toppers ? `
         <h4 class="tp-head">🏅 ${t("toppers_title")}</h4>
         <ol class="toppers">${item.toppers.map((s, i) => `
@@ -282,7 +295,7 @@
   function openBlog(b) {
     openModal(`<span class="tag">${esc(L(b.tag))}</span><h3>${esc(L(b.title))}</h3>
       <p class="muted">${L(b.author) ? `✍️ ${esc(L(b.author))} • ` : ""}📅 ${fmtDate(b.date)}</p>
-      ${b.image ? `<img src="${esc(b.image)}" alt="" style="margin:.6rem 0">` : ""}
+      ${b.image ? `<img ${imgSrc(b.image)} alt="" style="margin:.6rem 0">` : ""}
       <div class="blog-text">${esc(L(b.text)).replace(/\n/g, "<br>")}</div>
       <div class="actions" style="margin-top:1rem"><button class="btn btn-wa btn-sm" id="blogWa">🟢 WhatsApp</button></div>`);
     $("#blogWa").onclick = () => waShare(`💻 *${L(b.title)}*\n\n${L(b.text)}\n\n🔗 ${siteUrl()}#tech`);
@@ -303,7 +316,7 @@
     $("#techBlogs").innerHTML = blogs.map((b, i) => `<article class="news tech-blog reveal" style="border-top-color:#3A0CA3">
         ${b.date && isNew(b.date) ? `<span class="new-badge">${lang === "mr" ? "नवीन" : "NEW"}</span>` : ""}
         <div class="meta"><span class="tag">${esc(L(b.tag) || "Tech")}</span><span>📅 ${fmtDate(b.date)}</span></div>
-        ${b.image ? `<img class="tb-img" src="${esc(b.image)}" alt="" loading="lazy">` : ""}
+        ${b.image ? `<img class="tb-img" ${imgSrc(b.image, true)} alt="" loading="lazy">` : ""}
         <h4>${esc(L(b.title))}</h4><p>${esc(L(b.text).replace(/\s+/g, " ").slice(0, 140))}…</p>
         ${L(b.author) ? `<small class="muted">✍️ ${esc(L(b.author))}</small>` : ""}
         <div class="actions"><button class="btn btn-primary btn-sm" data-blog="${i}">📖 ${t("tech_read")}</button></div></article>`).join("");
@@ -898,7 +911,7 @@
   const PRIDE_CATS = { govt: ["🏛️", "सरकारी सेवा", "Government service"], public: ["🤝", "सामाजिक / राजकीय कार्य", "Social / public life"], army: ["🪖", "संरक्षण दल", "Defence"], police: ["👮", "पोलीस", "Police"], doctor: ["🩺", "डॉक्टर", "Doctor"],
     engineer: ["🛠️", "इंजिनिअर", "Engineer"], teacher: ["📚", "शिक्षण", "Education"], sports: ["🏅", "क्रीडा", "Sports"], business: ["💼", "उद्योग", "Business"], other: ["⭐", "इतर", "Other"] };
   const SOLDIER_ST = { serving: ["🪖", "सध्या सेवेत", "Serving"], ex: ["🎖️", "माजी सैनिक", "Ex-serviceman"], martyr: ["🌹", "शहीद", "Martyr"] };
-  const personPic = (p, fallback) => p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy" data-fallback-text="${fallback}">` : `<span>${fallback}</span>`;
+  const personPic = (p, fallback) => p.photo ? `<img ${imgSrc(p.photo, true)} alt="" loading="lazy" data-fallback-text="${fallback}">` : `<span>${fallback}</span>`;
   /* ---------------- 👩‍🌾 Women's self-help groups (बचत गट) and their products ---------------- */
   const SHG_CATS = { masale: ["🌶️", "मसाले, लोणचे, पापड", "Spices, pickles, papad"], food: ["🍪", "फराळ व खाद्यपदार्थ", "Snacks & food"], cloth: ["🧵", "शिवणकाम व कपडे", "Tailoring & clothes"],
     festival: ["🪔", "सण-उत्सव वस्तू", "Festival items"], home: ["🧴", "घरगुती वस्तू", "Household items"], farm: ["🌾", "शेतमाल", "Farm produce"], other: ["📦", "इतर", "Other"] };
@@ -920,7 +933,7 @@
       const c = SHG_CATS[x.cat] || SHG_CATS.other, ph = shgPhone(x), unit = LM(x.unit);
       const msg = `${t("shg_hello")}\n🛍️ ${LM(x.name)}${x.price ? ` — ₹${x.price}${unit ? "/" + unit : ""}` : ""}${LM(x.group) ? `\n👩‍🌾 ${LM(x.group)}` : ""}\n${t("shg_qty")} `;
       return `<article class="bz-card shg-card${x.out ? " out" : ""} reveal">
-        ${x.photo ? `<button class="tl-img" data-tl-img="${esc(x.photo)}"><img src="${esc(x.photo)}" alt="${esc(LM(x.name))}" loading="lazy"></button>` : ""}
+        ${x.photo ? `<button class="tl-img" data-tl-img="${esc(x.photo)}"><img ${imgSrc(x.photo, true)} alt="${esc(LM(x.name))}" loading="lazy"></button>` : ""}
         <div class="bz-meta"><span>${c[0]} ${esc(lbl3(c))}</span>${x.fest ? `<span class="shg-fest">🪔 ${t("shg_fest")}</span>` : ""}${x.out ? `<span class="shg-out">${t("shg_out")}</span>` : ""}</div>
         <h3>${esc(LM(x.name))}</h3>
         ${x.price ? `<div class="bz-price">₹${num(x.price)}${unit ? ` <small>/ ${esc(unit)}</small>` : ""}</div>` : ""}
@@ -1181,7 +1194,7 @@
     }).join("")}</ol>` : "";
     const year = st.start ? ` (${digits(st.start.slice(0, 4))})` : "";
     const people = dv.length ? `<div class="nv-people">${dv.map(d => `<div class="nv-person">
-        <div class="nv-photo">${d.photo ? `<img src="${esc(d.photo)}" alt="${esc(L(d.name))}" loading="lazy">` : "🚩"}</div>
+        <div class="nv-photo">${d.photo ? `<img ${imgSrc(d.photo, true)} alt="${esc(L(d.name))}" loading="lazy">` : "🚩"}</div>
         <b>${esc(L(d.name))}</b>${L(d.note) ? `<small>${esc(L(d.note))}</small>` : ""}</div>`).join("")}</div>`
       : `<p class="nv-none">🙏 ${t("nv_none")}</p>`;
     return `<article class="life-card navratra reveal">
@@ -1259,7 +1272,7 @@
       <article class="life-card cricket reveal">
         <header><span class="life-icon">🏏</span><div><small>${t("sports")}</small><h3>${esc(L(C.name))}</h3></div></header>
         <div class="life-body">
-          ${C.photo ? `<figure class="life-photo"><img src="${esc(C.photo)}" alt="${esc(L(C.caption) || L(C.name))}" loading="lazy">${L(C.caption) ? `<figcaption>${esc(L(C.caption))}</figcaption>` : ""}</figure>` : ""}
+          ${C.photo ? `<figure class="life-photo"><img ${imgSrc(C.photo, true)} alt="${esc(L(C.caption) || L(C.name))}" loading="lazy">${L(C.caption) ? `<figcaption>${esc(L(C.caption))}</figcaption>` : ""}</figure>` : ""}
           <p>${esc(L(C.desc))}</p>
           <h4>🏆 ${t("achievements")}</h4>
           <ul class="trophies">${C.achievements.map(a => `<li><b>${esc(digits(a.year))}</b>${esc(L(a.text))}</li>`).join("")}</ul>
@@ -1302,7 +1315,7 @@
     $("#hpCal").onclick = () => downloadIcs(haripathEvent());
     $("#sainikSalute").onclick = () => waShare(`🇮🇳 *${L(J.name)}*\n🫡 ${lang === "mr" ? "देशासाठी सेवा करणाऱ्या आपल्या गावातील सर्व आजी-माजी सैनिकांना मानाचा सलाम!" : "A proud salute to all serving and retired soldiers of our village!"}\n${t("jai_hind")} 🇮🇳\n🔗 ${siteUrl()}#life`);
     const cp = $(".life-card.cricket .life-photo img");
-    if (cp) cp.onclick = () => openModal(`<h3>🏏 ${esc(L(C.caption) || L(C.name))}</h3><img src="${esc(C.photo)}" alt="">`);
+    if (cp) cp.onclick = () => openModal(`<h3>🏏 ${esc(L(C.caption) || L(C.name))}</h3><img ${imgSrc(C.photo)} alt="">`);
     $("#cricketCheer").onclick = () => waShare(`🏏 ${L(C.name)} — ${lang === "mr" ? "हार्दिक शुभेच्छा! 🏆 असेच यश मिळवत राहा!" : "Best wishes! 🏆 Keep winning!"}\n🔗 ${siteUrl()}#life`);
   }
 
@@ -1388,19 +1401,19 @@
     $("#galleryGrid").innerHTML = GALLERY.map((g, i) => `
       <figure class="g-item reveal" data-g="${i}">
         <span class="g-emoji">${g.emoji || "🖼️"}</span>
-        <img src="${esc(g.src)}" alt="${esc(L(g.caption))}" loading="lazy" data-hide-broken>
+        <img ${imgSrc(g.src, true)} alt="${esc(L(g.caption))}" loading="lazy" data-hide-broken>
         <figcaption>${esc(L(g.caption))}</figcaption>
       </figure>`).join("");
     $$("#galleryGrid .g-item").forEach(f => f.onclick = () => {
       const g = GALLERY[f.dataset.g]; const img = f.querySelector("img");
-      openModal(`<h3>${esc(L(g.caption))}</h3>` + (img ? `<img src="${esc(g.src)}" alt="">` : `<div style="font-size:8rem;text-align:center">${g.emoji}</div>`) + (g.credit ? `<p class="muted g-credit">📷 ${esc(g.credit)}</p>` : ""));
+      openModal(`<h3>${esc(L(g.caption))}</h3>` + (img ? `<img ${imgSrc(g.src)} alt="">` : `<div style="font-size:8rem;text-align:center">${g.emoji}</div>`) + (g.credit ? `<p class="muted g-credit">📷 ${esc(g.credit)}</p>` : ""));
     });
   }
 
   function renderAds() {
     $("#adList").innerHTML = ADS.map((a, i) => `
       <div class="ad reveal ${a.featured ? "featured" : ""}">
-        ${a.image ? `<button class="ad-img" data-ad="${i}" aria-label="${esc(L(a.name))}"><img src="${esc(a.image)}" alt="${esc(L(a.name))}" loading="lazy"></button>` : `<div class="ad-icon">${a.icon}</div>`}
+        ${a.image ? `<button class="ad-img" data-ad="${i}" aria-label="${esc(L(a.name))}"><img ${imgSrc(a.image, true)} alt="${esc(L(a.name))}" loading="lazy"></button>` : `<div class="ad-icon">${a.icon}</div>`}
         <div class="ad-body">
           <h4>${a.image ? a.icon + " " : ""}${esc(L(a.name))}${a.featured ? `<span class="ad-tag">AD</span>` : ""}</h4>
           ${a.owner ? `<small class="ad-owner">👤 ${esc(L(a.owner))}</small>` : ""}
@@ -1418,7 +1431,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
       </div>`).join("");
     $$("#adList .ad-img").forEach(b => b.onclick = () => {
       const a = ADS[b.dataset.ad];
-      openModal(`<h3>${esc(L(a.name))}</h3><a href="${esc(a.full || a.image)}" target="_blank" rel="noopener"><img src="${esc(a.full || a.image)}" alt="${esc(L(a.name))}"></a>
+      openModal(`<h3>${esc(L(a.name))}</h3><a href="${esc(a.full || a.image)}" target="_blank" rel="noopener"><img ${imgSrc(a.full || a.image)} alt="${esc(L(a.name))}"></a>
         <div class="actions" style="margin-top:.8rem"><a class="btn btn-primary btn-sm" href="tel:+${esc(a.phone)}">📞 ${lang === "mr" ? "कॉल करा" : "Call"}</a>
         <a class="btn btn-wa btn-sm" href="https://wa.me/${esc(a.phone)}" target="_blank" rel="noopener">🟢 WhatsApp</a></div>`);
     });
@@ -1552,15 +1565,19 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     animateCounters();
   }
   function animateCounters() {
-    $$("[data-count]").forEach(el => {
+    const run = (el) => {
       const target = +el.dataset.count; const start = performance.now();
-      const step = (now) => {
-        const p = Math.min((now - start) / 1500, 1);
+      const step = () => {
+        const p = Math.min((performance.now() - start) / 1500, 1);
         el.textContent = num(Math.round(target * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) requestAnimationFrame(step);
+        if (p < 1) setTimeout(step, 80);
       };
-      requestAnimationFrame(step);
-    });
+      step();
+    };
+    const els = $$("[data-count]");
+    if (!("IntersectionObserver" in window)) { els.forEach(el => el.textContent = num(+el.dataset.count)); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }));
+    els.forEach(el => io.observe(el));
   }
 
   let factIdx = 0;
@@ -1651,14 +1668,15 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     $("#visitChip").title = t("visitors_total");
     const els = $$(".visit-num");
     if (!animate || from === n) { els.forEach(e => e.textContent = num(n)); return; }
+    // ~12 steps a second (not every frame): each number change makes the browser lay out the page again
     const t0 = performance.now(), dur = from ? 800 : 1400;
-    const step = (now) => {
-      const p = Math.min(1, (now - t0) / dur), v = Math.round(from + (n - from) * (1 - Math.pow(1 - p, 3)));
+    const step = () => {
+      const p = Math.min(1, (performance.now() - t0) / dur), v = Math.round(from + (n - from) * (1 - Math.pow(1 - p, 3)));
       els.forEach(e => e.textContent = num(v));
-      if (p < 1) requestAnimationFrame(step); else if (from) $("#visitChip").classList.add("bump");
+      if (p < 1) setTimeout(step, 80); else if (from) $("#visitChip").classList.add("bump");
     };
     els.forEach(e => e.textContent = num(from));
-    requestAnimationFrame(step);
+    setTimeout(step, 80);
     setTimeout(() => { els.forEach(e => e.textContent = num(n)); $("#visitChip").classList.remove("bump"); }, dur + 200); // final value even if animation frames are paused
   }
   setTimeout(() => { try { initSectionStats(); } catch (e) { console.warn("section stats", e); } }, 2500);
@@ -1761,7 +1779,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     box.hidden = !list.length;
     box.innerHTML = list.map(tr => `
       <article class="tribute reveal">
-        <div class="tr-photo">${tr.photo ? `<img src="${esc(tr.photo)}" alt="${esc(LM(tr.name))}" loading="lazy">` : "🪔"}</div>
+        <div class="tr-photo">${tr.photo ? `<img ${imgSrc(tr.photo, true)} alt="${esc(LM(tr.name))}" loading="lazy">` : "🪔"}</div>
         <div class="tr-body">
           <small class="tr-head">🙏 ${t("tribute_head")} 🙏</small>
           <h3>${esc(LM(tr.name))}</h3>
@@ -1816,7 +1834,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
       const c = BZ_CATS[x.cat] || BZ_CATS.other, ago = -daysUntil(x.date);
       return `
       <article class="bz-card kind-${esc(x.kind)} reveal">
-        ${x.image ? `<button class="tl-img" data-tl-img="${esc(x.image)}"><img src="${esc(x.image)}" alt="" loading="lazy"></button>` : ""}
+        ${x.image ? `<button class="tl-img" data-tl-img="${esc(x.image)}"><img ${imgSrc(x.image, true)} alt="" loading="lazy"></button>` : ""}
         <div class="bz-meta"><span class="bz-kind">${BZ_KIND[x.kind]?.[lang] || ""}</span><span>${c.icon} ${c[lang]}</span><span class="muted">${ago <= 0 ? t("today") : `${num(ago)} ${t("days_ago")}`}</span></div>
         <h3>${esc(LM(x.title))}</h3>
         ${x.price ? `<div class="bz-price">₹${num(x.price)}${x.priceNote ? ` <small>(${esc(LM(x.priceNote))})</small>` : ""}</div>` : x.priceNote ? `<div class="bz-price"><small>${esc(LM(x.priceNote))}</small></div>` : ""}
@@ -1863,7 +1881,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     const today = birthdaysIn(0), soon = birthdaysIn(7).filter(x => x.inDays > 0);
     const card = ({ b }) => `
       <article class="bd-card reveal">
-        <div class="bd-photo">${b.photo ? `<img src="${esc(b.photo)}" alt="${esc(L(b.name))}" loading="lazy">` : "🎂"}</div>
+        <div class="bd-photo">${b.photo ? `<img ${imgSrc(b.photo, true)} alt="${esc(L(b.name))}" loading="lazy">` : "🎂"}</div>
         <h3>${esc(L(b.name))}</h3>
         ${b.note ? `<p class="bd-note">✨ ${esc(L(b.note))}</p>` : ""}
         <p class="bd-msg">${t("bd_wish_line")}</p>
@@ -2582,7 +2600,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     } else if (x.type === "video" && x.youtube) {
       body = `<button class="tl-video" data-yt="${esc(x.youtube)}" aria-label="Play"><img src="https://i.ytimg.com/vi/${esc(x.youtube)}/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button>${text ? `<p>${esc(text)}</p>` : ""}`;
     } else {
-      body = `${x.image ? `<button class="tl-img" data-tl-img="${esc(x.image)}"><img src="${esc(x.image)}" alt="${esc(L(x.title))}" loading="lazy"></button>` : ""}${text ? `<p>${esc(text)}</p>` : ""}`;
+      body = `${x.image ? `<button class="tl-img" data-tl-img="${esc(x.image)}"><img ${imgSrc(x.image, true)} alt="${esc(L(x.title))}" loading="lazy"></button>` : ""}${text ? `<p>${esc(text)}</p>` : ""}`;
     }
     return `
       <article class="tl-card type-${esc(x.type)} reveal">
@@ -2612,7 +2630,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       </article>`;
     $$("#talentTabs button").forEach(b => b.onclick = () => { talentFilter = b.dataset.tf; renderTalent(); observeReveal(); });
     $("#talentSubmit").onclick = () => window.open(`https://wa.me/${CONFIG.adminWhatsApp}?text=${encodeURIComponent(t("talent_form"))}`, "_blank", "noopener");
-    loadLikes(list);
+    whenNear("#talentList", () => loadLikes(list));
   }
   async function loadLikes(list) {
     await Promise.all(list.filter(x => likeCounts[x.id] == null).map(async x => {
@@ -2638,7 +2656,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
       el.outerHTML = `<div class="tl-video playing"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(el.dataset.yt)}?autoplay=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
       return;
     }
-    if (el.dataset.tlImg) return openModal(`<img src="${esc(el.dataset.tlImg)}" alt="">`);
+    if (el.dataset.tlImg) return openModal(`<img ${imgSrc(el.dataset.tlImg)} alt="">`);
     const x = talentById(el.dataset.tlOpen || el.dataset.tlSpeak || el.dataset.tlShare); if (!x) return;
     if (el.dataset.tlOpen) openModal(`<h3>${esc(L(x.title))}</h3><p class="muted">✍️ ${esc(L(x.author))}</p><div class="${x.type === "poem" ? "poem" : "tl-full"}">${esc(L(x.text))}</div>`);
     else if (el.dataset.tlSpeak) speak(`${L(x.title)}. ${L(x.text)}`);
@@ -2906,7 +2924,10 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
         const b = e.target.closest("[data-flag]"), m = b && this.shown[b.dataset.flag]; if (!m) return;
         window.open(`https://wa.me/${CONFIG.adminWhatsApp}?text=` + encodeURIComponent(`🚩 ${t("chat_report_msg")}\n👤 ${m.name}\n🕒 ${when(m)}${m.id ? " (ID: " + m.id + ")" : ""}\n💬 "${m.text}"\n\n${t("chat_report_why")}: `), "_blank", "noopener");
       };
-      box.scrollTop = box.scrollHeight;
+      // Reading scrollHeight forces the browser to lay out the whole page; while the chat is off-screen
+      // wait until it comes into view (this ran 3 times on every load and cost ~0.6 s on a phone).
+      if (!this.io && "IntersectionObserver" in window) this.io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && this.toBottom) { this.toBottom = false; box.scrollTop = box.scrollHeight; } });
+      if (this.io) { this.toBottom = true; this.io.disconnect(); this.io.observe(box); } else box.scrollTop = box.scrollHeight;
     }
   };
   $("#chatForm").onsubmit = (e) => {
@@ -4014,7 +4035,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     chat.init();
     applyLang();
     loadWeather();
-    loadMandi(); loadTechNews();
+    whenNear("#mandi", loadMandi); whenNear("#techList", loadTechNews);
     initVisits();
     initSos();
     initReport();
