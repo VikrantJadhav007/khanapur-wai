@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-26T08:16:53.799Z",
+  "updated": "2026-12-29T02:22:06.197Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -233,19 +233,6 @@
    "desc": {
     "mr": "पात्रता: १२वी उत्तीर्ण. वयोमर्यादा १८–२८. शारीरिक व लेखी परीक्षा.",
     "en": "Eligibility: 12th pass. Age 18–28. Physical and written test."
-   }
-  },
-  {
-   "lastDate": "2026-12-20",
-   "type": "govt",
-   "link": "https://www.ncs.gov.in/",
-   "title": {
-    "mr": "जिल्हा परिषद सातारा — आरोग्य सेवक",
-    "en": "ZP Satara — Health Worker"
-   },
-   "desc": {
-    "mr": "पात्रता: १२वी विज्ञान + संबंधित प्रशिक्षण. स्थानिक उमेदवारांना प्राधान्य.",
-    "en": "Eligibility: 12th Science + relevant training. Local candidates preferred."
    }
   },
   {
@@ -12379,6 +12366,1987 @@
    },
    "file": "pdf/balsanskar-nityopasana.pdf",
    "size": "0.4 MB"
+  }
+ ],
+ "SHG_GROUPS": [],
+ "SHG_PRODUCTS": [],
+ "PANO": [],
+ "PENSIONS": [
+  {
+   "icon": "🤝",
+   "name": {
+    "mr": "संजय गांधी निराधार अनुदान योजना",
+    "en": "Sanjay Gandhi Niradhar Anudan Yojana"
+   },
+   "who": {
+    "mr": "६५ वर्षांखालील निराधार व्यक्ती — विधवा, घटस्फोटित / परित्यक्ता महिला, दिव्यांग, अनाथ मुले, गंभीर आजाराने ग्रस्त व्यक्ती इ. कुटुंबाचे वार्षिक उत्पन्न शासनाने ठरवलेल्या मर्यादेत असावे.",
+    "en": "Destitute persons below 65 — widows, divorced / deserted women, persons with disabilities, orphans, persons with serious illness, etc. Family income must be within the government limit."
+   },
+   "benefit": {
+    "mr": "दरमहा आर्थिक अनुदान — थेट बँक खात्यात.",
+    "en": "Monthly financial assistance — directly into the bank account."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nरहिवासी दाखला\nउत्पन्नाचा दाखला (तहसीलदार)\nवयाचा पुरावा (जन्म दाखला / शाळा सोडल्याचा दाखला)\nबँक / पोस्ट खाते पासबुक\nपासपोर्ट आकाराचा फोटो\nप्रकारानुसार: पतीचा मृत्यू दाखला / दिव्यांग प्रमाणपत्र / वैद्यकीय प्रमाणपत्र",
+    "en": "Aadhaar card\nResidence certificate\nIncome certificate (Tahsildar)\nProof of age (birth / school-leaving certificate)\nBank / post-office passbook\nPassport-size photo\nAs applicable: husband's death certificate / disability certificate / medical certificate"
+   },
+   "where": {
+    "mr": "तहसील कार्यालय — संजय गांधी योजना शाखा. अर्ज भरण्यासाठी आपले सरकार सेवा केंद्र / CSC केंद्र; तलाठी व ग्रामसेवक मार्गदर्शन करतात.",
+    "en": "Tahsil office — Sanjay Gandhi Yojana branch. For filling the form: Aaple Sarkar centre / CSC; the Talathi and Gram Sevak can guide you."
+   },
+   "link": "https://sjsa.maharashtra.gov.in/"
+  },
+  {
+   "icon": "👵",
+   "name": {
+    "mr": "श्रावणबाळ सेवा राज्य निवृत्तीवेतन योजना",
+    "en": "Shravanbal Seva State Pension Scheme"
+   },
+   "who": {
+    "mr": "६५ वर्षे व त्यावरील ज्येष्ठ नागरिक; कुटुंबाचे वार्षिक उत्पन्न शासनाने ठरवलेल्या मर्यादेत.",
+    "en": "Senior citizens aged 65 and above; family income within the government limit."
+   },
+   "benefit": {
+    "mr": "दरमहा निवृत्तीवेतन. दारिद्र्यरेषेखालील (BPL) असल्यास केंद्राच्या इंदिरा गांधी वृद्धापकाळ योजनेसह मिळते.",
+    "en": "Monthly pension. For BPL families it is paid together with the central Indira Gandhi old-age pension."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nरहिवासी दाखला\nउत्पन्नाचा दाखला (तहसीलदार)\nवयाचा पुरावा (जन्म दाखला / शाळा सोडल्याचा दाखला)\nबँक / पोस्ट खाते पासबुक\nपासपोर्ट आकाराचा फोटो\nBPL असल्यास: दारिद्र्यरेषा यादीतील नावाचा दाखला",
+    "en": "Aadhaar card\nResidence certificate\nIncome certificate (Tahsildar)\nProof of age (birth / school-leaving certificate)\nBank / post-office passbook\nPassport-size photo\nIf BPL: proof of name in the BPL list"
+   },
+   "where": {
+    "mr": "तहसील कार्यालय — संजय गांधी योजना शाखा. अर्ज भरण्यासाठी आपले सरकार सेवा केंद्र / CSC केंद्र; तलाठी व ग्रामसेवक मार्गदर्शन करतात.",
+    "en": "Tahsil office — Sanjay Gandhi Yojana branch. For filling the form: Aaple Sarkar centre / CSC; the Talathi and Gram Sevak can guide you."
+   },
+   "link": "https://sjsa.maharashtra.gov.in/"
+  },
+  {
+   "icon": "🧓",
+   "name": {
+    "mr": "इंदिरा गांधी राष्ट्रीय वृद्धापकाळ निवृत्तीवेतन योजना",
+    "en": "Indira Gandhi National Old Age Pension Scheme"
+   },
+   "who": {
+    "mr": "दारिद्र्यरेषेखालील (BPL) कुटुंबातील ६० वर्षांवरील व्यक्ती.",
+    "en": "Persons above 60 from BPL families."
+   },
+   "benefit": {
+    "mr": "दरमहा निवृत्तीवेतन (केंद्र व राज्य शासनाचा वाटा).",
+    "en": "Monthly pension (central and state share)."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nरहिवासी दाखला\nउत्पन्नाचा दाखला (तहसीलदार)\nवयाचा पुरावा (जन्म दाखला / शाळा सोडल्याचा दाखला)\nबँक / पोस्ट खाते पासबुक\nपासपोर्ट आकाराचा फोटो\nदारिद्र्यरेषा यादीतील नावाचा दाखला",
+    "en": "Aadhaar card\nResidence certificate\nIncome certificate (Tahsildar)\nProof of age (birth / school-leaving certificate)\nBank / post-office passbook\nPassport-size photo\nProof of name in the BPL list"
+   },
+   "where": {
+    "mr": "तहसील कार्यालय — संजय गांधी योजना शाखा. अर्ज भरण्यासाठी आपले सरकार सेवा केंद्र / CSC केंद्र; तलाठी व ग्रामसेवक मार्गदर्शन करतात.",
+    "en": "Tahsil office — Sanjay Gandhi Yojana branch. For filling the form: Aaple Sarkar centre / CSC; the Talathi and Gram Sevak can guide you."
+   },
+   "link": "https://sjsa.maharashtra.gov.in/"
+  },
+  {
+   "icon": "🙏",
+   "name": {
+    "mr": "इंदिरा गांधी राष्ट्रीय विधवा निवृत्तीवेतन योजना",
+    "en": "Indira Gandhi National Widow Pension Scheme"
+   },
+   "who": {
+    "mr": "दारिद्र्यरेषेखालील (BPL) कुटुंबातील ४० ते ७९ वयोगटातील विधवा महिला.",
+    "en": "Widows aged 40–79 from BPL families."
+   },
+   "benefit": {
+    "mr": "दरमहा निवृत्तीवेतन.",
+    "en": "Monthly pension."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nरहिवासी दाखला\nउत्पन्नाचा दाखला (तहसीलदार)\nवयाचा पुरावा (जन्म दाखला / शाळा सोडल्याचा दाखला)\nबँक / पोस्ट खाते पासबुक\nपासपोर्ट आकाराचा फोटो\nपतीचा मृत्यू दाखला\nदारिद्र्यरेषा यादीतील नावाचा दाखला",
+    "en": "Aadhaar card\nResidence certificate\nIncome certificate (Tahsildar)\nProof of age (birth / school-leaving certificate)\nBank / post-office passbook\nPassport-size photo\nHusband's death certificate\nProof of name in the BPL list"
+   },
+   "where": {
+    "mr": "तहसील कार्यालय — संजय गांधी योजना शाखा. अर्ज भरण्यासाठी आपले सरकार सेवा केंद्र / CSC केंद्र; तलाठी व ग्रामसेवक मार्गदर्शन करतात.",
+    "en": "Tahsil office — Sanjay Gandhi Yojana branch. For filling the form: Aaple Sarkar centre / CSC; the Talathi and Gram Sevak can guide you."
+   },
+   "link": "https://sjsa.maharashtra.gov.in/"
+  },
+  {
+   "icon": "♿",
+   "name": {
+    "mr": "इंदिरा गांधी राष्ट्रीय दिव्यांग निवृत्तीवेतन योजना",
+    "en": "Indira Gandhi National Disability Pension Scheme"
+   },
+   "who": {
+    "mr": "दारिद्र्यरेषेखालील (BPL) कुटुंबातील १८ ते ७९ वयोगटातील गंभीर (बहुविकलांग / ८०% पेक्षा जास्त) दिव्यांग व्यक्ती.",
+    "en": "Persons aged 18–79 with severe (multiple / above 80%) disability from BPL families."
+   },
+   "benefit": {
+    "mr": "दरमहा निवृत्तीवेतन.",
+    "en": "Monthly pension."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nरहिवासी दाखला\nउत्पन्नाचा दाखला (तहसीलदार)\nवयाचा पुरावा (जन्म दाखला / शाळा सोडल्याचा दाखला)\nबँक / पोस्ट खाते पासबुक\nपासपोर्ट आकाराचा फोटो\nदिव्यांग प्रमाणपत्र / UDID कार्ड (जिल्हा शल्यचिकित्सक)\nदारिद्र्यरेषा यादीतील नावाचा दाखला",
+    "en": "Aadhaar card\nResidence certificate\nIncome certificate (Tahsildar)\nProof of age (birth / school-leaving certificate)\nBank / post-office passbook\nPassport-size photo\nDisability certificate / UDID card (Civil Surgeon)\nProof of name in the BPL list"
+   },
+   "where": {
+    "mr": "तहसील कार्यालय — संजय गांधी योजना शाखा. अर्ज भरण्यासाठी आपले सरकार सेवा केंद्र / CSC केंद्र; तलाठी व ग्रामसेवक मार्गदर्शन करतात.",
+    "en": "Tahsil office — Sanjay Gandhi Yojana branch. For filling the form: Aaple Sarkar centre / CSC; the Talathi and Gram Sevak can guide you."
+   },
+   "link": "https://sjsa.maharashtra.gov.in/"
+  },
+  {
+   "icon": "🕯️",
+   "name": {
+    "mr": "राष्ट्रीय कुटुंब लाभ योजना",
+    "en": "National Family Benefit Scheme"
+   },
+   "who": {
+    "mr": "दारिद्र्यरेषेखालील (BPL) कुटुंब — कुटुंबातील मुख्य कमावत्या (१८ ते ५९ वय) व्यक्तीचा मृत्यू झाल्यास.",
+    "en": "BPL families — on the death of the main earning member (aged 18–59)."
+   },
+   "benefit": {
+    "mr": "कुटुंबाला एकरकमी ₹२०,००० आर्थिक मदत.",
+    "en": "One-time assistance of ₹20,000 to the family."
+   },
+   "docs": {
+    "mr": "मृत्यू दाखला\nअर्जदाराचे आधार कार्ड\nरहिवासी दाखला\nउत्पन्नाचा दाखला / दारिद्र्यरेषा यादीतील नावाचा दाखला\nमृत व्यक्तीच्या वयाचा पुरावा\nबँक पासबुक",
+    "en": "Death certificate\nApplicant's Aadhaar card\nResidence certificate\nIncome certificate / proof of name in the BPL list\nProof of age of the deceased\nBank passbook"
+   },
+   "where": {
+    "mr": "तहसील कार्यालय — संजय गांधी योजना शाखा. अर्ज भरण्यासाठी आपले सरकार सेवा केंद्र / CSC केंद्र; तलाठी व ग्रामसेवक मार्गदर्शन करतात.",
+    "en": "Tahsil office — Sanjay Gandhi Yojana branch. For filling the form: Aaple Sarkar centre / CSC; the Talathi and Gram Sevak can guide you."
+   },
+   "link": "https://sjsa.maharashtra.gov.in/"
+  },
+  {
+   "icon": "👷",
+   "name": {
+    "mr": "प्रधानमंत्री श्रम योगी मानधन (PM-SYM)",
+    "en": "PM Shram Yogi Maandhan (PM-SYM)"
+   },
+   "who": {
+    "mr": "१८ ते ४० वयोगटातील असंघटित क्षेत्रातील कामगार (शेतमजूर, बांधकाम मजूर, घरकामगार, फेरीवाले इ.), मासिक उत्पन्न ₹१५,००० पर्यंत.",
+    "en": "Unorganised workers aged 18–40 (farm labourers, construction workers, domestic workers, vendors, etc.) earning up to ₹15,000 a month."
+   },
+   "benefit": {
+    "mr": "६० वर्षांनंतर दरमहा ₹३,००० पेन्शन. वयानुसार दरमहा छोटा हप्ता — तितकीच रक्कम केंद्र सरकार भरते.",
+    "en": "₹3,000 monthly pension after 60. A small monthly contribution by age — the central government adds an equal amount."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nबचत खाते पासबुक (IFSC सह)\nमोबाईल नंबर",
+    "en": "Aadhaar card\nSavings-account passbook (with IFSC)\nMobile number"
+   },
+   "where": {
+    "mr": "गावातील CSC केंद्र (आपले सरकार सेवा केंद्र).",
+    "en": "Your village CSC centre (Aaple Sarkar centre)."
+   },
+   "link": "https://maandhan.in/"
+  }
+ ],
+ "YOJANA": [
+  {
+   "icon": "🌾",
+   "tags": [
+    "farmer"
+   ],
+   "name": {
+    "mr": "पीएम किसान सन्मान निधी",
+    "en": "PM Kisan Samman Nidhi"
+   },
+   "who": {
+    "mr": "शेतजमीनधारक शेतकरी कुटुंबे (काही अपवाद वगळून).",
+    "en": "Land-holding farmer families (with some exclusions)."
+   },
+   "what": {
+    "mr": "वर्षाला तीन हप्त्यांत आर्थिक मदत थेट बँक खात्यात.",
+    "en": "Yearly financial support in three instalments, directly to the bank account."
+   },
+   "docs": {
+    "mr": "७/१२ उतारा\nआधार कार्ड (बँक खात्याशी जोडलेले)\ne-KYC",
+    "en": "7/12 extract\nAadhaar (linked to bank account)\ne-KYC"
+   },
+   "where": {
+    "mr": "ऑनलाइन / CSC केंद्र / तलाठी",
+    "en": "Online / CSC centre / Talathi"
+   },
+   "link": "https://pmkisan.gov.in/"
+  },
+  {
+   "icon": "🌱",
+   "tags": [
+    "farmer"
+   ],
+   "name": {
+    "mr": "नमो शेतकरी महासन्मान निधी",
+    "en": "Namo Shetkari Mahasanman Nidhi"
+   },
+   "who": {
+    "mr": "पीएम किसानचे लाभार्थी शेतकरी.",
+    "en": "Farmers who are PM Kisan beneficiaries."
+   },
+   "what": {
+    "mr": "पीएम किसानसोबत राज्य शासनाकडून अतिरिक्त वार्षिक मदत थेट खात्यात.",
+    "en": "Additional yearly support from the state, on top of PM Kisan, directly to the account."
+   },
+   "docs": {
+    "mr": "पीएम किसान नोंदणी\nआधार-बँक जोडणी\ne-KYC पूर्ण",
+    "en": "PM Kisan registration\nAadhaar–bank linking\ne-KYC completed"
+   },
+   "where": {
+    "mr": "पीएम किसान लाभार्थ्यांना आपोआप — e-KYC व बँक जोडणी पूर्ण ठेवा.",
+    "en": "Automatic for PM Kisan beneficiaries — keep e-KYC and bank linking complete."
+   },
+   "link": "https://nsmny.mahait.org/"
+  },
+  {
+   "icon": "☀️",
+   "tags": [
+    "farmer"
+   ],
+   "name": {
+    "mr": "सौर कृषी पंप (मागेल त्याला सौर पंप / PM-KUSUM)",
+    "en": "Solar farm pumps (Magel Tyala / PM-KUSUM)"
+   },
+   "who": {
+    "mr": "शेतजमीन व पाण्याचा स्रोत (विहीर / बोअर / शेततळे) असलेले शेतकरी.",
+    "en": "Farmers with land and a water source (well / borewell / farm pond)."
+   },
+   "what": {
+    "mr": "अनुदानावर सौर कृषी पंप — दिवसा सिंचन, वीजबिल नाही. शेतकऱ्याचा हिस्सा कमी.",
+    "en": "Subsidised solar pump — daytime irrigation, no electricity bill. Small farmer share."
+   },
+   "docs": {
+    "mr": "७/१२ उतारा (पाण्याच्या स्रोताची नोंद)\nआधार कार्ड\nबँक पासबुक\nजातीचा दाखला (लागू असल्यास)",
+    "en": "7/12 extract (with water source)\nAadhaar card\nBank passbook\nCaste certificate (if applicable)"
+   },
+   "where": {
+    "mr": "महावितरणच्या संकेतस्थळावर ऑनलाइन अर्ज / CSC केंद्र",
+    "en": "Online on the MSEDCL (Mahavitaran) website / CSC centre"
+   },
+   "link": "https://www.mahadiscom.in/"
+  },
+  {
+   "icon": "🛡️",
+   "tags": [
+    "farmer"
+   ],
+   "name": {
+    "mr": "गोपीनाथ मुंडे शेतकरी अपघात सुरक्षा अनुदान",
+    "en": "Gopinath Munde Farmer Accident Safety Grant"
+   },
+   "who": {
+    "mr": "७/१२ धारक शेतकरी व कुटुंबातील एक पात्र सदस्य.",
+    "en": "Farmers holding a 7/12 extract and one eligible family member."
+   },
+   "what": {
+    "mr": "अपघाती मृत्यू किंवा अपंगत्व आल्यास कुटुंबाला आर्थिक अनुदान.",
+    "en": "Financial grant to the family in case of accidental death or disability."
+   },
+   "docs": {
+    "mr": "७/१२ उतारा\nमृत्यू दाखला / अपंगत्व प्रमाणपत्र\nFIR / पंचनामा / शवविच्छेदन अहवाल\nवारस दाखला\nबँक पासबुक",
+    "en": "7/12 extract\nDeath / disability certificate\nFIR / panchnama / post-mortem report\nLegal-heir certificate\nBank passbook"
+   },
+   "where": {
+    "mr": "तालुका कृषी अधिकारी कार्यालय — घटनेनंतर लवकरात लवकर अर्ज करा.",
+    "en": "Taluka Agriculture Officer — apply as soon as possible after the incident."
+   },
+   "link": "https://krishi.maharashtra.gov.in/"
+  },
+  {
+   "icon": "💧",
+   "tags": [
+    "farmer"
+   ],
+   "name": {
+    "mr": "महाडीबीटी कृषी योजना (ठिबक, तुषार, शेततळे, यंत्रे)",
+    "en": "MahaDBT farm schemes (drip, sprinkler, farm pond, machinery)"
+   },
+   "who": {
+    "mr": "महाराष्ट्रातील शेतकरी.",
+    "en": "Farmers in Maharashtra."
+   },
+   "what": {
+    "mr": "ठिबक / तुषार सिंचन, शेततळे, ट्रॅक्टर व अवजारे इत्यादींसाठी अनुदान — एकाच अर्जातून.",
+    "en": "Subsidy for drip / sprinkler, farm ponds, tractors and implements — through one application."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\n७/१२ व ८-अ उतारा\nबँक पासबुक\nजातीचा दाखला (लागू असल्यास)",
+    "en": "Aadhaar card\n7/12 and 8-A extracts\nBank passbook\nCaste certificate (if applicable)"
+   },
+   "where": {
+    "mr": "महाडीबीटी पोर्टल / CSC केंद्र",
+    "en": "MahaDBT portal / CSC centre"
+   },
+   "link": "https://mahadbt.maharashtra.gov.in/"
+  },
+  {
+   "icon": "👧",
+   "tags": [
+    "girl"
+   ],
+   "name": {
+    "mr": "लेक लाडकी योजना",
+    "en": "Lek Ladki Yojana"
+   },
+   "who": {
+    "mr": "पिवळे / केशरी रेशन कार्डधारक कुटुंबात जन्मलेल्या पात्र मुली.",
+    "en": "Eligible girls born in families with yellow / saffron ration cards."
+   },
+   "what": {
+    "mr": "मुलीच्या जन्मापासून १८ वर्षांपर्यंत टप्प्याटप्प्याने आर्थिक मदत.",
+    "en": "Financial support in stages from the girl's birth until she turns 18."
+   },
+   "docs": {
+    "mr": "मुलीचा जन्म दाखला\nरेशन कार्ड\nपालकांचे आधार कार्ड\nबँक पासबुक\nउत्पन्नाचा दाखला",
+    "en": "Girl's birth certificate\nRation card\nParents' Aadhaar\nBank passbook\nIncome certificate"
+   },
+   "where": {
+    "mr": "अंगणवाडी सेविका / बाल विकास प्रकल्प अधिकारी",
+    "en": "Anganwadi worker / Child Development Project Officer"
+   },
+   "link": ""
+  },
+  {
+   "icon": "🎀",
+   "tags": [
+    "girl"
+   ],
+   "name": {
+    "mr": "सुकन्या समृद्धी योजना",
+    "en": "Sukanya Samriddhi Yojana"
+   },
+   "who": {
+    "mr": "१० वर्षांखालील मुलीचे पालक.",
+    "en": "Parents of a girl below 10."
+   },
+   "what": {
+    "mr": "मुलीच्या शिक्षण व लग्नासाठी दीर्घकालीन सुरक्षित बचत, करसवलतीसह.",
+    "en": "Long-term safe savings for a girl's education and marriage, with tax benefit."
+   },
+   "docs": {
+    "mr": "मुलीचा जन्म दाखला\nपालकांचे आधार व पॅन\nफोटो",
+    "en": "Girl's birth certificate\nParent's Aadhaar and PAN\nPhoto"
+   },
+   "where": {
+    "mr": "पोस्ट ऑफिस / अधिकृत बँका",
+    "en": "Post office / authorised banks"
+   },
+   "link": "https://www.indiapost.gov.in/"
+  },
+  {
+   "icon": "💐",
+   "tags": [
+    "woman"
+   ],
+   "name": {
+    "mr": "मुख्यमंत्री माझी लाडकी बहीण योजना",
+    "en": "CM Majhi Ladki Bahin Yojana"
+   },
+   "who": {
+    "mr": "२१ ते ६५ वयोगटातील पात्र महिला (उत्पन्न मर्यादा व इतर अटी लागू).",
+    "en": "Eligible women aged 21–65 (income limit and other conditions apply)."
+   },
+   "what": {
+    "mr": "दरमहा आर्थिक मदत थेट बँक खात्यात. सद्यस्थिती व अटी अधिकृत संकेतस्थळावर तपासा.",
+    "en": "Monthly financial support directly to the bank account. Check current status and conditions on the official website."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nरहिवासी पुरावा\nउत्पन्नाचा दाखला / रेशन कार्ड\nआधार-जोडलेले बँक खाते",
+    "en": "Aadhaar card\nProof of residence\nIncome certificate / ration card\nAadhaar-linked bank account"
+   },
+   "where": {
+    "mr": "अंगणवाडी सेविका / ग्रामसेवक / ऑनलाइन",
+    "en": "Anganwadi worker / Gram Sevak / online"
+   },
+   "link": "https://ladakibahin.maharashtra.gov.in/"
+  },
+  {
+   "icon": "🤰",
+   "tags": [
+    "woman",
+    "health"
+   ],
+   "name": {
+    "mr": "प्रधानमंत्री मातृ वंदना योजना",
+    "en": "PM Matru Vandana Yojana"
+   },
+   "who": {
+    "mr": "गर्भवती व स्तनदा माता (पहिले अपत्य; दुसरे अपत्य मुलगी असल्यासही).",
+    "en": "Pregnant and lactating mothers (first child; also a second child if a girl)."
+   },
+   "what": {
+    "mr": "पोषण व आरोग्यासाठी टप्प्याटप्प्याने आर्थिक मदत थेट खात्यात.",
+    "en": "Financial support in stages for nutrition and health, directly to the account."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nमाता-बाल संरक्षण (MCP) कार्ड\nबँक पासबुक",
+    "en": "Aadhaar card\nMother & Child Protection (MCP) card\nBank passbook"
+   },
+   "where": {
+    "mr": "अंगणवाडी / प्राथमिक आरोग्य केंद्र",
+    "en": "Anganwadi / Primary Health Centre"
+   },
+   "link": "https://pmmvy.wcd.gov.in/"
+  },
+  {
+   "icon": "🏥",
+   "tags": [
+    "woman",
+    "health"
+   ],
+   "name": {
+    "mr": "जननी सुरक्षा योजना",
+    "en": "Janani Suraksha Yojana"
+   },
+   "who": {
+    "mr": "पात्र गर्भवती महिला — सरकारी किंवा मान्यताप्राप्त रुग्णालयात प्रसूती.",
+    "en": "Eligible pregnant women — delivery at a government or accredited hospital."
+   },
+   "what": {
+    "mr": "सुरक्षित प्रसूतीसाठी आर्थिक मदत.",
+    "en": "Financial support for safe delivery."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nMCP कार्ड\nबँक पासबुक",
+    "en": "Aadhaar card\nMCP card\nBank passbook"
+   },
+   "where": {
+    "mr": "आशा सेविका / प्राथमिक आरोग्य केंद्र",
+    "en": "ASHA worker / Primary Health Centre"
+   },
+   "link": "https://nhm.gov.in/"
+  },
+  {
+   "icon": "🔥",
+   "tags": [
+    "woman",
+    "home"
+   ],
+   "name": {
+    "mr": "प्रधानमंत्री उज्ज्वला योजना",
+    "en": "PM Ujjwala Yojana"
+   },
+   "who": {
+    "mr": "गॅस जोडणी नसलेल्या गरीब कुटुंबातील महिला.",
+    "en": "Women from poor households without an LPG connection."
+   },
+   "what": {
+    "mr": "मोफत LPG गॅस जोडणी.",
+    "en": "Free LPG connection."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nरेशन कार्ड\nबँक पासबुक\nफोटो",
+    "en": "Aadhaar card\nRation card\nBank passbook\nPhoto"
+   },
+   "where": {
+    "mr": "जवळची गॅस एजन्सी / ऑनलाइन",
+    "en": "Nearest gas agency / online"
+   },
+   "link": "https://www.pmuy.gov.in/"
+  },
+  {
+   "icon": "🩺",
+   "tags": [
+    "health"
+   ],
+   "name": {
+    "mr": "महात्मा ज्योतिराव फुले जन आरोग्य + आयुष्मान भारत",
+    "en": "Mahatma Jyotirao Phule Jan Arogya + Ayushman Bharat"
+   },
+   "who": {
+    "mr": "राज्यातील पात्र कुटुंबे (रेशन कार्डधारक इ.).",
+    "en": "Eligible families in the state (ration-card holders, etc.)."
+   },
+   "what": {
+    "mr": "मान्यताप्राप्त रुग्णालयांत गंभीर आजार व शस्त्रक्रियांवर मोफत उपचार.",
+    "en": "Free treatment for serious illnesses and surgeries at empanelled hospitals."
+   },
+   "docs": {
+    "mr": "रेशन कार्ड\nआधार कार्ड\nआयुष्मान कार्ड",
+    "en": "Ration card\nAadhaar card\nAyushman card"
+   },
+   "where": {
+    "mr": "मान्यताप्राप्त रुग्णालयातील 'आरोग्य मित्र' / CSC केंद्र (आयुष्मान कार्ड)",
+    "en": "'Arogya Mitra' at the empanelled hospital / CSC centre (Ayushman card)"
+   },
+   "link": "https://beneficiary.nha.gov.in/"
+  },
+  {
+   "icon": "👴",
+   "tags": [
+    "senior",
+    "health"
+   ],
+   "name": {
+    "mr": "आयुष्मान वय वंदना (७० वर्षांवरील ज्येष्ठ)",
+    "en": "Ayushman Vay Vandana (70+)"
+   },
+   "who": {
+    "mr": "७० वर्षे व त्यावरील सर्व ज्येष्ठ नागरिक — उत्पन्नाची अट नाही.",
+    "en": "All senior citizens aged 70 and above — no income condition."
+   },
+   "what": {
+    "mr": "दरवर्षी मोठ्या रकमेपर्यंत मोफत रुग्णालयीन उपचार (आयुष्मान कार्ड).",
+    "en": "Free hospital treatment up to a large yearly limit (Ayushman card)."
+   },
+   "docs": {
+    "mr": "आधार कार्ड (वयाचा पुरावा)\nमोबाईल नंबर",
+    "en": "Aadhaar card (proof of age)\nMobile number"
+   },
+   "where": {
+    "mr": "आयुष्मान ॲप / CSC केंद्र",
+    "en": "Ayushman app / CSC centre"
+   },
+   "link": "https://beneficiary.nha.gov.in/"
+  },
+  {
+   "icon": "🆔",
+   "tags": [
+    "health"
+   ],
+   "name": {
+    "mr": "ABHA — डिजिटल आरोग्य कार्ड",
+    "en": "ABHA — digital health ID"
+   },
+   "who": {
+    "mr": "सर्व नागरिक.",
+    "en": "All citizens."
+   },
+   "what": {
+    "mr": "सर्व वैद्यकीय अहवाल व उपचारांच्या नोंदी एका ठिकाणी — मोफत.",
+    "en": "All medical reports and treatment records in one place — free."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nमोबाईल नंबर",
+    "en": "Aadhaar card\nMobile number"
+   },
+   "where": {
+    "mr": "ऑनलाइन / आरोग्य केंद्र",
+    "en": "Online / health centre"
+   },
+   "link": "https://abha.abdm.gov.in/"
+  },
+  {
+   "icon": "🏠",
+   "tags": [
+    "home"
+   ],
+   "name": {
+    "mr": "प्रधानमंत्री आवास योजना (ग्रामीण)",
+    "en": "PM Awas Yojana (Gramin)"
+   },
+   "who": {
+    "mr": "पक्के घर नसलेली पात्र कुटुंबे (आवास यादीत नाव असलेली).",
+    "en": "Eligible families without a pucca house (named in the housing list)."
+   },
+   "what": {
+    "mr": "पक्के घर बांधण्यासाठी टप्प्याटप्प्याने अनुदान.",
+    "en": "Grant in stages to build a pucca house."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nरेशन कार्ड\nबँक पासबुक\nजागेचा पुरावा",
+    "en": "Aadhaar card\nRation card\nBank passbook\nProof of land"
+   },
+   "where": {
+    "mr": "ग्रामपंचायत / पंचायत समिती",
+    "en": "Gram Panchayat / Panchayat Samiti"
+   },
+   "link": ""
+  },
+  {
+   "icon": "🏡",
+   "tags": [
+    "home"
+   ],
+   "name": {
+    "mr": "रमाई / शबरी आवास योजना",
+    "en": "Ramai / Shabari Awas Yojana"
+   },
+   "who": {
+    "mr": "रमाई — अनुसूचित जाती व नवबौद्ध; शबरी — अनुसूचित जमाती; घर नसलेली पात्र कुटुंबे.",
+    "en": "Ramai — Scheduled Castes & Neo-Buddhists; Shabari — Scheduled Tribes; eligible families without a house."
+   },
+   "what": {
+    "mr": "घरकुल बांधण्यासाठी अनुदान.",
+    "en": "Grant to build a house."
+   },
+   "docs": {
+    "mr": "जातीचा दाखला\nआधार कार्ड\nउत्पन्नाचा दाखला\nजागेचा पुरावा\nबँक पासबुक",
+    "en": "Caste certificate\nAadhaar card\nIncome certificate\nProof of land\nBank passbook"
+   },
+   "where": {
+    "mr": "ग्रामपंचायत / पंचायत समिती",
+    "en": "Gram Panchayat / Panchayat Samiti"
+   },
+   "link": "https://sjsa.maharashtra.gov.in/"
+  },
+  {
+   "icon": "🚻",
+   "tags": [
+    "home"
+   ],
+   "name": {
+    "mr": "स्वच्छ भारत — वैयक्तिक शौचालय अनुदान",
+    "en": "Swachh Bharat — household toilet grant"
+   },
+   "who": {
+    "mr": "शौचालय नसलेली पात्र कुटुंबे.",
+    "en": "Eligible households without a toilet."
+   },
+   "what": {
+    "mr": "वैयक्तिक शौचालय बांधण्यासाठी प्रोत्साहन अनुदान.",
+    "en": "Incentive grant to build a household toilet."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nबँक पासबुक\nफोटो",
+    "en": "Aadhaar card\nBank passbook\nPhoto"
+   },
+   "where": {
+    "mr": "ग्रामपंचायत",
+    "en": "Gram Panchayat"
+   },
+   "link": "https://swachhbharatmission.ddws.gov.in/"
+  },
+  {
+   "icon": "🛠️",
+   "tags": [
+    "artisan"
+   ],
+   "name": {
+    "mr": "पीएम विश्वकर्मा योजना",
+    "en": "PM Vishwakarma Yojana"
+   },
+   "who": {
+    "mr": "सुतार, लोहार, कुंभार, गवंडी, शिंपी, न्हावी, सोनार, चर्मकार इ. पारंपरिक कारागीर.",
+    "en": "Traditional artisans — carpenters, blacksmiths, potters, masons, tailors, barbers, goldsmiths, cobblers, etc."
+   },
+   "what": {
+    "mr": "प्रशिक्षण (मानधनासह), साधनांसाठी मदत, कमी व्याजदराचे कर्ज व डिजिटल व्यवहारासाठी प्रोत्साहन.",
+    "en": "Training (with stipend), help for tools, low-interest loans and incentives for digital payments."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nमोबाईल नंबर\nबँक पासबुक\nरेशन कार्ड",
+    "en": "Aadhaar card\nMobile number\nBank passbook\nRation card"
+   },
+   "where": {
+    "mr": "CSC केंद्र",
+    "en": "CSC centre"
+   },
+   "link": "https://pmvishwakarma.gov.in/"
+  },
+  {
+   "icon": "👷",
+   "tags": [
+    "worker"
+   ],
+   "name": {
+    "mr": "ई-श्रम कार्ड",
+    "en": "e-Shram card"
+   },
+   "who": {
+    "mr": "असंघटित क्षेत्रातील कामगार — शेतमजूर, बांधकाम मजूर, घरकामगार, फेरीवाले इ.",
+    "en": "Unorganised workers — farm labourers, construction workers, domestic workers, vendors, etc."
+   },
+   "what": {
+    "mr": "राष्ट्रीय नोंदणी — सरकारी योजना व विमा लाभ मिळण्यास मदत. नोंदणी मोफत.",
+    "en": "National registration — helps access government schemes and insurance. Free registration."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nआधार-जोडलेला मोबाईल\nबँक पासबुक",
+    "en": "Aadhaar card\nAadhaar-linked mobile\nBank passbook"
+   },
+   "where": {
+    "mr": "ऑनलाइन / CSC केंद्र",
+    "en": "Online / CSC centre"
+   },
+   "link": "https://eshram.gov.in/"
+  },
+  {
+   "icon": "💼",
+   "tags": [
+    "business"
+   ],
+   "name": {
+    "mr": "प्रधानमंत्री मुद्रा कर्ज",
+    "en": "PM Mudra loan"
+   },
+   "who": {
+    "mr": "लहान व्यवसाय सुरू करणारे / वाढवणारे.",
+    "en": "Those starting or growing a small business."
+   },
+   "what": {
+    "mr": "व्यवसायासाठी तारणाशिवाय कर्ज — शिशु, किशोर, तरुण अशा टप्प्यांत.",
+    "en": "Collateral-free business loans — in Shishu, Kishore and Tarun categories."
+   },
+   "docs": {
+    "mr": "आधार व पॅन\nव्यवसाय योजना / कोटेशन\nबँक स्टेटमेंट\nरहिवासी पुरावा",
+    "en": "Aadhaar and PAN\nBusiness plan / quotation\nBank statement\nProof of residence"
+   },
+   "where": {
+    "mr": "कोणतीही बँक शाखा",
+    "en": "Any bank branch"
+   },
+   "link": "https://www.mudra.org.in/"
+  },
+  {
+   "icon": "🏭",
+   "tags": [
+    "business"
+   ],
+   "name": {
+    "mr": "पंतप्रधान रोजगार निर्मिती कार्यक्रम (PMEGP)",
+    "en": "PM Employment Generation Programme (PMEGP)"
+   },
+   "who": {
+    "mr": "नवीन उद्योग / व्यवसाय सुरू करणारे (१८ वर्षांवरील).",
+    "en": "Those starting a new enterprise (age 18+)."
+   },
+   "what": {
+    "mr": "नवीन उद्योगासाठी बँक कर्ज व त्यावर शासकीय अनुदान (मार्जिन मनी).",
+    "en": "Bank loan for a new enterprise with a government subsidy (margin money)."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nप्रकल्प अहवाल\nशिक्षणाचा दाखला\nजातीचा दाखला (लागू असल्यास)",
+    "en": "Aadhaar card\nProject report\nEducation certificate\nCaste certificate (if applicable)"
+   },
+   "where": {
+    "mr": "जिल्हा उद्योग केंद्र (DIC) / खादी ग्रामोद्योग मंडळ",
+    "en": "District Industries Centre (DIC) / Khadi & Village Industries Board"
+   },
+   "link": ""
+  },
+  {
+   "icon": "🤝",
+   "tags": [
+    "business"
+   ],
+   "name": {
+    "mr": "अण्णासाहेब पाटील आर्थिक मागास विकास महामंडळ",
+    "en": "Annasaheb Patil Economically Backward Development Corporation"
+   },
+   "who": {
+    "mr": "पात्र (आर्थिकदृष्ट्या दुर्बल) युवक-युवती — अटी लागू.",
+    "en": "Eligible (economically weaker) youth — conditions apply."
+   },
+   "what": {
+    "mr": "व्यवसायासाठी घेतलेल्या बँक कर्जावरील व्याजाचा परतावा.",
+    "en": "Interest refund on bank loans taken for business."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nउत्पन्नाचा दाखला\nरहिवासी दाखला\nबँक कर्ज मंजुरी पत्र",
+    "en": "Aadhaar card\nIncome certificate\nResidence certificate\nBank loan sanction letter"
+   },
+   "where": {
+    "mr": "ऑनलाइन / जिल्हा कार्यालय",
+    "en": "Online / district office"
+   },
+   "link": "https://udyog.mahaswayam.gov.in/"
+  },
+  {
+   "icon": "🎓",
+   "tags": [
+    "student"
+   ],
+   "name": {
+    "mr": "महाडीबीटी शिष्यवृत्ती",
+    "en": "MahaDBT scholarships"
+   },
+   "who": {
+    "mr": "महाविद्यालयीन व उच्च शिक्षण घेणारे पात्र विद्यार्थी (जात / उत्पन्नानुसार विविध योजना).",
+    "en": "Eligible college and higher-education students (various schemes by category / income)."
+   },
+   "what": {
+    "mr": "शिक्षण शुल्क, परीक्षा शुल्क व निर्वाह भत्ता — थेट खात्यात.",
+    "en": "Tuition fees, exam fees and maintenance allowance — directly to the account."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nउत्पन्नाचा दाखला\nजातीचा दाखला (लागू असल्यास)\nमागील गुणपत्रिका\nप्रवेश पावती\nबँक पासबुक",
+    "en": "Aadhaar card\nIncome certificate\nCaste certificate (if applicable)\nPrevious mark sheet\nAdmission receipt\nBank passbook"
+   },
+   "where": {
+    "mr": "महाडीबीटी पोर्टल / महाविद्यालय",
+    "en": "MahaDBT portal / college"
+   },
+   "link": "https://mahadbt.maharashtra.gov.in/"
+  },
+  {
+   "icon": "♿",
+   "tags": [
+    "disabled"
+   ],
+   "name": {
+    "mr": "UDID — दिव्यांग ओळखपत्र",
+    "en": "UDID — disability ID card"
+   },
+   "who": {
+    "mr": "दिव्यांग व्यक्ती.",
+    "en": "Persons with disabilities."
+   },
+   "what": {
+    "mr": "एकच राष्ट्रीय ओळखपत्र — पेन्शन, सवलती व योजनांसाठी उपयोगी.",
+    "en": "One national ID card — useful for pensions, concessions and schemes."
+   },
+   "docs": {
+    "mr": "आधार कार्ड\nफोटो\nवैद्यकीय तपासणी (सरकारी रुग्णालय)",
+    "en": "Aadhaar card\nPhoto\nMedical assessment (government hospital)"
+   },
+   "where": {
+    "mr": "ऑनलाइन अर्ज; तपासणी — जिल्हा / उपजिल्हा रुग्णालय",
+    "en": "Apply online; assessment at district / sub-district hospital"
+   },
+   "link": "https://www.swavlambancard.gov.in/"
+  }
+ ],
+ "HEALTH_TIPS": [
+  {
+   "icon": "💧",
+   "season": "all",
+   "grp": "all",
+   "tip": {
+    "mr": "दिवसभरात ८–१० ग्लास पाणी प्या. तहान लागण्याची वाट पाहू नका.",
+    "en": "Drink 8–10 glasses of water a day. Don't wait to feel thirsty."
+   }
+  },
+  {
+   "icon": "🧼",
+   "season": "all",
+   "grp": "all",
+   "tip": {
+    "mr": "जेवणापूर्वी, शौचालयानंतर आणि बाळाला भरवण्यापूर्वी साबणाने किमान २० सेकंद हात धुवा.",
+    "en": "Wash hands with soap for at least 20 seconds before meals, after the toilet and before feeding a baby."
+   }
+  },
+  {
+   "icon": "🚶",
+   "season": "all",
+   "grp": "all",
+   "tip": {
+    "mr": "रोज किमान ३० मिनिटे चाला किंवा व्यायाम करा. शरीर, BP आणि मन तिन्ही चांगले राहतात.",
+    "en": "Walk or exercise at least 30 minutes a day — good for body, BP and mind."
+   }
+  },
+  {
+   "icon": "🥗",
+   "season": "all",
+   "grp": "all",
+   "tip": {
+    "mr": "ताटात रोज हिरव्या पालेभाज्या, डाळ, कडधान्ये आणि हंगामी फळे असू द्या.",
+    "en": "Have green leafy vegetables, dal, pulses and seasonal fruit on your plate every day."
+   }
+  },
+  {
+   "icon": "🧂",
+   "season": "all",
+   "grp": "all",
+   "tip": {
+    "mr": "मीठ, साखर आणि तेलकट-तळलेले पदार्थ कमी खा. पापड, लोणचे आणि चिवडा मर्यादित ठेवा.",
+    "en": "Eat less salt, sugar and fried food. Limit papad, pickles and namkeen."
+   }
+  },
+  {
+   "icon": "😴",
+   "season": "all",
+   "grp": "all",
+   "tip": {
+    "mr": "रोज ७–८ तास शांत झोप घ्या. झोपण्यापूर्वी अर्धा तास मोबाईल बाजूला ठेवा.",
+    "en": "Sleep 7–8 hours a day. Keep the phone away for half an hour before bed."
+   }
+  },
+  {
+   "icon": "🚭",
+   "season": "all",
+   "grp": "all",
+   "tip": {
+    "mr": "तंबाखू, गुटखा आणि बिडी-सिगारेट तोंडाच्या कर्करोगाचे मोठे कारण आहे. सोडण्यासाठी मोफत मदत: 1800-11-2356.",
+    "en": "Tobacco, gutkha and bidis are a major cause of mouth cancer. Free quit-line: 1800-11-2356."
+   }
+  },
+  {
+   "icon": "🍺",
+   "season": "all",
+   "grp": "all",
+   "tip": {
+    "mr": "दारूमुळे यकृत, हृदय आणि कुटुंब तिन्ही बिघडतात. व्यसन सोडायला डॉक्टरांची मदत घ्या.",
+    "en": "Alcohol damages the liver, heart and family. Take a doctor's help to quit."
+   }
+  },
+  {
+   "icon": "🩺",
+   "season": "all",
+   "grp": "all",
+   "tip": {
+    "mr": "३० वर्षांनंतर वर्षातून एकदा BP आणि रक्तातील साखर तपासा. सरकारी आरोग्य केंद्रात ही तपासणी मोफत होते.",
+    "en": "After 30, check BP and blood sugar once a year — free at government health centres."
+   }
+  },
+  {
+   "icon": "🦷",
+   "season": "all",
+   "grp": "all",
+   "tip": {
+    "mr": "सकाळी आणि रात्री झोपण्यापूर्वी दात घासा. तोंडात व्रण किंवा पांढरा डाग २ आठवड्यांत बरा न झाल्यास तपासणी करा.",
+    "en": "Brush morning and night. Get a mouth ulcer or white patch checked if it doesn't heal in 2 weeks."
+   }
+  },
+  {
+   "icon": "🫗",
+   "season": "all",
+   "grp": "all",
+   "tip": {
+    "mr": "पिण्याचे पाणी झाकून ठेवा आणि ओगराळ्याने (डावेने) काढा. भांड्यात हात घालू नका.",
+    "en": "Keep drinking water covered and use a ladle — don't dip hands into the pot."
+   }
+  },
+  {
+   "icon": "🍽️",
+   "season": "all",
+   "grp": "all",
+   "tip": {
+    "mr": "शिळे, उघडे किंवा माश्या बसलेले अन्न खाऊ नका. फळे-भाज्या धुऊनच वापरा.",
+    "en": "Avoid stale, uncovered or fly-sitting food. Wash fruit and vegetables before use."
+   }
+  },
+  {
+   "icon": "💊",
+   "season": "all",
+   "grp": "all",
+   "tip": {
+    "mr": "डॉक्टरांनी दिलेला औषधांचा कोर्स पूर्ण करा. स्वतःहून अँटिबायोटिक्स घेऊ नका किंवा मध्येच बंद करू नका.",
+    "en": "Complete the course the doctor prescribed. Don't take or stop antibiotics on your own."
+   }
+  },
+  {
+   "icon": "🧘",
+   "season": "all",
+   "grp": "all",
+   "tip": {
+    "mr": "रोज १० मिनिटे प्राणायाम, ध्यान किंवा शांत बसणे — ताण कमी होतो, झोप सुधारते.",
+    "en": "10 minutes of pranayama, meditation or quiet sitting daily reduces stress and improves sleep."
+   }
+  },
+  {
+   "icon": "🗣️",
+   "season": "all",
+   "grp": "all",
+   "tip": {
+    "mr": "मन उदास, सतत चिंता किंवा झोप न येणे हेही आजार आहेत. मनमोकळे बोला; मोफत मदत: टेली-मानस 14416.",
+    "en": "Sadness, constant worry or sleeplessness are illnesses too. Talk openly; free help: Tele-MANAS 14416."
+   }
+  },
+  {
+   "icon": "🦟",
+   "season": "all",
+   "grp": "all",
+   "tip": {
+    "mr": "घराभोवती पाणी साचू देऊ नका — टायर, नारळाच्या करवंट्या, कुंड्या रिकाम्या करा. डास कमी, डेंग्यू-मलेरिया कमी.",
+    "en": "Don't let water collect around the house — empty tyres, coconut shells, pots. Fewer mosquitoes, less dengue and malaria."
+   }
+  },
+  {
+   "icon": "🧣",
+   "season": "winter",
+   "grp": "all",
+   "tip": {
+    "mr": "थंडीत पहाटे आणि रात्री बाहेर जाताना कान, डोके आणि छाती झाकून घ्या.",
+    "en": "In winter, cover ears, head and chest when going out early morning or at night."
+   }
+  },
+  {
+   "icon": "🔥",
+   "season": "winter",
+   "grp": "all",
+   "tip": {
+    "mr": "बंद खोलीत शेगडी किंवा कोळशाचा धूर करून झोपू नका — धुरामुळे गुदमरून जीव धोक्यात येऊ शकतो.",
+    "en": "Never sleep in a closed room with a coal or wood fire — the smoke can suffocate."
+   }
+  },
+  {
+   "icon": "🥜",
+   "season": "winter",
+   "grp": "all",
+   "tip": {
+    "mr": "थंडीत शेंगदाणे, तीळ, गूळ, बाजरी आणि हंगामी फळे (आवळा, संत्री, पेरू) खा — शक्ती आणि प्रतिकारशक्ती वाढते.",
+    "en": "In winter eat groundnuts, sesame, jaggery, bajra and seasonal fruit (amla, oranges, guava) for energy and immunity."
+   }
+  },
+  {
+   "icon": "💧",
+   "season": "winter",
+   "grp": "all",
+   "tip": {
+    "mr": "थंडीत तहान कमी लागते, पण पाणी कमी पिऊ नका. कोमट पाणी प्या.",
+    "en": "You feel less thirsty in winter but don't drink less. Drink lukewarm water."
+   }
+  },
+  {
+   "icon": "🤧",
+   "season": "winter",
+   "grp": "all",
+   "tip": {
+    "mr": "सर्दी-खोकला असल्यास खोकताना-शिंकताना रुमाल वापरा. लहान मुले आणि वृद्धांपासून थोडे अंतर ठेवा.",
+    "en": "With a cold or cough, use a handkerchief while coughing or sneezing and keep some distance from children and the elderly."
+   }
+  },
+  {
+   "icon": "🧴",
+   "season": "winter",
+   "grp": "all",
+   "tip": {
+    "mr": "त्वचा आणि ओठ फुटू नयेत म्हणून आंघोळीनंतर खोबरेल तेल लावा.",
+    "en": "Apply coconut oil after bathing to prevent cracked skin and lips."
+   }
+  },
+  {
+   "icon": "❤️",
+   "season": "winter",
+   "grp": "senior",
+   "tip": {
+    "mr": "थंडीत हृदयविकार आणि BP चा त्रास वाढतो. पहाटे खूप थंडीत फिरायला जाऊ नका; ऊन आल्यावर चाला.",
+    "en": "Heart trouble and BP rise in cold weather. Avoid walking in the bitter early-morning cold; walk after sunrise."
+   }
+  },
+  {
+   "icon": "😮‍💨",
+   "season": "winter",
+   "grp": "all",
+   "tip": {
+    "mr": "दम्याच्या रुग्णांनी थंडी आणि धुरापासून दूर राहावे. डॉक्टरांनी दिलेला पंप (इनहेलर) सोबत ठेवा.",
+    "en": "Asthma patients should avoid cold and smoke and keep the prescribed inhaler handy."
+   }
+  },
+  {
+   "icon": "☀️",
+   "season": "summer",
+   "grp": "all",
+   "tip": {
+    "mr": "दुपारी १२ ते ४ उन्हात फिरणे टाळा. बाहेर जाताना टोपी, रुमाल किंवा छत्री वापरा.",
+    "en": "Avoid the sun between 12 and 4. Use a cap, cloth or umbrella when going out."
+   }
+  },
+  {
+   "icon": "🥤",
+   "season": "summer",
+   "grp": "all",
+   "tip": {
+    "mr": "उन्हाळ्यात ताक, लिंबूपाणी, कोकम सरबत, नारळपाणी प्या. घरगुती ORS जवळ ठेवा.",
+    "en": "In summer drink buttermilk, lemon water, kokum sherbet, coconut water. Keep ORS handy."
+   }
+  },
+  {
+   "icon": "🥵",
+   "season": "summer",
+   "grp": "all",
+   "tip": {
+    "mr": "चक्कर, डोकेदुखी, उलटी, खूप ताप आणि घाम बंद होणे ही उष्माघाताची लक्षणे आहेत. व्यक्तीला सावलीत न्या, ओल्या कापडाने अंग पुसा आणि 108 ला फोन करा.",
+    "en": "Dizziness, headache, vomiting, high fever and no sweating are signs of heatstroke. Move to shade, sponge with a wet cloth and call 108."
+   }
+  },
+  {
+   "icon": "👕",
+   "season": "summer",
+   "grp": "all",
+   "tip": {
+    "mr": "उन्हाळ्यात सैल, सुती आणि फिकट रंगाचे कपडे वापरा.",
+    "en": "Wear loose, cotton, light-coloured clothes in summer."
+   }
+  },
+  {
+   "icon": "🍉",
+   "season": "summer",
+   "grp": "all",
+   "tip": {
+    "mr": "कलिंगड, खरबूज, काकडी अशी पाणीदार फळे खा. रस्त्यावरचा उघडा बर्फ आणि सरबत टाळा.",
+    "en": "Eat watery fruit like watermelon, muskmelon and cucumber. Avoid open roadside ice and sherbets."
+   }
+  },
+  {
+   "icon": "🚰",
+   "season": "summer",
+   "grp": "all",
+   "tip": {
+    "mr": "पाणीटंचाईत साठवलेले पाणी झाकून ठेवा आणि आठवड्यातून एकदा टाकी-भांडी घासून धुवा.",
+    "en": "When storing water during shortages, keep it covered and scrub tanks and pots once a week."
+   }
+  },
+  {
+   "icon": "👶",
+   "season": "summer",
+   "grp": "child",
+   "tip": {
+    "mr": "उन्हाळ्यात लहान मुलांना जुलाब लवकर होतात. उकळलेले पाणी द्या; जुलाब झाल्यास लगेच ORS सुरू करा.",
+    "en": "Children get diarrhoea easily in summer. Give boiled water; start ORS at once if diarrhoea starts."
+   }
+  },
+  {
+   "icon": "🐄",
+   "season": "summer",
+   "grp": "farmer",
+   "tip": {
+    "mr": "उन्हाळ्यात जनावरांना सावली आणि भरपूर स्वच्छ पाणी द्या. दुपारी त्यांना कामाला जुंपू नका.",
+    "en": "In summer give animals shade and plenty of clean water. Don't work them at midday."
+   }
+  },
+  {
+   "icon": "🫖",
+   "season": "monsoon",
+   "grp": "all",
+   "tip": {
+    "mr": "पावसाळ्यात पाणी उकळून, गार करून प्या. कावीळ, टायफॉइड आणि जुलाब टळतात.",
+    "en": "In the monsoon boil and cool drinking water — it prevents jaundice, typhoid and diarrhoea."
+   }
+  },
+  {
+   "icon": "🦟",
+   "season": "monsoon",
+   "grp": "all",
+   "tip": {
+    "mr": "पावसाळ्यात मच्छरदाणी वापरा आणि अंगभर कपडे घाला. डेंग्यूचा डास दिवसा चावतो.",
+    "en": "Use a mosquito net and full-sleeve clothes in the monsoon. The dengue mosquito bites in the daytime."
+   }
+  },
+  {
+   "icon": "🌡️",
+   "season": "monsoon",
+   "grp": "all",
+   "tip": {
+    "mr": "ताप, अंगदुखी, डोळ्यामागे दुखणे किंवा अंगावर पुरळ असल्यास डेंग्यू-मलेरियाची तपासणी करा. स्वतःहून वेदनाशामक गोळ्या घेऊ नका.",
+    "en": "Fever, body ache, pain behind the eyes or a rash — get tested for dengue/malaria. Don't take painkillers on your own."
+   }
+  },
+  {
+   "icon": "🥘",
+   "season": "monsoon",
+   "grp": "all",
+   "tip": {
+    "mr": "पावसाळ्यात गरम आणि ताजे अन्न खा. रस्त्यावरचे कापलेले फळ आणि उघडे पदार्थ टाळा.",
+    "en": "Eat hot, fresh food in the monsoon. Avoid cut fruit and open food on the roadside."
+   }
+  },
+  {
+   "icon": "🦶",
+   "season": "monsoon",
+   "grp": "all",
+   "tip": {
+    "mr": "चिखलात आणि साचलेल्या पाण्यात अनवाणी चालू नका — लेप्टोस्पायरोसिस होऊ शकतो. पायाला जखम असल्यास गमबूट वापरा.",
+    "en": "Don't walk barefoot in mud or floodwater — it can cause leptospirosis. Wear gumboots, especially with foot wounds."
+   }
+  },
+  {
+   "icon": "🐍",
+   "season": "monsoon",
+   "grp": "farmer",
+   "tip": {
+    "mr": "पावसाळ्यात साप जास्त दिसतात. रात्री बॅटरी घेऊन चाला, शेतात बूट घाला. सर्पदंश झाल्यास मांत्रिकाकडे न जाता लगेच सरकारी दवाखान्यात जा — तिथे औषध मोफत मिळते.",
+    "en": "Snakes are common in the monsoon. Carry a torch at night and wear boots in the field. For a snakebite go straight to a government hospital — the anti-venom is free; don't go to a faith healer."
+   }
+  },
+  {
+   "icon": "⚡",
+   "season": "monsoon",
+   "grp": "farmer",
+   "tip": {
+    "mr": "विजा चमकत असताना झाडाखाली, उघड्या शेतात किंवा पाण्याजवळ थांबू नका. पक्क्या इमारतीत आसरा घ्या.",
+    "en": "During lightning don't stand under trees, in open fields or near water. Take shelter in a pucca building."
+   }
+  },
+  {
+   "icon": "👁️",
+   "season": "monsoon",
+   "grp": "all",
+   "tip": {
+    "mr": "डोळे लाल होणे, पाणी येणे (डोळे येणे) — डोळ्यांना हात लावू नका, स्वतःचा रुमाल-टॉवेल वेगळा ठेवा.",
+    "en": "Red, watery eyes (conjunctivitis) — don't touch your eyes and keep your own towel separate."
+   }
+  },
+  {
+   "icon": "🩸",
+   "season": "all",
+   "grp": "senior",
+   "tip": {
+    "mr": "BP आणि साखरेची औषधे रोज ठरलेल्या वेळी घ्या. बरे वाटते म्हणून स्वतःहून बंद करू नका.",
+    "en": "Take BP and sugar medicines at a fixed time daily. Don't stop them yourself because you feel fine."
+   }
+  },
+  {
+   "icon": "🦯",
+   "season": "all",
+   "grp": "senior",
+   "tip": {
+    "mr": "वृद्धांचे पडणे टाळा — बाथरूममध्ये घसरणार नाही अशी चटई, रात्री छोटा दिवा आणि चालताना काठीचा आधार.",
+    "en": "Prevent falls — a non-slip mat in the bathroom, a night lamp and a walking stick."
+   }
+  },
+  {
+   "icon": "👓",
+   "season": "all",
+   "grp": "senior",
+   "tip": {
+    "mr": "धूसर दिसणे (मोतीबिंदू) वाढत असल्यास डोळ्यांची तपासणी करा. सरकारी शिबिरात शस्त्रक्रिया मोफत होते.",
+    "en": "If vision is getting blurry (cataract), get your eyes checked — surgery is free at government camps."
+   }
+  },
+  {
+   "icon": "🦶",
+   "season": "all",
+   "grp": "senior",
+   "tip": {
+    "mr": "मधुमेह असल्यास रोज पाय तपासा. जखम, फोड किंवा बधिरपणा असल्यास लगेच डॉक्टरांना दाखवा.",
+    "en": "If diabetic, check your feet daily — show any wound, blister or numbness to a doctor promptly."
+   }
+  },
+  {
+   "icon": "🤝",
+   "season": "all",
+   "grp": "senior",
+   "tip": {
+    "mr": "ज्येष्ठांनी एकटे राहू नये — रोज कोणाशी तरी गप्पा मारा, मंदिर, भजन, पारावर जा. मन प्रसन्न तर तब्येत चांगली.",
+    "en": "Seniors shouldn't stay isolated — chat with someone daily, join bhajans or the village square. A happy mind means better health."
+   }
+  },
+  {
+   "icon": "🥛",
+   "season": "all",
+   "grp": "senior",
+   "tip": {
+    "mr": "हाडे मजबूत ठेवण्यासाठी दूध, ताक, नाचणी, तीळ खा आणि रोज सकाळी थोडे कोवळे ऊन घ्या.",
+    "en": "For strong bones have milk, buttermilk, ragi and sesame, and get some morning sun daily."
+   }
+  },
+  {
+   "icon": "🤰",
+   "season": "all",
+   "grp": "woman",
+   "tip": {
+    "mr": "गर्भधारणेनंतर लगेच अंगणवाडी / आरोग्य केंद्रात नोंदणी करा. किमान ४ वेळा तपासणी करून घ्या.",
+    "en": "Register at the anganwadi / health centre as soon as you are pregnant and have at least 4 check-ups."
+   }
+  },
+  {
+   "icon": "🥬",
+   "season": "all",
+   "grp": "woman",
+   "tip": {
+    "mr": "गर्भवती आणि स्तनदा मातांनी लोहयुक्त आहार घ्यावा — पालेभाज्या, गूळ-शेंगदाणे, डाळी. आरोग्य केंद्रातून मिळणाऱ्या गोळ्या नियमित घ्या.",
+    "en": "Pregnant and nursing mothers need iron-rich food — leafy greens, jaggery-groundnuts, dal — and should take the tablets given at the health centre."
+   }
+  },
+  {
+   "icon": "🏥",
+   "season": "all",
+   "grp": "woman",
+   "tip": {
+    "mr": "प्रसूती नेहमी दवाखान्यातच करा. सरकारी रुग्णालयात प्रसूती आणि गाडी (102) मोफत आहे.",
+    "en": "Always deliver in a hospital. Delivery and the 102 ambulance are free at government hospitals."
+   }
+  },
+  {
+   "icon": "🎀",
+   "season": "all",
+   "grp": "woman",
+   "tip": {
+    "mr": "३० वर्षांनंतर स्तनांची स्वतः तपासणी करा. गाठ जाणवल्यास लगेच डॉक्टरांना दाखवा; लवकर निदान झाल्यास कर्करोग बरा होतो.",
+    "en": "After 30, do a breast self-check. Show any lump to a doctor promptly — early detection makes cancer curable."
+   }
+  },
+  {
+   "icon": "😮",
+   "season": "all",
+   "grp": "woman",
+   "tip": {
+    "mr": "महिलांमध्ये थकवा, धाप लागणे, चेहरा पिवळा दिसणे ही रक्तक्षयाची (ॲनिमिया) लक्षणे असू शकतात. हिमोग्लोबिन तपासा.",
+    "en": "Tiredness, breathlessness and a pale face in women may mean anaemia. Get haemoglobin tested."
+   }
+  },
+  {
+   "icon": "🧺",
+   "season": "all",
+   "grp": "woman",
+   "tip": {
+    "mr": "मासिक पाळीत स्वच्छ कापड किंवा सॅनिटरी पॅड वापरा आणि दर ४–६ तासांनी बदला.",
+    "en": "Use a clean cloth or sanitary pad during periods and change it every 4–6 hours."
+   }
+  },
+  {
+   "icon": "🤱",
+   "season": "all",
+   "grp": "child",
+   "tip": {
+    "mr": "जन्मानंतर पहिल्या तासात बाळाला स्तनपान सुरू करा. ६ महिने फक्त आईचे दूध द्या — पाणीसुद्धा नको.",
+    "en": "Start breastfeeding within the first hour of birth. Give only breast milk for 6 months — not even water."
+   }
+  },
+  {
+   "icon": "💉",
+   "season": "all",
+   "grp": "child",
+   "tip": {
+    "mr": "बाळाचे लसीकरण कार्ड जपून ठेवा आणि प्रत्येक लस वेळेवर घ्या. सरकारी केंद्रात लसी मोफत आहेत.",
+    "en": "Keep the child's vaccination card safe and give every vaccine on time — free at government centres."
+   }
+  },
+  {
+   "icon": "🥣",
+   "season": "all",
+   "grp": "child",
+   "tip": {
+    "mr": "६ महिन्यांनंतर आईच्या दुधासोबत घरचा मऊ आहार द्या — वरण-भात, खिचडी, नाचणीची खीर.",
+    "en": "After 6 months add soft home food along with breast milk — dal-rice, khichdi, ragi porridge."
+   }
+  },
+  {
+   "icon": "🧂",
+   "season": "all",
+   "grp": "child",
+   "tip": {
+    "mr": "जुलाब झाल्यास ORS: १ लिटर उकळून गार केलेले पाणी + ६ चमचे साखर + अर्धा चमचा मीठ. थोडे थोडे पाजत राहा आणि ताप किंवा रक्त असल्यास डॉक्टरांकडे न्या.",
+    "en": "ORS for diarrhoea: 1 litre boiled-cooled water + 6 level teaspoons sugar + ½ teaspoon salt. Keep giving sips; see a doctor if there is fever or blood."
+   }
+  },
+  {
+   "icon": "⚖️",
+   "season": "all",
+   "grp": "child",
+   "tip": {
+    "mr": "अंगणवाडीत दर महिन्याला मुलाचे वजन व उंची मोजून घ्या. वजन वाढत नसल्यास सेविकेचा सल्ला घ्या.",
+    "en": "Get the child's weight and height checked monthly at the anganwadi. Ask the worker if weight isn't increasing."
+   }
+  },
+  {
+   "icon": "🪱",
+   "season": "all",
+   "grp": "child",
+   "tip": {
+    "mr": "मुलांना नखे कापून ठेवा, चपला घालायला लावा. जंतनाशक गोळी शाळा/अंगणवाडीत वर्षातून दोनदा मोफत मिळते.",
+    "en": "Keep children's nails short and make them wear slippers. Deworming tablets are free twice a year at school/anganwadi."
+   }
+  },
+  {
+   "icon": "🧤",
+   "season": "all",
+   "grp": "farmer",
+   "tip": {
+    "mr": "कीटकनाशक फवारताना हातमोजे, मास्क, चष्मा आणि पूर्ण कपडे घाला. वाऱ्याच्या दिशेनेच फवारा.",
+    "en": "When spraying pesticides wear gloves, mask, goggles and full clothes. Spray with the wind."
+   }
+  },
+  {
+   "icon": "🚿",
+   "season": "all",
+   "grp": "farmer",
+   "tip": {
+    "mr": "फवारणीनंतर अंघोळ करा, कपडे वेगळे धुवा आणि खाण्यापूर्वी हात स्वच्छ धुवा. फवारणी करताना खाणे, बिडी पिणे नको.",
+    "en": "Bathe after spraying, wash clothes separately and clean hands before eating. No eating or smoking while spraying."
+   }
+  },
+  {
+   "icon": "☠️",
+   "season": "all",
+   "grp": "farmer",
+   "tip": {
+    "mr": "फवारणीनंतर चक्कर, उलटी, जास्त घाम किंवा तोंडातून फेस येत असल्यास लगेच 108 ला फोन करा आणि औषधाची बाटली सोबत न्या.",
+    "en": "Dizziness, vomiting, heavy sweating or frothing after spraying — call 108 at once and take the pesticide bottle along."
+   }
+  },
+  {
+   "icon": "🧴",
+   "season": "all",
+   "grp": "farmer",
+   "tip": {
+    "mr": "कीटकनाशकाच्या रिकाम्या बाटल्या-डबे पाणी किंवा धान्य ठेवायला कधीही वापरू नका. मुलांच्या हाती लागणार नाहीत अशा ठिकाणी कुलूपबंद ठेवा.",
+    "en": "Never reuse pesticide containers for water or grain. Store pesticides locked, out of children's reach."
+   }
+  },
+  {
+   "icon": "🔧",
+   "season": "all",
+   "grp": "farmer",
+   "tip": {
+    "mr": "कडबाकुट्टी, थ्रेशर, ट्रॅक्टर चालवताना सैल कपडे, ओढणी, लांब केस बांधून ठेवा. यंत्राजवळ लहान मुले नकोत.",
+    "en": "Tie up loose clothes, dupattas and long hair near chaff cutters, threshers and tractors. Keep children away."
+   }
+  },
+  {
+   "icon": "🩹",
+   "season": "all",
+   "grp": "farmer",
+   "tip": {
+    "mr": "शेतात जखम झाल्यास स्वच्छ पाण्याने धुवा आणि धनुर्वाताचे (TT) इंजेक्शन घ्या.",
+    "en": "Wash farm wounds with clean water and get a tetanus (TT) injection."
+   }
+  },
+  {
+   "icon": "🐕",
+   "season": "all",
+   "grp": "farmer",
+   "tip": {
+    "mr": "कुत्रा, मांजर किंवा माकड चावल्यास जखम साबण आणि वाहत्या पाण्याने १५ मिनिटे धुवा आणि त्याच दिवशी रेबीज लस घ्या — सरकारी दवाखान्यात मोफत.",
+    "en": "For a dog, cat or monkey bite, wash the wound with soap and running water for 15 minutes and get the rabies vaccine the same day — free at government hospitals."
+   }
+  },
+  {
+   "icon": "📱",
+   "season": "all",
+   "grp": "student",
+   "tip": {
+    "mr": "मोबाईल-स्क्रीनचा वापर मर्यादित ठेवा. दर २० मिनिटांनी २० सेकंद लांबवर पाहा — डोळ्यांना आराम मिळतो.",
+    "en": "Limit screen time. Every 20 minutes look far away for 20 seconds to rest your eyes."
+   }
+  },
+  {
+   "icon": "🍳",
+   "season": "all",
+   "grp": "student",
+   "tip": {
+    "mr": "सकाळचा नाश्ता कधीही टाळू नका. रिकाम्या पोटी अभ्यासात लक्ष लागत नाही.",
+    "en": "Never skip breakfast — an empty stomach makes it hard to concentrate."
+   }
+  },
+  {
+   "icon": "⚽",
+   "season": "all",
+   "grp": "student",
+   "tip": {
+    "mr": "रोज किमान एक तास मैदानी खेळ खेळा — शरीर मजबूत, मन ताजे आणि अभ्यासही चांगला.",
+    "en": "Play outdoors at least an hour a day — a strong body, a fresh mind and better studies."
+   }
+  },
+  {
+   "icon": "📚",
+   "season": "all",
+   "grp": "student",
+   "tip": {
+    "mr": "परीक्षेचा ताण आल्यास पालक-शिक्षकांशी बोला. पुरेशी झोप घ्या; रात्रभर जागरण करून अभ्यास करू नका.",
+    "en": "If exam stress builds, talk to parents and teachers. Sleep enough — don't study all night."
+   }
+  },
+  {
+   "icon": "🚫",
+   "season": "all",
+   "grp": "student",
+   "tip": {
+    "mr": "नशेचे पदार्थ, गुटखा किंवा एनर्जी ड्रिंकच्या आहारी जाऊ नका. मित्रांच्या दबावाला 'नाही' म्हणायला शिका.",
+    "en": "Stay away from drugs, gutkha and energy drinks. Learn to say 'no' to peer pressure."
+   }
+  }
+ ],
+ "HEALTH_ALERTS": [
+  {
+   "icon": "💔",
+   "sign": {
+    "mr": "छातीत दुखणे, दाबल्यासारखे वाटणे, डाव्या हातात किंवा जबड्यात दुखणे, घाम येणे",
+    "en": "Chest pain or pressure, pain in the left arm or jaw, sweating"
+   },
+   "act": {
+    "mr": "हृदयविकाराचा झटका असू शकतो — रुग्णाला बसवा, चालू देऊ नका, लगेच 108.",
+    "en": "May be a heart attack — sit the person down, don't let them walk, call 108."
+   }
+  },
+  {
+   "icon": "🧠",
+   "sign": {
+    "mr": "चेहरा एका बाजूला वाकडा, हात-पाय कमजोर, बोलणे अडखळणे",
+    "en": "Face drooping on one side, arm/leg weakness, slurred speech"
+   },
+   "act": {
+    "mr": "लकवा (स्ट्रोक) — पहिले ३–४ तास महत्त्वाचे. वेळ न घालवता मोठ्या रुग्णालयात न्या.",
+    "en": "Stroke — the first 3–4 hours matter. Rush to a big hospital without delay."
+   }
+  },
+  {
+   "icon": "🐍",
+   "sign": {
+    "mr": "सर्पदंश",
+    "en": "Snakebite"
+   },
+   "act": {
+    "mr": "घाबरू नका, हालचाल कमी करा, घट्ट दोरी बांधू नका, जखम कापू नका — लगेच सरकारी रुग्णालयात.",
+    "en": "Stay calm, keep still, don't tie a tight band or cut the wound — go straight to a government hospital."
+   }
+  },
+  {
+   "icon": "🌡️",
+   "sign": {
+    "mr": "३ दिवसांपेक्षा जास्त ताप, किंवा ताप + झटके, बेशुद्धी, अंगावर लाल ठिपके",
+    "en": "Fever over 3 days, or fever with fits, unconsciousness or red spots"
+   },
+   "act": {
+    "mr": "डेंग्यू / मेंदूज्वर असू शकतो — त्याच दिवशी डॉक्टरांकडे न्या.",
+    "en": "May be dengue / meningitis — see a doctor the same day."
+   }
+  },
+  {
+   "icon": "👶",
+   "sign": {
+    "mr": "बाळ दूध पीत नाही, सतत झोपून राहते, श्वास जलद, जुलाब-उलटीसोबत डोळे खोल गेलेले",
+    "en": "Baby not feeding, very drowsy, fast breathing, sunken eyes with diarrhoea/vomiting"
+   },
+   "act": {
+    "mr": "बाळाला लगेच दवाखान्यात न्या — उशीर करू नका.",
+    "en": "Take the baby to hospital immediately — don't delay."
+   }
+  },
+  {
+   "icon": "🤰",
+   "sign": {
+    "mr": "गर्भवतीला रक्तस्राव, खूप डोकेदुखी, धूसर दिसणे, पायांवर-चेहऱ्यावर सूज, बाळाची हालचाल कमी",
+    "en": "Bleeding in pregnancy, severe headache, blurred vision, swelling of feet/face, less baby movement"
+   },
+   "act": {
+    "mr": "धोक्याची चिन्हे — लगेच 102 / 108 बोलवून रुग्णालयात जा.",
+    "en": "Danger signs — call 102 / 108 and go to hospital at once."
+   }
+  },
+  {
+   "icon": "☠️",
+   "sign": {
+    "mr": "विषबाधा — कीटकनाशक, उंदीरमार किंवा चुकीचे औषध पोटात गेले",
+    "en": "Poisoning — pesticide, rat poison or wrong medicine swallowed"
+   },
+   "act": {
+    "mr": "उलटी करवू नका; बाटली सोबत घेऊन लगेच रुग्णालयात, 108.",
+    "en": "Don't induce vomiting; take the bottle and rush to hospital, call 108."
+   }
+  },
+  {
+   "icon": "🔥",
+   "sign": {
+    "mr": "भाजणे",
+    "en": "Burns"
+   },
+   "act": {
+    "mr": "जळलेला भाग १०–२० मिनिटे साध्या वाहत्या पाण्याखाली धरा. तूप, शाई, टूथपेस्ट लावू नका. मोठी भाजल्यास 108.",
+    "en": "Hold the burn under cool running water for 10–20 minutes. Don't apply ghee, ink or toothpaste. For large burns call 108."
+   }
+  }
+ ],
+ "FIN_TIPS": [
+  {
+   "t": {
+    "mr": "उत्पन्न हातात आले की आधी बचत बाजूला काढा आणि उरलेल्या पैशात खर्च करा — 'आधी बचत, मग खर्च'.",
+    "en": "When income arrives, set the savings aside first and spend from what is left — 'save first, spend later'."
+   }
+  },
+  {
+   "t": {
+    "mr": "एक महिना रोजचा प्रत्येक खर्च वहीत किंवा मोबाईलवर लिहा — पैसे नेमके कुठे जातात ते लगेच लक्षात येईल.",
+    "en": "For one month, write down every expense in a notebook or on your phone — you will quickly see where the money goes."
+   }
+  },
+  {
+   "t": {
+    "mr": "OTP, PIN, CVV कोणालाही सांगू नका — बँक कधीही फोनवर हे विचारत नाही.",
+    "en": "Never share your OTP, PIN or CVV with anyone — a bank never asks for them on the phone."
+   }
+  },
+  {
+   "t": {
+    "mr": "पैसे मिळवण्यासाठी UPI PIN टाकावा लागत नाही. PIN मागणारी 'रिक्वेस्ट' किंवा QR म्हणजे फसवणूक.",
+    "en": "You never need your UPI PIN to receive money. A request or QR that asks for your PIN is a fraud."
+   }
+  },
+  {
+   "t": {
+    "mr": "'कमी वेळात पैसे दुप्पट' असे आश्वासन म्हणजे धोक्याची घंटा. खूप जास्त परतावा सांगणाऱ्या योजनांपासून सावध राहा.",
+    "en": "A promise to 'double your money quickly' is a warning sign. Be wary of schemes that promise very high returns."
+   }
+  },
+  {
+   "t": {
+    "mr": "३ ते ६ महिन्यांच्या घरखर्चाइतका 'आपत्कालीन निधी' वेगळा ठेवा — आजारपण, अपघात किंवा पीक नुकसानीत तो कामी येतो.",
+    "en": "Keep an emergency fund worth 3–6 months of household expenses — it helps in illness, accidents or crop loss."
+   }
+  },
+  {
+   "t": {
+    "mr": "विमा ही गुंतवणूक नाही, ते संरक्षण आहे. आधी कुटुंबासाठी पुरेसा विमा, मग गुंतवणूक.",
+    "en": "Insurance is protection, not an investment. First adequate cover for the family, then investing."
+   }
+  },
+  {
+   "t": {
+    "mr": "शेतीसाठी सावकारी कर्जाऐवजी किसान क्रेडिट कार्ड (KCC) किंवा बँक कर्जाबद्दल जवळच्या बँकेत चौकशी करा.",
+    "en": "For farming, ask your nearest bank about a Kisan Credit Card (KCC) or a bank loan instead of a moneylender."
+   }
+  },
+  {
+   "t": {
+    "mr": "कर्ज घेण्यापूर्वी EMI आणि एकूण व्याज किती जाईल ते खालील calculator ने आधी पाहा.",
+    "en": "Before taking a loan, check the EMI and the total interest with the calculator below."
+   }
+  },
+  {
+   "t": {
+    "mr": "लहान रक्कमही नियमितपणे आणि दीर्घकाळ बचत केली तर चक्रवाढीने मोठी होते — सुरुवात जितकी लवकर तितके चांगले.",
+    "en": "Even a small amount saved regularly over a long time grows through compounding — the earlier you start, the better."
+   }
+  },
+  {
+   "t": {
+    "mr": "कर्ज ॲप वापरण्यापूर्वी ते RBI-नोंदणीकृत बँक / NBFC चे आहे का ते तपासा. संपर्क यादी व फोटोंची परवानगी मागणारी ॲप्स टाळा.",
+    "en": "Before using a loan app, check that it belongs to an RBI-registered bank / NBFC. Avoid apps that ask for your contacts and photos."
+   }
+  },
+  {
+   "t": {
+    "mr": "ऑनलाइन फसवणूक झाली तर लगेच 1930 वर फोन करा — लवकर तक्रार केल्यास पैसे थांबवण्याची शक्यता वाढते.",
+    "en": "If you are cheated online, call 1930 immediately — reporting early improves the chance of stopping the money."
+   }
+  },
+  {
+   "t": {
+    "mr": "सण-समारंभाचा खर्च आधीच ठरवा. कर्ज काढून दिखावा करणे टाळा.",
+    "en": "Fix the budget for festivals and functions in advance. Avoid borrowing just to show off."
+   }
+  },
+  {
+   "t": {
+    "mr": "घरातील महिलांच्या नावानेही बँक खाते व बचत असावी — बचत गट हा उत्तम मार्ग आहे.",
+    "en": "Women in the family should also have their own bank account and savings — a self-help group is a great way."
+   }
+  },
+  {
+   "t": {
+    "mr": "हप्ते वेळेवर भरा — चांगला क्रेडिट स्कोअर असेल तर पुढचे कर्ज सहज आणि कमी व्याजात मिळू शकते.",
+    "en": "Pay instalments on time — a good credit score can make future loans easier and cheaper."
+   }
+  },
+  {
+   "t": {
+    "mr": "प्रत्येक बँक खाते, विमा व गुंतवणुकीत नॉमिनी (वारस) नोंद नक्की करा.",
+    "en": "Make sure every bank account, insurance policy and investment has a nominee registered."
+   }
+  },
+  {
+   "t": {
+    "mr": "कोणी 'पोलीस / CBI' असल्याचे सांगून व्हिडिओ कॉलवर 'डिजिटल अटक' करतो म्हणत असेल तर ती फसवणूक आहे — फोन ठेवा आणि 1930 वर कळवा.",
+    "en": "If someone claiming to be 'police / CBI' says you are under 'digital arrest' on a video call, it is a fraud — hang up and report on 1930."
+   }
+  },
+  {
+   "t": {
+    "mr": "मुलांना लहानपणापासून पिगी बँक / बचतीची सवय लावा — पैशाचे शहाणपण घरातूनच सुरू होते.",
+    "en": "Teach children to save from an early age with a piggy bank — money sense starts at home."
+   }
+  }
+ ],
+ "FIN_STEPS": [
+  {
+   "icon": "📒",
+   "title": {
+    "mr": "बजेट व बचत",
+    "en": "Budget & savings"
+   },
+   "text": {
+    "mr": "उत्पन्न आणि खर्च लिहा. 'आधी बचत, मग खर्च' ही सवय लावा. उदा. ५०% गरजा, ३०% इच्छा, २०% बचत — आपल्या परिस्थितीनुसार बदला.",
+    "en": "Write down income and expenses. Make 'save first, spend later' a habit. E.g. 50% needs, 30% wants, 20% savings — adjust to your situation."
+   }
+  },
+  {
+   "icon": "🛟",
+   "title": {
+    "mr": "आपत्कालीन निधी",
+    "en": "Emergency fund"
+   },
+   "text": {
+    "mr": "३–६ महिन्यांच्या खर्चाइतकी रक्कम वेगळ्या खात्यात — अडचणीच्या वेळी कर्ज काढावे लागत नाही.",
+    "en": "Keep 3–6 months of expenses in a separate account — so you need not borrow in a crisis."
+   }
+  },
+  {
+   "icon": "🛡️",
+   "title": {
+    "mr": "आधी विमा",
+    "en": "Insurance first"
+   },
+   "text": {
+    "mr": "आयुष्य, आरोग्य, अपघात व पीक विमा. सरकारी कमी हप्त्याच्या योजना खाली पाहा.",
+    "en": "Life, health, accident and crop insurance. See the low-premium government schemes below."
+   }
+  },
+  {
+   "icon": "🏦",
+   "title": {
+    "mr": "कर्जाचे शहाणपण",
+    "en": "Borrow wisely"
+   },
+   "text": {
+    "mr": "सावकारी कर्ज टाळा. बँक, KCC, बचत गट यांचा पर्याय पाहा. EMI परवडेल इतकाच घ्या आणि वेळेवर भरा.",
+    "en": "Avoid moneylenders. Consider banks, KCC and self-help groups. Take only an EMI you can afford and pay on time."
+   }
+  },
+  {
+   "icon": "🌱",
+   "title": {
+    "mr": "सुरक्षित बचत व गुंतवणुकीची ओळख",
+    "en": "Know safe savings & investing"
+   },
+   "text": {
+    "mr": "बँक FD/RD, पोस्ट ऑफिस योजना, PPF, सुकन्या समृद्धी, म्युच्युअल फंड (SIP) — प्रत्येकाचा धोका व कालावधी वेगळा. समजून घेऊनच निर्णय घ्या.",
+    "en": "Bank FD/RD, post-office schemes, PPF, Sukanya Samriddhi, mutual funds (SIP) — each has different risk and duration. Decide only after understanding."
+   }
+  },
+  {
+   "icon": "⚠️",
+   "title": {
+    "mr": "फसवणुकीपासून सावध",
+    "en": "Beware of fraud"
+   },
+   "text": {
+    "mr": "OTP/PIN कोणालाही नाही, 'पैसे दुप्पट' योजना नाहीत, अनोळखी links नाहीत. फसवणूक झाल्यास लगेच 1930.",
+    "en": "No OTP/PIN to anyone, no 'double money' schemes, no unknown links. If cheated, call 1930 at once."
+   }
+  }
+ ],
+ "FIN_SCHEMES": [
+  {
+   "icon": "🏦",
+   "name": {
+    "mr": "प्रधानमंत्री जन धन योजना (PMJDY)",
+    "en": "PM Jan Dhan Yojana (PMJDY)"
+   },
+   "who": {
+    "mr": "बँक खाते नसलेले सर्व नागरिक",
+    "en": "Anyone without a bank account"
+   },
+   "what": {
+    "mr": "शून्य शिल्लक बचत खाते, RuPay कार्ड व त्यासोबत अपघात विमा संरक्षण",
+    "en": "Zero-balance savings account, RuPay card with accident cover"
+   },
+   "where": {
+    "mr": "जवळची कोणतीही बँक शाखा / बँक मित्र",
+    "en": "Any bank branch / bank correspondent"
+   },
+   "link": "https://financialservices.gov.in/"
+  },
+  {
+   "icon": "🕊️",
+   "name": {
+    "mr": "प्रधानमंत्री जीवन ज्योती विमा (PMJJBY)",
+    "en": "PM Jeevan Jyoti Bima (PMJJBY)"
+   },
+   "who": {
+    "mr": "१८–५० वयोगट, बँक खातेधारक",
+    "en": "Age 18–50 with a bank account"
+   },
+   "what": {
+    "mr": "₹२ लाख जीवन विमा — वार्षिक कमी हप्ता बँक खात्यातून आपोआप",
+    "en": "₹2 lakh life cover — small yearly premium auto-debited"
+   },
+   "where": {
+    "mr": "आपली बँक / पोस्ट ऑफिस",
+    "en": "Your bank / post office"
+   },
+   "link": "https://financialservices.gov.in/"
+  },
+  {
+   "icon": "🩹",
+   "name": {
+    "mr": "प्रधानमंत्री सुरक्षा विमा (PMSBY)",
+    "en": "PM Suraksha Bima (PMSBY)"
+   },
+   "who": {
+    "mr": "१८–७० वयोगट, बँक खातेधारक",
+    "en": "Age 18–70 with a bank account"
+   },
+   "what": {
+    "mr": "₹२ लाख अपघात विमा — अत्यंत कमी वार्षिक हप्ता",
+    "en": "₹2 lakh accident cover — very low yearly premium"
+   },
+   "where": {
+    "mr": "आपली बँक / पोस्ट ऑफिस",
+    "en": "Your bank / post office"
+   },
+   "link": "https://financialservices.gov.in/"
+  },
+  {
+   "icon": "👴",
+   "name": {
+    "mr": "अटल पेन्शन योजना (APY)",
+    "en": "Atal Pension Yojana (APY)"
+   },
+   "who": {
+    "mr": "१८–४० वयोगट (असंघटित क्षेत्रातील कामगार, शेतकरी)",
+    "en": "Age 18–40 (unorganised workers, farmers)"
+   },
+   "what": {
+    "mr": "६० वर्षांनंतर दरमहा ₹१,००० ते ₹५,००० पेन्शन — भरलेल्या रकमेनुसार",
+    "en": "₹1,000–5,000 monthly pension after 60, based on contribution"
+   },
+   "where": {
+    "mr": "आपली बँक",
+    "en": "Your bank"
+   },
+   "link": "https://financialservices.gov.in/"
+  },
+  {
+   "icon": "👧",
+   "name": {
+    "mr": "सुकन्या समृद्धी योजना",
+    "en": "Sukanya Samriddhi Yojana"
+   },
+   "who": {
+    "mr": "१० वर्षांखालील मुलीच्या नावाने पालक",
+    "en": "Parents of a girl below 10"
+   },
+   "what": {
+    "mr": "मुलीच्या शिक्षण व लग्नासाठी दीर्घकालीन बचत, करसवलतीसह",
+    "en": "Long-term savings for a girl's education and marriage, with tax benefit"
+   },
+   "where": {
+    "mr": "पोस्ट ऑफिस / अधिकृत बँका",
+    "en": "Post office / authorised banks"
+   },
+   "link": "https://www.indiapost.gov.in/"
+  },
+  {
+   "icon": "📮",
+   "name": {
+    "mr": "पोस्ट ऑफिस बचत योजना (RD, MIS, TD, PPF)",
+    "en": "Post-office savings (RD, MIS, TD, PPF)"
+   },
+   "who": {
+    "mr": "सर्व नागरिक",
+    "en": "All citizens"
+   },
+   "what": {
+    "mr": "सरकारी हमी असलेल्या सुरक्षित बचत योजना — मासिक बचत, मासिक उत्पन्न, मुदत ठेव, PPF",
+    "en": "Government-backed safe savings — recurring deposit, monthly income, time deposit, PPF"
+   },
+   "where": {
+    "mr": "जवळचे पोस्ट ऑफिस",
+    "en": "Nearest post office"
+   },
+   "link": "https://www.indiapost.gov.in/"
+  },
+  {
+   "icon": "🏥",
+   "name": {
+    "mr": "आयुष्मान भारत (PM-JAY)",
+    "en": "Ayushman Bharat (PM-JAY)"
+   },
+   "who": {
+    "mr": "पात्र कुटुंबे (यादीत नाव तपासा)",
+    "en": "Eligible families (check your name)"
+   },
+   "what": {
+    "mr": "प्रति कुटुंब दरवर्षी ₹५ लाखांपर्यंत मोफत उपचार — मान्यताप्राप्त रुग्णालयांत",
+    "en": "Free treatment up to ₹5 lakh per family per year at empanelled hospitals"
+   },
+   "where": {
+    "mr": "CSC केंद्र / आरोग्य केंद्र / ऑनलाइन",
+    "en": "CSC centre / health centre / online"
+   },
+   "link": "https://beneficiary.nha.gov.in/"
+  },
+  {
+   "icon": "🌾",
+   "name": {
+    "mr": "पीक विमा (PMFBY) व किसान क्रेडिट कार्ड (KCC)",
+    "en": "Crop insurance (PMFBY) & Kisan Credit Card (KCC)"
+   },
+   "who": {
+    "mr": "शेतकरी",
+    "en": "Farmers"
+   },
+   "what": {
+    "mr": "नैसर्गिक आपत्तीत पीक नुकसानीचे संरक्षण; शेतीसाठी कमी व्याजदराचे कर्ज (KCC)",
+    "en": "Cover for crop loss in natural calamities; low-interest farm credit (KCC)"
+   },
+   "where": {
+    "mr": "बँक / CSC केंद्र / कृषी विभाग",
+    "en": "Bank / CSC centre / agriculture office"
+   },
+   "link": "https://pmfby.gov.in/"
+  }
+ ],
+ "FIN_FRAUDS": [
+  {
+   "icon": "📞",
+   "title": {
+    "mr": "KYC / OTP फोन",
+    "en": "KYC / OTP calls"
+   },
+   "sign": {
+    "mr": "'तुमचे खाते बंद होईल, KYC अपडेट करा, OTP सांगा' असा फोन किंवा SMS.",
+    "en": "A call or SMS saying 'your account will be blocked, update KYC, tell the OTP'."
+   },
+   "todo": {
+    "mr": "OTP/PIN कधीही सांगू नका. फोन ठेवा आणि थेट बँक शाखेत चौकशी करा.",
+    "en": "Never share OTP/PIN. Hang up and check directly with your bank branch."
+   }
+  },
+  {
+   "icon": "📲",
+   "title": {
+    "mr": "UPI रिक्वेस्ट / QR",
+    "en": "UPI request / QR"
+   },
+   "sign": {
+    "mr": "'पैसे पाठवतो, हा QR स्कॅन करा / PIN टाका' — प्रत्यक्षात तुमचेच पैसे जातात.",
+    "en": "'I'm sending money, scan this QR / enter PIN' — actually your money goes out."
+   },
+   "todo": {
+    "mr": "पैसे मिळवण्यासाठी PIN किंवा QR स्कॅनची गरज नसते. अशी रिक्वेस्ट नाकारा.",
+    "en": "Receiving money never needs a PIN or QR scan. Decline such requests."
+   }
+  },
+  {
+   "icon": "💸",
+   "title": {
+    "mr": "बनावट कर्ज ॲप",
+    "en": "Fake loan apps"
+   },
+   "sign": {
+    "mr": "कागदपत्रांशिवाय झटपट कर्ज, मग प्रचंड व्याज, धमक्या आणि फोटो वापरून बदनामी.",
+    "en": "Instant loans without papers, then huge interest, threats and misuse of photos."
+   },
+   "todo": {
+    "mr": "फक्त RBI-नोंदणीकृत बँक / NBFC कडूनच कर्ज. त्रास होत असल्यास 1930 / cybercrime.gov.in वर तक्रार.",
+    "en": "Borrow only from RBI-registered banks / NBFCs. If harassed, report on 1930 / cybercrime.gov.in."
+   }
+  },
+  {
+   "icon": "🎰",
+   "title": {
+    "mr": "'पैसे दुप्पट' / चिट फंड",
+    "en": "'Double money' / chit funds"
+   },
+   "sign": {
+    "mr": "कमी वेळात खूप जास्त परतावा, नवीन सदस्य आणल्यास कमिशन — साखळी योजना.",
+    "en": "Very high returns in a short time, commission for bringing members — a chain scheme."
+   },
+   "todo": {
+    "mr": "अशा बेकायदेशीर ठेव योजनांची तक्रार RBI च्या 'सचेत' पोर्टलवर करता येते.",
+    "en": "Illegal deposit schemes can be reported on RBI's 'Sachet' portal."
+   }
+  },
+  {
+   "icon": "🎁",
+   "title": {
+    "mr": "लॉटरी / बक्षीस / नोकरी",
+    "en": "Lottery / prize / job offers"
+   },
+   "sign": {
+    "mr": "'तुम्हाला बक्षीस लागले / नोकरी मिळाली — आधी फी भरा' असा संदेश किंवा link.",
+    "en": "'You won a prize / got a job — pay a fee first' messages or links."
+   },
+   "todo": {
+    "mr": "खरी लॉटरी किंवा नोकरीसाठी आधी पैसे मागितले जात नाहीत. अनोळखी link उघडू नका.",
+    "en": "Genuine prizes or jobs never ask for money first. Don't open unknown links."
+   }
+  },
+  {
+   "icon": "🚔",
+   "title": {
+    "mr": "'डिजिटल अटक'",
+    "en": "'Digital arrest'"
+   },
+   "sign": {
+    "mr": "व्हिडिओ कॉलवर पोलीस / CBI असल्याचे भासवून 'केस मिटवण्यासाठी' पैसे मागणे.",
+    "en": "On a video call, posing as police / CBI and demanding money 'to settle a case'."
+   },
+   "todo": {
+    "mr": "कायद्यात 'डिजिटल अटक' असे काही नाही. घाबरू नका, फोन ठेवा आणि 1930 वर कळवा.",
+    "en": "There is no such thing as 'digital arrest' in law. Don't panic, hang up and report on 1930."
+   }
   }
  ]
 }
