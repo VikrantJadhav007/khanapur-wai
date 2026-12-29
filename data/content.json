@@ -7214,6 +7214,54 @@
     "en": "At/Post Khanapur, Tal. Wai, Dist. Satara – 412803"
    },
    "phone": "919975868988"
+  },
+  {
+   "icon": "👗",
+   "image": "images/ads/sakhi-fashion.jpg",
+   "full": "images/ads/sakhi-fashion-full.jpg",
+   "name": {
+    "mr": "सखी फॅशन — लेडीज वेअर",
+    "en": "Sakhi Fashion — Ladies Wear"
+   },
+   "owner": {
+    "mr": "प्रो. प्रा. निलेश गायकवाड",
+    "en": "Prop. Nilesh Gaikwad"
+   },
+   "text": {
+    "mr": "महिलांसाठी फॅन्सी ड्रेस, कुर्ती, जीन्स-टॉप, टी-शर्ट, गाऊन, अंडरगारमेंट आणि अजून बरेच काही — एकाच ठिकाणी! संपर्क: 97025 44210.",
+    "en": "Fancy dresses, kurtis, jeans-tops, T-shirts, gowns, undergarments and much more for women — all in one place! Contact: 97025 44210."
+   },
+   "services": [
+    {
+     "mr": "फॅन्सी ड्रेस",
+     "en": "Fancy dresses"
+    },
+    {
+     "mr": "कुर्ती",
+     "en": "Kurtis"
+    },
+    {
+     "mr": "जीन्स-टॉप",
+     "en": "Jeans & tops"
+    },
+    {
+     "mr": "टी-शर्ट",
+     "en": "T-shirts"
+    },
+    {
+     "mr": "गाऊन",
+     "en": "Gowns"
+    },
+    {
+     "mr": "अंडरगारमेंट",
+     "en": "Undergarments"
+    }
+   ],
+   "address": {
+    "mr": "गाळा नं. १३, महाराष्ट्र बूट हाऊस शेजारी, किसनवीर चौक, वाई",
+    "en": "Shop No. 13, next to Maharashtra Boot House, Kisanveer Chowk, Wai"
+   },
+   "phone": "919702544210"
   }
  ],
  "BAZAR": [],
