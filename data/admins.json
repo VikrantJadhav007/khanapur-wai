@@ -34,7 +34,21 @@
     "iv": "/9uEjA0KilwSCOZB",
     "ct": "VQuy/lprmkf5BYuWFLuOoR5AWKcXqjuou6dlZFi09TE/0TdnhlssflH0/PYNGNiESkPS8okj7AZlp/mxt0ZvrTIFyAERr4bAKp7O3h/U6ZQOlK0I6IThiHIurRfnFx+zz7MhUAyinBW3w83mkQ=="
    }
+  },
+  {
+   "name": "Rupesh Kanase",
+   "user": "rupesh",
+   "phone": "917028034140",
+   "active": true,
+   "added": "2026-12-30",
+   "key": {
+    "v": 1,
+    "it": 310000,
+    "salt": "jtIw+LbzdFL3g2+hZBlXXQ==",
+    "iv": "dhVsvFXOnkvAJUmU",
+    "ct": "GlLa3jKNfPEoNHT6qAmZZgTP9jbKuglgZ8/U+L81P6bU5hx4U5rEf6M5sMaqoVs8BKyqt2OdzWUvR+4/Ahbe4NbZCyV7/5f36T46YPgYda0KbKflNFRwV5iDBmkYvd58P6lAWVzFvIuDdTPTKw=="
+   }
   }
  ],
- "updated": "2026-12-15T16:42:18.675Z"
+ "updated": "2026-12-30T13:38:49.248Z"
 }
