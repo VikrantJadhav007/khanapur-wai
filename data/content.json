@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-30T07:18:35.189Z",
+  "updated": "2026-12-30T10:58:19.953Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -10098,7 +10098,7 @@
     "mr": "रमेश जमदाडे ",
     "en": "Ramesh Jamdade"
    },
-   "phone": "919822213758",
+   "phone": "918177807845",
    "place": {
     "mr": "फुलेनगर वाई ",
     "en": "Fulenagar Wai"
@@ -10106,6 +10106,22 @@
    "note": {
     "mr": "विहिरीवरील मोटार पंप",
     "en": "Motar Pump"
+   }
+  },
+  {
+   "cat": "other",
+   "name": {
+    "mr": "रोहित शेवते - सर्पमित्र",
+    "en": "Rohit Shevate"
+   },
+   "phone": "918421312113",
+   "place": {
+    "mr": "भुईंज",
+    "en": "Bhuinj"
+   },
+   "note": {
+    "mr": "सर्पमित्र",
+    "en": "Sarp Mitra"
    }
   }
  ],
