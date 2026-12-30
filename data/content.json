@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-30T07:14:00.815Z",
+  "updated": "2026-12-30T07:18:35.189Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -10040,6 +10040,23 @@
     "en": "Morning 9 to 2 and Evening 5 to 9"
    },
    "phone": "919960635764"
+  },
+  {
+   "type": "lab",
+   "name": {
+    "mr": "कदम लॅब ",
+    "en": "Kadam Lab"
+   },
+   "place": {
+    "mr": "दाणेबाजार वाई",
+    "en": "Danebazar Wai"
+   },
+   "hours": {
+    "mr": "24 तास",
+    "en": "24 hours"
+   },
+   "phone": "919422038204",
+   "night": true
   }
  ],
  "SERVICES": [
@@ -10073,6 +10090,22 @@
    "note": {
     "mr": "ट्रॅक्टर — नांगरणी, रोटाव्हेटर",
     "en": "Tractor — ploughing, rotavator"
+   }
+  },
+  {
+   "cat": "electrician",
+   "name": {
+    "mr": "रमेश जमदाडे ",
+    "en": "Ramesh Jamdade"
+   },
+   "phone": "919822213758",
+   "place": {
+    "mr": "फुलेनगर वाई ",
+    "en": "Fulenagar Wai"
+   },
+   "note": {
+    "mr": "विहिरीवरील मोटार पंप",
+    "en": "Motar Pump"
    }
   }
  ],
