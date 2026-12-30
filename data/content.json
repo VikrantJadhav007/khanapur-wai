@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-30T11:02:17.497Z",
+  "updated": "2026-12-30T13:32:21.719Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -10065,6 +10065,22 @@
    },
    "phone": "919422038204",
    "night": true
+  },
+  {
+   "type": "medical",
+   "name": {
+    "mr": "यशोदा मेडिकल",
+    "en": "Yashoda Medical"
+   },
+   "place": {
+    "mr": "डॉ.विकास पिसाळ यांचा दवाखान्याच्या बाजूला, हनुमान मंदिर परिसर ओझर्डे",
+    "en": "Near Dr. Pisal Clinic  and Hanuman Mandir Ozarde"
+   },
+   "hours": {
+    "mr": "सकाळी 9-1:30, रात्री 5 ते 10.30",
+    "en": "Morning 9 - 1:30 and Evening 5 - 10:30"
+   },
+   "phone": "919623013075"
   }
  ],
  "SERVICES": [
