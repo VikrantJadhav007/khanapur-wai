@@ -1,6 +1,6 @@
 {
  "source": "MSAMB (msamb.com)",
- "updated": "2026-12-30T08:20:12.562Z",
+ "updated": "2026-12-30T10:20:40.420Z",
  "markets": [
   {
    "code": "170",
@@ -8,12 +8,12 @@
     "mr": "वाई",
     "en": "Wai"
    },
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "rows": [
     {
      "crop": {
-      "mr": "बटाटा",
-      "en": "Potato"
+      "mr": "भेडी",
+      "en": "Ladies Finger"
      },
      "variety": {
       "mr": "लोकल",
@@ -23,10 +23,10 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 25,
-     "min": 1800,
-     "max": 2400,
-     "modal": 2150
+     "qty": 140,
+     "min": 7000,
+     "max": 8000,
+     "modal": 7500
     },
     {
      "crop": {
@@ -41,10 +41,28 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 20,
+     "qty": 80,
      "min": 1000,
-     "max": 2000,
+     "max": 1800,
      "modal": 1500
+    },
+    {
+     "crop": {
+      "mr": "बटाटा",
+      "en": "Potato"
+     },
+     "variety": {
+      "mr": "लोकल",
+      "en": "Local"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 20,
+     "min": 1800,
+     "max": 2400,
+     "modal": 2000
     },
     {
      "crop": {
@@ -59,10 +77,10 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 17,
+     "qty": 18,
      "min": 1500,
      "max": 3000,
-     "modal": 2450
+     "modal": 2000
     },
     {
      "crop": {
@@ -70,8 +88,8 @@
       "en": "Cabbage"
      },
      "variety": {
-      "mr": "लोकल",
-      "en": "Local"
+      "mr": "नं. २",
+      "en": "No. 2"
      },
      "unit": {
       "mr": "क्विंटल",
@@ -84,8 +102,8 @@
     },
     {
      "crop": {
-      "mr": "वांगी",
-      "en": "Brinjal"
+      "mr": "फ्लॉवर",
+      "en": "Cauliflower"
      },
      "variety": {
       "mr": "लोकल",
@@ -95,10 +113,10 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
-     "qty": 12,
-     "min": 3000,
-     "max": 3500,
-     "modal": 3250
+     "qty": 15,
+     "min": 1500,
+     "max": 2000,
+     "modal": 1800
     },
     {
      "crop": {
@@ -113,10 +131,28 @@
       "mr": "क्विंटल",
       "en": "Quintal"
      },
+     "qty": 12,
+     "min": 3500,
+     "max": 6000,
+     "modal": 5000
+    },
+    {
+     "crop": {
+      "mr": "वांगी",
+      "en": "Brinjal"
+     },
+     "variety": {
+      "mr": "लोकल",
+      "en": "Local"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
      "qty": 10,
      "min": 3000,
-     "max": 5000,
-     "modal": 4000
+     "max": 3500,
+     "modal": 3250
     },
     {
      "crop": {
@@ -138,6 +174,24 @@
     },
     {
      "crop": {
+      "mr": "दुधी भोपळा",
+      "en": "Bottle Gourd"
+     },
+     "variety": {
+      "mr": "लोकल",
+      "en": "Local"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 9,
+     "min": 2500,
+     "max": 3000,
+     "modal": 2800
+    },
+    {
+     "crop": {
       "mr": "काकडी",
       "en": "Cucumber"
      },
@@ -150,14 +204,14 @@
       "en": "Quintal"
      },
      "qty": 9,
-     "min": 300,
-     "max": 500,
-     "modal": 350
+     "min": 3000,
+     "max": 3500,
+     "modal": 3250
     },
     {
      "crop": {
-      "mr": "भेडी",
-      "en": "Ladies Finger"
+      "mr": "आले",
+      "en": "Ginger (Fresh)"
      },
      "variety": {
       "mr": "लोकल",
@@ -168,9 +222,27 @@
       "en": "Quintal"
      },
      "qty": 8,
-     "min": 6000,
-     "max": 7000,
-     "modal": 6500
+     "min": 5000,
+     "max": 8000,
+     "modal": 6000
+    },
+    {
+     "crop": {
+      "mr": "गवार",
+      "en": "Cluster Bean"
+     },
+     "variety": {
+      "mr": "लोकल",
+      "en": "Local"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 6,
+     "min": 8000,
+     "max": 10000,
+     "modal": 9000
     },
     {
      "crop": {
@@ -186,9 +258,9 @@
       "en": "Quintal"
      },
      "qty": 6,
-     "min": 4000,
-     "max": 5000,
-     "modal": 4500
+     "min": 400,
+     "max": 500,
+     "modal": 450
     }
    ]
   },
