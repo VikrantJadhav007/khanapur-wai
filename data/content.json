@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "updated": "2026-12-29T17:35:52.577Z",
+  "updated": "2026-12-30T07:14:00.815Z",
   "by": "VikrantJadhav007"
  },
  "UPDATES": [
@@ -10024,7 +10024,24 @@
   }
  ],
  "BUSES": [],
- "MEDICAL": [],
+ "MEDICAL": [
+  {
+   "type": "doctor",
+   "name": {
+    "mr": "डॉ. विकास पिसाळ",
+    "en": "Vikas Pisal"
+   },
+   "place": {
+    "mr": "ओझर्डे ",
+    "en": "Ozarde"
+   },
+   "hours": {
+    "mr": " सकाळी 9 ते 2 आणि संध्याकाळी 5 ते 9",
+    "en": "Morning 9 to 2 and Evening 5 to 9"
+   },
+   "phone": "919960635764"
+  }
+ ],
  "SERVICES": [
   {
    "cat": "electrician",
@@ -10059,7 +10076,18 @@
    }
   }
  ],
- "DONORS": [],
+ "DONORS": [
+  {
+   "name": {
+    "mr": "संग्राम जाधव",
+    "en": "Sangram Jadhav"
+   },
+   "group": "B-",
+   "phone": "919029244044",
+   "last": "2026-06-01",
+   "consent": true
+  }
+ ],
  "PANCHANG": [
   {
    "date": "2026-12-20",
