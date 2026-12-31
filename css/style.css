@@ -1907,3 +1907,32 @@ body.pdfv-open { overflow: hidden; }
 [data-theme="dark"] .pm-h4 { color: #fdba74; }
 .pm-list li.past { opacity: .55; }
 @media (max-width: 560px) { .pm-day { min-height: 3.6rem; padding: .2rem; } .pm-day i em { display: none; } .pm-t { font-size: .62rem; } .pm-day > b { font-size: .9rem; } }
+
+/* Ads: moving reel from the ad's video, video buttons, website / Instagram name */
+.ad-media { display: flex; gap: .8rem; align-items: stretch; margin: .2rem 0; }
+.ad-reel { position: relative; flex: 0 0 104px; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: 14px; overflow: hidden; cursor: pointer; background: #111;
+  box-shadow: 0 0 0 2px #FFD21F, 0 8px 20px rgba(0,0,0,.25); }
+.ad-reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity .6s ease, transform 1.8s ease; }
+.ad-reel img.on { opacity: 1; transform: scale(1); }
+.ad-reel-bars { position: absolute; top: 6px; left: 6px; right: 6px; z-index: 2; display: flex; gap: 3px; }
+.ad-reel-bars i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.35); overflow: hidden; position: relative; }
+.ad-reel-bars i.done { background: #fff; }
+.ad-reel-bars i.run::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: left; animation: adBar 1.8s linear forwards; }
+@keyframes adBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.ad-reel-play { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(0,0,0,.55); color: #FFD21F; font-size: 1.1rem; box-shadow: 0 0 0 2px rgba(255,210,31,.8); animation: adPulse 1.6s ease-in-out infinite; }
+@keyframes adPulse { 50% { transform: translate(-50%, -50%) scale(1.12); } }
+.ad-reel-tag { position: absolute; z-index: 2; bottom: 6px; left: 6px; font: 800 .6rem/1 sans-serif; letter-spacing: 1px; color: #111; background: #FFD21F; padding: .2rem .35rem; border-radius: 4px; }
+.ad-media-side { flex: 1; display: flex; flex-direction: column; gap: .45rem; justify-content: center; min-width: 0; }
+.ad-vbtn { text-align: left; border: 0; border-radius: 10px; padding: .55rem .7rem; font-weight: 700; font-size: .9rem; font-family: inherit; color: #FFD21F; background: #111; cursor: pointer; }
+.ad-vbtn:hover { background: #222; }
+.ad-links { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ad-media + .ad-links { margin-top: -.1rem; }
+.ad-link { flex: 1 1 auto; display: flex; align-items: center; gap: .35rem; min-width: 0; padding: .45rem .7rem; border-radius: 10px; font-size: .88rem; text-decoration: none; color: var(--text); background: var(--bg-soft, rgba(0,0,0,.05)); border: 1px solid var(--border); }
+.ad-link b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad-link.insta b { background: linear-gradient(90deg, #F58529, #DD2A7B, #8134AF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ad-vtabs { display: flex; gap: .4rem; margin-bottom: .6rem; flex-wrap: wrap; }
+.ad-vtabs button { border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 999px; padding: .35rem .9rem; font-weight: 700; font-family: inherit; cursor: pointer; }
+.ad-vtabs button.on { background: #111; color: #FFD21F; border-color: #111; }
+.ad-video { display: block; width: 100%; max-height: 70vh; aspect-ratio: 9 / 16; background: #000; border-radius: 12px; object-fit: contain; }
+@media (prefers-reduced-motion: reduce) { .ad-reel-play { animation: none; } .ad-reel img { transition: none; } }

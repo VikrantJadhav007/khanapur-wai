@@ -272,7 +272,7 @@
       { key: "ADS", title: "व्यवसाय जाहिराती", sum: (x) => `${x.featured ? "⭐ " : ""}${txt(x.name)}`, thumb: (x) => x.image,
         add: () => ({ icon: "🏪", name: bi(), text: bi(), phone: "" }),
         f: [F.bi("name", "व्यवसायाचे नाव", { req: true }), F.bi("owner", "मालक"), F.emoji("icon"), F.biText("text", "माहिती"), F.biList("services", "सेवा / उत्पादने"),
-          F.bi("address", "पत्ता"), F.phone("phone", undefined, { req: true }), F.img("image", "जाहिरात फोटो"), F.img("full", "पूर्ण आकाराचे कार्ड (ऐच्छिक)"), F.bool("featured", "⭐ खास जाहिरात (मोठी दाखवा)")] },
+          F.bi("address", "पत्ता"), F.phone("phone", undefined, { req: true }), F.img("image", "जाहिरात फोटो"), F.img("full", "पूर्ण आकाराचे कार्ड (ऐच्छिक)"), F.url("site", "🌐 वेबसाइट (ऐच्छिक, https://…)"), F.url("insta", "📸 Instagram लिंक (ऐच्छिक)"), F.bool("featured", "⭐ खास जाहिरात (मोठी दाखवा)")] },
       { key: "BAZAR", title: "🛒 गाव बाजार", addTop: true, sum: (x) => `${x.date || ""} • ${txt(x.title)}`, end: (x) => addDays(x.date, x.days || 30), thumb: (x) => x.image,
         add: () => ({ id: uid("bz"), kind: "sell", cat: "animals", title: bi(), desc: bi(), phone: "", date: today() }),
         f: [F.sel("kind", "प्रकार", [["sell", "विक्री"], ["buy", "खरेदी हवी"], ["rent", "भाड्याने"]]),

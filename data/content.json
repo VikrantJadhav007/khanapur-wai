@@ -7262,6 +7262,79 @@
     "en": "Shop No. 13, next to Maharashtra Boot House, Kisanveer Chowk, Wai"
    },
    "phone": "919702544210"
+  },
+  {
+   "icon": "🎬",
+   "image": "images/ads/buzzz-media.jpg",
+   "full": "images/ads/buzzz-media-full.jpg",
+   "name": {
+    "mr": "buzzz MEDIA — जाहिरात, व्हिडिओग्राफी व डिजिटल मार्केटिंग",
+    "en": "buzzz MEDIA — Ads, Videography & Digital Marketing"
+   },
+   "owner": {
+    "mr": "प्रो. प्रा. अनुज जाधव",
+    "en": "Prop. Anuj Jadhav"
+   },
+   "text": {
+    "mr": "ब्रँड उभारण्यापासून खास क्षण टिपण्यापर्यंत — तुमची प्रत्येक गोष्ट उठून दिसेल अशी बनवतो! जाहिरात फिल्म, रील्स, सोशल मीडिया, लोगो व ब्रँडिंग, लग्न व प्री-वेडिंग शूट. संपर्क: 98908 89964.",
+    "en": "From building brands to capturing moments — we make every story stand out! Ad films, reels, social media, logo & branding, wedding & pre-wedding shoots. Contact: 98908 89964."
+   },
+   "services": [
+    {
+     "mr": "डिजिटल मार्केटिंग व सोशल मीडिया",
+     "en": "Digital marketing & social media"
+    },
+    {
+     "mr": "ब्रँडिंग, लोगो व पॅकेजिंग",
+     "en": "Branding, logo & packaging"
+    },
+    {
+     "mr": "इन्फ्लुएन्सर मार्केटिंग",
+     "en": "Influencer marketing"
+    },
+    {
+     "mr": "फोटोग्राफी व व्हिडिओग्राफी",
+     "en": "Photography & videography"
+    },
+    {
+     "mr": "जाहिरात फिल्म, रील्स व पॉडकास्ट",
+     "en": "Ad films, reels & podcasts"
+    },
+    {
+     "mr": "लग्न, प्री-वेडिंग व ड्रोन शूट",
+     "en": "Wedding, pre-wedding & drone shoots"
+    }
+   ],
+   "phone": "919890889964",
+   "insta": "https://www.instagram.com/buzzzmedia__/",
+   "reel": [
+    "images/ads/buzzz/r1.webp",
+    "images/ads/buzzz/r2.webp",
+    "images/ads/buzzz/r3.webp",
+    "images/ads/buzzz/r4.webp",
+    "images/ads/buzzz/r5.webp",
+    "images/ads/buzzz/r6.webp",
+    "images/ads/buzzz/r7.webp",
+    "images/ads/buzzz/r8.webp"
+   ],
+   "videos": [
+    {
+     "src": "images/ads/buzzz-logo.mp4",
+     "poster": "images/ads/buzzz/r2.webp",
+     "title": {
+      "mr": "ब्रँड स्टोरी",
+      "en": "Brand story"
+     }
+    },
+    {
+     "src": "images/ads/buzzz-services.mp4",
+     "poster": "images/ads/buzzz/r8.webp",
+     "title": {
+      "mr": "आमच्या सेवा",
+      "en": "Our services"
+     }
+    }
+   ]
   }
  ],
  "BAZAR": [],

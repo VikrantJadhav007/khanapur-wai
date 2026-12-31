@@ -1411,6 +1411,58 @@
     });
   }
 
+  /* Ad extras (optional, per ad): reel = frames from the ad's video, shown as a moving "reel" in the card;
+     videos = [{ src: "images/ads/x.mp4", poster, title: {mr,en} }] play in a pop-up only when tapped (nothing
+     downloads before that); insta = Instagram link; site = website link (its name is shown in the card). */
+  const httpsOk = (u) => /^https:\/\/[^\s"<>]+$/.test(u || "");
+  const siteName = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+  const instaName = (u) => { const m = (u || "").match(/instagram\.com\/([\w.]+)/i); return m && !/^(reel|p|tv|stories)$/i.test(m[1]) ? "@" + m[1] : "Instagram"; };
+  function adMedia(a, i) {
+    const vids = (a.videos || []).filter(v => /^images\/[\w\/.-]+\.mp4$/.test(v.src || ""));
+    const reel = (a.reel || []).filter(Boolean);
+    const links = [httpsOk(a.site) ? `<a class="ad-link site" href="${esc(a.site)}" target="_blank" rel="noopener">🌐 <b>${esc(siteName(a.site))}</b></a>` : "",
+      httpsOk(a.insta) ? `<a class="ad-link insta" href="${esc(a.insta)}" target="_blank" rel="noopener">📸 <b>${esc(instaName(a.insta))}</b></a>` : ""].join("");
+    if (!reel.length && !vids.length) return links ? `<div class="ad-links">${links}</div>` : "";
+    return `<div class="ad-media">
+      ${reel.length ? `<button class="ad-reel" type="button" data-adv="${i}" aria-label="${lang === "mr" ? "व्हिडिओ पाहा" : "Watch video"}">
+        <span class="ad-reel-bars">${reel.map(() => "<i></i>").join("")}</span>
+        ${reel.map((r, k) => `<img src="${esc(r)}" alt="" loading="lazy" class="${k ? "" : "on"}">`).join("")}
+        <span class="ad-reel-play">▶</span><span class="ad-reel-tag">REEL</span></button>` : ""}
+      <div class="ad-media-side">
+        ${vids.map((v, k) => `<button class="ad-vbtn" type="button" data-adv="${i}" data-v="${k}">▶️ ${esc(L(v.title) || (lang === "mr" ? "व्हिडिओ" : "Video"))}</button>`).join("")}
+      </div></div>${links ? `<div class="ad-links">${links}</div>` : ""}`;
+  }
+  /* the reels move only while they are on screen (and not at all with "reduce motion") */
+  let reelTimer = 0;
+  function startReels() {
+    clearInterval(reelTimer);
+    const reels = $$("#adList .ad-reel"); if (!reels.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const seen = new Set();
+    const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))) : null;
+    reels.forEach(r => io ? io.observe(r) : seen.add(r));
+    reelTimer = setInterval(() => seen.forEach(r => {
+      const imgs = r.querySelectorAll("img"), bars = r.querySelectorAll(".ad-reel-bars i"); if (imgs.length < 2) return;
+      const k = ([...imgs].findIndex(x => x.classList.contains("on")) + 1) % imgs.length;
+      imgs.forEach((x, j) => x.classList.toggle("on", j === k));
+      bars.forEach((b, j) => b.classList.toggle("done", j < k)); bars.forEach((b, j) => b.classList.toggle("run", j === k));
+    }), 1800);
+  }
+  function openAdVideo(a, start = 0) {
+    const vids = (a.videos || []).filter(v => /^images\/[\w\/.-]+\.mp4$/.test(v.src || ""));
+    if (!vids.length) { if (httpsOk(a.insta)) window.open(a.insta, "_blank", "noopener"); return; }
+    openModal(`<h3>🎬 ${esc(L(a.name))}</h3>
+      ${vids.length > 1 ? `<div class="ad-vtabs">${vids.map((v, k) => `<button type="button" data-k="${k}">${esc(L(v.title) || "▶️ " + (k + 1))}</button>`).join("")}</div>` : ""}
+      <video class="ad-video" controls playsinline preload="metadata"></video>
+      <div class="actions" style="margin-top:.7rem"><a class="btn btn-primary btn-sm" href="tel:+${esc(a.phone)}">📞 ${lang === "mr" ? "कॉल करा" : "Call"}</a>
+        <a class="btn btn-wa btn-sm" href="https://wa.me/${esc(a.phone)}" target="_blank" rel="noopener">🟢 WhatsApp</a>
+        ${httpsOk(a.insta) ? `<a class="btn btn-outline btn-sm" href="${esc(a.insta)}" target="_blank" rel="noopener">📸 ${esc(instaName(a.insta))}</a>` : ""}</div>`);
+    const vEl = $(".ad-video"), tabs = $$(".ad-vtabs button");
+    const play = (k) => { const v = vids[k]; vEl.poster = v.poster || ""; vEl.src = v.src; tabs.forEach((b, j) => b.classList.toggle("on", j === k)); vEl.play().catch(() => {}); vEl.dataset.k = k; };
+    tabs.forEach(b => b.onclick = () => play(+b.dataset.k));
+    vEl.onended = () => { const n = +vEl.dataset.k + 1; if (n < vids.length) play(n); };   // then the next video
+    play(Math.min(start, vids.length - 1));
+  }
+
   function renderAds() {
     $("#adList").innerHTML = ADS.map((a, i) => `
       <div class="ad reveal ${a.featured ? "featured" : ""}">
@@ -1421,6 +1473,7 @@
           <p>${esc(L(a.text))}</p>
           ${a.services ? `<div class="chips">${a.services.map(s => `<span>${esc(L(s))}</span>`).join("")}</div>` : ""}
           ${a.address ? `<small class="ad-addr">📍 ${esc(L(a.address))}</small>` : ""}
+          ${adMedia(a, i)}
           <div class="actions">
             <a class="act" href="tel:+${esc(a.phone)}">📞 ${lang === "mr" ? "कॉल" : "Call"}</a>
             <a class="act wa" href="https://wa.me/${esc(a.phone)}?text=${encodeURIComponent(`🙏 ${L(a.name)}
@@ -1430,6 +1483,8 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
           </div>
         </div>
       </div>`).join("");
+    $$("#adList [data-adv]").forEach(b => b.onclick = () => openAdVideo(ADS[b.dataset.adv], +(b.dataset.v || 0)));
+    startReels();
     $$("#adList .ad-img").forEach(b => b.onclick = () => {
       const a = ADS[b.dataset.ad];
       openModal(`<h3>${esc(L(a.name))}</h3><a href="${esc(a.full || a.image)}" target="_blank" rel="noopener"><img ${imgSrc(a.full || a.image)} alt="${esc(L(a.name))}"></a>
