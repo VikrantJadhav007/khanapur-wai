@@ -1,6 +1,6 @@
 {
  "source": "MSAMB (msamb.com)",
- "updated": "2026-12-31T11:24:51.727Z",
+ "updated": "2026-12-31T11:55:00.306Z",
  "markets": [
   {
    "code": "170",
@@ -292,6 +292,24 @@
     },
     {
      "crop": {
+      "mr": "गाजर",
+      "en": "Carrot"
+     },
+     "variety": {
+      "mr": "---",
+      "en": "----"
+     },
+     "unit": {
+      "mr": "क्विंटल",
+      "en": "Quintal"
+     },
+     "qty": 73,
+     "min": 2000,
+     "max": 3000,
+     "modal": 2500
+    },
+    {
+     "crop": {
       "mr": "बटाटा",
       "en": "Potato"
      },
@@ -505,24 +523,6 @@
      "min": 4000,
      "max": 5000,
      "modal": 4500
-    },
-    {
-     "crop": {
-      "mr": "दुधी भोपळा",
-      "en": "Bottle Gourd"
-     },
-     "variety": {
-      "mr": "---",
-      "en": "----"
-     },
-     "unit": {
-      "mr": "क्विंटल",
-      "en": "Quintal"
-     },
-     "qty": 8,
-     "min": 2000,
-     "max": 3000,
-     "modal": 2500
     }
    ]
   }
