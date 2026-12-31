@@ -1,6 +1,153 @@
 {
- "updated": "2026-12-30T18:25:46.162Z",
+ "updated": "2026-12-31T07:55:53.744Z",
  "items": [
+  {
+   "t": "Google to remove Camera Coach AI feature from Pixel phones: What changes",
+   "l": "https://www.business-standard.com/technology/tech-news/google-removes-camera-coach-ai-feature-pixel-10-pixel-11-126123100347_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-31T06:57:08.000Z"
+  },
+  {
+   "t": "AI to reshape Indias tech, GCC landscape in 2027 as focus shifts from experimentation to business outcomes: Industry leaders",
+   "l": "https://www.livemint.com/technology/ai-to-reshape-indias-tech-gcc-landscape-in-2027-as-focus-shifts-from-experimentation-to-business-outcomes-industry-leaders-11798699595827.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-31T06:46:35.000Z"
+  },
+  {
+   "t": "Samsung Galaxy S27 series launch date leaked; S27 Pro, S27 Ultra and two more models expected",
+   "l": "https://www.livemint.com/technology/samsung-galaxy-s27-series-launch-date-leaked-galaxy-s27-pro-s27-ultra-and-two-more-models-expected-11798699286269.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-31T06:45:22.000Z"
+  },
+  {
+   "t": "Xiaomi 18 Pro may be the first non-Pixel phone with Google AI summaries",
+   "l": "https://www.livemint.com/technology/tech-news/xiaomi-18-pro-may-be-the-first-non-pixel-phone-with-google-ai-summaries-11798695018397.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-31T06:14:03.000Z"
+  },
+  {
+   "t": "Asian financial firms sacrifice speed, efficiency as cyber threats mount",
+   "l": "https://www.livemint.com/technology/asian-financial-firms-sacrifice-speed-efficiency-as-cyber-threats-mount-11798697447720.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-31T06:10:47.000Z"
+  },
+  {
+   "t": "After Google Gemini breach, Anthropic reports attempted cyberattacks",
+   "l": "https://www.business-standard.com/technology/tech-news/after-google-gemini-breach-anthropic-reports-attempted-cyberattacks-126123100261_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-31T05:49:17.000Z"
+  },
+  {
+   "t": "Zoho reports data breach, says customer passwords not exposed",
+   "l": "https://www.thehindu.com/business/Industry/zoho-reports-data-breach-says-customer-passwords-not-exposed/article71875439.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-31T05:48:33.000Z"
+  },
+  {
+   "t": "AI competition in 2027 to hinge on cybersecurity, intellectual property and computing access: Debjani Ghosh",
+   "l": "https://www.livemint.com/technology/ai-competition-in-2027-to-hinge-on-cybersecurity-intellectual-property-and-computing-access-debjani-ghosh-11798694488243.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-31T05:21:27.000Z"
+  },
+  {
+   "t": "Elon Musk downplays use of Anthropic's AI to train Grok",
+   "l": "https://www.thehindu.com/sci-tech/technology/elon-musk-downplays-use-of-anthropics-ai-to-train-grok/article71875153.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-31T05:13:27.000Z"
+  },
+  {
+   "t": "Anthropic CEO says hack prevented, days after Google code stolen",
+   "l": "https://www.thehindu.com/sci-tech/technology/anthropic-ceo-says-hack-prevented-days-after-google-code-stolen/article71875152.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-31T04:44:33.000Z"
+  },
+  {
+   "t": "Post-quantum cryptography gains urgency after AI labs flag encryption risks",
+   "l": "https://www.business-standard.com/technology/tech-news/post-quantum-cryptography-gains-urgency-after-ai-labs-flag-encryption-risks-126123100172_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-31T04:26:06.000Z"
+  },
+  {
+   "t": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
+   "l": "https://economictimes.indiatimes.com/tech/technology/judge-rejects-google-meta-tiktok-bid-to-block-california-youth-social-media-law/articleshow/137187877.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-31T04:21:47.000Z"
+  },
+  {
+   "t": "Microsoft AI chief predicts major rogue AI incident, medical breakthroughs in 2027",
+   "l": "https://www.thehindu.com/sci-tech/technology/microsoft-ai-chief-predicts-major-rogue-ai-incident-medical-breakthroughs-in-2027/article71875171.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-31T04:17:51.000Z"
+  },
+  {
+   "t": "Crypto in 2026: From a $6.3 billion Binance hack to Bitcoin’s fall",
+   "l": "https://www.thehindu.com/sci-tech/technology/crypto-in-2026-from-a-63-billion-binance-hack-to-bitcoins-fall/article71830017.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-31T03:44:45.000Z"
+  },
+  {
+   "t": "After weeks of speculation, NSA identifies vulnerable cryptographic algorithms",
+   "l": "https://www.thehindu.com/news/international/after-weeks-of-speculation-nsa-identifies-vulnerablecryptographic-algorithms/article71875218.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-31T03:44:07.000Z"
+  },
+  {
+   "t": "How nations were hacked in 2026",
+   "l": "https://www.thehindu.com/sci-tech/technology/how-nations-were-hacked-in-2026/article71863880.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-31T03:40:08.000Z"
+  },
+  {
+   "t": "AI in 2026: When agents went off script",
+   "l": "https://www.thehindu.com/sci-tech/technology/ai-in-2026-when-agents-went-off-script/article71830288.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-31T03:32:24.000Z"
+  },
+  {
+   "t": "Zoho security incident: Employee accounts breached, application data safe",
+   "l": "https://www.business-standard.com/companies/news/zoho-security-incident-customer-data-exposure-employee-account-breach-126123100092_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2026-12-31T03:17:59.000Z"
+  },
+  {
+   "t": "US urges faster shift to quantum-safe encryption after AI advances raise security concerns",
+   "l": "https://www.livemint.com/technology/us-urges-faster-shift-to-quantum-safe-encryption-after-ai-advances-raise-security-concerns-11798685314298.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2026-12-31T02:48:33.000Z"
+  },
+  {
+   "t": "Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says",
+   "l": "https://economictimes.indiatimes.com/tech/artificial-intelligence/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says/articleshow/137185901.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2026-12-31T02:09:00.000Z"
+  },
+  {
+   "t": "Snap to pay U.S. States $350 million, strengthen teen safety measures on Snapchat",
+   "l": "https://www.thehindu.com/sci-tech/technology/snap-to-pay-us-states-350-million-strengthen-teen-safety-measures-on-snapchat/article71874069.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-30T18:28:14.000Z"
+  },
   {
    "t": "Apple reportedly approves Samsung's next-gen OLED technology for iPhone 20 Pro: What's new in M17 display?",
    "l": "https://www.livemint.com/technology/apple-reportedly-approves-samsungs-next-gen-oled-technology-for-iphone-20-pro-whats-new-in-m17-display-11798646944933.html",
@@ -30,74 +177,11 @@
    "d": "2026-12-30T14:00:58.000Z"
   },
   {
-   "t": "Meta’s Alexandr Wang apologises after warning AI giants could ‘hollow out’ economy",
-   "l": "https://indianexpress.com/article/technology/artificial-intelligence/meta-alexandr-wang-apology-controversial-ai-remarks-11027303/",
-   "s": "Indian Express",
+   "t": "Vivo V80 FE Review | Prioritises design, display and battery endurance",
+   "l": "https://www.thehindu.com/sci-tech/technology/gadgets/vivo-v80-fe-review-prioritises-design-display-and-battery-endurance/article71872172.ece",
+   "s": "The Hindu",
    "c": "tech",
-   "d": "2026-12-30T13:57:57.000Z"
-  },
-  {
-   "t": "iPhone 18 Pro, foldable iPhone Duo get massive price cuts at Vijay Sales Apple Days sale: Check bank offers and savings",
-   "l": "https://www.livemint.com/technology/iphone-18-pro-foldable-iphone-duo-get-massive-price-cuts-at-vijay-sales-apple-days-sale-check-bank-offers-and-savings-11798633254486.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-30T13:16:28.000Z"
-  },
-  {
-   "t": "Mint Explainer | Will SIM binding make messaging apps safer?",
-   "l": "https://www.livemint.com/technology/will-sim-binding-make-your-smartphone-safer-11798629005042.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-30T12:45:45.000Z"
-  },
-  {
-   "t": "Average selling price of smartphones up at ₹34,500 in 2026 from ₹14,500 in 2021: Govt",
-   "l": "https://www.livemint.com/technology/average-selling-price-of-smartphones-up-at-rs-34-500-in-2026-from-rs-14-500-in-2021-govt-11798633113734.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-30T12:18:33.000Z"
-  },
-  {
-   "t": "Bengaluru's Articulus Surgical unveils India-made Pulsar surgical robot: What makes it different? Inside its development",
-   "l": "https://www.livemint.com/technology/bengalurus-articulus-surgical-unveils-india-made-pulsar-surgical-robot-what-makes-it-different-inside-its-development-11798630189800.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-30T12:15:55.000Z"
-  },
-  {
-   "t": "Anthropic drops zero-data retention guarantee for select Claude users: Report",
-   "l": "https://indianexpress.com/article/technology/artificial-intelligence/anthropic-claude-data-retention-policy-update-report-11027123/",
-   "s": "Indian Express",
-   "c": "tech",
-   "d": "2026-12-30T12:08:11.000Z"
-  },
-  {
-   "t": "OPPO Reno17 Series India launch on January 7: 50MP telephoto camera, 4K HDR video and AI features revealed",
-   "l": "https://www.livemint.com/technology/oppo-reno17-series-india-launch-on-january-7-50mp-telephoto-camera-4k-hdr-video-and-ai-features-revealed-11798629116929.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-30T11:17:20.000Z"
-  },
-  {
-   "t": "Apple’s iPhone 18e specs leaked with flagship upgrades: Camera Control, Dynamic Island tipped for first time",
-   "l": "https://www.livemint.com/technology/gadgets/apples-iphone-18e-leaked-with-flagship-upgrades-camera-control-dynamic-island-tipped-for-first-time-11798624544374.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-30T10:36:41.000Z"
-  },
-  {
-   "t": "AI chatbots respond instantly, but are they resolving customer complaints?",
-   "l": "https://www.business-standard.com/technology/artificial-intelligence/ai-chatbots-respond-instantly-but-are-they-resolving-customer-complaints-126123000693_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-30T10:13:30.000Z"
-  },
-  {
-   "t": "Govt bars sensitive data uploads to unapproved AI platforms, permits indigenous models on secure networks: MeitY",
-   "l": "https://www.livemint.com/technology/govt-bars-sensitive-data-uploads-to-unapproved-ai-platforms-permits-indigenous-models-on-secure-networks-meity-11798623855278.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-30T09:44:14.000Z"
+   "d": "2026-12-30T09:47:39.000Z"
   },
   {
    "t": "Jio Financial Services reports cyber incident at payments bank unit",
@@ -107,34 +191,6 @@
    "d": "2026-12-30T09:38:37.000Z"
   },
   {
-   "t": "Microsoft AI chief’s 2027 predictions: Self-sustaining agents rise, open-weight models lose ground",
-   "l": "https://indianexpress.com/article/technology/tech-news-technology/microsoft-mustafa-suleyman-big-ai-shifts-of-2027-predictions-11026874/",
-   "s": "Indian Express",
-   "c": "tech",
-   "d": "2026-12-30T09:18:34.000Z"
-  },
-  {
-   "t": "How far could AI go in 2027? Microsoft AI CEO shares outlook",
-   "l": "https://www.business-standard.com/technology/artificial-intelligence/how-far-could-ai-go-in-2027-microsoft-ai-ceo-shares-outlook-126123000608_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-30T09:17:32.000Z"
-  },
-  {
-   "t": "India clears Starlink, Jio and OneWeb for satellite internet services, but spectrum approval is still pending",
-   "l": "https://www.livemint.com/technology/tech-news/india-clears-starlink-jio-and-oneweb-for-satellite-internet-services-but-spectrum-approval-is-still-pending-11798621232895.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-30T09:08:35.000Z"
-  },
-  {
-   "t": "Apple’s 2027 iPhone lineup: What we know so far",
-   "l": "https://indianexpress.com/article/technology/tech-news-technology/apples-2027-iphone-lineup-what-we-know-so-far-11026770/",
-   "s": "Indian Express",
-   "c": "tech",
-   "d": "2026-12-30T08:31:00.000Z"
-  },
-  {
    "t": "Whatsapp Rule Change : WhatsApp चे जानेवारीपासून बदलणार नियम; लाखो वापरकर्त्यांवर होणार परिणाम, सिम बाइंडिंगचा नियम नेमका काय?",
    "l": "https://marathi.abplive.com/technology/whatsapp-new-rules-january-2027-sim-binding-rule-dot-messaging-apps-cyber-fraud-prevention-india-marathi-news-1449553",
    "s": "ABP माझा",
@@ -142,32 +198,11 @@
    "d": "2026-12-30T08:03:11.000Z"
   },
   {
-   "t": "LG previews gram Pro 2027 laptops with AI features and lighter designs",
-   "l": "https://www.business-standard.com/technology/tech-news/lg-previews-gram-pro-2027-laptops-with-ai-features-and-lighter-designs-126123000489_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-30T07:52:33.000Z"
-  },
-  {
-   "t": "Nexus, Bessemer-backed MoveInSync files draft papers for IPO",
-   "l": "https://economictimes.indiatimes.com/tech/startups/nexus-ventures-qualcomm-backed-moveinsync-technology-solutions-files-ipo-papers/articleshow/137162284.cms",
-   "s": "ET Tech",
-   "c": "biz",
-   "d": "2026-12-30T07:23:42.000Z"
-  },
-  {
    "t": "Google says hacker accessed code from two AI models",
    "l": "https://www.thehindu.com/sci-tech/technology/google-says-hacker-accessed-code-from-two-ai-models/article71871462.ece",
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-30T05:54:05.000Z"
-  },
-  {
-   "t": "Hackers break into Google Gemini’s AI testing environment: Here’s what they stole",
-   "l": "https://indianexpress.com/article/technology/tech-news-technology/google-breach-gemini-ai-models-what-hackers-stole-11026557/",
-   "s": "Indian Express",
-   "c": "tech",
-   "d": "2026-12-30T05:52:04.000Z"
   },
   {
    "t": "U.S. regulator expands Tesla door handle probe to 3.7 million vehicles",
@@ -182,41 +217,6 @@
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-30T04:30:32.000Z"
-  },
-  {
-   "t": "XECH Typewriter review: For those who miss the old typewriter",
-   "l": "https://indianexpress.com/article/technology/tech-reviews/xech-typewriter-review-retro-keyboard-11026451/",
-   "s": "Indian Express",
-   "c": "tech",
-   "d": "2026-12-30T04:10:15.000Z"
-  },
-  {
-   "t": "Nvidia's grip on AI market loosens as Huang's troubles persist",
-   "l": "https://www.thehindu.com/sci-tech/technology/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist/article71871183.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-30T04:05:41.000Z"
-  },
-  {
-   "t": "SpaceX seeks US approval for Lunarlink satellite network around moon",
-   "l": "https://indianexpress.com/article/technology/tech-news-technology/spacex-seeks-us-approval-for-lunarlink-satellite-network-around-moon-11026446/",
-   "s": "Indian Express",
-   "c": "tech",
-   "d": "2026-12-30T03:49:26.000Z"
-  },
-  {
-   "t": "AI raced ahead in 2026 despite doomsday warnings and opposition to data centers",
-   "l": "https://indianexpress.com/article/technology/tech-news-technology/ai-raced-ahead-in-2026-despite-doomsday-warnings-and-opposition-to-data-centers-11026444/",
-   "s": "Indian Express",
-   "c": "tech",
-   "d": "2026-12-30T03:46:15.000Z"
-  },
-  {
-   "t": "Musk, Altman among AI bosses to face US Congress as Democrats seek regulation",
-   "l": "https://indianexpress.com/article/technology/tech-news-technology/musk-altman-among-ai-bosses-to-face-us-congress-as-democrats-seek-regulation-11026439/",
-   "s": "Indian Express",
-   "c": "tech",
-   "d": "2026-12-30T03:41:39.000Z"
   },
   {
    "t": "iPhone Security Warning Marathi News: iPhone वापरताय? लगेच सावध व्हा...गंभीर सुरक्षा त्रुटी आढळल्या, सरकारचा इशारा; नेमकं काय घडलं?",
