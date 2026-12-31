@@ -1713,6 +1713,32 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     };
   });
 
+  /* App share: QR code of the site (images/app-qr.svg, made for https://apalekhanapur.in/), the address and the credit */
+  const APP_URL = "https://apalekhanapur.in/";
+  function openAppShare() {
+    const host = APP_URL.replace(/^https:\/\/|\/$/g, "");
+    openModal(`<div class="ashare">
+      <h3>📤 ${t("app_share")}</h3>
+      <p class="ashare-sub">${t("app_share_sub")}</p>
+      <div class="ashare-qr"><img src="images/app-qr.svg" alt="QR — ${host}" width="220" height="220"><img class="ashare-logo" src="images/icon.svg" alt=""></div>
+      <div class="ashare-name">${esc(L(CONFIG.villageName))}</div>
+      <a class="ashare-url" href="${APP_URL}" target="_blank" rel="noopener">🌐 ${host}</a>
+      <div class="ashare-acts">
+        <button type="button" class="btn btn-wa btn-sm" id="ashareWa">🟢 WhatsApp</button>
+        <button type="button" class="btn btn-outline btn-sm" id="ashareMore">${navigator.share ? "📤 " + t("live_share") : "📋 " + t("app_copy")}</button>
+      </div>
+      <p class="ashare-credit">💡 ${t("app_credit")}: <b>${t("app_by")}</b></p>
+    </div>`);
+    const msg = `🚩 ${L(CONFIG.villageName)} — ${t("tagline")}\n🔗 ${APP_URL}`;
+    $("#ashareWa").onclick = () => waShare(msg);
+    $("#ashareMore").onclick = async () => {
+      if (navigator.share) { try { await navigator.share({ title: L(CONFIG.villageName), text: `🚩 ${L(CONFIG.villageName)} — ${t("tagline")}`, url: APP_URL }); } catch {} return; }
+      try { await navigator.clipboard.writeText(APP_URL); toast("📋 " + t("app_copied")); } catch { waShare(msg); }
+    };
+  }
+  ["#appShareTop", "#appShareFoot"].forEach(id => { const b = $(id); if (b) b.onclick = openAppShare; });
+  if (location.hash === "#share") setTimeout(openAppShare, 400);
+
   $("#shareSite").onclick = () => waShare(`🚩 ${L(CONFIG.villageName)}, ${t("taluka")} ${L(CONFIG.taluka)}, ${t("district")} ${L(CONFIG.district)}\n${t("tagline")}\n\n📰 ${t("nav_updates")} • 💼 ${t("nav_career")} • 🌾 ${t("nav_agri")} • 🎓 ${t("nav_edu")}\n🔗 ${siteUrl()}`);
 
   /* ---------------- Visitor counter (unique browsers) ---------------- */

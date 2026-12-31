@@ -1936,3 +1936,22 @@ body.pdfv-open { overflow: hidden; }
 .ad-vtabs button.on { background: #111; color: #FFD21F; border-color: #111; }
 .ad-video { display: block; width: 100%; max-height: 70vh; aspect-ratio: 9 / 16; background: #000; border-radius: 12px; object-fit: contain; }
 @media (prefers-reduced-motion: reduce) { .ad-reel-play { animation: none; } .ad-reel img { transition: none; } }
+
+/* App share: header button + QR pop-up */
+.app-share-btn { display: inline-grid; place-items: center; color: var(--maroon-2); cursor: pointer; }
+.app-share-btn svg { fill: currentColor; stroke: currentColor; }
+[data-theme="dark"] .app-share-btn { color: var(--gold); }
+#appShareFoot { margin-right: .4rem; }
+.ashare { text-align: center; }
+.ashare h3 { padding: 0 2rem; }
+.ashare-sub { color: var(--muted); font-size: .92rem; margin: -.3rem 0 .9rem; }
+.ashare-qr { position: relative; width: min(240px, 72vw); margin: 0 auto; padding: 12px; background: #fff; border-radius: 18px;
+  box-shadow: 0 0 0 3px var(--gold), 0 10px 26px rgba(0,0,0,.18); }
+.modal-panel .ashare-qr img { display: block; width: 100%; height: auto; border-radius: 0; image-rendering: pixelated; }
+.modal-panel .ashare-qr .ashare-logo { position: absolute; left: 50%; top: 50%; width: 22%; transform: translate(-50%, -50%); background: #fff; padding: 4px; border-radius: 10px; image-rendering: auto; }
+.ashare-name { margin-top: .9rem; font-weight: 800; font-size: 1.15rem; color: var(--maroon-2); }
+[data-theme="dark"] .ashare-name { color: var(--gold); }
+.ashare-url { display: inline-block; margin-top: .2rem; font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; letter-spacing: .2px; }
+.ashare-acts { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin: .9rem 0 .2rem; }
+.ashare-credit { margin-top: .9rem; padding-top: .7rem; border-top: 1px dashed var(--border); color: var(--muted); font-size: .9rem; }
+.ashare-credit b { color: var(--text); }
