@@ -376,7 +376,8 @@
   /* ---------------- 🧰 Village services: bus timings, doctors & medical, local services, blood donors ---------------- */
   const telOf = (p) => { const d = String(p || "").replace(/\D/g, ""); return d.length === 10 ? "91" + d : d; };
   const telShow = (p) => { const d = telOf(p); return d.length === 12 && d.startsWith("91") ? `${d.slice(2, 7)} ${d.slice(7)}` : d; };
-  const callBtns = (p, wa = true) => telOf(p) ? `<span class="svc-acts"><a class="svc-call" href="tel:+${telOf(p)}" title="Call">📞 ${esc(telShow(p))}</a>${wa ? `<a class="svc-wa" href="https://wa.me/${telOf(p)}" target="_blank" rel="noopener" title="WhatsApp">🟢</a>` : ""}</span>` : "";
+  // showNum = false: the number is not printed, only a 📞 Call button (Seva tab: medical, services, blood donors)
+  const callBtns = (p, wa = true, showNum = true) => telOf(p) ? `<span class="svc-acts"><a class="svc-call" href="tel:+${telOf(p)}" title="${lang === "mr" ? "कॉल करा" : "Call"}">📞 ${showNum ? esc(telShow(p)) : (lang === "mr" ? "कॉल" : "Call")}</a>${wa ? `<a class="svc-wa" href="https://wa.me/${telOf(p)}" target="_blank" rel="noopener" title="WhatsApp">🟢</a>` : ""}</span>` : "";
   const emptyNote = (what) => `<div class="svc-empty">ℹ️ ${t("svc_soon")} <button class="link-btn" type="button" data-svc-send="${what}">🟢 ${t("svc_send")}</button></div>`;
   const SVC_TEMPLATES = {
     bus: { mr: "🚌 *बस वेळ — माहिती*\nकुठे जाते: \nसुटण्याची वेळ: \nमार्गे: \nरोज / ठराविक दिवस: ", en: "🚌 *Bus timing — info*\nTo: \nDeparts at: \nVia: \nDaily / which days: " },
@@ -443,19 +444,19 @@
     // doctors & medical
     $("#medBox").innerHTML = `<h3>🩺 ${t("med_title")}</h3>` + (MEDICAL.length ? `<ul class="svc-list">${MEDICAL.map(m => { const ty = MED_TYPES[m.type] || MED_TYPES.doctor; return `<li>
         <span class="svc-ic">${ty[0]}</span><span class="svc-txt"><b>${esc(L(m.name))}</b><small>${esc(lbl3(ty))}${L(m.place) ? " • 📍 " + esc(L(m.place)) : ""}</small>
-        ${L(m.hours) ? `<small>🕒 ${esc(L(m.hours))}</small>` : ""}${m.night ? `<span class="svc-tag">🌙 ${t("med_night")}</span>` : ""}</span>${callBtns(m.phone, false)}</li>`; }).join("")}</ul>
+        ${L(m.hours) ? `<small>🕒 ${esc(L(m.hours))}</small>` : ""}${m.night ? `<span class="svc-tag">🌙 ${t("med_night")}</span>` : ""}</span>${callBtns(m.phone, false, false)}</li>`; }).join("")}</ul>
       <p class="svc-foot">🚑 ${t("med_108")} <button class="link-btn" type="button" data-svc-send="med">${t("svc_fix")}</button></p>` : emptyNote("med"));
     // local services, grouped by category
     const cats = Object.keys(SVC_CATS).filter(c => SERVICES.some(s => (SVC_CATS[s.cat] ? s.cat : "other") === c));
     $("#svcBox").innerHTML = `<h3>🧰 ${t("svc_title")}</h3>` + (SERVICES.length ? cats.map(c => `<h4 class="svc-cat">${SVC_CATS[c][0]} ${lbl3(SVC_CATS[c])}</h4>
-      <ul class="svc-list">${SERVICES.filter(s => (SVC_CATS[s.cat] ? s.cat : "other") === c).map(s => `<li><span class="svc-txt"><b>${esc(L(s.name))}</b>${L(s.place) || L(s.note) ? `<small>${esc([L(s.place), L(s.note)].filter(Boolean).join(" • "))}</small>` : ""}</span>${callBtns(s.phone)}</li>`).join("")}</ul>`).join("")
+      <ul class="svc-list">${SERVICES.filter(s => (SVC_CATS[s.cat] ? s.cat : "other") === c).map(s => `<li><span class="svc-txt"><b>${esc(L(s.name))}</b>${L(s.place) || L(s.note) ? `<small>${esc([L(s.place), L(s.note)].filter(Boolean).join(" • "))}</small>` : ""}</span>${callBtns(s.phone, true, false)}</li>`).join("")}</ul>`).join("")
       + `<p class="svc-foot">${t("svc_add_note")} <button class="link-btn" type="button" data-svc-send="svc">${t("svc_send")}</button></p>` : emptyNote("svc"));
     // blood donors: only those who agreed to be listed
     const donors = DONORS.filter(d => d.consent && telOf(d.phone) && BLOOD.includes(d.group));
     const shown = donors.filter(d => !donorFilter || d.group === donorFilter);
     $("#donorBox").innerHTML = `<h3>🩸 ${t("donor_title")}</h3><p class="muted">${t("donor_sub")}</p>
       <div class="blood-chips"><button type="button" class="${donorFilter ? "" : "on"}" data-bg="">${t("donor_all")} (${num(donors.length)})</button>${BLOOD.map(g => `<button type="button" class="${donorFilter === g ? "on" : ""}" data-bg="${g}">${g} (${num(donors.filter(d => d.group === g).length)})</button>`).join("")}</div>`
-      + (shown.length ? `<ul class="svc-list">${shown.map(d => `<li><span class="blood-g">${esc(d.group)}</span><span class="svc-txt"><b>${esc(L(d.name))}</b>${d.last ? `<small>${t("donor_last")}: ${esc(fmtDate(d.last))}</small>` : ""}</span>${callBtns(d.phone)}</li>`).join("")}</ul>`
+      + (shown.length ? `<ul class="svc-list">${shown.map(d => `<li><span class="blood-g">${esc(d.group)}</span><span class="svc-txt"><b>${esc(L(d.name))}</b>${d.last ? `<small>${t("donor_last")}: ${esc(fmtDate(d.last))}</small>` : ""}</span>${callBtns(d.phone, true, false)}</li>`).join("")}</ul>`
         : `<div class="svc-empty">ℹ️ ${donors.length ? t("donor_none_group") : t("donor_none")}</div>`)
       + `<div class="donor-foot"><button class="btn btn-sm donor-join" type="button" id="donorJoin">🩸 ${t("donor_join")}</button><small>${t("donor_note")}</small></div>`;
     $$("#donorBox [data-bg]").forEach(b => b.onclick = () => { donorFilter = b.dataset.bg; renderServices(); });
@@ -3086,7 +3087,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
 
     // 🩺 doctors, 🩸 blood
     if (askAny(q, ["डॉक्टर", "दवाखाना", "मेडिकल", "औषध", "हॉस्पिटल", "रुग्णालय", "आजारी", "doctor", "clinic", "medical", "hospital", "medicine"]))
-      box("🩺", t("med_title"), MEDICAL.length ? `<ul class="svc-list">${MEDICAL.slice(0, 5).map(m => `<li><span class="svc-txt"><b>${esc(L(m.name))}</b>${L(m.place) ? `<small>📍 ${esc(L(m.place))}</small>` : ""}</span>${callBtns(m.phone, false)}</li>`).join("")}</ul>`
+      box("🩺", t("med_title"), MEDICAL.length ? `<ul class="svc-list">${MEDICAL.slice(0, 5).map(m => `<li><span class="svc-txt"><b>${esc(L(m.name))}</b>${L(m.place) ? `<small>📍 ${esc(L(m.place))}</small>` : ""}</span>${callBtns(m.phone, false, false)}</li>`).join("")}</ul>`
         : `<p>${mrEn("गावातील डॉक्टरांची यादी अजून भरलेली नाही. तातडीने रुग्णवाहिका: ", "The doctors list isn't filled yet. Ambulance: ")}<a href="tel:108"><b>108</b></a></p>`, askGo("doctor", t("med_title")));
     if (askAny(q, ["रक्त", "blood"])) box("🩸", t("donor_title"), `<p>${esc(t("donor_sub"))}</p>`, askGo("raktdata", t("donor_title")));
 
