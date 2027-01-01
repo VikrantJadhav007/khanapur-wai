@@ -2089,7 +2089,48 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     clearInterval(aarti.timer); aarti.timer = setInterval(aartiTick, 250); aartiLabel();
     const f = $(".portrait-center .portrait-frame"); if (f) flowerRain({ frames: [f], n: 30, spread: 1.4 });
   }
-  $("#aartiBtn")?.addEventListener("click", (e) => { e.stopPropagation(); aartiOn() ? aartiStop() : aartiPlay(); });
+  $("#aartiBtn")?.addEventListener("click", (e) => { e.stopPropagation(); if (shivOn()) shivStop(); aartiOn() ? aartiStop() : aartiPlay(); });
+
+  /* 🔔 Shiv Garjana ("प्रौढप्रताप पुरंदर…") on the Shivaji Maharaj photo: plays audio/shivgarjana.mp3 once, with a
+     countdown on the button. Only one of the aarti / Shiv Garjana / bhakti player plays at a time. */
+  const SHIV_SRC = "audio/shivgarjana.mp3";
+  const shiv = { el: null, timer: 0 };
+  const shivOn = () => !!(shiv.el && !shiv.el.paused);
+  function shivLabel() {
+    const b = $("#shivBtn"); if (!b) return;
+    const a = shiv.el, on = shivOn(), dur = a && isFinite(a.duration) ? a.duration : 0, pos = a ? a.currentTime : 0;
+    const left = Math.max(0, dur - pos);
+    b.classList.toggle("on", on);
+    b.querySelector(".aa-i").textContent = on ? "⏸" : "🔔";
+    b.querySelector(".aa-t").textContent = on && dur ? `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, "0")}` : t("shiv_play");
+    b.querySelector(".aa-bar").style.width = on && dur ? Math.min(100, pos / dur * 100) + "%" : "0";
+    b.title = on ? t("shiv_stop") : t("shiv_title");
+    b.setAttribute("aria-label", b.title);
+  }
+  function shivStop(done) {
+    clearInterval(shiv.timer);
+    if (shiv.el) { shiv.el.pause(); if (done) shiv.el.currentTime = 0; }
+    shivLabel();
+  }
+  async function shivPlay() {
+    if (!shiv.el) {
+      const a = new Audio(SHIV_SRC); a.preload = "auto";
+      a.addEventListener("ended", () => shivStop(true));
+      a.addEventListener("pause", () => { clearInterval(shiv.timer); shivLabel(); });
+      a.addEventListener("loadedmetadata", shivLabel);
+      a.addEventListener("error", () => { shivStop(); toast(t("aarti_err")); });
+      shiv.el = a;
+    }
+    if (aartiOn()) aartiStop();
+    bhStop();
+    if ("mediaSession" in navigator && window.MediaMetadata) {
+      try { navigator.mediaSession.metadata = new MediaMetadata({ title: t("shiv_title"), artist: t("shivaji"), album: L(CONFIG.villageName), artwork: [{ src: "images/shivaji-maharaj-600.webp", sizes: "600x600", type: "image/webp" }] }); } catch {}
+    }
+    try { await shiv.el.play(); } catch (e) { if (e && e.name !== "AbortError") { shivStop(); toast(t("aarti_err")); } return; }
+    clearInterval(shiv.timer); shiv.timer = setInterval(shivLabel, 250); shivLabel();
+    const f = $(".portrait-left .portrait-frame"); if (f) flowerRain({ frames: [f], n: 30, spread: 1.4 });
+  }
+  $("#shivBtn")?.addEventListener("click", (e) => { e.stopPropagation(); shivOn() ? shivStop() : shivPlay(); });
 
   /* 🔔 Sunday aarti: every Sunday at 8:00 PM (India time) the aarti starts by itself on any phone that has
      the site open, and a notification (tools/send-sos.js aarti) brings others here with #aarti.
@@ -3347,7 +3388,7 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
     registry.clear();
     renderTicker(); renderStats(); renderUpdates(); renderJobs(); renderAgri(); renderEdu(); renderTech();
     renderHistory(); renderMore(); renderServices(); renderPanchang(); renderDinVishesh(); renderVet(); renderPride(); renderShg(); renderFin(); renderYojana(); renderHealth(); renderSurvey(); renderLife(); renderBirthdays(); renderTalent(); renderFun(); renderEvents(); renderPoll(); renderGallery(); renderPano(); renderAds(); renderBazar(); renderNotices(); renderTributes(); renderFund(); renderContact(); renderAbout();
-    renderSosOptin(); renderSosBar(); fbFormLang(); showLove(); aartiShow(); renderSubnav();
+    renderSosOptin(); renderSosBar(); fbFormLang(); showLove(); aartiShow(); shivLabel(); renderSubnav();
     if (visitTotal !== null) showVisits(visitTotal, false);
     renderWeather(); chat.status(); chat.render(); tick();
     $("#fact").textContent = L(FACTS[factIdx % FACTS.length]);
