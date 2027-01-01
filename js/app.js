@@ -2091,46 +2091,53 @@ Wishing you good health, happiness, prosperity and success. May Shri Bhairavnath
   }
   $("#aartiBtn")?.addEventListener("click", (e) => { e.stopPropagation(); if (shivOn()) shivStop(); aartiOn() ? aartiStop() : aartiPlay(); });
 
-  /* 🔔 Shiv Garjana ("प्रौढप्रताप पुरंदर…") on the Shivaji Maharaj photo: plays audio/shivgarjana.mp3 once, with a
-     countdown on the button. Only one of the aarti / Shiv Garjana / bhakti player plays at a time. */
-  const SHIV_SRC = "audio/shivgarjana.mp3";
-  const shiv = { el: null, timer: 0 };
-  const shivOn = () => !!(shiv.el && !shiv.el.paused);
-  function shivLabel() {
-    const b = $("#shivBtn"); if (!b) return;
-    const a = shiv.el, on = shivOn(), dur = a && isFinite(a.duration) ? a.duration : 0, pos = a ? a.currentTime : 0;
+  /* 🔔 Garjana on the Shivaji Maharaj photo (Shiv Garjana, "प्रौढप्रताप पुरंदर…") and the Sambhaji Maharaj photo
+     (Shambhu Garjana): plays the audio once, with a countdown on the button. Only one of the aarti / garjana /
+     bhakti players plays at a time. */
+  const GARJANA = [
+    { btn: "#shivBtn", src: "audio/shivgarjana.mp3", k: "shiv", who: "shivaji", frame: ".portrait-left .portrait-frame", art: "images/shivaji-maharaj-600.webp" },
+    { btn: "#shambhuBtn", src: "audio/shambhugarjana.mp3", k: "shambhu", who: "sambhaji", frame: ".portrait-right .portrait-frame", art: "images/sambhaji-maharaj-600.webp" }
+  ].map(g => ({ ...g, el: null, timer: 0 }));
+  const gOn = (g) => !!(g.el && !g.el.paused);
+  function shivOn() { return GARJANA.some(gOn); }
+  function gLabel(g) {
+    const b = $(g.btn); if (!b) return;
+    const a = g.el, on = gOn(g), dur = a && isFinite(a.duration) ? a.duration : 0, pos = a ? a.currentTime : 0;
     const left = Math.max(0, dur - pos);
     b.classList.toggle("on", on);
     b.querySelector(".aa-i").textContent = on ? "⏸" : "🔔";
-    b.querySelector(".aa-t").textContent = on && dur ? `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, "0")}` : t("shiv_play");
+    b.querySelector(".aa-t").textContent = on && dur ? `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, "0")}` : t(g.k + "_play");
     b.querySelector(".aa-bar").style.width = on && dur ? Math.min(100, pos / dur * 100) + "%" : "0";
-    b.title = on ? t("shiv_stop") : t("shiv_title");
+    b.title = on ? t("shiv_stop") : t(g.k + "_title");
     b.setAttribute("aria-label", b.title);
   }
-  function shivStop(done) {
-    clearInterval(shiv.timer);
-    if (shiv.el) { shiv.el.pause(); if (done) shiv.el.currentTime = 0; }
-    shivLabel();
+  function shivLabel() { try { GARJANA.forEach(gLabel); } catch {} }   // applyLang can run before GARJANA is set
+  function gStop(g, done) {
+    clearInterval(g.timer);
+    if (g.el) { g.el.pause(); if (done) g.el.currentTime = 0; }
+    gLabel(g);
   }
-  async function shivPlay() {
-    if (!shiv.el) {
-      const a = new Audio(SHIV_SRC); a.preload = "auto";
-      a.addEventListener("ended", () => shivStop(true));
-      a.addEventListener("pause", () => { clearInterval(shiv.timer); shivLabel(); });
-      a.addEventListener("loadedmetadata", shivLabel);
-      a.addEventListener("error", () => { shivStop(); toast(t("aarti_err")); });
-      shiv.el = a;
+  function shivStop() { GARJANA.forEach(g => gOn(g) && gStop(g)); }
+  async function gPlay(g) {
+    if (!g.el) {
+      const a = new Audio(g.src); a.preload = "auto";
+      a.addEventListener("ended", () => gStop(g, true));
+      a.addEventListener("pause", () => { clearInterval(g.timer); gLabel(g); });
+      a.addEventListener("loadedmetadata", () => gLabel(g));
+      a.addEventListener("error", () => { gStop(g); toast(t("aarti_err")); });
+      g.el = a;
     }
     if (aartiOn()) aartiStop();
+    GARJANA.forEach(o => o !== g && gOn(o) && gStop(o));
     bhStop();
     if ("mediaSession" in navigator && window.MediaMetadata) {
-      try { navigator.mediaSession.metadata = new MediaMetadata({ title: t("shiv_title"), artist: t("shivaji"), album: L(CONFIG.villageName), artwork: [{ src: "images/shivaji-maharaj-600.webp", sizes: "600x600", type: "image/webp" }] }); } catch {}
+      try { navigator.mediaSession.metadata = new MediaMetadata({ title: t(g.k + "_title"), artist: t(g.who), album: L(CONFIG.villageName), artwork: [{ src: g.art, sizes: "600x600", type: "image/webp" }] }); } catch {}
     }
-    try { await shiv.el.play(); } catch (e) { if (e && e.name !== "AbortError") { shivStop(); toast(t("aarti_err")); } return; }
-    clearInterval(shiv.timer); shiv.timer = setInterval(shivLabel, 250); shivLabel();
-    const f = $(".portrait-left .portrait-frame"); if (f) flowerRain({ frames: [f], n: 30, spread: 1.4 });
+    try { await g.el.play(); } catch (e) { if (e && e.name !== "AbortError") { gStop(g); toast(t("aarti_err")); } return; }
+    clearInterval(g.timer); g.timer = setInterval(() => gLabel(g), 250); gLabel(g);
+    const f = $(g.frame); if (f) flowerRain({ frames: [f], n: 30, spread: 1.4 });
   }
-  $("#shivBtn")?.addEventListener("click", (e) => { e.stopPropagation(); shivOn() ? shivStop() : shivPlay(); });
+  GARJANA.forEach(g => $(g.btn)?.addEventListener("click", (e) => { e.stopPropagation(); gOn(g) ? gStop(g) : gPlay(g); }));
 
   /* 🔔 Sunday aarti: every Sunday at 8:00 PM (India time) the aarti starts by itself on any phone that has
      the site open, and a notification (tools/send-sos.js aarti) brings others here with #aarti.
