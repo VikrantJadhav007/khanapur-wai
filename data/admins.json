@@ -48,7 +48,21 @@
     "iv": "dhVsvFXOnkvAJUmU",
     "ct": "GlLa3jKNfPEoNHT6qAmZZgTP9jbKuglgZ8/U+L81P6bU5hx4U5rEf6M5sMaqoVs8BKyqt2OdzWUvR+4/Ahbe4NbZCyV7/5f36T46YPgYda0KbKflNFRwV5iDBmkYvd58P6lAWVzFvIuDdTPTKw=="
    }
+  },
+  {
+   "name": "Amol Jadhav",
+   "user": "amol",
+   "phone": "919764040850",
+   "active": true,
+   "added": "2027-01-01",
+   "key": {
+    "v": 1,
+    "it": 310000,
+    "salt": "J2467+4YCwHLqKZXsUP/tQ==",
+    "iv": "0UHB5iK65612prlY",
+    "ct": "HXAcvZ9LVN30PtSYzETRotN7IQeajuzUmuFAV2/epXTzDIjwt5ZVb+GeLkGI85mEFrCC87pMUmhYD647d5CcU7ouFy2dIJnM+uzgHmu19X34IdKlU6+SAOAimEf/JL9hOvuzKJgtc1fjdfIHdQ=="
+   }
   }
  ],
- "updated": "2026-12-30T13:38:49.248Z"
+ "updated": "2027-01-01T13:30:53.359Z"
 }
