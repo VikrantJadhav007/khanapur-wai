@@ -1,6 +1,111 @@
 {
- "updated": "2026-12-31T18:40:46.313Z",
+ "updated": "2027-01-01T08:10:28.423Z",
  "items": [
+  {
+   "t": "How SIM-binding will change the way India messages",
+   "l": "https://www.thehindu.com/sci-tech/technology/how-sim-binding-will-change-the-way-india-messages/article71813230.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2027-01-01T07:21:09.000Z"
+  },
+  {
+   "t": "‘SIM-binding’ rules: How does it impact WhatsApp, other messaging apps",
+   "l": "https://www.thehindu.com/sci-tech/technology/whatsapp-down-january-1-sim-binding-rules-explained-how-does-it-affect-users/article71786312.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2027-01-01T07:20:16.000Z"
+  },
+  {
+   "t": "Anthropic to audit data practices, vendor ties after privacy incidents",
+   "l": "https://www.thehindu.com/sci-tech/technology/anthropic-to-audit-data-practices-vendor-ties-after-privacy-incidents/article71879385.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2027-01-01T07:18:32.000Z"
+  },
+  {
+   "t": "ICICI Bank outage resolved: iMobile app and digital banking services fully restored after December 31 disruption",
+   "l": "https://www.livemint.com/technology/tech-news/icici-bank-outage-resolved-imobile-app-and-digital-banking-services-fully-restored-after-december-31-disruption-11798787043744.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2027-01-01T07:09:24.000Z"
+  },
+  {
+   "t": "Why is the government seeking citizens’ inputs on online safety? | Explained",
+   "l": "https://www.thehindu.com/sci-tech/technology/why-is-the-government-seeking-citizens-inputs-on-online-safety-explained/article71879375.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2027-01-01T07:07:50.000Z"
+  },
+  {
+   "t": "Samsung rolls out hearing aid support for Galaxy Buds3 Pro, Buds4 Pro",
+   "l": "https://www.business-standard.com/technology/tech-news/samsung-rolls-out-hearing-aid-support-for-galaxy-buds3-pro-buds4-pro-127010100330_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2027-01-01T06:59:12.000Z"
+  },
+  {
+   "t": "Up to 350 million iPhones at risk as hackers work to exploit iOS flaws",
+   "l": "https://www.business-standard.com/technology/tech-news/hackers-test-ios-exploit-350-million-iphones-at-risk-127010100305_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2027-01-01T06:35:11.000Z"
+  },
+  {
+   "t": "New WhatsApp, Telegram SIM-binding rules from January 1, 2027: Will your app stop working from today?",
+   "l": "https://www.livemint.com/technology/will-your-whatsapp-and-telegram-stop-working-starting-today-check-new-sim-binding-rules-from-january-1-2027-11798784507337.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2027-01-01T06:31:14.000Z"
+  },
+  {
+   "t": "Apple may cover iPhone screen repairs linked to iOS 18 glitches: Report",
+   "l": "https://www.business-standard.com/technology/tech-news/apple-may-cover-iphone-screen-repairs-linked-to-ios-18-glitches-report-127010100254_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2027-01-01T05:58:36.000Z"
+  },
+  {
+   "t": "Claude privacy lapses: Anthropic promises data safeguards, vendor audits",
+   "l": "https://www.business-standard.com/technology/artificial-intelligence/claude-privacy-lapses-anthropic-promises-data-safeguards-vendor-audits-127010100252_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2027-01-01T05:58:31.000Z"
+  },
+  {
+   "t": "AI dreams take stage at CES exhibit but fears lurk in background",
+   "l": "https://www.thehindu.com/sci-tech/technology/ai-dreams-take-stage-at-ces-exhibit-but-fears-lurk-in-background/article71878906.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2027-01-01T04:48:16.000Z"
+  },
+  {
+   "t": "Meta to pay Texas $150 million over Cambridge Analytica scandal",
+   "l": "https://www.thehindu.com/sci-tech/technology/meta-to-pay-texas-150-million-over-cambridge-analytica-scandal/article71878905.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2027-01-01T04:18:18.000Z"
+  },
+  {
+   "t": "Hackers race to weaponise recently discovered iOS vulnerabilities, researchers say",
+   "l": "https://www.thehindu.com/sci-tech/technology/hackers-race-to-weaponise-recently-discovered-ios-vulnerabilities-researchers-say/article71878919.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2027-01-01T04:06:36.000Z"
+  },
+  {
+   "t": "India favours platform-led child safety over blanket social media ban; proposes algorithm transparency, tighter safeguards",
+   "l": "https://www.livemint.com/technology/india-favours-platform-led-child-safety-over-blanket-social-media-ban-proposes-algorithm-transparency-tighter-safeguards-11798774652653.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2027-01-01T03:37:32.000Z"
+  },
+  {
+   "t": "Why Meta AI glasses are banned in the Netherlands | Explained",
+   "l": "https://www.thehindu.com/sci-tech/technology/why-meta-ai-glasses-are-banned-in-the-netherlands-explained/article71875912.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2027-01-01T02:41:28.000Z"
+  },
   {
    "t": "Pvt sector participation to drive India's space ambitions: Isro chief",
    "l": "https://www.business-standard.com/technology/tech-news/pvt-sector-participation-to-drive-india-s-space-ambitions-isro-chief-126123101244_1.html",
@@ -58,6 +163,13 @@
    "d": "2026-12-31T09:45:31.000Z"
   },
   {
+   "t": "Trump signs bill banning Chinese car sales in U.S. for 15 years",
+   "l": "https://www.thehindu.com/news/international/trump-signs-bill-banning-chinese-car-sales-in-us-for-15-years/article71875976.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2026-12-31T09:45:03.000Z"
+  },
+  {
    "t": "Australia's Woolworths reveals massive sales hit after cyberattack",
    "l": "https://www.thehindu.com/sci-tech/technology/australias-woolworths-reveals-massive-sales-hit-after-cyberattack/article71876068.ece",
    "s": "The Hindu",
@@ -86,53 +198,11 @@
    "d": "2026-12-31T06:57:08.000Z"
   },
   {
-   "t": "AI to reshape Indias tech, GCC landscape in 2027 as focus shifts from experimentation to business outcomes: Industry leaders",
-   "l": "https://www.livemint.com/technology/ai-to-reshape-indias-tech-gcc-landscape-in-2027-as-focus-shifts-from-experimentation-to-business-outcomes-industry-leaders-11798699595827.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-31T06:46:35.000Z"
-  },
-  {
-   "t": "Samsung Galaxy S27 series launch date leaked; S27 Pro, S27 Ultra and two more models expected",
-   "l": "https://www.livemint.com/technology/samsung-galaxy-s27-series-launch-date-leaked-galaxy-s27-pro-s27-ultra-and-two-more-models-expected-11798699286269.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-31T06:45:22.000Z"
-  },
-  {
-   "t": "Xiaomi 18 Pro may be the first non-Pixel phone with Google AI summaries",
-   "l": "https://www.livemint.com/technology/tech-news/xiaomi-18-pro-may-be-the-first-non-pixel-phone-with-google-ai-summaries-11798695018397.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-31T06:14:03.000Z"
-  },
-  {
-   "t": "Asian financial firms sacrifice speed, efficiency as cyber threats mount",
-   "l": "https://www.livemint.com/technology/asian-financial-firms-sacrifice-speed-efficiency-as-cyber-threats-mount-11798697447720.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-31T06:10:47.000Z"
-  },
-  {
-   "t": "After Google Gemini breach, Anthropic reports attempted cyberattacks",
-   "l": "https://www.business-standard.com/technology/tech-news/after-google-gemini-breach-anthropic-reports-attempted-cyberattacks-126123100261_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-31T05:49:17.000Z"
-  },
-  {
    "t": "Zoho reports data breach, says customer passwords not exposed",
    "l": "https://www.thehindu.com/business/Industry/zoho-reports-data-breach-says-customer-passwords-not-exposed/article71875439.ece",
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-31T05:48:33.000Z"
-  },
-  {
-   "t": "AI competition in 2027 to hinge on cybersecurity, intellectual property and computing access: Debjani Ghosh",
-   "l": "https://www.livemint.com/technology/ai-competition-in-2027-to-hinge-on-cybersecurity-intellectual-property-and-computing-access-debjani-ghosh-11798694488243.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2026-12-31T05:21:27.000Z"
   },
   {
    "t": "Elon Musk downplays use of Anthropic's AI to train Grok",
@@ -147,76 +217,6 @@
    "s": "The Hindu",
    "c": "tech",
    "d": "2026-12-31T04:44:33.000Z"
-  },
-  {
-   "t": "Post-quantum cryptography gains urgency after AI labs flag encryption risks",
-   "l": "https://www.business-standard.com/technology/tech-news/post-quantum-cryptography-gains-urgency-after-ai-labs-flag-encryption-risks-126123100172_1.html",
-   "s": "Business Standard",
-   "c": "biz",
-   "d": "2026-12-31T04:26:06.000Z"
-  },
-  {
-   "t": "Microsoft AI chief predicts major rogue AI incident, medical breakthroughs in 2027",
-   "l": "https://www.thehindu.com/sci-tech/technology/microsoft-ai-chief-predicts-major-rogue-ai-incident-medical-breakthroughs-in-2027/article71875171.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-31T04:17:51.000Z"
-  },
-  {
-   "t": "Crypto in 2026: From a $6.3 billion Binance hack to Bitcoin’s fall",
-   "l": "https://www.thehindu.com/sci-tech/technology/crypto-in-2026-from-a-63-billion-binance-hack-to-bitcoins-fall/article71830017.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-31T03:44:45.000Z"
-  },
-  {
-   "t": "After weeks of speculation, NSA identifies vulnerable cryptographic algorithms",
-   "l": "https://www.thehindu.com/news/international/after-weeks-of-speculation-nsa-identifies-vulnerablecryptographic-algorithms/article71875218.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-31T03:44:07.000Z"
-  },
-  {
-   "t": "How nations were hacked in 2026",
-   "l": "https://www.thehindu.com/sci-tech/technology/how-nations-were-hacked-in-2026/article71863880.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-31T03:40:08.000Z"
-  },
-  {
-   "t": "AI in 2026: When agents went off script",
-   "l": "https://www.thehindu.com/sci-tech/technology/ai-in-2026-when-agents-went-off-script/article71830288.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-31T03:32:24.000Z"
-  },
-  {
-   "t": "Snap to pay U.S. States $350 million, strengthen teen safety measures on Snapchat",
-   "l": "https://www.thehindu.com/sci-tech/technology/snap-to-pay-us-states-350-million-strengthen-teen-safety-measures-on-snapchat/article71874069.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-30T18:28:14.000Z"
-  },
-  {
-   "t": "China’s push to bring robots into everyday life",
-   "l": "https://www.thehindu.com/sci-tech/technology/chinas-push-to-bring-robots-into-everyday-life/article71873825.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-30T17:00:01.000Z"
-  },
-  {
-   "t": "Vivo V80 FE Review | Prioritises design, display and battery endurance",
-   "l": "https://www.thehindu.com/sci-tech/technology/gadgets/vivo-v80-fe-review-prioritises-design-display-and-battery-endurance/article71872172.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-30T09:47:39.000Z"
-  },
-  {
-   "t": "Jio Financial Services reports cyber incident at payments bank unit",
-   "l": "https://www.thehindu.com/sci-tech/technology/jio-financial-services-reports-cyber-incident-at-payments-bank-unit/article71871925.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-30T09:38:37.000Z"
   },
   {
    "t": "Whatsapp Rule Change : WhatsApp चे जानेवारीपासून बदलणार नियम; लाखो वापरकर्त्यांवर होणार परिणाम, सिम बाइंडिंगचा नियम नेमका काय?",
@@ -259,13 +259,6 @@
    "s": "ABP माझा",
    "c": "mr",
    "d": "2026-12-14T05:46:19.000Z"
-  },
-  {
-   "t": "WhatsApp News: आता मोबाईलमध्ये सिमकार्ड नसले तरी WhatsApp-Telegram चालणार; नेमकं काय करायचं?, A टू Z माहिती",
-   "l": "https://marathi.abplive.com/photo-gallery/technology/now-you-can-use-whatsapp-and-telegram-even-without-a-sim-card-in-your-mobile-what-to-do-all-details-in-marathi-1447618",
-   "s": "ABP माझा",
-   "c": "mr",
-   "d": "2026-12-11T01:07:21.000Z"
   }
  ]
 }
