@@ -62,7 +62,21 @@
     "iv": "0UHB5iK65612prlY",
     "ct": "HXAcvZ9LVN30PtSYzETRotN7IQeajuzUmuFAV2/epXTzDIjwt5ZVb+GeLkGI85mEFrCC87pMUmhYD647d5CcU7ouFy2dIJnM+uzgHmu19X34IdKlU6+SAOAimEf/JL9hOvuzKJgtc1fjdfIHdQ=="
    }
+  },
+  {
+   "name": "Prasad Jadhav Netcafe",
+   "user": "prasad",
+   "phone": "917219092370",
+   "active": true,
+   "added": "2027-01-01",
+   "key": {
+    "v": 1,
+    "it": 310000,
+    "salt": "ktJr/9tvj3LSl1fEtVWd7Q==",
+    "iv": "CsdoVM0PQuP/Yh+m",
+    "ct": "NusppEXtPLB3n1vq8hlFhM2qioSo6rSx2JRPfu5BrIcu+mgr9kIt7AgvzihBhmFfKT+O+Whq4F8E4GwZErgtK1K5Y2AIPEkFq6XPHRLCIXQJmwesKHTD/PLxWgV6MpTfVwJNCEccsyg8vQh7Hg=="
+   }
   }
  ],
- "updated": "2027-01-01T13:30:53.359Z"
+ "updated": "2027-01-01T13:35:31.120Z"
 }
