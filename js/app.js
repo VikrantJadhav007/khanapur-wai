@@ -1731,6 +1731,7 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
         <button type="button" class="btn btn-wa btn-sm" id="ashareWa">🟢 WhatsApp</button>
         <button type="button" class="btn btn-outline btn-sm" id="ashareMore">${navigator.share ? "📤 " + t("live_share") : "📋 " + t("app_copy")}</button>
       </div>
+      ${/^https:\/\/www\.instagram\.com\//.test(CONFIG.instagram || "") ? `<a class="ashare-insta" href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">📸 ${t("insta_follow")}: <b>@${esc(CONFIG.instagram.split("/")[3])}</b></a>` : ""}
       <p class="ashare-credit">💡 ${t("app_credit")}: <b>${t("app_by")}</b></p>
     </div>`);
     const msg = `🚩 ${L(CONFIG.villageName)} — ${t("tagline")}\n🔗 ${APP_URL}`;

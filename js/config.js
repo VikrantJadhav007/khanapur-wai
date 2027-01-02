@@ -19,6 +19,7 @@ const CONFIG = {
 
   // Admin WhatsApp number (with country code, no + or spaces). Used for
   // "Post an Ad", "Send News" and "Complaint" forms.
+  instagram:     "https://www.instagram.com/maz_gav_khanapur.0/",   // village Instagram page (footer + app share)
   adminWhatsApp: "919970541908",   // TODO: replace with real number
   adminEmail:    "vikrant.jadhav20@gmail.com", // TODO: replace
 

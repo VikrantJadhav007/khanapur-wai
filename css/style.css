@@ -1959,3 +1959,13 @@ body.pdfv-open { overflow: hidden; }
 /* Gallery: photo count on cards with more than one photo; photos stacked in the pop-up */
 .g-item .g-count { position: absolute; z-index: 2; top: .5rem; right: .5rem; padding: .15rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 700; color: #fff; background: rgba(0,0,0,.55); }
 .modal-panel .g-full + .g-full { margin-top: .6rem; }
+
+/* Village Instagram link (footer + app share pop-up) */
+.foot-social { margin: .6rem 0 .8rem; }
+.insta-link { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem 1rem; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 600;
+  background: linear-gradient(45deg, #F58529, #DD2A7B 50%, #8134AF); box-shadow: 0 4px 14px rgba(221,42,123,.35); }
+.insta-link:hover { filter: brightness(1.08); }
+.insta-link b { font-weight: 800; flex-basis: 100%; font-size: 1.05rem; }
+.insta-link { flex-wrap: wrap; justify-content: center; text-align: center; row-gap: .1rem; border-radius: 18px; padding: .55rem 1.3rem; }
+.ashare-insta { display: inline-block; margin-top: .6rem; font-size: .9rem; color: var(--text); text-decoration: none; }
+.ashare-insta b { background: linear-gradient(90deg, #F58529, #DD2A7B, #8134AF); -webkit-background-clip: text; background-clip: text; color: transparent; }
