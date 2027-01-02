@@ -1398,16 +1398,20 @@
     });
   }
 
+  /* A gallery card can hold more photos of the same place (g.more: ["images/…", …]); the card shows g.src
+     (g.pos = object-position, e.g. "50% 25%", picks which part shows in the 4:3 card) and tapping shows them all. */
+  const gPhotos = (g) => [g.src, ...(Array.isArray(g.more) ? g.more : [])].filter(p => /^images\/[^"<>\s]+$/.test(p || ""));
   function renderGallery() {
     $("#galleryGrid").innerHTML = GALLERY.map((g, i) => `
       <figure class="g-item reveal" data-g="${i}">
         <span class="g-emoji">${g.emoji || "🖼️"}</span>
-        <img ${imgSrc(g.src, true)} alt="${esc(L(g.caption))}" loading="lazy" data-hide-broken>
+        <img ${imgSrc(g.src, true)} alt="${esc(L(g.caption))}" loading="lazy" data-hide-broken${/^[\d.]+% [\d.]+%$/.test(g.pos || "") ? ` style="object-position:${g.pos}"` : ""}>
+        ${gPhotos(g).length > 1 ? `<span class="g-count">📷 ${num(gPhotos(g).length)}</span>` : ""}
         <figcaption>${esc(L(g.caption))}</figcaption>
       </figure>`).join("");
     $$("#galleryGrid .g-item").forEach(f => f.onclick = () => {
       const g = GALLERY[f.dataset.g]; const img = f.querySelector("img");
-      openModal(`<h3>${esc(L(g.caption))}</h3>` + (img ? `<img ${imgSrc(g.src)} alt="">` : `<div style="font-size:8rem;text-align:center">${g.emoji}</div>`) + (g.credit ? `<p class="muted g-credit">📷 ${esc(g.credit)}</p>` : ""));
+      openModal(`<h3>${esc(L(g.caption))}</h3>` + (img ? gPhotos(g).map((p, k) => `<img ${imgSrc(p)} alt="${esc(L(g.caption))} ${k + 1}" class="g-full" ${k ? 'loading="lazy"' : ""}>`).join("") : `<div style="font-size:8rem;text-align:center">${g.emoji}</div>`) + (g.credit ? `<p class="muted g-credit">📷 ${esc(g.credit)}</p>` : ""));
     });
   }
 

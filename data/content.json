@@ -5953,6 +5953,26 @@
  },
  "GALLERY": [
   {
+   "src": "images/gallery/laxmi-ganesh-mandir.jpg",
+   "pos": "50% 22%",
+   "more": [
+    "images/gallery/laxmi-ganesh-murti.jpg"
+   ],
+   "caption": {
+    "mr": "श्री लक्ष्मी गणेश मंदिर",
+    "en": "Shri Laxmi Ganesh Temple"
+   },
+   "emoji": "🛕"
+  },
+  {
+   "src": "images/gallery/ambabai-mandir-laxminagar.jpg",
+   "caption": {
+    "mr": "श्री तुळजाभवानी (अंबाबाई) मंदिर, लक्ष्मीनगर",
+    "en": "Shri Tuljabhavani (Ambabai) Temple, Laxminagar"
+   },
+   "emoji": "🛕"
+  },
+  {
    "src": "images/gallery/gramdaivat-mandir-closeup.jpg",
    "caption": {
     "mr": "ग्रामदैवत श्री भैरवनाथ जोगुबाई मंदिर",

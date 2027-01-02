@@ -1955,3 +1955,7 @@ body.pdfv-open { overflow: hidden; }
 .ashare-acts { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin: .9rem 0 .2rem; }
 .ashare-credit { margin-top: .9rem; padding-top: .7rem; border-top: 1px dashed var(--border); color: var(--muted); font-size: .9rem; }
 .ashare-credit b { color: var(--text); }
+
+/* Gallery: photo count on cards with more than one photo; photos stacked in the pop-up */
+.g-item .g-count { position: absolute; z-index: 2; top: .5rem; right: .5rem; padding: .15rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 700; color: #fff; background: rgba(0,0,0,.55); }
+.modal-panel .g-full + .g-full { margin-top: .6rem; }

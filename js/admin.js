@@ -263,7 +263,7 @@
     ] },
     { id: "gallery", icon: "📷", name: "फोटो", help: "गावाचे फोटो जोडा — मोबाइलवरून थेट. फोटो आपोआप लहान (हलका) केला जातो.", sections: [
       { key: "GALLERY", title: "फोटो दालन", addTop: true, sum: (x) => txt(x.caption) || x.src, thumb: (x) => x.src, add: () => ({ src: "", caption: bi(), emoji: "📷" }),
-        f: [F.img("src", "फोटो", { req: true }), F.bi("caption", "फोटो खालील ओळ"), F.emoji("emoji", "चिन्ह (फोटो नसल्यास)"), F.text("credit", "श्रेय (दुसऱ्याचा फोटो असल्यास)")] },
+        f: [F.img("src", "फोटो", { req: true }), F.bi("caption", "फोटो खालील ओळ"), F.strList("more", "त्याच ठिकाणचे आणखी फोटो (images/… एका ओळीत एक, ऐच्छिक)"), F.emoji("emoji", "चिन्ह (फोटो नसल्यास)"), F.text("credit", "श्रेय (दुसऱ्याचा फोटो असल्यास)")] },
       { key: "PANO", title: "🌐 ३६०° गाव दर्शन", sum: (x) => txt(x.title) || x.src, thumb: (x) => x.src, add: () => ({ src: "", title: bi(), desc: bi() }),
         help: "मोबाइल कॅमेऱ्यातील 'Panorama' मोडने किंवा ३६०° कॅमेऱ्याने काढलेला रुंद फोटो जोडा (मंदिर, चौक, शाळा, ओढा). वेबसाइटवर तो बोटाने फिरवून पाहता येतो. एकही फोटो नसल्यास हा भाग दिसत नाही.",
         f: [F.img("src", "रुंद / ३६०° फोटो", { req: true, max: 4096 }), F.bi("title", "ठिकाणाचे नाव", { req: true }), F.biText("desc", "थोडी माहिती")] }
