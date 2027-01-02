@@ -1,7 +1,7 @@
 {
  "_meta": {
-  "updated": "2027-01-01T15:53:18.629Z",
-  "by": "admin"
+  "updated": "2027-01-02T08:48:21.631Z",
+  "by": "VikrantJadhav007"
  },
  "UPDATES": [
   {
@@ -5953,6 +5953,14 @@
  },
  "GALLERY": [
   {
+   "src": "images/gallery/gramdaivat-mandir-closeup.jpg",
+   "caption": {
+    "mr": "ग्रामदैवत श्री भैरवनाथ जोगुबाई मंदिर",
+    "en": "Village Temple — Shri Bhairavnath Jogubai"
+   },
+   "emoji": "🛕"
+  },
+  {
    "src": "images/gallery/laxmi-ganesh-mandir.jpg",
    "pos": "50% 22%",
    "more": [
@@ -5969,14 +5977,6 @@
    "caption": {
     "mr": "श्री तुळजाभवानी (अंबाबाई) मंदिर, लक्ष्मीनगर",
     "en": "Shri Tuljabhavani (Ambabai) Temple, Laxminagar"
-   },
-   "emoji": "🛕"
-  },
-  {
-   "src": "images/gallery/gramdaivat-mandir-closeup.jpg",
-   "caption": {
-    "mr": "ग्रामदैवत श्री भैरवनाथ जोगुबाई मंदिर",
-    "en": "Village Temple — Shri Bhairavnath Jogubai"
    },
    "emoji": "🛕"
   },
