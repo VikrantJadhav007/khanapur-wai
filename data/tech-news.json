@@ -1,6 +1,48 @@
 {
- "updated": "2027-01-01T18:50:53.229Z",
+ "updated": "2027-01-02T07:41:51.902Z",
  "items": [
+  {
+   "t": "Big tech platforms could face criminal and financial consequences over online harm: Ashwini Vaishnaw",
+   "l": "https://economictimes.indiatimes.com/tech/technology/big-tech-platforms-could-face-criminal-and-financial-consequences-over-online-harm-ashwini-vaishnaw/articleshow/137241803.cms",
+   "s": "ET Tech",
+   "c": "biz",
+   "d": "2027-01-02T07:00:53.000Z"
+  },
+  {
+   "t": "Plaud informs users about hack, confirms some files were affected",
+   "l": "https://www.thehindu.com/sci-tech/technology/plaud-informs-users-about-hack-confirms-some-files-were-affected/article71882810.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2027-01-02T06:45:38.000Z"
+  },
+  {
+   "t": "We would have 10 solutions ready if Twitter pulls out of India: Union IT Minister",
+   "l": "https://www.livemint.com/technology/we-would-have-10-solutions-ready-if-twitter-pulls-out-of-india-union-it-minister-11798870872718.html",
+   "s": "Mint",
+   "c": "biz",
+   "d": "2027-01-02T06:21:12.000Z"
+  },
+  {
+   "t": "Binance Wallet suspends crypto relay services after security incident",
+   "l": "https://www.thehindu.com/sci-tech/technology/binance-wallet-suspends-crypto-relay-services-after-security-incident/article71882552.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2027-01-02T04:04:07.000Z"
+  },
+  {
+   "t": "New York’s AI safety law takes effect, requiring developers to report critical incidents within 72 hours",
+   "l": "https://www.thehindu.com/sci-tech/technology/new-yorks-ai-safety-law-takes-effect-requiring-developers-to-report-critical-incidents-within-72-hours/article71882555.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2027-01-02T03:50:21.000Z"
+  },
+  {
+   "t": "Anthropic apologises for sharing Claude chat, location data with vendor",
+   "l": "https://www.business-standard.com/technology/artificial-intelligence/anthropic-apologises-for-sharing-claude-chat-location-data-with-vendor-127010200076_1.html",
+   "s": "Business Standard",
+   "c": "biz",
+   "d": "2027-01-02T03:05:55.000Z"
+  },
   {
    "t": "China proposes strict AI controls to curb 'extreme risks' in draft law",
    "l": "https://www.business-standard.com/technology/artificial-intelligence/china-proposes-strict-ai-controls-to-curb-extreme-risks-in-draft-law-127010100383_1.html",
@@ -35,6 +77,13 @@
    "s": "Mint",
    "c": "biz",
    "d": "2027-01-01T14:43:58.000Z"
+  },
+  {
+   "t": "Watch: New SIM-binding rules come into effect: What changes for WhatsApp and Telegram",
+   "l": "https://www.thehindu.com/videos/watch-new-sim-binding-rules-come-into-effect-what-changes-for-whatsapp-and-telegram/article71880810.ece",
+   "s": "The Hindu",
+   "c": "tech",
+   "d": "2027-01-01T14:31:26.000Z"
   },
   {
    "t": "Assam chip ATMP unit likely to be opened in first half of 2027: Vaishnaw",
@@ -72,13 +121,6 @@
    "d": "2027-01-01T11:09:30.000Z"
   },
   {
-   "t": "New York’s AI safety law takes effect, requiring developers to report critical incidents within 72 hours",
-   "l": "https://www.livemint.com/technology/new-york-s-ai-safety-law-takes-effect-requiring-developers-to-report-critical-incidents-within-72-hours-11798801320823.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2027-01-01T11:02:00.000Z"
-  },
-  {
    "t": "Anthropic sued over ‘Umber Finch’ hidden tracking tool in Claude Desktop that could log keypresses and mouse moves",
    "l": "https://www.livemint.com/technology/tech-news/anthropic-sued-over-umber-finch-hidden-tracking-tool-in-claude-desktop-that-could-log-keypresses-and-mouse-moves-11798797271637.html",
    "s": "Mint",
@@ -98,13 +140,6 @@
    "s": "Business Standard",
    "c": "biz",
    "d": "2027-01-01T08:55:27.000Z"
-  },
-  {
-   "t": "AI could upend cybersecurity; online world will never be the same again: Vaishnaw",
-   "l": "https://www.livemint.com/technology/ai-could-upend-cybersecurity-online-world-will-never-be-the-same-again-vaishnaw-11798791853045.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2027-01-01T08:24:12.000Z"
   },
   {
    "t": "Why is the government seeking citizens’ inputs on online safety? | Explained",
@@ -133,13 +168,6 @@
    "s": "The Hindu",
    "c": "tech",
    "d": "2027-01-01T07:18:32.000Z"
-  },
-  {
-   "t": "ICICI Bank outage resolved: iMobile app and digital banking services fully restored after December 31 disruption",
-   "l": "https://www.livemint.com/technology/tech-news/icici-bank-outage-resolved-imobile-app-and-digital-banking-services-fully-restored-after-december-31-disruption-11798787043744.html",
-   "s": "Mint",
-   "c": "biz",
-   "d": "2027-01-01T07:09:24.000Z"
   },
   {
    "t": "AI dreams take stage at CES exhibit but fears lurk in background",
@@ -184,39 +212,11 @@
    "d": "2026-12-31T09:45:03.000Z"
   },
   {
-   "t": "Australia's Woolworths reveals massive sales hit after cyberattack",
-   "l": "https://www.thehindu.com/sci-tech/technology/australias-woolworths-reveals-massive-sales-hit-after-cyberattack/article71876068.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-31T09:16:45.000Z"
-  },
-  {
    "t": "Smartphone Price Hike : 2021 मध्ये होते सर्वात स्वस्त स्मार्टफोन, 2026 मध्ये किमती दुपटीने वाढल्या",
    "l": "https://marathi.abplive.com/technology/smartphone-price-hike-2027-memory-chip-prices-mobile-market-india-marathi-news-1449654",
    "s": "ABP माझा",
    "c": "mr",
    "d": "2026-12-31T08:09:44.000Z"
-  },
-  {
-   "t": "Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says",
-   "l": "https://www.thehindu.com/sci-tech/technology/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-person-says/article71875665.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-31T08:06:12.000Z"
-  },
-  {
-   "t": "Zoho reports data breach, says customer passwords not exposed",
-   "l": "https://www.thehindu.com/business/Industry/zoho-reports-data-breach-says-customer-passwords-not-exposed/article71875439.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-31T05:48:33.000Z"
-  },
-  {
-   "t": "Elon Musk downplays use of Anthropic's AI to train Grok",
-   "l": "https://www.thehindu.com/sci-tech/technology/elon-musk-downplays-use-of-anthropics-ai-to-train-grok/article71875153.ece",
-   "s": "The Hindu",
-   "c": "tech",
-   "d": "2026-12-31T05:13:27.000Z"
   },
   {
    "t": "Whatsapp Rule Change : WhatsApp चे जानेवारीपासून बदलणार नियम; लाखो वापरकर्त्यांवर होणार परिणाम, सिम बाइंडिंगचा नियम नेमका काय?",
