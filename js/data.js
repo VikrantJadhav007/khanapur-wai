@@ -46,6 +46,7 @@ const I18N = {
     msedcl_bill: "वीज बिल पहा / भरा", msedcl_portal: "महावितरण पोर्टल",
     live_now: "आत्ता थेट पहा", live_soon: "YouTube वर थेट प्रक्षेपण होईल", live_rec: "रेकॉर्डिंग पहा", live_open_yt: "YouTube वर उघडा",
     shiv_play: "शिवगर्जना", shiv_title: "शिवगर्जना — प्रौढप्रताप पुरंदर…", shiv_stop: "थांबवा", shambhu_play: "शंभूगर्जना", shambhu_title: "शंभूगर्जना — छत्रपती संभाजी महाराज",
+    nav_police: "पोलीस", pol_title: "पोलीस मदत व माहिती", pol_sub: "आपत्कालीन क्रमांक, आपले पोलीस स्टेशन, DySP व नियंत्रण कक्ष, महिला सुरक्षा, पासपोर्ट व सायबर मदत — एका टॅपवर कॉल.", pol_wa: "WhatsApp", pol_src: "क्रमांक सातारा पोलिसांच्या अधिकृत संकेतस्थळावरून (satarapolice.gov.in) व passportindia.gov.in वरून घेतले आहेत — जानेवारी २०२७. क्रमांक बदलल्यास कळवा.",
     insta_follow: "गावाचे Instagram फॉलो करा", app_share: "ॲप शेअर करा", app_share_sub: "हा QR कोड स्कॅन करा किंवा लिंक पाठवा — गावातील प्रत्येकापर्यंत पोहोचवा!", app_credit: "संकल्पना व निर्मिती", app_by: "विक्रांत जाधव", app_copy: "लिंक कॉपी करा", app_copied: "लिंक कॉपी झाली",
     live_today: "आज थेट प्रक्षेपण", live_share: "शेअर करा", live_watch: "पहा",
     map_pin: "श्री भैरवनाथ मंदिर, खानापूर", map_open: "नकाशात उघडा", map_dir: "मार्ग", guides_title: "उपयोगी मार्गदर्शन", guide_call: "फोन",
@@ -242,6 +243,7 @@ const I18N = {
     msedcl_bill: "View / pay electricity bill", msedcl_portal: "MSEDCL (Mahavitaran) portal",
     live_now: "Watch live now", live_soon: "Will be streamed live on YouTube", live_rec: "Watch recording", live_open_yt: "Open in YouTube",
     shiv_play: "Shiv Garjana", shiv_title: "Shiv Garjana — Praudhapratap Purandar…", shiv_stop: "Stop", shambhu_play: "Shambhu Garjana", shambhu_title: "Shambhu Garjana — Chhatrapati Sambhaji Maharaj",
+    nav_police: "Police", pol_title: "Police help & information", pol_sub: "Emergency numbers, our police station, DySP and control room, women's safety, passport and cyber help — call in one tap.", pol_wa: "WhatsApp", pol_src: "Numbers are from the official Satara Police website (satarapolice.gov.in) and passportindia.gov.in — January 2027. Tell us if a number changes.",
     insta_follow: "Follow the village on Instagram", app_share: "Share the app", app_share_sub: "Scan this QR code or send the link — help it reach everyone in the village!", app_credit: "Concept & creation", app_by: "Vikrant Jadhav", app_copy: "Copy link", app_copied: "Link copied",
     live_today: "Live today", live_share: "Share", live_watch: "Watch",
     map_pin: "Shri Bhairavnath Mandir, Khanapur", map_open: "Open in Maps", map_dir: "Directions", guides_title: "Useful guides", guide_call: "Call",
@@ -872,6 +874,40 @@ const PANCHAYAT = [];
 const RIDES = [];
 
 const EMERGENCY = [];
+
+/* ---------- Police help (police section). Every number is from satarapolice.gov.in (home, impcontacts,
+   policestation?ps=8 / 12, Specialunitsinfo?specialunits_category=16) or passportindia.gov.in, checked January 2027.
+   Card: { icon, title, items: [{ label, sub?, num?, wa?, link?, linkText? }], note? } ---------- */
+const POLICE_INFO = [
+  { icon: "🚨", title: { mr: "आपत्कालीन मदत", en: "Emergency" }, items: [
+    { label: { mr: "डायल ११२ — पोलीस, आग, रुग्णवाहिका", en: "Dial 112 — police, fire, ambulance" }, num: "112", big: true },
+    { label: { mr: "महिला हेल्पलाईन", en: "Women helpline" }, num: "1091", big: true },
+    { label: { mr: "चाईल्ड हेल्पलाईन", en: "Child helpline" }, num: "1098", big: true },
+    { label: { mr: "ज्येष्ठ नागरिक हेल्पलाईन", en: "Senior citizen helpline" }, num: "1090", big: true }
+  ] },
+  { icon: "👮", title: { mr: "आपले पोलीस स्टेशन", en: "Our police station" }, items: [
+    { label: { mr: "वाई पोलीस स्टेशन", en: "Wai Police Station" }, num: "02167227033", wa: "7057611100" },
+    { label: { mr: "भुईंज पोलीस स्टेशन", en: "Bhuinj Police Station" }, num: "02167285233", wa: "9146567938" }
+  ], note: { mr: "तक्रार, हरवलेली वस्तू, चारित्र्य / पासपोर्ट पडताळणी — जवळच्या पोलीस स्टेशनशी संपर्क करा.", en: "Complaints, lost items, character / passport verification — contact the nearest police station." } },
+  { icon: "🏢", title: { mr: "DySP व जिल्हा पोलीस", en: "DySP & district police" }, items: [
+    { label: { mr: "उपविभागीय पोलीस अधिकारी (DySP) कार्यालय, वाई", en: "Sub-Divisional Police Officer (DySP) office, Wai" }, num: "02167227733" },
+    { label: { mr: "पोलीस नियंत्रण कक्ष, सातारा (SP कार्यालय)", en: "Police Control Room, Satara (SP office)" }, num: "02162233833", wa: "9011181888" },
+    { label: { mr: "पोलीस नियंत्रण कक्ष, सातारा — दुसरा क्रमांक", en: "Police Control Room, Satara — second line" }, num: "02162231181" }
+  ] },
+  { icon: "👩", title: { mr: "निर्भया पथक व महिला सुरक्षा", en: "Nirbhaya squad & women's safety" }, items: [
+    { label: { mr: "धोका वाटल्यास लगेच ११२", en: "In danger? Dial 112 at once" }, num: "112" },
+    { label: { mr: "महिला हेल्पलाईन", en: "Women helpline" }, num: "1091" },
+    { label: { mr: "भरोसा सेल / महिला कक्ष, सातारा — ई-मेल", en: "Bharosa Cell / Women Cell, Satara — email" }, link: "mailto:womencell-satara@mahapolice.gov.in", linkText: "womencell-satara@mahapolice.gov.in" }
+  ], note: { mr: "सातारा पोलिसांची निर्भया पथके शाळा-महाविद्यालयांत छेडछाडविरोधी काम करतात. त्रास होत असल्यास ११२ किंवा जवळच्या पोलीस स्टेशनला कळवा.", en: "Satara Police Nirbhaya squads work against harassment at schools and colleges. If you face harassment, call 112 or the nearest police station." }, ws: true },
+  { icon: "🛂", title: { mr: "पासपोर्ट", en: "Passport" }, items: [
+    { label: { mr: "पासपोर्ट सेवा राष्ट्रीय कॉल सेंटर (टोल-फ्री)", en: "Passport Seva national call centre (toll-free)" }, sub: { mr: "सकाळी ८ ते रात्री १०; स्वयंचलित सेवा २४ तास", en: "8 AM – 10 PM; automated service 24 hours" }, num: "18002581800" },
+    { label: { mr: "अर्ज व स्थिती — पासपोर्ट सेवा", en: "Apply & track — Passport Seva" }, link: "https://www.passportindia.gov.in/", linkText: "passportindia.gov.in" }
+  ], note: { mr: "अर्ज केल्यानंतर स्थानिक पोलीस स्टेशनकडून पत्ता पडताळणी होते. त्या वेळी ओळखपत्र व पत्त्याचा पुरावा तयार ठेवा.", en: "After you apply, the local police station verifies your address. Keep your ID and address proof ready." } },
+  { icon: "💻", title: { mr: "सायबर फसवणूक", en: "Cyber fraud" }, items: [
+    { label: { mr: "सायबर फसवणूक हेल्पलाईन", en: "Cyber fraud helpline" }, num: "1930", big: true },
+    { label: { mr: "ऑनलाईन तक्रार — राष्ट्रीय सायबर पोर्टल", en: "Complain online — national cyber portal" }, link: "https://cybercrime.gov.in/", linkText: "cybercrime.gov.in" }
+  ], note: { mr: "ऑनलाईन पैसे गेल्यास लगेच, शक्यतो पहिल्या तासात, १९३० वर कॉल करा.", en: "If money is lost online, call 1930 immediately, ideally within the first hour." } }
+];
 
 /* ---------- Step-by-step guides (contact section): { id, icon, title, intro, parts: [{ title, steps: [{mr,en}] }],
    tips: [{mr,en}], phones: [{ label, num }], links: [{ name, link }], note } ---------- */

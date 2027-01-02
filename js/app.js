@@ -1570,7 +1570,27 @@ ${lang === "mr" ? "आपली जाहिरात खानापूर ग�
     }).join("");
   }
 
+  /* 👮 Police help: POLICE_INFO cards (js/data.js); numbers from satarapolice.gov.in / passportindia.gov.in */
+  function renderPolice() {
+    const box = $("#policeBox"); if (!box || typeof POLICE_INFO === "undefined") return;
+    const tel = (n) => String(n).replace(/\D/g, "");
+    const row = (it) => `<li class="pol-row${it.big ? " big" : ""}">
+        <div class="pol-l">${it.big ? `<b class="pol-num">${esc(it.num)}</b>` : ""}<span>${esc(L(it.label))}</span>${it.sub ? `<small>${esc(L(it.sub))}</small>` : ""}</div>
+        <div class="pol-acts">
+          ${it.num ? `<a class="pol-call" href="tel:${tel(it.num).length === 10 && /^[6-9]/.test(tel(it.num)) ? "+91" : ""}${tel(it.num)}">📞 ${lang === "mr" ? "कॉल" : "Call"}</a>` : ""}
+          ${it.wa ? `<a class="pol-wa" href="https://wa.me/91${tel(it.wa)}" target="_blank" rel="noopener">🟢 ${t("pol_wa")}</a>` : ""}
+          ${it.link && /^(https:\/\/|mailto:)/.test(it.link) ? `<a class="pol-link" href="${esc(it.link)}" ${it.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${it.link.startsWith("mailto") ? "✉️" : "🔗"} ${esc(it.linkText || it.link)}</a>` : ""}
+        </div></li>`;
+    box.innerHTML = POLICE_INFO.map(c => `<div class="card pol-card">
+        <h3>${c.icon} ${esc(L(c.title))}</h3>
+        <ul class="pol-list">${c.items.map(row).join("")}</ul>
+        ${c.note ? `<p class="pol-note">ℹ️ ${esc(L(c.note))}</p>` : ""}
+        ${c.ws ? `<button class="btn ws-emg" type="button" data-ws-open>🛡️ ${t("ws_btn")}</button>` : ""}
+      </div>`).join("") + `<p class="pol-src">📌 ${t("pol_src")} <a href="https://satarapolice.gov.in/impcontacts" target="_blank" rel="noopener">satarapolice.gov.in</a></p>`;
+  }
+
   function renderContact() {
+    renderPolice();
     renderRides();
     $("#emergency").innerHTML = EMERGENCY.map(e =>
       `<a class="em" href="tel:${e.num}"><span>${e.icon}</span><div><b>${e.num}</b><small>${esc(L(e.label))}</small></div></a>`).join("");
